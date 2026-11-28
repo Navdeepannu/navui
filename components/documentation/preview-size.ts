@@ -7,6 +7,7 @@ export const previewMinimumHeights = {
 const compact = new Set([
   "button",
   "dialog",
+  "tabs",
   "input",
   "checkbox",
   "switch",

@@ -270,8 +270,13 @@ test("API tables expose required props and defaults with an upstream link for in
 
   const dialog = componentCatalog.find((item) => item.slug === "dialog");
   await act(() => root.render(h(ApiReference, { item: dialog })));
-  assert.equal(host.querySelector("table"), null);
+  assert.deepEqual([...host.querySelectorAll("tbody th")].map((el) => el.textContent), ["DialogHeader / DialogFooter"]);
   assert.match(host.querySelector("a").href, /ui-sdk\.dev\/docs\/react\/components\/dialog$/);
+
+  const tabs = componentCatalog.find((item) => item.slug === "tabs");
+  await act(() => root.render(h(ApiReference, { item: tabs })));
+  assert.deepEqual([...host.querySelectorAll("tbody th")].map((el) => el.textContent), ["TabsList variant"]);
+  assert.match(host.querySelector("a").href, /ui-sdk\.dev\/docs\/react\/components\/tabs$/);
 });
 
 test("Components and Blocks share the inset code foundation while only Blocks exposes file navigation", async () => {

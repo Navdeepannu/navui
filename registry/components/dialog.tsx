@@ -20,7 +20,7 @@ export function DialogBackdrop({
       {...props}
       className={(state) =>
         cn(
-          "fixed inset-0 bg-foreground/25 motion-safe:transition-opacity motion-safe:duration-150 data-starting-style:opacity-0 data-ending-style:opacity-0",
+          "fixed inset-0 bg-foreground/45 dark:bg-background/65 motion-safe:transition-opacity motion-safe:duration-180 motion-safe:ease-out motion-safe:data-starting-style:opacity-0 motion-safe:data-ending-style:opacity-0",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -29,20 +29,35 @@ export function DialogBackdrop({
 }
 export function DialogContent({
   className,
+  render,
   ...props
 }: ComponentProps<typeof SdkContent>) {
   return (
     <SdkContent
       {...props}
+      render={render}
       className={(state) =>
         cn(
-          "fixed inset-0 m-auto h-fit max-h-[min(90dvh,48rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto overscroll-contain rounded-xl border border-border bg-background p-6 text-foreground shadow-xl outline-none motion-safe:transition-opacity motion-safe:duration-150 data-starting-style:opacity-0 data-ending-style:opacity-0",
+          "fixed inset-0 m-auto h-fit max-h-[min(calc(var(--visual-viewport-height,100dvh)_-_2rem),42rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto overscroll-contain rounded-xl border border-border bg-background p-5 text-foreground shadow-lg outline-none",
+          "motion-safe:duration-180 motion-safe:ease-out motion-safe:data-starting-style:opacity-0 motion-safe:data-ending-style:opacity-0",
+          render
+            ? "motion-safe:transition-opacity"
+            : "motion-safe:transition-[opacity,scale] motion-safe:data-starting-style:scale-98 motion-safe:data-ending-style:scale-98",
           typeof className === "function" ? className(state) : className,
         )
       }
     />
   );
 }
+
+export function DialogHeader({ className, ...props }: ComponentProps<"div">) {
+  return <div {...props} className={cn("flex min-w-0 shrink-0 flex-col gap-1.5", className)} />;
+}
+
+export function DialogFooter({ className, ...props }: ComponentProps<"div">) {
+  return <div {...props} className={cn("flex shrink-0 flex-wrap justify-end gap-2", className)} />;
+}
+
 export function DialogTitle({
   className,
   ...props
@@ -52,7 +67,7 @@ export function DialogTitle({
       {...props}
       className={(state) =>
         cn(
-          "text-lg font-semibold tracking-tight",
+          "text-base leading-6 font-semibold tracking-tight",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -68,7 +83,7 @@ export function DialogDescription({
       {...props}
       className={(state) =>
         cn(
-          "text-sm leading-6 text-muted-foreground",
+          "text-sm leading-5 text-muted-foreground",
           typeof className === "function" ? className(state) : className,
         )
       }

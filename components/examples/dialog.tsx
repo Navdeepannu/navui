@@ -1,37 +1,37 @@
-"use client";
+import { XIcon } from "lucide-react";
+import { Button } from "@/registry/components/button";
 import {
-  Dialog,
-  DialogTrigger,
-  DialogBackdrop,
-  DialogContent,
-  DialogTitle,
-  DialogDescription,
-  DialogClose,
+  Dialog, DialogBackdrop, DialogClose, DialogContent, DialogDescription,
+  DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
 } from "@/registry/components/dialog";
-export default function DialogExample() {
+
+export default function ProjectDetails() {
   return (
     <Dialog>
-      <DialogTrigger className="min-h-10 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-        Review project
-      </DialogTrigger>
+      <DialogTrigger render={<Button />}>View project details</DialogTrigger>
       <DialogBackdrop />
       <DialogContent className="flex flex-col gap-4">
-        <DialogTitle>Project details</DialogTitle>
-        <DialogDescription>
-          Review the project before continuing. This example stays local.
-        </DialogDescription>
-        <p className="text-sm leading-6">
-          Keyboard focus stays inside the dialog. Escape or either action
-          returns focus to the trigger.
-        </p>
-        <div className="flex flex-wrap justify-end gap-2">
-          <DialogClose className="min-h-10 rounded-md border border-input px-4 text-sm outline-none focus-visible:outline-2 focus-visible:outline-ring">
-            Cancel
+        <DialogHeader className="relative pe-11">
+          <DialogTitle>Launch dashboard</DialogTitle>
+          <DialogDescription>Project details for your workspace.</DialogDescription>
+          <DialogClose
+            render={<Button variant="ghost" size="icon-sm" className="absolute end-0 top-0" />}
+            aria-label="Close project details"
+          >
+            <XIcon aria-hidden="true" />
           </DialogClose>
-          <DialogClose className="min-h-10 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground outline-none focus-visible:outline-2 focus-visible:outline-ring">
-            Done
-          </DialogClose>
-        </div>
+        </DialogHeader>
+        <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-2 rounded-md border p-3 text-sm">
+          <dt className="text-muted-foreground">Team</dt>
+          <dd>Product engineering</dd>
+          <dt className="text-muted-foreground">Region</dt>
+          <dd>Canada</dd>
+          <dt className="text-muted-foreground">Status</dt>
+          <dd>Active</dd>
+        </dl>
+        <DialogFooter>
+          <DialogClose render={<Button variant="outline" />}>Done</DialogClose>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );

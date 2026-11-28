@@ -8,7 +8,7 @@ import { Button } from "@/registry/components/button";
 import { MobileNavigation } from "@/components/library/mobile-navigation";
 import type { LibraryNavigationData } from "@/components/library/library-navigation";
 import { siteConfig } from "@/config/site";
-import { Logo } from "./logo";
+import { Logo, Logomark, Watermark } from "./logo";
 
 export function Navbar({
   componentNavigation,
@@ -31,9 +31,9 @@ export function Navbar({
         <Link
           href="/"
           aria-label="NavUI home"
-          className="shrink-0 rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          className="flex items-center gap-2 shrink-0 rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
-          <Logo showWordmark />
+          <Logo />
         </Link>
         <nav aria-label="Main navigation" className="hidden md:block">
           <ul className="flex gap-7 text-sm">

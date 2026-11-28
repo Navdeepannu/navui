@@ -1,47 +1,42 @@
 "use client";
+
+import { useState } from "react";
+import { Button } from "@/registry/components/button";
 import { Checkbox } from "@/registry/components/checkbox";
 import {
   Field,
   FieldLabel,
   FieldDescription,
   FieldError,
-  FieldGroup,
 } from "@/registry/components/field";
-import { Button } from "@/registry/components/button";
-export default function Example() {
+
+export default function ReviewReportRecipients() {
+  const [feedback, setFeedback] = useState("");
+
   return (
     <form
-      className="w-full max-w-sm p-6"
-      onSubmit={(event) => event.preventDefault()}
+      aria-label="Review report recipients"
+      className="grid w-full max-w-sm gap-3"
+      onSubmit={(event) => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        if (data.has("reviewed")) setFeedback("Recipients confirmed for this preview.");
+      }}
+      onReset={() => setFeedback("")}
     >
-      <FieldGroup>
-        <Field name="preference" className="flex-row items-start gap-3">
-          <Checkbox className="mt-0.5" required value="enabled" />
-          <div className="flex flex-col gap-1">
-            <FieldLabel>Deployment notifications (required)</FieldLabel>
-            <FieldDescription>
-              Enable this preference before continuing with the example.
-            </FieldDescription>
-            <FieldError match="valueMissing">
-              Enable this preference to continue.
-            </FieldError>
-          </div>
-        </Field>
-        <Field disabled className="flex-row items-center gap-3">
-          <Checkbox defaultChecked />
-          <FieldLabel>Organization policy (managed)</FieldLabel>
-        </Field>
-        <Field className="flex-row items-center gap-3">
-          <Checkbox defaultChecked="indeterminate" />
-          <FieldLabel>Partly selected permissions</FieldLabel>
-        </Field>
-        <div className="flex gap-3">
-          <Button type="submit">Validate</Button>
-          <Button type="reset" variant="outline">
-            Reset
-          </Button>
+      <Field name="reviewed" className="flex-row items-start gap-3">
+        <Checkbox className="mt-0.5" required value="yes" />
+        <div className="grid gap-0.5">
+          <FieldLabel>I reviewed the recipient list</FieldLabel>
+          <FieldDescription>Confirm who should receive the next activity report.</FieldDescription>
+          <FieldError match="valueMissing">Review the recipient list before continuing.</FieldError>
         </div>
-      </FieldGroup>
+      </Field>
+      <div className="flex flex-wrap gap-2">
+        <Button type="submit">Confirm recipients</Button>
+        <Button type="reset" variant="outline">Reset</Button>
+      </div>
+      <p role="status" className="min-h-5 text-[13px] text-muted-foreground">{feedback}</p>
     </form>
   );
 }

@@ -28,6 +28,12 @@ Use accent to show hover and selected states. Use a 2px focus outline with a
 stable and reserve space for the indicator. Check contrast in both themes.
 
 Use short CSS transitions for color and feedback, with Button using 150ms.
+Dialog coordinates backdrop opacity and a 2% content scale change over 180ms
+using SDK presence attributes. Custom-rendered surfaces keep opacity-only
+motion so a composed layout animation can own scale. In long dialogs, scroll
+the body while the header and footer stay in view. Tabs animate the SDK's
+measured indicator and leave the panels still by default. Target SDK presence
+attributes with selectors such as `data-[selected]`.
 Use Motion for paired
 card/media layout and distinctive pointer effects. Gate movement, scale and blur
 with reduced motion, including when a preference changes. Do not hide content
@@ -93,7 +99,10 @@ related controls a native group. Keep validation messages and policy in examples
 Use the same size name for `Button.size`, `SelectTrigger.size`, and
 `Input.controlSize`. Input retains the native numeric `size` attribute and uses
 16px text on narrow screens and coarse pointers to avoid iOS focus zoom.
-Checkbox/Switch have an enlarged pointer area without changing their visual size.
+Keep Checkbox at 16px and the Switch track at 34 × 20px. Align a checkbox with
+the first label line when there is supporting text, and put switches at the
+trailing edge of settings rows. Reserve at least 44px for adjacent touch rows
+so the controls' expanded hit areas stay separate.
 
 Select's generic root is re-exported directly; SelectItem retains its value generic.
 Single selection uses `T | null`, multiple uses `T[]`. Keep items on the root for

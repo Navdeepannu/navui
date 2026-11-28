@@ -47,7 +47,7 @@ export function CodeContent({
       data-code-content=""
       data-compact={compact || undefined}
       className={cn(
-        "code-content",
+        "code-content rounded-lg",
         lineNumbers && "code-line-numbers",
         className,
       )}

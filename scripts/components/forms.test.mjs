@@ -21,6 +21,7 @@ import {
 import { Checkbox } from "../../registry/components/checkbox.tsx";
 import { Switch } from "../../registry/components/switch.tsx";
 import Settings from "../../app/playground/project-settings/page.tsx";
+import SelectReportSections from "../../components/examples/checkbox-indeterminate.tsx";
 let root, host;
 async function settle(action) {
   await act(async () => {
@@ -246,6 +247,27 @@ test("Checkbox mixed state renders its distinct indicator and disabled state can
   await settle(() => control.click());
   assert.equal(control.getAttribute("aria-checked"), "false");
 });
+
+test("Checkbox select all derives mixed state, submits members, and resets", async () => {
+  await mount(h("form", null, h(SelectReportSections)));
+  const form = host.querySelector("form");
+  const [parent, , deployment] = form.querySelectorAll("[role=checkbox]");
+  const checked = () => parent.getAttribute("aria-checked");
+  const sections = () => new FormData(form).getAll("sections");
+
+  assert.equal(checked(), "mixed");
+  assert.deepEqual(sections(), ["summary"]);
+  await settle(() => key(parent, " "));
+  assert.equal(checked(), "true");
+  assert.deepEqual(sections(), ["summary", "deployments", "incidents"]);
+  await settle(() => deployment.click());
+  assert.equal(checked(), "mixed");
+  assert.deepEqual(sections(), ["summary", "incidents"]);
+  await settle(() => form.reset());
+  assert.equal(checked(), "mixed");
+  assert.deepEqual(sections(), ["summary"]);
+});
+
 const choices = [
   {
     value: "a",

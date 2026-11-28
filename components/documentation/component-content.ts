@@ -6,7 +6,7 @@ const usageIntroductions: Record<string, string> = {
   button:
     'Use variant to set the visual emphasis of an action. Set type="submit" to submit a form, or return a Promise from onClick to show pending feedback.',
   dialog:
-    "Compose a trigger, backdrop, and content inside Dialog. Give the content a title and a description, then provide an explicit close action.",
+    "Compose a trigger, backdrop, and named content inside Dialog. Install NavUI Button for the trigger and footer actions shown here.",
   "contribution-graph":
     "Pass daily dates and counts. Missing days and intensity levels are calculated by the component.",
   "expandable-card":
@@ -19,7 +19,7 @@ const usageIntroductions: Record<string, string> = {
     "Provide destination titles and links. Keep the active destination tied to your application's route or controlled state.",
   "rail-nav":
     "Use meaningful anchor destinations and match them to the sections in your page. The reveal effect supplements ordinary links.",
-  tabs: "Match each tab and panel by value, and give the tab list an accessible name. Choose defaultValue for uncontrolled selection.",
+  tabs: "Match each tab and panel by value. Use a filled list for compact view switching or an underline list for section navigation. Add TabsIndicator inside the list to animate selection.",
   field:
     "Place a label, one control, and optional supporting text inside Field. Install NavUI Input alongside Field to use the examples on this page.",
   input:
@@ -27,9 +27,9 @@ const usageIntroductions: Record<string, string> = {
   select:
     "Provide items and render the matching options. Install NavUI Field to use the example’s visible label. Set size on SelectTrigger to match neighboring controls.",
   checkbox:
-    "Use a checkbox for an independent choice. Give it a stable label and a name and value when it participates in a form.",
+    "Use a checkbox for an independent choice or compose a set with UI SDK’s CheckboxGroup. Install NavUI Field for the labels and descriptions in these examples.",
   switch:
-    "Use a switch for an on/off setting. Keep its label stable; checked controls submit their configured value when named.",
+    "Use a switch for an on/off setting and keep its label stable across states. Install NavUI Field to connect visible labels and descriptions.",
 };
 
 export function getUsageIntroduction(item: ComponentCatalogEntry) {

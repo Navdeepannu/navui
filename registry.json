@@ -1018,7 +1018,7 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "A focused UI SDK modal with named content, focus return, scroll containment, and SDK-owned transition presence.",
+      "description": "A focused modal for reviewing details, editing information, and confirming actions.",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.17",
         "@ui-sdk/react@0.1.0-beta.17",
@@ -1172,7 +1172,7 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Accessible UI SDK tabs with a measured moving indicator, horizontal or vertical layouts, and subtle panel transitions.",
+      "description": "Switch between related views with filled or underline tabs in either orientation.",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.17",
         "@ui-sdk/react@0.1.0-beta.17",

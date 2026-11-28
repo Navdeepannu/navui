@@ -50,6 +50,7 @@ export const componentDocumentationPolicy = {
   dialog: {
     ownership: "foundation",
     uiSdkUrl: sdk("dialog"),
+    includeProps: ["DialogHeader / DialogFooter"],
     summary: "Foundation component built on UI SDK Dialog.",
   },
   "expandable-card": {
@@ -83,6 +84,7 @@ export const componentDocumentationPolicy = {
   tabs: {
     ownership: "foundation",
     uiSdkUrl: sdk("tabs"),
+    includeProps: ["TabsList variant"],
     summary: "Foundation component built on UI SDK Tabs.",
   },
   field: {

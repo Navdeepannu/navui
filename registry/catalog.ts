@@ -761,38 +761,83 @@ export const componentCatalog = [
       "accessibility"
     ],
     "preview": "components/examples/dialog.tsx",
-    "examples": [],
+    "examples": [
+      {
+        "id": "default",
+        "title": "Project details",
+        "source": "components/examples/dialog.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "confirmation",
+        "title": "Confirm member removal",
+        "description": "Use UI SDK Alert Dialog to require a deliberate decision.",
+        "source": "components/examples/dialog-confirmation.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "form",
+        "title": "Rename project",
+        "description": "Uses NavUI Field and Input with native form validation.",
+        "source": "components/examples/dialog-form.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "async",
+        "title": "Generate a report",
+        "description": "The first attempt simulates a connection error. Retry to complete the report.",
+        "source": "components/examples/dialog-async.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "scrollable",
+        "title": "Scrollable release checklist",
+        "description": "Keep the header and actions visible while the checklist scrolls.",
+        "source": "components/examples/dialog-scrollable.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "controlled",
+        "title": "Controlled dialog",
+        "source": "components/examples/dialog-controlled.tsx",
+        "presentation": "compact"
+      }
+    ],
     "title": "Dialog",
-    "description": "A focused UI SDK modal with named content, focus return, scroll containment, and SDK-owned transition presence.",
-    "usageExample": "import { Dialog, DialogTrigger, DialogBackdrop, DialogContent, DialogTitle, DialogDescription, DialogClose } from '@/components/navui/dialog'\n\nexport function Example() {\n  return <Dialog>\n    <DialogTrigger>Project details</DialogTrigger>\n    <DialogBackdrop />\n    <DialogContent>\n      <DialogTitle>Project details</DialogTitle>\n      <DialogDescription>Review this project.</DialogDescription>\n      <DialogClose>Done</DialogClose>\n    </DialogContent>\n  </Dialog>\n}",
+    "description": "A focused modal for reviewing details, editing information, and confirming actions.",
+    "usageExample": `import { Button } from "@/components/navui/button";
+import {
+  Dialog, DialogBackdrop, DialogClose, DialogContent, DialogDescription,
+  DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
+} from "@/components/navui/dialog";
+
+export function ProjectDetails() {
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button />}>View project</DialogTrigger>
+      <DialogBackdrop />
+      <DialogContent className="grid gap-4">
+        <DialogHeader>
+          <DialogTitle>Launch dashboard</DialogTitle>
+          <DialogDescription>The project is ready for release review.</DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <DialogClose render={<Button variant="outline" />}>Done</DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}`,
     "api": [
       {
-        "prop": "Dialog",
-        "type": "UI SDK Dialog props",
-        "description": "Controlled/uncontrolled open state; onOpenChange(open, details) supports cancellation.",
-        "default": "\u2014"
-      },
-      {
-        "prop": "DialogContent",
-        "type": "UI SDK content props",
-        "description": "initialFocus, finalFocus, keepMounted, inline, container, refs, and render are forwarded.",
-        "default": "\u2014"
-      },
-      {
-        "prop": "DialogTitle / DialogDescription",
-        "type": "UI SDK part props",
-        "description": "Required contextual name and description.",
-        "default": "\u2014"
-      },
-      {
-        "prop": "DialogClose",
-        "type": "UI SDK close props",
-        "description": "Supports action and asynchronous pending dismissal.",
-        "default": "\u2014"
+        "prop": "DialogHeader / DialogFooter",
+        "type": "Native div props",
+        "default": "—",
+        "description": "Lay out the title and description together, and group footer actions with consistent spacing."
       }
     ],
     "notes": [
-      "SDK owns focus trapping, outside presses, Escape, modality, and exit presence. CSS uses data-starting-style and data-ending-style; reduced motion removes transitions."
+      "Give the dialog a clear title and include a visible close action. Icon-only close buttons need an accessible name."
     ],
     "registry": {
       "type": "registry:ui",
@@ -1298,43 +1343,78 @@ export const componentCatalog = [
     "preview": "components/examples/tabs.tsx",
     "examples": [
       {
+        "id": "default",
+        "title": "Project sections",
+        "source": "components/examples/tabs.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "underline",
+        "title": "Underline tabs",
+        "source": "components/examples/tabs-underline.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "icons",
+        "title": "Inbox folders with icons",
+        "description": "This example uses Lucide icons.",
+        "source": "components/examples/tabs-icons.tsx",
+        "presentation": "compact"
+      },
+      {
         "id": "variants",
-        "title": "Controlled and vertical",
-        "description": "Manual activation, controlled selection, disabled state, and vertical navigation.",
-        "source": "components/examples/tabs-variants.tsx"
+        "title": "Vertical workspace settings",
+        "source": "components/examples/tabs-variants.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "disabled",
+        "title": "Disabled billing tab",
+        "source": "components/examples/tabs-disabled.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "controlled",
+        "title": "Controlled review queue",
+        "description": "Use NavUI Button to select a view from outside the tab list.",
+        "source": "components/examples/tabs-controlled.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "settings",
+        "title": "Interactive project settings",
+        "description": "This example uses NavUI Field, Input, Switch, and Button.",
+        "source": "components/examples/tabs-settings.tsx",
+        "presentation": "compact"
       }
     ],
     "title": "Tabs",
-    "description": "Accessible UI SDK tabs with a measured moving indicator, horizontal or vertical layouts, and subtle panel transitions.",
-    "usageExample": "import { Tabs, TabsList, TabsTab, TabsPanel, TabsIndicator } from '@/components/navui/tabs'\n\nexport function Example() {\n  return <Tabs defaultValue=\"overview\">\n    <TabsList aria-label=\"Project\">\n      <TabsTab value=\"overview\">Overview</TabsTab>\n      <TabsTab value=\"activity\">Activity</TabsTab>\n      <TabsIndicator />\n    </TabsList>\n    <TabsPanel value=\"overview\">Project overview</TabsPanel>\n    <TabsPanel value=\"activity\">Recent activity</TabsPanel>\n  </Tabs>\n}",
+    "description": "Switch between related views with filled or underline tabs in either orientation.",
+    "usageExample": `import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@/components/navui/tabs";
+
+export function ProjectTabs() {
+  return (
+    <Tabs defaultValue="overview">
+      <TabsList variant="underline" aria-label="Project">
+        <TabsTab value="overview">Overview</TabsTab>
+        <TabsTab value="activity">Activity</TabsTab>
+        <TabsIndicator />
+      </TabsList>
+      <TabsPanel value="overview">The dashboard is ready for review.</TabsPanel>
+      <TabsPanel value="activity">The staging build passed its checks.</TabsPanel>
+    </Tabs>
+  );
+}`,
     "api": [
       {
-        "prop": "Tabs",
-        "type": "UI SDK Tabs props",
-        "description": "value/defaultValue are string or null; onValueChange(value, details) supports cancellation. activation replaces the legacy activationMode prop.",
-        "default": "\u2014"
-      },
-      {
-        "prop": "TabsList / TabsTab",
-        "type": "UI SDK part props",
-        "description": "Name the list; pair each tab and panel by value. Supports disabled tabs and vertical orientation.",
-        "default": "\u2014"
-      },
-      {
-        "prop": "TabsIndicator",
-        "type": "UI SDK indicator props",
-        "description": "Optional measured indicator; uses SDK position variables, including RTL.",
-        "default": "\u2014"
-      },
-      {
-        "prop": "TabsPanel",
-        "type": "UI SDK panel props",
-        "description": "Use keepMounted to preserve panel state. SDK owns hidden/inert and exit presence.",
-        "default": "\u2014"
+        "prop": "TabsList variant",
+        "type": "\"filled\" | \"underline\"",
+        "default": "\"filled\"",
+        "description": "Sets the tab list’s visual treatment. An optional TabsIndicator follows the selected tab in either orientation."
       }
     ],
     "notes": [
-      "Consolidates Animated Tabs. There is no separate selection, keyboard, measurement, or presence controller. Root and part props use the installed SDK API; reduced motion disables movement."
+      "Give the list an accessible name and mark decorative tab icons aria-hidden."
     ],
     "registry": {
       "type": "registry:ui",
@@ -1423,7 +1503,7 @@ export function ReportEmail() {
       {
         "id": "report-settings",
         "title": "Report settings form",
-        "description": "Pair Input with NavUI Select for report delivery and NavUI Button for submit and reset. The select uses Lucide icons.",
+        "description": "Set a delivery schedule, choose what to include, and save or reset the form. This example uses NavUI Input, Select, Checkbox, Switch, Button, and Lucide icons.",
         "source": "components/examples/field-form.tsx",
         "presentation": "compact"
       }
@@ -1625,45 +1705,68 @@ export function WorkEmail() {
       "checkbox",
       "accessibility"
     ],
-    "usageExample": "\"use client\";\nimport { Checkbox } from \"@/components/navui/checkbox\";\nimport {\n  Field,\n  FieldLabel,\n} from \"@/components/navui/field\";\nexport default function Example() {\n  return (\n    <Field className=\"flex-row items-center gap-3 p-6\">\n      <Checkbox />\n      <FieldLabel>Deployment notifications</FieldLabel>\n    </Field>\n  );\n}\n",
-    "api": [
-      {
-        "prop": "checked / defaultChecked",
-        "type": "boolean | \"indeterminate\"",
-        "default": "SDK default",
-        "description": "SDK-supported mixed state; a press checks it. Reset controlled values in the consuming form."
-      },
-      {
-        "prop": "onCheckedChange",
-        "type": "(checked, details) => void",
-        "default": "SDK default",
-        "description": "Cancellation and reset reasons are forwarded."
-      },
-      {
-        "prop": "name / value / required / disabled / readOnly",
-        "type": "SDK form props",
-        "default": "SDK default",
-        "description": "Only checked, enabled controls submit. Label and describe through Field."
-      },
-      {
-        "prop": "children / className / render / ref",
-        "type": "SDK part props",
-        "default": "SDK default",
-        "description": "Default indicator includes check/mixed icons. Custom children replace it; CheckboxIndicator is exported."
-      }
-    ],
+    "usageExample": `import { Checkbox } from "@/components/navui/checkbox";
+import { Field, FieldLabel } from "@/components/navui/field";
+
+export function DeploymentNotifications() {
+  return (
+    <Field name="deployments" className="min-h-8 flex-row items-center gap-3 pointer-coarse:min-h-11">
+      <Checkbox value="enabled" />
+      <FieldLabel>Deployment notifications</FieldLabel>
+    </Field>
+  );
+}`,
+    "api": [],
     "notes": [
-      "Use a visible associated label. Field wires labels, descriptions and visible errors without manual IDs.",
-      "Validation policy belongs to the consuming form. Reset is native; controlled controls reset their state in the consuming form.",
-      "Styles use neutral semantic tokens. Motion is CSS only and gated by prefers-reduced-motion."
+      "Use a visible label and place supporting text in FieldDescription.",
+      "Use UI SDK’s parent checkbox to expose mixed state and select the group with one action."
     ],
     "preview": "components/examples/checkbox.tsx",
     "examples": [
       {
+        "id": "default",
+        "title": "Default",
+        "source": "components/examples/checkbox.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "description",
+        "title": "With a description",
+        "source": "components/examples/checkbox-description.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "disabled",
+        "title": "Disabled",
+        "source": "components/examples/checkbox-disabled.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "indeterminate",
+        "title": "Select all and mixed state",
+        "description": "Click Select all sections or change an individual selection.",
+        "source": "components/examples/checkbox-indeterminate.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "multiple",
+        "title": "Notification channels",
+        "source": "components/examples/checkbox-multiple.tsx",
+        "presentation": "compact"
+      },
+      {
         "id": "states",
-        "title": "Practical states",
-        "description": "Validation, reset and useful control states.",
-        "source": "components/examples/checkbox-states.tsx"
+        "title": "Required checkbox in a form",
+        "description": "Uses NavUI Button to submit or reset the form.",
+        "source": "components/examples/checkbox-states.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "card",
+        "title": "Selectable cards",
+        "description": "Click anywhere on a card to select an export format.",
+        "source": "components/examples/checkbox-card.tsx",
+        "presentation": "compact"
       }
     ],
     "registry": {
@@ -1704,45 +1807,59 @@ export function WorkEmail() {
       "switch",
       "accessibility"
     ],
-    "usageExample": "\"use client\";\nimport { Switch } from \"@/components/navui/switch\";\nimport {\n  Field,\n  FieldLabel,\n} from \"@/components/navui/field\";\nexport default function Example() {\n  return (\n    <Field className=\"flex-row items-center gap-3 p-6\">\n      <Switch />\n      <FieldLabel>Preview deployments</FieldLabel>\n    </Field>\n  );\n}\n",
-    "api": [
-      {
-        "prop": "checked / defaultChecked",
-        "type": "boolean",
-        "default": "SDK default",
-        "description": "Controlled or uncontrolled. Reset controlled values in the consuming form."
-      },
-      {
-        "prop": "onCheckedChange",
-        "type": "(checked, details) => void",
-        "default": "SDK default",
-        "description": "SDK cancellation and reset reasons are forwarded."
-      },
-      {
-        "prop": "name / value / required / disabled / readOnly",
-        "type": "SDK form props",
-        "default": "SDK default",
-        "description": "Checked controls submit; disabled controls are omitted. Use a stable setting label."
-      },
-      {
-        "prop": "children / className / render / ref",
-        "type": "SDK part props",
-        "default": "SDK default",
-        "description": "Default thumb respects RTL and reduced motion; SwitchThumb is exported for custom composition."
-      }
-    ],
+    "usageExample": `import { Switch } from "@/components/navui/switch";
+import { Field, FieldLabel } from "@/components/navui/field";
+
+export function EmailNotifications() {
+  return (
+    <Field name="notifications" className="min-h-8 flex-row items-center gap-3 pointer-coarse:min-h-11">
+      <FieldLabel>Email notifications</FieldLabel>
+      <Switch value="enabled" />
+    </Field>
+  );
+}`,
+    "api": [],
     "notes": [
-      "Use a visible associated label. Field wires labels, descriptions and visible errors without manual IDs.",
-      "Validation policy belongs to the consuming form. Reset is native; controlled controls reset their state in the consuming form.",
-      "Styles use neutral semantic tokens. Motion is CSS only and gated by prefers-reduced-motion."
+      "Use a visible label that describes the setting in both states."
     ],
     "preview": "components/examples/switch.tsx",
     "examples": [
       {
+        "id": "default",
+        "title": "Default",
+        "source": "components/examples/switch.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "description",
+        "title": "With a description",
+        "source": "components/examples/switch-description.tsx",
+        "presentation": "compact"
+      },
+      {
         "id": "states",
-        "title": "Practical states",
-        "description": "Validation, reset and useful control states.",
-        "source": "components/examples/switch-states.tsx"
+        "title": "Disabled",
+        "source": "components/examples/switch-states.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "controlled",
+        "title": "Controlled setting",
+        "source": "components/examples/switch-controlled.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "settings",
+        "title": "Workspace preferences",
+        "source": "components/examples/switch-settings.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "async",
+        "title": "Saving a preference",
+        "description": "The first attempt simulates a connection error. Toggle again to retry.",
+        "source": "components/examples/switch-async.tsx",
+        "presentation": "compact"
       }
     ],
     "registry": {

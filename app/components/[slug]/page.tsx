@@ -7,7 +7,10 @@ import { notFound } from "next/navigation";
 import { BlockShowcaseTabs } from "@/components/blocks/block-showcase-tabs";
 import { ComponentDocumentation } from "@/components/catalog/component-documentation";
 import { componentCatalog } from "@/registry/catalog";
-import { getComponentDefinition, getComponentPreview } from "@/registry/component-previews";
+import {
+  getComponentDefinition,
+  getComponentPreview,
+} from "@/registry/component-previews";
 import { getBlockInstallCommands } from "@/registry/install";
 import { readExampleSource } from "@/registry/source";
 
@@ -24,7 +27,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const item = getComponentDefinition((await params).slug);
   return item
-    ? { title: `${item.title} — NavUI`, description: item.description }
+    ? { title: `${item.title} · NavUI`, description: item.description }
     : {};
 }
 
@@ -37,9 +40,10 @@ export default async function ComponentPage({ params }: Props) {
     item.examples.map(async (example) => ({
       ...example,
       file: await readExampleSource(example.source),
-      preview: example.presentation === "compact"
-        ? getComponentPreview(`${item.slug}--${example.id}`)?.Preview
-        : undefined,
+      preview:
+        example.presentation === "compact"
+          ? getComponentPreview(`${item.slug}--${example.id}`)?.Preview
+          : undefined,
     })),
   );
 
@@ -94,7 +98,9 @@ export default async function ComponentPage({ params }: Props) {
                   </p>
                 )}
                 {Preview ? (
-                  <CompactExample file={example.file}><Preview /></CompactExample>
+                  <CompactExample file={example.file}>
+                    <Preview />
+                  </CompactExample>
                 ) : (
                   <BlockShowcaseTabs
                     blockId={`${item.id}--${example.id}`}

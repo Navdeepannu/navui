@@ -3,14 +3,16 @@
 import { useState } from "react";
 import { CheckIcon, ChevronDownIcon } from "lucide-react";
 import { Button } from "@/registry/components/button";
+import { Checkbox } from "@/registry/components/checkbox";
 import {
-  Field, FieldDescription, FieldError, FieldGroup, FieldLabel,
+  Field, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet,
 } from "@/registry/components/field";
 import { Input } from "@/registry/components/input";
 import {
   Select, SelectContent, SelectGroup, SelectItem, SelectItemIndicator,
   SelectTrigger, SelectValue,
 } from "@/registry/components/select";
+import { Switch } from "@/registry/components/switch";
 
 const frequencies = ["Weekly", "Monthly"];
 
@@ -25,7 +27,9 @@ export default function ReportSettingsForm() {
         event.preventDefault();
         const data = new FormData(event.currentTarget);
         const { project, email, frequency } = Object.fromEntries(data);
-        setFeedback(`${frequency} reports for “${project}” are set to go to ${email} in this preview.`);
+        const delivery = data.has("delivery") ? `${frequency} delivery to ${email}.` : "Automatic delivery is off.";
+        const history = data.has("history") ? "Deployment history is included." : "Deployment history is excluded.";
+        setFeedback(`Settings saved for “${project}” in this preview. ${delivery} ${history}`);
       }}
       onReset={() => setFeedback("")}
     >
@@ -63,6 +67,20 @@ export default function ReportSettingsForm() {
             </Select>
           </Field>
         </div>
+        <FieldSet className="gap-1 border-t border-border pt-2">
+          <FieldLegend className="mb-0 pe-3 text-sm">Report preferences</FieldLegend>
+          <Field name="history" className="min-h-8 flex-row items-center gap-3 pointer-coarse:min-h-11">
+            <Checkbox defaultChecked />
+            <FieldLabel>Include deployment history</FieldLabel>
+          </Field>
+          <Field name="delivery" className="min-h-11 flex-row items-center justify-between gap-4">
+            <div className="grid gap-0.5">
+              <FieldLabel>Send reports automatically</FieldLabel>
+              <FieldDescription>Email each report at the chosen frequency.</FieldDescription>
+            </div>
+            <Switch defaultChecked />
+          </Field>
+        </FieldSet>
         <div className="flex flex-wrap gap-2">
           <Button type="submit">Save settings</Button>
           <Button type="reset" variant="outline">Reset</Button>

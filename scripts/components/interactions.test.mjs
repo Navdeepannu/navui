@@ -4,6 +4,9 @@ import { createElement as h, act, createRef } from "react";
 import { createRoot } from "react-dom/client";
 import { Button } from "../../registry/components/button.tsx";
 import {
+  Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger,
+} from "../../registry/components/dialog.tsx";
+import {
   Tabs,
   TabsList,
   TabsTab,
@@ -154,6 +157,39 @@ test("Tabs own automatic/manual navigation, cancellation and inactive panel focu
     "Second action",
   );
 });
+test("Dialog keeps its action open through pending and failure, then closes on success", async () => {
+  let resolveAction, rejectAction;
+  await mount(h(Dialog, null,
+    h(DialogTrigger, null, "Open report"),
+    h(DialogContent, null,
+      h(DialogTitle, null, "Generate activity report"),
+      h(DialogDescription, null, "Include the last 30 days."),
+      h(DialogClose, {
+        render: h(Button),
+        action: () => new Promise((resolve, reject) => {
+          resolveAction = resolve;
+          rejectAction = reject;
+        }),
+      }, ({ error }) => error ? "Retry" : "Generate"),
+    ),
+  ));
+  const trigger = host.querySelector("[data-slot=dialog-trigger]");
+  await settle(() => trigger.click());
+  const content = document.querySelector("[role=dialog]");
+  const action = content.querySelector("button");
+  await settle(() => action.click());
+  assert.equal(action.getAttribute("aria-busy"), "true");
+  await settle(() => key(action, "Escape"));
+  assert.ok(!content.hidden);
+  await settle(() => rejectAction(new Error("Connection lost")));
+  assert.equal(action.textContent, "Retry");
+  assert.ok(!content.hidden);
+  await settle(() => action.click());
+  await settle(() => resolveAction());
+  assert.ok(!document.querySelector("[role=dialog]") || content.hidden);
+  assert.equal(document.activeElement, trigger);
+});
+
 test("ExpandableCard uses SDK dismissal, title and focus return without duplicate dialogs", async () => {
   await mount(
     h(

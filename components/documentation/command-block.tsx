@@ -26,7 +26,10 @@ export function CommandBlock({
     >
       <CodeFrame className="p-0 shadow-none">
         <div className="flex min-h-12 items-center gap-2 px-3">
-          <Terminal aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+          <Terminal
+            aria-hidden="true"
+            className="size-4 shrink-0 text-muted-foreground"
+          />
           <TabsList
             aria-label="Command package manager"
             className="min-w-0 gap-0 rounded-none bg-transparent p-0"
@@ -35,7 +38,7 @@ export function CommandBlock({
               <TabsTab
                 key={value}
                 value={value}
-                className="min-h-8 rounded-lg border border-transparent px-2 py-1 font-mono font-normal data-[selected]:border-border data-[selected]:bg-background data-[selected]:text-foreground data-[selected]:shadow-none sm:px-3"
+                className="min-h-8 rounded-lg border border-transparent px-2 py-1 font-mono font-normal data-selected:border-border data-selected:bg-background data-selected:text-foreground data-selected:shadow-none sm:px-3"
               >
                 {value}
               </TabsTab>
@@ -49,13 +52,13 @@ export function CommandBlock({
             className="ms-auto text-muted-foreground"
           />
         </div>
-        <CodeSurface className="rounded-none border-t bg-transparent shadow-none">
+        <CodeSurface className="rounded-t-none rounded-b-xl border-t bg-transparent shadow-none">
           <CodeContent
             html={highlighted[manager]}
             label={`${manager} install command`}
             lineNumbers={false}
             compact
-            className="min-h-[2.75rem]"
+            className="min-h-11 rounded-t-none rounded-b-xl"
           />
         </CodeSurface>
       </CodeFrame>

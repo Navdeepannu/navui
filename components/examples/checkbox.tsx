@@ -1,12 +1,9 @@
-"use client";
 import { Checkbox } from "@/registry/components/checkbox";
-import {
-  Field,
-  FieldLabel,
-} from "@/registry/components/field";
-export default function Example() {
+import { Field, FieldLabel } from "@/registry/components/field";
+
+export default function CheckboxDefault() {
   return (
-    <Field className="flex-row items-center gap-3 p-6">
+    <Field className="min-h-8 flex-row items-center gap-3 pointer-coarse:min-h-11">
       <Checkbox />
       <FieldLabel>Deployment notifications</FieldLabel>
     </Field>

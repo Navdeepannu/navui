@@ -27,12 +27,29 @@ export function SelectTrigger({
 }: SelectTriggerProps) {
   return (
     <Sdk.SelectTrigger
+      data-slot="select-trigger"
       {...props}
       className={(state) =>
         cn(
-          "flex w-full min-w-0 items-center justify-between gap-1.5 rounded-md border border-ring/85 bg-background py-0.5 text-[13px] leading-4 text-foreground outline-none pointer-coarse:min-h-11",
-          "enabled:not-data-disabled:not-data-invalid:not-aria-invalid:hover:border-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-          "data-disabled:cursor-not-allowed data-disabled:border-input data-disabled:bg-muted data-disabled:text-muted-foreground data-invalid:border-destructive aria-invalid:border-destructive motion-safe:transition-colors motion-safe:duration-150",
+          // Base
+          "flex w-full min-w-0 items-center justify-between gap-1.5 rounded-md border border-input bg-background py-0.5 text-[13px] leading-4 text-foreground outline-hidden",
+          // Hover
+          "enabled:not-data-disabled:not-data-invalid:not-aria-invalid:hover:border-ring/70",
+          // Focus
+          "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+          // Open state
+          "aria-expanded:border-ring",
+          // Disabled
+          "data-disabled:cursor-not-allowed data-disabled:border-input data-disabled:bg-muted data-disabled:text-muted-foreground",
+          // Invalid
+          "data-invalid:border-destructive aria-invalid:border-destructive",
+          "data-invalid:focus-visible:border-destructive aria-invalid:focus-visible:border-destructive",
+          "data-invalid:focus-visible:ring-destructive/30 aria-invalid:focus-visible:ring-destructive/30",
+          // Touch targets
+          "pointer-coarse:min-h-11",
+          // Transitions
+          "motion-safe:transition-[color,background-color,border-color,box-shadow] motion-safe:duration-150",
+          // Icons
           "[&_svg]:size-4 [&_svg]:shrink-0",
           triggerSizes[size],
           typeof className === "function" ? className(state) : className,
@@ -41,7 +58,6 @@ export function SelectTrigger({
     />
   );
 }
-
 export function SelectValue({
   className,
   ...props

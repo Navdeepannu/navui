@@ -44,7 +44,7 @@ export function Button({
         cn(
           "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md border py-0.5 text-[13px] leading-4 font-medium outline-none",
           "pointer-coarse:min-h-11 pointer-coarse:min-w-11",
-          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "motion-safe:transition-[background-color,border-color,color,opacity,translate] motion-safe:duration-150 motion-safe:active:not-aria-disabled:not-disabled:not-aria-[haspopup]:translate-y-px",
           "disabled:cursor-not-allowed disabled:opacity-65 data-disabled:cursor-not-allowed data-disabled:opacity-65 data-pending:cursor-wait data-pending:opacity-90",
           "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",

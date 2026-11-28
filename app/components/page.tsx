@@ -3,7 +3,7 @@ import { ComponentExplorer } from "@/components/catalog/component-explorer";
 import { componentCatalog } from "@/registry/catalog";
 
 export const metadata: Metadata = {
-  title: "Components — NavUI",
+  title: "Components - NavUI",
   description:
     "Discover polished, customizable React components with working previews, source, and shadcn installation.",
 };

@@ -8,7 +8,7 @@ import { Button } from "@/registry/components/button";
 import { MobileNavigation } from "@/components/library/mobile-navigation";
 import type { LibraryNavigationData } from "@/components/library/library-navigation";
 import { siteConfig } from "@/config/site";
-import { Logo, Logomark, Watermark } from "./logo";
+import { Logo } from "./logo";
 
 export function Navbar({
   componentNavigation,

@@ -1,6 +1,7 @@
 import type { ComponentCatalogEntry } from "@/registry/types";
 import { getComponentDocumentationPolicy } from "./component-documentation-policy";
 import { requiredProps } from "./component-content";
+import { InlineCode } from "./inline-code";
 
 type ApiProp = ComponentCatalogEntry["api"][number];
 
@@ -23,18 +24,18 @@ function PropsTable({
       <table className="w-full table-fixed text-start text-sm leading-5">
         <caption className="sr-only">{title} properties</caption>
         <colgroup>
-          <col className="w-[18%]" />
-          <col className="w-[34%]" />
-          <col className="w-[19%]" />
+          <col className="w-[22%] sm:w-[20%]" />
+          <col className="w-[28%]" />
+          <col className="w-[22%] sm:w-[16%]" />
           <col />
         </colgroup>
         <thead>
-          <tr className="border-b text-xs text-muted-foreground">
+          <tr className="border-b text-[13px] leading-5 text-muted-foreground">
             {["Prop", "Type", "Default", "Description"].map((label) => (
               <th
                 key={label}
                 scope="col"
-                className="px-1.5 py-2 text-start font-medium first:ps-0 last:pe-0 sm:px-3"
+                className="px-1.5 py-3 text-start font-medium wrap-anywhere first:ps-0 last:pe-0 sm:px-3"
               >
                 {label}
               </th>
@@ -44,27 +45,28 @@ function PropsTable({
         <tbody>
           {props.map((prop) => (
             <tr key={prop.prop} className="border-b align-top">
-              <th scope="row" className="py-3 pe-1.5 text-start font-normal sm:pe-3">
-                <code className="font-mono text-xs wrap-anywhere">
-                  {prop.prop}
-                </code>
+              <th
+                scope="row"
+                className="py-3 pe-1.5 text-start font-normal sm:pe-3"
+              >
+                <InlineCode>{prop.prop}</InlineCode>
                 {required.includes(prop.prop) && (
-                  <span className="mt-1 block text-[11px] font-medium text-muted-foreground">
+                  <span className="mt-2 block text-[13px] leading-5 font-medium wrap-anywhere text-muted-foreground">
                     Required
                   </span>
                 )}
               </th>
               <td className="px-1.5 py-3 sm:px-3">
-                <code className="font-mono text-xs wrap-anywhere text-foreground">
-                  {prop.type}
-                </code>
+                <InlineCode>{prop.type}</InlineCode>
               </td>
               <td className="px-1.5 py-3 sm:px-3">
-                <code className="font-mono text-xs wrap-anywhere text-muted-foreground">
-                  {prop.default === "-" ? "—" : prop.default}
-                </code>
+                {["-", "—", ""].includes(prop.default) ? (
+                  <span className="text-muted-foreground">—</span>
+                ) : (
+                  <InlineCode>{prop.default}</InlineCode>
+                )}
               </td>
-              <td className="py-3 ps-1.5 wrap-anywhere text-muted-foreground sm:ps-3">
+              <td className="py-3 ps-1.5 text-sm leading-[22px] wrap-anywhere text-muted-foreground sm:ps-3">
                 {prop.description}
               </td>
             </tr>
@@ -84,8 +86,14 @@ export function ApiReference({ item }: { item: ComponentCatalogEntry }) {
   });
   const groups = props.some((prop) => /^[A-Z]/.test(prop.prop))
     ? [
-        { title: "Component parts", props: props.filter((prop) => /^[A-Z]/.test(prop.prop)) },
-        { title: "Properties", props: props.filter((prop) => !/^[A-Z]/.test(prop.prop)) },
+        {
+          title: "Component parts",
+          props: props.filter((prop) => /^[A-Z]/.test(prop.prop)),
+        },
+        {
+          title: "Properties",
+          props: props.filter((prop) => !/^[A-Z]/.test(prop.prop)),
+        },
       ].filter((group) => group.props.length > 0)
     : props.length > 0
       ? [{ title: item.title, props }]
@@ -113,15 +121,15 @@ export function ApiReference({ item }: { item: ComponentCatalogEntry }) {
               className="font-medium text-foreground underline underline-offset-4"
             >
               UI SDK {policy.uiSdkLabel ?? item.title} documentation
-            </a>
-            {" "}for the complete inherited API.
+            </a>{" "}
+            for the complete inherited API.
           </>
         )}
       </p>
       {groups.map((group) => (
         <div key={group.title} className="flex min-w-0 flex-col gap-3">
           {groups.length > 1 && (
-            <h3 className="font-mono text-sm font-medium">{group.title}</h3>
+            <h3 className="text-sm font-medium leading-5">{group.title}</h3>
           )}
           <PropsTable
             title={group.title}

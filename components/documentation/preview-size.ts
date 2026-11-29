@@ -13,6 +13,12 @@ const compact = new Set([
   "switch",
   "select",
   "field",
+  "textarea",
+  "radio-group",
+  "combobox",
+  "popover",
+  "tooltip",
+  "menu",
   "magnetic-button",
   "keyboard-shortcut",
 ]);

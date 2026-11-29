@@ -202,10 +202,10 @@ export function PackageManagerCommand({
               </Button>
               <SelectTrigger
                 aria-label="Package manager"
-                className="w-auto shrink-0 rounded-s-none border-0 border-s shadow-none"
+                className="w-auto shrink-0 group rounded-s-none border-0 border-s border-border shadow-none"
               >
                 <span>{manager?.name ?? "Choose"}</span>
-                <ChevronDown aria-hidden="true" className="size-4" />
+                <ChevronDown aria-hidden="true" className="size-3.5" />
               </SelectTrigger>
               <span role="status" className="sr-only">
                 {status === "done"

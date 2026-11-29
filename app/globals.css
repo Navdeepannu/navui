@@ -458,6 +458,17 @@ html {
 .code-content[data-compact] .shiki {
   padding-block: 0.5rem;
 }
+.agent-view-json .shiki {
+  font-size: 13px;
+  line-height: 20px;
+}
+.agent-view-json .line {
+  min-height: 20px;
+}
+[data-agent-view] button {
+  max-width: 100%;
+  line-height: 20px;
+}
 .documentation-layout {
   width: 100%;
 }

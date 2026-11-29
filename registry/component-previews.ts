@@ -1,3 +1,25 @@
+import Popover from "@/components/examples/popover";
+import PopoverSettings from "@/components/examples/popover-settings";
+import PopoverIcon from "@/components/examples/popover-icon";
+import Tooltip from "@/components/examples/tooltip";
+import TooltipShortcut from "@/components/examples/tooltip-shortcut";
+import TooltipDisabled from "@/components/examples/tooltip-disabled";
+import Menu from "@/components/examples/menu";
+import MenuShortcuts from "@/components/examples/menu-shortcuts";
+import MenuPreferences from "@/components/examples/menu-preferences";
+import Textarea from "@/components/examples/textarea";
+import TextareaField from "@/components/examples/textarea-field";
+import TextareaValidation from "@/components/examples/textarea-validation";
+import TextareaCount from "@/components/examples/textarea-count";
+import RadioGroupStates from "@/components/examples/radio-group-states";
+import RadioGroup from "@/components/examples/radio-group";
+import RadioGroupHorizontal from "@/components/examples/radio-group-horizontal";
+import RadioGroupDescription from "@/components/examples/radio-group-description";
+import RadioGroupCards from "@/components/examples/radio-group-cards";
+import Combobox from "@/components/examples/combobox";
+import ComboboxMultiple from "@/components/examples/combobox-multiple";
+import ComboboxStates from "@/components/examples/combobox-states";
+import ComboboxCollection from "@/components/examples/combobox-collection";
 import Field from "@/components/examples/field";
 import FieldForm from "@/components/examples/field-form";
 import FieldLabel from "@/components/examples/field-label";
@@ -66,6 +88,28 @@ type PreviewSource =
   | CatalogItem["examples"][number]["source"];
 
 const previews = {
+  "components/examples/popover.tsx": Popover,
+  "components/examples/popover-settings.tsx": PopoverSettings,
+  "components/examples/popover-icon.tsx": PopoverIcon,
+  "components/examples/tooltip.tsx": Tooltip,
+  "components/examples/tooltip-shortcut.tsx": TooltipShortcut,
+  "components/examples/tooltip-disabled.tsx": TooltipDisabled,
+  "components/examples/menu.tsx": Menu,
+  "components/examples/menu-shortcuts.tsx": MenuShortcuts,
+  "components/examples/menu-preferences.tsx": MenuPreferences,
+  "components/examples/radio-group-states.tsx": RadioGroupStates,
+  "components/examples/textarea.tsx": Textarea,
+  "components/examples/textarea-field.tsx": TextareaField,
+  "components/examples/textarea-validation.tsx": TextareaValidation,
+  "components/examples/textarea-count.tsx": TextareaCount,
+  "components/examples/radio-group.tsx": RadioGroup,
+  "components/examples/radio-group-horizontal.tsx": RadioGroupHorizontal,
+  "components/examples/radio-group-description.tsx": RadioGroupDescription,
+  "components/examples/radio-group-cards.tsx": RadioGroupCards,
+  "components/examples/combobox.tsx": Combobox,
+  "components/examples/combobox-multiple.tsx": ComboboxMultiple,
+  "components/examples/combobox-states.tsx": ComboboxStates,
+  "components/examples/combobox-collection.tsx": ComboboxCollection,
   "components/examples/field.tsx": Field,
   "components/examples/field-form.tsx": FieldForm,
   "components/examples/field-label.tsx": FieldLabel,

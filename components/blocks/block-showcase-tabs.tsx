@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { CodeBlock } from "@/components/documentation/code-block";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { AgentView } from "@/components/documentation/agent-view";
 import {
   Code2,
   Eye,
@@ -63,6 +64,8 @@ export function BlockShowcaseTabs({
   const [activeTab, setActiveTab] = useState<BlockTab>("preview");
   const [previewWidth, setPreviewWidth] = useState<BlockPreviewWidth>("full");
   const [reloadKey, setReloadKey] = useState(0);
+  const frameRef = useRef<HTMLIFrameElement>(null);
+  const isComponent = blockId.startsWith("components/");
 
   function selectPreviewWidth(width: BlockPreviewWidth) {
     setPreviewWidth(width);
@@ -75,8 +78,18 @@ export function BlockShowcaseTabs({
       onValueChange={(value) => setActiveTab(value as BlockTab)}
       className="gap-0"
     >
-      <div className={cn("relative mb-3 flex min-w-0 items-center gap-2 py-1", previewSize && "max-sm:flex-wrap")}>
-        <div className="flex shrink-0 items-center gap-2">
+      <div
+        className={cn(
+          "relative mb-3 flex min-w-0 items-center gap-2 py-1",
+          previewSize && "flex-wrap",
+        )}
+      >
+        <div
+          className={cn(
+            "flex shrink-0 items-center gap-2",
+            isComponent && "max-w-full flex-wrap",
+          )}
+        >
           <TabsList aria-label={`${title} view`}>
             <TabsTrigger value="preview">
               <Eye aria-hidden="true" data-icon="inline-start" />
@@ -119,7 +132,12 @@ export function BlockShowcaseTabs({
           </div>
         </div>
 
-        <div className={cn("ms-auto flex min-w-48 flex-1 items-center justify-end gap-2", previewSize && "max-sm:min-w-0 max-sm:basis-full")}>
+        <div
+          className={cn(
+            "ms-auto flex min-w-48 flex-1 items-center justify-end gap-2",
+            previewSize && "max-xl:min-w-0 max-xl:basis-full",
+          )}
+        >
           <DocumentationCommand
             commands={commands}
             className="showcase-command h-9 min-w-0 flex-1 overflow-hidden rounded-lg border-transparent bg-muted"
@@ -159,17 +177,32 @@ export function BlockShowcaseTabs({
         </div>
       </div>
 
-      <TabsContent value="preview" className="min-w-0">
-        <BlockPreviewFrame
-          blockId={blockId}
-          previewPath={previewPath}
-          reloadKey={reloadKey}
-          title={title}
-          width={previewWidth}
-          minimumHeight={
-            previewSize ? previewMinimumHeights[previewSize] : undefined
-          }
-        />
+      <TabsContent
+        value="preview"
+        keepMounted={isComponent}
+        className="min-w-0"
+      >
+        <div className="flex min-w-0 flex-col gap-3">
+          <BlockPreviewFrame
+            frameRef={frameRef}
+            blockId={blockId}
+            previewPath={previewPath}
+            reloadKey={reloadKey}
+            title={title}
+            width={previewWidth}
+            minimumHeight={
+              previewSize ? previewMinimumHeights[previewSize] : undefined
+            }
+          />
+          {isComponent && (
+            <AgentView
+              key={`${blockId}-${reloadKey}`}
+              iframeRef={frameRef}
+              previewId={blockId}
+              active={activeTab === "preview"}
+            />
+          )}
+        </div>
       </TabsContent>
 
       <TabsContent

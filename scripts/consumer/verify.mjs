@@ -110,6 +110,12 @@ run(process.execPath, [
   "@navui/checkbox",
   "@navui/switch",
   "@navui/button",
+  "@navui/textarea",
+  "@navui/radio-group",
+  "@navui/combobox",
+  "@navui/popover",
+  "@navui/tooltip",
+  "@navui/menu",
   "--cwd",
   dir,
   "--yes",
@@ -121,6 +127,25 @@ const page = (
   )
 ).replaceAll("@/registry/components/", "@/components/navui/");
 await writeFile(path.join(dir, "app/page.tsx"), page);
+await mkdir(path.join(dir, "app/batch"));
+const batch = (
+  await readFile(path.join(root, "scripts/consumer/next-forms.tsx"), "utf8")
+).replaceAll("@/registry/components/", "@/components/navui/");
+await writeFile(path.join(dir, "app/batch/page.tsx"), batch);
+await mkdir(path.join(dir, "app/overlays"));
+const overlays = (
+  await readFile(path.join(root, "scripts/consumer/overlays.tsx"), "utf8")
+).replaceAll("@/registry/components/", "@/components/navui/");
+await writeFile(path.join(dir, "app/overlays/page.tsx"), overlays);
+for (const name of ["popover", "tooltip", "menu"]) {
+  const installed = await readFile(
+    path.join(dir, `components/navui/${name}.tsx`),
+    "utf8",
+  );
+  if (/documentation|preview-agent|agent-view/.test(installed))
+    throw new Error(`${name} contains documentation-only code`);
+}
+
 console.log("Phase: installed components under the SAME runtime");
 run(process.execPath, ["node_modules/typescript/bin/tsc", "--noEmit"]);
 run(process.execPath, ["node_modules/next/dist/bin/next", "build"]);
@@ -172,7 +197,42 @@ try {
     if (!html.includes(`data-slot="${slot}"`))
       throw new Error(`Production response missing ${slot}`);
   }
-  console.log("PASS: production HTTP rendering includes all installed controls.");
+  console.log(
+    "PASS: production HTTP rendering includes all installed controls.",
+  );
+  const batchResponse = await fetch(`http://127.0.0.1:${port}/batch`);
+  const batchHtml = await batchResponse.text();
+  if (!batchResponse.ok) throw new Error("Batch consumer route failed");
+  for (const slot of ["textarea", "radio-group", "radio", "combobox-input"]) {
+    if (!batchHtml.includes(`data-slot="${slot}"`))
+      throw new Error(`Batch response missing ${slot}`);
+  }
+  console.log(
+    "PASS: Textarea, Radio Group, and generic multiple Combobox installed and rendered.",
+  );
+  const overlaysResponse = await fetch(`http://127.0.0.1:${port}/overlays`);
+  const overlaysHtml = await overlaysResponse.text();
+  if (!overlaysResponse.ok) throw new Error("Overlay consumer route failed");
+  for (const [name, markup] of [
+    [
+      "Popover trigger",
+      /<button\b[^>]*aria-haspopup="dialog"[^>]*>Project information<\/button>/,
+    ],
+    [
+      "Tooltip description",
+      /<div\b[^>]*role="tooltip"[^>]*>Save this preview locally<\/div>/,
+    ],
+    [
+      "Menu trigger",
+      /<button\b[^>]*aria-haspopup="menu"[^>]*>Project actions<\/button>/,
+    ],
+  ]) {
+    if (!markup.test(overlaysHtml))
+      throw new Error(`Overlay response missing ${name}`);
+  }
+  console.log(
+    "PASS: Popover, Tooltip and Menu installed independently; generic payloads and selections typecheck.",
+  );
 } finally {
   if (server.exitCode === null) {
     const stopped = new Promise((resolve) => server.once("exit", resolve));

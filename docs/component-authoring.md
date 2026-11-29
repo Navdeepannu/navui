@@ -64,6 +64,68 @@ Findings verified against the installed package:
 - Native Enter-to-click is not implemented by jsdom; the test helper explicitly
   simulates that browser default after an uncanceled Enter keydown on a button.
 
+## Documentation-only agent inspector
+
+The preview inspector is an explicitly authorized exception to tests-only agent
+integration. It may use SDK snapshot, subscribe, query and a narrow set of safe
+local demonstration actions. Keep the bridge and inspector in documentation code;
+registry components must never import them. A preview's `data-navui-agent-demo`
+root defines its scope. Button presses require `data-navui-agent-press="safe"` on
+the actual demo button and must not submit/reset a form, navigate, or perform an
+external operation. Protect hidden, secret, disabled, busy and confirmation-marked
+controls. Do not add model connections, backend services or WebMCP registration.
+
+See `docs/agent-inspector-and-overlays.md` for the live protocol and verification.
+
+### Inspector layout and documentation typography
+
+Every iframe-backed component showcase uses the shared Agent View disclosure,
+collapsed by default and placed 12px below the full-width preview. Keep the entire
+header interactive through SDK Collapsible, with an inspection icon, live count,
+status and chevron. Never put an inspector toggle in the toolbar or split the
+preview canvas. Expanding the inspector must not remount or resize the iframe.
+Keep the connection active while collapsed so counts stay current; disconnect
+when leaving Preview or removing the showcase. Preserve Preview/Code, viewport
+controls and explicit Reload behavior. Blocks do not receive the inspector.
+
+Use a semantic Component / State / Action table, approximately 45% / 30% / 25% on
+wide containers. Reflow each row into labelled information groups on narrow
+containers. Show actual SDK properties only. Put additional metadata, complex
+values and longer collections behind named disclosure controls. Expanded metadata
+and action editors belong in a companion table row spanning all three columns,
+with a subtle secondary background. Keep available choices collapsed initially.
+Keep all values available without truncating them. Show “No exposed state” when
+the SDK reports no state. Distinguish SDK-supported methods from permitted local
+actions. Use `bg-muted/40` for the column header and 12–16px row padding.
+
+Use Geist for ordinary text and Geist Mono for technical values. Titles and
+component names use 14px/20px at weight 500. Table headings and action labels use
+13px/20px at weight 500. Status, supporting text and footer use 13px/20px at weight 400. Technical tokens and JSON use Geist Mono at 13px/20px, weight 400. Do not
+shrink text to fit more data; use spacing, wrapping and progressive disclosure.
+
+Use the documentation-only `InlineCode` component for identifiers, types and
+literal values. Inspector state property names use plain Geist Mono without a
+background; API prop names keep InlineCode. Its neutral background, modest radius and wrapping are
+code styling, not badges. Never apply these styles globally to `code` or Shiki.
+API tables retain Prop / Type / Default / Description: headings and Required labels
+are Geist 13px/20px medium; group headings are Geist 14px/20px medium; descriptions
+are Geist 14px/22px regular. Absent defaults are muted plain em dashes. Preserve
+ownership policy, required semantics, API data and upstream SDK links.
+
+Keep Live in the disclosure header and offer Reconnect only for recovery. Retained
+snapshots are stale after a transport error or timeout; disable execution until
+a fresh snapshot arrives. Opening an editor initializes it from the latest SDK
+value. While editing, preserve the draft. Reject outdated choice searches and
+pagination responses, and keep failures recoverable without bypassing policy.
+
+JSON uses one stable, focusable scrolling code surface and a Copy JSON action in
+the mode toolbar. Preserve focus and scroll offsets during live updates. Only
+load the JSON-specific Shiki core bundle when that view is requested; keep the
+server highlighter for static documentation unchanged. Coalesce rapid updates,
+reject outdated results and use plain JSON for large documents or highlighting
+failures. Copy always uses the entire current snapshot. Agent View's feature set
+is finished for this release; remaining primitives reuse these conventions.
+
 ## Canonical dependencies and source
 
 A composition imports `./button` or `./dialog` and declares `@navui/button` or

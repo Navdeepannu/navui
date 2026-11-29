@@ -1312,6 +1312,150 @@
           "type": "registry:file"
         }
       ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A native multiline control for messages, notes, and descriptions.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/components/textarea.tsx",
+          "target": "components/navui/textarea.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/components/LICENSE",
+          "target": "components/navui/LICENSE",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Visible single-choice options with keyboard navigation and native form participation.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/components/radio-group.tsx",
+          "target": "components/navui/radio-group.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/components/LICENSE",
+          "target": "components/navui/LICENSE",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Search an option collection and select one or several values.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/components/combobox.tsx",
+          "target": "components/navui/combobox.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/components/LICENSE",
+          "target": "components/navui/LICENSE",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A compact floating surface for focused settings and contextual editing.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/components/popover.tsx",
+          "target": "components/navui/popover.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/components/LICENSE",
+          "target": "components/navui/LICENSE",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A concise hint for pointer and keyboard users, with subtle directional feedback.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/components/tooltip.tsx",
+          "target": "components/navui/tooltip.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/components/LICENSE",
+          "target": "components/navui/LICENSE",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "Action menus with grouped commands, selectable settings and nested navigation.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/components/menu.tsx",
+          "target": "components/navui/menu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/components/LICENSE",
+          "target": "components/navui/LICENSE",
+          "type": "registry:file"
+        }
+      ]
     }
   ]
 }

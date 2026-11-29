@@ -10,6 +10,7 @@ import { BlockPreviewBoundary } from "@/components/blocks/block-preview-boundary
 import { BlockPreviewResizeReporter } from "@/components/blocks/block-preview-resize-reporter";
 import { BlockPreviewShell } from "@/components/blocks/block-preview-shell";
 import { DesignSystemRoot } from "@/components/design-system-root";
+import { PreviewAgentBridge } from "@/components/documentation/preview-agent-bridge";
 import {
   getComponentPreview,
   getComponentPreviewSlugs,
@@ -82,14 +83,17 @@ export default async function BlockPreviewPage({
         className="min-h-0 bg-background text-foreground"
       >
         <BlockPreviewResizeReporter blockId={previewId} />
+        <PreviewAgentBridge previewId={previewId} />
         <BlockPreviewShell
           backPath={`/components/${item.slug}`}
           title={item.title}
         >
           <BlockPreviewBoundary blockId={previewId}>
             <div
+              data-navui-agent-demo
               className={cn(
-                "flex w-full items-center justify-center px-3 py-8 sm:px-6",
+                "flex w-full justify-center px-3 py-8 sm:px-6",
+                item.slug === "combobox" ? "items-start" : "items-center",
                 previewSizeClasses[getComponentPreviewSize(item.slug)],
               )}
             >

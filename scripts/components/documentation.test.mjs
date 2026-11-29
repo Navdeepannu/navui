@@ -62,15 +62,18 @@ test("code disclosure exposes one named scroll region only when expanded; copyin
       .snapshot()
       .some((entry) => !entry.offPage && entry.label.includes("View code")),
   );
-  assert.equal(host.querySelector(".code-content"), null);
+  assert.equal(host.querySelector("[data-code-content]"), null);
   assert.ok(host.querySelector('.code-teaser[aria-hidden="true"][inert]'));
   await settle(() => trigger.click());
   assert.equal(trigger.getAttribute("aria-expanded"), "true");
   assert.equal(
-    host.querySelector(".code-content").getAttribute("tabindex"),
+    host.querySelector("[data-code-content]").getAttribute("tabindex"),
     "0",
   );
-  assert.equal(host.querySelector(".code-content").textContent, file.code);
+  assert.equal(
+    host.querySelector("[data-code-content]").textContent,
+    file.code,
+  );
   await settle(() =>
     host.querySelector('[aria-label="Copy example.tsx"]').click(),
   );
@@ -84,19 +87,30 @@ test("compact examples can be copied before opening their highlighted source", a
   let copied;
   Object.defineProperty(navigator, "clipboard", {
     configurable: true,
-    value: { writeText: async (value) => { copied = value; } },
+    value: {
+      writeText: async (value) => {
+        copied = value;
+      },
+    },
   });
-  await mount(h(CompactExample, { file }, h("input", { "aria-label": "Project" })));
+  await mount(
+    h(CompactExample, { file }, h("input", { "aria-label": "Project" })),
+  );
   const trigger = host.querySelector("button[aria-expanded]");
   assert.equal(trigger.getAttribute("aria-expanded"), "false");
-  assert.equal(host.querySelector(".code-content"), null);
+  assert.equal(host.querySelector("[data-code-content]"), null);
   assert.ok(host.querySelector('input[aria-label="Project"]'));
-  await settle(() => host.querySelector('[aria-label="Copy example.tsx"]').click());
+  await settle(() =>
+    host.querySelector('[aria-label="Copy example.tsx"]').click(),
+  );
   assert.equal(copied, file.code);
   assert.equal(trigger.getAttribute("aria-expanded"), "false");
   await settle(() => trigger.click());
   assert.equal(trigger.getAttribute("aria-expanded"), "true");
-  assert.equal(host.querySelector(".code-content .shiki").textContent, file.code);
+  assert.equal(
+    host.querySelector("[data-code-content] .shiki").textContent,
+    file.code,
+  );
 });
 
 test("installation tabs select CLI/manual with keyboard and commands copy the selected package manager", async () => {
@@ -171,13 +185,21 @@ test("installation tabs select CLI/manual with keyboard and commands copy the se
     throw new Error("Quota exceeded");
   };
   try {
-    const yarn = [...host.querySelectorAll('[role="tab"]')]
-      .find((tab) => tab.textContent === "yarn");
+    const yarn = [...host.querySelectorAll('[role="tab"]')].find(
+      (tab) => tab.textContent === "yarn",
+    );
     await settle(() => {
       yarn.focus();
-      yarn.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+      yarn.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+      );
     });
-    assert.equal(host.querySelector('[aria-label="bun install command"]').textContent.includes(commands.bun), true);
+    assert.equal(
+      host
+        .querySelector('[aria-label="bun install command"]')
+        .textContent.includes(commands.bun),
+      true,
+    );
     assert.ok(
       host.querySelectorAll('[role="combobox"]')[0].textContent.includes("bun"),
     );
@@ -247,6 +269,20 @@ test("API tables expose required props and defaults with an upstream link for in
   assert.equal(host.querySelector("h2").textContent, "API reference");
   assert.match(host.querySelector("tbody th").textContent, /valueRequired/);
   assert.equal(host.querySelectorAll("thead th").length, 4);
+  for (const row of host.querySelectorAll("tbody tr")) {
+    assert.ok(row.querySelector("th code"));
+    assert.ok(row.querySelector("td code"));
+    const defaultCell = row.querySelector("td:nth-child(3)");
+    if (defaultCell.textContent === "—")
+      assert.equal(defaultCell.querySelector("code"), null);
+  }
+  assert.ok(!host.querySelector("thead code"));
+  assert.ok(
+    host.querySelector("tbody th code").classList.contains("text-[13px]"),
+  );
+  assert.ok(
+    !host.querySelector("tbody th span").classList.contains("font-mono"),
+  );
   assert.ok(!getUsageCode(numbers).includes("metrics"));
   assert.equal(
     (getUsageCode(numbers).match(/<AnimatedNumber /g) ?? []).length,
@@ -254,29 +290,60 @@ test("API tables expose required props and defaults with an upstream link for in
   );
   const button = componentCatalog.find((item) => item.slug === "button");
   await act(() => root.render(h(ApiReference, { item: button })));
-  assert.deepEqual([...host.querySelectorAll("tbody th")].map((el) => el.textContent), ["variant", "size"]);
-  assert.equal(host.querySelector("tbody tr td:nth-child(3) code").textContent, '"default"');
-  assert.match(host.querySelector("a").href, /ui-sdk\.dev\/docs\/react\/components\/button$/);
+  assert.deepEqual(
+    [...host.querySelectorAll("tbody th")].map((el) => el.textContent),
+    ["variant", "size"],
+  );
+  assert.equal(
+    host.querySelector("tbody tr td:nth-child(3) code").textContent,
+    '"default"',
+  );
+  assert.match(
+    host.querySelector("a").href,
+    /ui-sdk\.dev\/docs\/react\/components\/button$/,
+  );
 
   const input = componentCatalog.find((item) => item.slug === "input");
   await act(() => root.render(h(ApiReference, { item: input })));
-  assert.deepEqual([...host.querySelectorAll("tbody th")].map((el) => el.textContent), ["controlSize"]);
-  assert.match(host.querySelector("a").href, /ui-sdk\.dev\/docs\/react\/components\/input$/);
+  assert.deepEqual(
+    [...host.querySelectorAll("tbody th")].map((el) => el.textContent),
+    ["controlSize"],
+  );
+  assert.match(
+    host.querySelector("a").href,
+    /ui-sdk\.dev\/docs\/react\/components\/input$/,
+  );
 
   const field = componentCatalog.find((item) => item.slug === "field");
   await act(() => root.render(h(ApiReference, { item: field })));
   assert.equal(host.querySelector("table"), null);
-  assert.match(host.querySelector("a").href, /ui-sdk\.dev\/docs\/react\/components\/field$/);
+  assert.match(
+    host.querySelector("a").href,
+    /ui-sdk\.dev\/docs\/react\/components\/field$/,
+  );
 
   const dialog = componentCatalog.find((item) => item.slug === "dialog");
   await act(() => root.render(h(ApiReference, { item: dialog })));
-  assert.deepEqual([...host.querySelectorAll("tbody th")].map((el) => el.textContent), ["DialogHeader / DialogFooter"]);
-  assert.match(host.querySelector("a").href, /ui-sdk\.dev\/docs\/react\/components\/dialog$/);
+  assert.deepEqual(
+    [...host.querySelectorAll("tbody th")].map((el) => el.textContent),
+    ["DialogHeader / DialogFooter"],
+  );
+  assert.ok(!host.querySelector("h3.font-mono"));
+  assert.match(
+    host.querySelector("a").href,
+    /ui-sdk\.dev\/docs\/react\/components\/dialog$/,
+  );
 
   const tabs = componentCatalog.find((item) => item.slug === "tabs");
   await act(() => root.render(h(ApiReference, { item: tabs })));
-  assert.deepEqual([...host.querySelectorAll("tbody th")].map((el) => el.textContent), ["TabsList variant"]);
-  assert.match(host.querySelector("a").href, /ui-sdk\.dev\/docs\/react\/components\/tabs$/);
+  assert.deepEqual(
+    [...host.querySelectorAll("tbody th")].map((el) => el.textContent),
+    ["TabsList variant"],
+  );
+  assert.match(
+    host.querySelector("a").href,
+    /ui-sdk\.dev\/docs\/react\/components\/tabs$/,
+  );
 });
 
 test("Components and Blocks share the inset code foundation while only Blocks exposes file navigation", async () => {
@@ -286,9 +353,9 @@ test("Components and Blocks share the inset code foundation while only Blocks ex
   const copy = componentSurface.querySelector(
     '[aria-label="Copy example.tsx"]',
   );
-  assert.ok(copy.classList.contains("absolute"));
-  assert.ok(copy.classList.contains("inset-e-2"));
-  assert.ok(copy.classList.contains("top-2"));
+  assert.ok(copy.parentElement.classList.contains("absolute"));
+  assert.ok(copy.parentElement.classList.contains("inset-e-2"));
+  assert.ok(copy.parentElement.classList.contains("top-2"));
   assert.equal(componentSurface.querySelectorAll("pre").length, 1);
   assert.equal(componentSurface.querySelector("code[title]"), null);
   assert.equal(componentFrame.querySelector("nav"), null);

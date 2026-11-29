@@ -15,7 +15,7 @@ export default function ButtonPending() {
 
   return (
     <div className="grid w-full max-w-sm justify-items-start gap-2">
-      <Button onClick={save} pendingAnnouncement="Saving draft">
+      <Button data-navui-agent-press="safe" onClick={save} pendingAnnouncement="Saving draft">
         {({ pending }) => (
           <>
             {pending ? (

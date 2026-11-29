@@ -23,7 +23,7 @@ export default function ButtonAsync() {
 
   return (
     <div className="grid w-full max-w-sm justify-items-start gap-2">
-      <Button onClick={saveChanges} pendingAnnouncement="Saving changes">
+      <Button data-navui-agent-press="safe" onClick={saveChanges} pendingAnnouncement="Saving changes">
         {({ pending, error }) => (
           <>
             {pending ? (

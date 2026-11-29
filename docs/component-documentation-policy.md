@@ -10,7 +10,7 @@ before it can be documented.
 
 | Ownership | Components | Source basis |
 | --- | --- | --- |
-| Foundation | Button, Dialog, Tabs, Field, Input, Select, Checkbox, Switch | Styled wrappers or exports of UI SDK React primitives. |
+| Foundation | Button, Dialog, Tabs, Field, Input, Select, Checkbox, Switch, Textarea, Radio Group, Combobox, Popover, Tooltip, Menu | Styled wrappers or exports of UI SDK React primitives. |
 | Extended | Magnetic Button | Adds pointer movement and spring behavior to the NavUI Button wrapper. |
 | Custom | Animated Numbers, Contribution Graph, Expandable Card, Keyboard Shortcut, Proximity Nav, Rail Nav | Original NavUI behavior or composition. Expandable Card uses UI SDK Dialog lifecycle. |
 
@@ -49,6 +49,12 @@ and the official documentation site:
 - [Select](https://ui-sdk.dev/docs/react/components/select)
 - [Checkbox](https://ui-sdk.dev/docs/react/components/checkbox)
 - [Switch](https://ui-sdk.dev/docs/react/components/switch)
+- [Textarea](https://ui-sdk.dev/docs/react/components/textarea)
+- [Radio Group](https://ui-sdk.dev/docs/react/components/radio)
+- [Combobox](https://ui-sdk.dev/docs/react/components/combobox)
+- [Popover](https://ui-sdk.dev/docs/react/components/popover)
+- [Tooltip](https://ui-sdk.dev/docs/react/components/tooltip)
+- [Menu](https://ui-sdk.dev/docs/react/components/menu)
 
 Do not add API tables copied from UI SDK. Keep behavior, public props, registry
 metadata, source files, attribution, and licenses unchanged when maintaining

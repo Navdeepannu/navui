@@ -4,6 +4,7 @@ import path from "node:path";
 import ts from "typescript";
 const root = process.cwd();
 export async function resolve(specifier, context, next) {
+  if (specifier === "next/link") return next("next/link.js", context);
   let candidate;
   if (specifier.startsWith("@/"))
     candidate = path.join(root, specifier.slice(2));

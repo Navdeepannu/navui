@@ -88,7 +88,7 @@ test("shared targets reject conflicting source and missing shared declarations",
 });
 
 test('form batch publishes canonical SDK dependencies', () => {
-  for (const name of ['field', 'input', 'select', 'checkbox', 'switch']) {
+  for (const name of ['field', 'input', 'select', 'checkbox', 'switch', 'textarea', 'radio-group', 'combobox', 'popover', 'tooltip', 'menu']) {
     const item = componentCatalog.find(item => item.registryName === name);
     assert.equal(item?.status, 'published', `${name} must be discoverable and distributable`);
     assert.ok(item.registry.dependencies.includes('@ui-sdk/react@0.1.0-beta.17'));

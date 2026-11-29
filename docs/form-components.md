@@ -99,5 +99,6 @@ Final command and browser results are recorded after the batch checks below.
 Local release status: ready for review, with the explicit device/assistive checks above
 still outstanding. The consumer production-build gap is closed for the verified runtime.
 
-Next batch: Textarea, Radio Group, and Combobox. These extend the same field/validation
-composition to longer text, visible single-choice sets and larger searchable datasets.
+The Textarea, Radio Group, and Combobox batch is now implemented. See
+[Forms II and Agent View](./forms-and-agent-view.md) for the current architecture,
+verification record, inspection limitations and suggested next batch.

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-group",
+  "title": "Radio Group",
+  "description": "Visible single-choice options with keyboard navigation and native form participation.",
+  "dependencies": [
+    "@ui-sdk/core@0.1.0-beta.17",
+    "@ui-sdk/react@0.1.0-beta.17",
+    "cn"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/components/radio-group.tsx",
+      "content": "\"use client\";\n\nimport * as Sdk from \"@ui-sdk/react/radio\";\nimport type { ComponentProps } from \"react\";\nimport { cn } from \"cn\";\n\nexport { createRadioGroupController } from \"@ui-sdk/react/radio\";\nexport type {\n  RadioGroupOptions,\n  RadioGroupState,\n  RadioState,\n} from \"@ui-sdk/react/radio\";\nexport type RadioGroupProps<T extends string = string> = ComponentProps<\n  typeof Sdk.RadioGroup<T>\n>;\nexport type RadioProps = ComponentProps<typeof Sdk.Radio>;\n\nexport function RadioGroup<T extends string = string>({\n  className,\n  ...props\n}: RadioGroupProps<T>) {\n  return (\n    <Sdk.RadioGroup<T>\n      {...props}\n      className={(state) =>\n        cn(\n          \"group/radio-group grid min-w-0 gap-3\",\n          typeof className === \"function\" ? className(state) : className,\n        )\n      }\n    />\n  );\n}\n\nexport function Radio({ className, children, ...props }: RadioProps) {\n  return (\n    <Sdk.Radio\n      {...props}\n      className={(state) =>\n        cn(\n          \"relative inline-flex size-4 shrink-0 items-center justify-center rounded-full border border-ring/85 bg-background text-primary outline-hidden\",\n          \"before:absolute before:top-1/2 before:left-1/2 before:size-7 before:-translate-1/2 pointer-coarse:before:size-11\",\n          \"data-checked:border-primary data-unchecked:not-data-disabled:not-data-readonly:hover:bg-accent\",\n          \"focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background\",\n          \"data-disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:bg-muted\",\n          \"group-data-invalid/radio-group:border-destructive group-aria-invalid/radio-group:border-destructive group-data-invalid/radio-group:focus-visible:ring-destructive group-aria-invalid/radio-group:focus-visible:ring-destructive data-invalid:border-destructive aria-invalid:border-destructive data-invalid:focus-visible:ring-destructive aria-invalid:focus-visible:ring-destructive\",\n          \"motion-safe:transition-[color,background-color,border-color,box-shadow] motion-safe:duration-150\",\n          typeof className === \"function\" ? className(state) : className,\n        )\n      }\n    >\n      {children ?? <RadioIndicator keepMounted aria-hidden=\"true\" />}\n    </Sdk.Radio>\n  );\n}\n\nexport function RadioIndicator({\n  className,\n  ...props\n}: ComponentProps<typeof Sdk.RadioIndicator>) {\n  return (\n    <Sdk.RadioIndicator\n      {...props}\n      className={(state) =>\n        cn(\n          \"pointer-events-none size-2 rounded-full bg-current data-unchecked:scale-75 data-unchecked:opacity-0 data-starting-style:scale-75 data-starting-style:opacity-0 data-ending-style:scale-75 data-ending-style:opacity-0 motion-safe:transition-[opacity,scale] motion-safe:duration-150\",\n          typeof className === \"function\" ? className(state) : className,\n        )\n      }\n    />\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/navui/radio-group.tsx"
+    },
+    {
+      "path": "registry/components/LICENSE",
+      "content": "MIT License\n\nCopyright (c) 2026 Navdeep Singh\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/navui/LICENSE"
+    }
+  ],
+  "type": "registry:ui"
+}

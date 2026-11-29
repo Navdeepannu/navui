@@ -65,8 +65,10 @@ component definition of done.
 Components come first; marketing blocks come later. Preserve all 45 existing Base
 blocks and their dependencies; do not redesign or migrate them in foundation work.
 Distribution uses the shadcn CLI and NavUI registry, with no separate CLI. No model
-connection, shipped agent bridge, generic plugin framework or backend belongs here.
-Agent-related SDK guidance is scoped to tests. Preserve SDK and package-manager pins.
+connection, generic plugin framework or backend belongs here. Agent integration is
+permitted in tests and the documentation-only preview inspector, including scoped,
+explicitly safe local demonstration actions. Never distribute that inspector or its
+bridge in registry components, or register WebMCP tools. Preserve SDK and package-manager pins.
 
 Treat the neutral foundation CSS and semantic tokens as the source of truth. Do not duplicate token values inside components.
 

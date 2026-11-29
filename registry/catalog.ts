@@ -601,15 +601,13 @@ export const componentCatalog = [
         "id": "pending",
         "title": "Pending action",
         "description": "Return a Promise from onClick. UI SDK keeps focus on the button and ignores repeat presses while the save runs.",
-        "source": "components/examples/button-pending.tsx",
-        "presentation": "compact"
+        "source": "components/examples/button-pending.tsx"
       },
       {
         "id": "async",
         "title": "Save and retry",
         "description": "The first save simulates a connection error. Select Save changes again to retry.",
-        "source": "components/examples/button-async.tsx",
-        "presentation": "compact"
+        "source": "components/examples/button-async.tsx"
       },
       {
         "id": "form",
@@ -1858,8 +1856,7 @@ export function EmailNotifications() {
         "id": "async",
         "title": "Saving a preference",
         "description": "The first attempt simulates a connection error. Toggle again to retry.",
-        "source": "components/examples/switch-async.tsx",
-        "presentation": "compact"
+        "source": "components/examples/switch-async.tsx"
       }
     ],
     "registry": {
@@ -1884,7 +1881,408 @@ export function EmailNotifications() {
         }
       ]
     }
+  },
+  {
+    "id": "components/textarea",
+    "registryName": "textarea",
+    "slug": "textarea",
+    "title": "Textarea",
+    "description": "A native multiline control for messages, notes, and descriptions.",
+    "category": "forms",
+    "status": "published",
+    "tags": [
+      "ui-sdk",
+      "forms",
+      "accessibility"
+    ],
+    "usageExample": "import { Textarea } from \"@/components/navui/textarea\";\n\nexport default function Example() {\n  return (\n    <Textarea\n      aria-label=\"Message\"\n      placeholder=\"Write a message…\"\n      className=\"w-full max-w-sm\"\n    />\n  );\n}\n",
+    "api": [],
+    "notes": [
+      "Name the textarea with FieldLabel or aria-label. Install NavUI Field and Button for the composed examples.",
+      "Native rows, maxLength, required, autoResize, render, and change cancellation use the inherited SDK API."
+    ],
+    "preview": "components/examples/textarea.tsx",
+    "examples": [
+      {
+        "id": "default",
+        "title": "Default",
+        "source": "components/examples/textarea.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "field",
+        "title": "Label and auto resize",
+        "source": "components/examples/textarea-field.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "validation",
+        "title": "Validation, disabled, and read-only",
+        "source": "components/examples/textarea-validation.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "count",
+        "title": "Character count",
+        "source": "components/examples/textarea-count.tsx",
+        "presentation": "compact"
+      }
+    ],
+    "registry": {
+      "type": "registry:ui",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "source": "registry/components/textarea.tsx",
+          "target": "components/navui/textarea.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "source": "registry/components/LICENSE",
+          "target": "components/navui/LICENSE",
+          "type": "registry:file",
+          "shared": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "components/radio-group",
+    "registryName": "radio-group",
+    "slug": "radio-group",
+    "title": "Radio Group",
+    "description": "Visible single-choice options with keyboard navigation and native form participation.",
+    "category": "forms",
+    "status": "published",
+    "tags": [
+      "ui-sdk",
+      "forms",
+      "accessibility"
+    ],
+    "usageExample": "\"use client\";\nimport { Radio, RadioGroup } from \"@/components/navui/radio-group\";\nimport { FieldSet, FieldLegend } from \"@/components/navui/field\";\nimport { useId } from \"react\";\n\nexport default function Example() {\n  const id = useId();\n  return (\n    <FieldSet className=\"w-full max-w-sm\">\n      <FieldLegend id={id}>Notification frequency</FieldLegend>\n      <RadioGroup name=\"frequency\" aria-labelledby={id} defaultValue=\"Daily\">\n        {[\"Instant\", \"Daily\", \"Weekly\"].map((value) => (\n          <label\n            key={value}\n            className=\"flex min-h-11 w-fit items-center gap-3 text-[13px]\"\n          >\n            <Radio value={value} />\n            {value}\n          </label>\n        ))}\n      </RadioGroup>\n    </FieldSet>\n  );\n}\n",
+    "api": [],
+    "notes": [
+      "Use FieldSet and FieldLegend to name related choices. Each radio needs its own accessible label. Install NavUI Field for these examples.",
+      "Arrow keys select enabled options. Read-only groups keep their value submitted; disabled groups submit nothing."
+    ],
+    "preview": "components/examples/radio-group.tsx",
+    "examples": [
+      {
+        "id": "default",
+        "title": "Default",
+        "source": "components/examples/radio-group.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "horizontal",
+        "title": "Horizontal layout",
+        "source": "components/examples/radio-group-horizontal.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "description",
+        "title": "Descriptive options",
+        "source": "components/examples/radio-group-description.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "cards",
+        "title": "Selectable cards",
+        "source": "components/examples/radio-group-cards.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "states",
+        "title": "Invalid, disabled, and read-only",
+        "source": "components/examples/radio-group-states.tsx",
+        "presentation": "compact"
+      }
+    ],
+    "registry": {
+      "type": "registry:ui",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "source": "registry/components/radio-group.tsx",
+          "target": "components/navui/radio-group.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "source": "registry/components/LICENSE",
+          "target": "components/navui/LICENSE",
+          "type": "registry:file",
+          "shared": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "components/combobox",
+    "registryName": "combobox",
+    "slug": "combobox",
+    "title": "Combobox",
+    "description": "Search an option collection and select one or several values.",
+    "category": "forms",
+    "status": "published",
+    "tags": [
+      "ui-sdk",
+      "forms",
+      "accessibility"
+    ],
+    "usageExample": "\"use client\";\nimport {\n  Combobox,\n  ComboboxLabel,\n  ComboboxInput,\n  ComboboxTrigger,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxList,\n  ComboboxItem,\n  ComboboxItemIndicator,\n} from \"@/components/navui/combobox\";\nimport { CheckIcon, ChevronDownIcon } from \"lucide-react\";\n\nconst frameworks = [\n  \"Next.js\",\n  \"Astro\",\n  \"SvelteKit\",\n  \"Nuxt\",\n  \"React Router\",\n  \"SolidStart\",\n];\nexport default function Example() {\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-1.5\">\n      <Combobox items={frameworks} name=\"framework\">\n        <ComboboxLabel>Framework</ComboboxLabel>\n        <div className=\"flex gap-2\">\n          <ComboboxInput placeholder=\"Search frameworks…\" />\n          <ComboboxTrigger aria-label=\"Show frameworks\">\n            <ChevronDownIcon aria-hidden=\"true\" />\n          </ComboboxTrigger>\n        </div>\n        <ComboboxContent sideOffset={6}>\n          <ComboboxEmpty>No frameworks found.</ComboboxEmpty>\n          <ComboboxList>\n            {(state) =>\n              state.items\n                .filter((entry) => typeof entry === \"string\")\n                .map((value) => (\n                  <ComboboxItem key={value} value={value}>\n                    {value}\n                    <ComboboxItemIndicator keepMounted>\n                      <CheckIcon aria-hidden=\"true\" />\n                    </ComboboxItemIndicator>\n                  </ComboboxItem>\n                ))\n            }\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n    </div>\n  );\n}\n",
+    "api": [],
+    "notes": [
+      "Name the input with ComboboxLabel or FieldLabel. Install NavUI Field and Lucide icons for the composed examples.",
+      "Pass items to the root for server-rendered labels, then render styled ComboboxItem parts from the list’s filtered state.items. Items, filtering, focus, selection, and popup presence belong to UI SDK.",
+      "Arrow keys move through enabled options; Enter selects and Escape closes. Multiple selection supports chips and keyboard removal."
+    ],
+    "preview": "components/examples/combobox.tsx",
+    "examples": [
+      {
+        "id": "default",
+        "title": "Searchable selection",
+        "source": "components/examples/combobox.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "multiple",
+        "title": "Multiple selection",
+        "source": "components/examples/combobox-multiple.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "states",
+        "title": "Empty results, disabled options, and validation",
+        "source": "components/examples/combobox-states.tsx",
+        "presentation": "compact"
+      },
+      {
+        "id": "collection",
+        "title": "Larger option collection",
+        "source": "components/examples/combobox-collection.tsx",
+        "presentation": "compact"
+      }
+    ],
+    "registry": {
+      "type": "registry:ui",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "source": "registry/components/combobox.tsx",
+          "target": "components/navui/combobox.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "source": "registry/components/LICENSE",
+          "target": "components/navui/LICENSE",
+          "type": "registry:file",
+          "shared": true
+        }
+      ]
+    }
   }
+,
+  {
+    "id": "components/popover",
+    "registryName": "popover",
+    "slug": "popover",
+    "title": "Popover",
+    "description": "A compact floating surface for focused settings and contextual editing.",
+    "category": "overlays",
+    "status": "published",
+    "tags": [
+      "ui-sdk",
+      "overlay",
+      "accessibility",
+      "popover"
+    ],
+    "usageExample": "import { Button } from \"@/components/navui/button\";\nimport { Popover, PopoverTrigger, PopoverContent, PopoverTitle, PopoverDescription } from \"@/components/navui/popover\";\n\nexport function Preferences() {\n  return <Popover>\n    <PopoverTrigger render={<Button variant=\"outline\" />}>Preferences</PopoverTrigger>\n    <PopoverContent><PopoverTitle>Preferences</PopoverTitle><PopoverDescription>Choose how your workspace looks.</PopoverDescription></PopoverContent>\n  </Popover>;\n}",
+    "api": [],
+    "notes": [
+      "Name interactive content with PopoverTitle and keep its description concise. SDK owns focus entry, Escape, positioning and focus return.",
+      "Compose triggers and close controls with Button using render. All examples use NavUI Button; preferences also use Field and Switch.",
+      "Content defaults to a 6px gap and start alignment. Its origin-aware transition follows SDK presence and is disabled under reduced motion."
+    ],
+    "preview": "components/examples/popover.tsx",
+    "examples": [
+      {
+        "id": "settings",
+        "title": "Edit a project name",
+        "source": "components/examples/popover-settings.tsx",
+        "description": "Save a small form and close through controlled SDK state. Uses NavUI Button, Field and Input.",
+        "presentation": "compact"
+      },
+      {
+        "id": "icon",
+        "title": "Context from an icon button",
+        "source": "components/examples/popover-icon.tsx",
+        "description": "An explicitly named icon trigger opens project details. Uses NavUI Button and Lucide icons.",
+        "presentation": "compact"
+      }
+    ],
+    "registry": {
+      "type": "registry:ui",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "source": "registry/components/popover.tsx",
+          "target": "components/navui/popover.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "source": "registry/components/LICENSE",
+          "target": "components/navui/LICENSE",
+          "type": "registry:file",
+          "shared": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "components/tooltip",
+    "registryName": "tooltip",
+    "slug": "tooltip",
+    "title": "Tooltip",
+    "description": "A concise hint for pointer and keyboard users, with subtle directional feedback.",
+    "category": "overlays",
+    "status": "published",
+    "tags": [
+      "ui-sdk",
+      "overlay",
+      "accessibility",
+      "tooltip"
+    ],
+    "usageExample": "import { Button } from \"@/components/navui/button\";\nimport { Tooltip, TooltipTrigger, TooltipContent } from \"@/components/navui/tooltip\";\n\nexport function Hint() {\n  return <Tooltip>\n    <TooltipTrigger render={<Button variant=\"outline\" />}>Export</TooltipTrigger>\n    <TooltipContent>Download the current view</TooltipContent>\n  </Tooltip>;\n}",
+    "api": [],
+    "notes": [
+      "Keep tooltip text brief and non-interactive. Use a Popover for links, forms or longer content.",
+      "Name icon-only triggers explicitly. For disabled-action explanations, compose a focusableWhenDisabled Button; native disabled buttons cannot receive keyboard focus.",
+      "Tooltip shortcuts are hints; the consuming application binds the action. The shortcut example does both.",
+      "Content fades and moves four pixels toward its positioned side; reduced motion removes the transition."
+    ],
+    "preview": "components/examples/tooltip.tsx",
+    "examples": [
+      {
+        "id": "shortcut",
+        "title": "A working save shortcut",
+        "source": "components/examples/tooltip-shortcut.tsx",
+        "description": "TooltipShortcut formats the hint; useShortcut binds the keys. Uses NavUI Button and Lucide icons.",
+        "presentation": "compact"
+      },
+      {
+        "id": "disabled",
+        "title": "Explain an unavailable action",
+        "source": "components/examples/tooltip-disabled.tsx",
+        "description": "The disabled Button remains focusable so its tooltip explains the missing requirement. Uses NavUI Button, Field and Input.",
+        "presentation": "compact"
+      }
+    ],
+    "registry": {
+      "type": "registry:ui",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "source": "registry/components/tooltip.tsx",
+          "target": "components/navui/tooltip.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "source": "registry/components/LICENSE",
+          "target": "components/navui/LICENSE",
+          "type": "registry:file",
+          "shared": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "components/menu",
+    "registryName": "menu",
+    "slug": "menu",
+    "title": "Menu",
+    "description": "Action menus with grouped commands, selectable settings and nested navigation.",
+    "category": "overlays",
+    "status": "published",
+    "tags": [
+      "ui-sdk",
+      "overlay",
+      "accessibility",
+      "menu"
+    ],
+    "usageExample": "\"use client\";\nimport { Button } from \"@/components/navui/button\";\nimport { Menu, MenuTrigger, MenuContent, MenuGroup, MenuItem } from \"@/components/navui/menu\";\n\nexport function Actions() {\n  return <Menu onAction={value => console.log(value)}>\n    <MenuTrigger render={<Button variant=\"outline\" />}>Actions</MenuTrigger>\n    <MenuContent><MenuGroup><MenuItem value=\"rename\">Rename</MenuItem><MenuItem value=\"duplicate\">Duplicate</MenuItem></MenuGroup></MenuContent>\n  </Menu>;\n}",
+    "api": [],
+    "notes": [
+      "Use MenuItem for actions, MenuCheckboxItem for independent settings, and MenuRadioGroup for one choice. Disabled items remain focusable for discovery but cannot run. SDK owns keyboard movement, typeahead, selection and focus return.",
+      "Compose triggers with NavUI Button through render. Icons in the examples use Lucide.",
+      "Return a Promise from onAction or onSelect for SDK pending/error behavior. Keep destructive confirmation in the consuming application.",
+      "Use the styled parts for NavUI appearance. A data-only SDK menu renders bare parts. Presence transitions and item highlighting respect reduced motion."
+    ],
+    "preview": "components/examples/menu.tsx",
+    "examples": [
+      {
+        "id": "shortcuts",
+        "title": "Grouped document actions",
+        "source": "components/examples/menu-shortcuts.tsx",
+        "description": "Groups, icons, shortcut hints and an unavailable item. Shortcuts here are hints, not global key bindings. Uses NavUI Button and Lucide icons.",
+        "presentation": "compact"
+      },
+      {
+        "id": "preferences",
+        "title": "Nested project-list options",
+        "source": "components/examples/menu-preferences.tsx",
+        "description": "A checkbox keeps the menu open; a submenu offers a single sort order. Uses NavUI Button and Lucide icons.",
+        "presentation": "compact"
+      }
+    ],
+    "registry": {
+      "type": "registry:ui",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "source": "registry/components/menu.tsx",
+          "target": "components/navui/menu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "source": "registry/components/LICENSE",
+          "target": "components/navui/LICENSE",
+          "type": "registry:file",
+          "shared": true
+        }
+      ]
+    }
+  }
+
 ] as const satisfies readonly ComponentCatalogEntry[];
 
 export type ComponentSlug = (typeof componentCatalog)[number]["slug"];

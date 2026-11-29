@@ -15,7 +15,13 @@ type ComponentSlug =
   | "input"
   | "select"
   | "checkbox"
-  | "switch";
+  | "switch"
+  | "textarea"
+  | "radio-group"
+  | "combobox"
+  | "popover"
+  | "tooltip"
+  | "menu";
 
 type ComponentDocumentationPolicy = {
   ownership: "foundation" | "extended" | "custom";
@@ -39,8 +45,7 @@ export const componentDocumentationPolicy = {
     ownership: "foundation",
     uiSdkUrl: sdk("button"),
     includeProps: ["variant", "size"],
-    summary:
-      "Foundation component styled on UI SDK Button.",
+    summary: "Foundation component styled on UI SDK Button.",
   },
   "contribution-graph": {
     ownership: "custom",
@@ -108,6 +113,36 @@ export const componentDocumentationPolicy = {
     ownership: "foundation",
     uiSdkUrl: sdk("checkbox"),
     summary: "Foundation component styled on UI SDK Checkbox.",
+  },
+  textarea: {
+    ownership: "foundation",
+    uiSdkUrl: sdk("textarea"),
+    summary: "Foundation component styled on UI SDK Textarea.",
+  },
+  "radio-group": {
+    ownership: "foundation",
+    uiSdkUrl: sdk("radio"),
+    summary: "Foundation component styled on UI SDK Radio.",
+  },
+  combobox: {
+    ownership: "foundation",
+    uiSdkUrl: sdk("combobox"),
+    summary: "Foundation component styled on UI SDK Combobox.",
+  },
+  popover: {
+    ownership: "foundation",
+    uiSdkUrl: sdk("popover"),
+    summary: "Foundation component styled on UI SDK Popover.",
+  },
+  tooltip: {
+    ownership: "foundation",
+    uiSdkUrl: sdk("tooltip"),
+    summary: "Foundation component styled on UI SDK Tooltip.",
+  },
+  menu: {
+    ownership: "foundation",
+    uiSdkUrl: sdk("menu"),
+    summary: "Foundation component styled on UI SDK Menu.",
   },
   switch: {
     ownership: "foundation",

@@ -38,7 +38,7 @@ export function Radio({ className, children, ...props }: RadioProps) {
       {...props}
       className={(state) =>
         cn(
-          "relative inline-flex size-4 shrink-0 items-center justify-center rounded-full border border-ring/85 bg-background text-primary outline-hidden",
+          "relative inline-flex size-4 shrink-0 items-center justify-center rounded-full border border-input bg-background text-primary outline-hidden",
           "before:absolute before:top-1/2 before:left-1/2 before:size-7 before:-translate-1/2 pointer-coarse:before:size-11",
           "data-checked:border-primary data-unchecked:not-data-disabled:not-data-readonly:hover:bg-accent",
           "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",

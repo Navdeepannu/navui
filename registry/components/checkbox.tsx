@@ -19,7 +19,7 @@ export function Checkbox({ className, children, ...props }: CheckboxProps) {
       className={(state) =>
         cn(
           // Base
-          "relative inline-flex size-4 shrink-0 items-center justify-center rounded-sm border border-ring/85 bg-background text-primary-foreground outline-hidden",
+          "relative inline-flex size-4 shrink-0 items-center justify-center rounded-[calc(var(--radius)*0.4)] border border-input bg-background text-primary-foreground outline-hidden",
 
           // Interaction target
           "before:absolute before:top-1/2 before:left-1/2 before:size-7 before:-translate-1/2 pointer-coarse:before:size-11",
@@ -35,7 +35,7 @@ export function Checkbox({ className, children, ...props }: CheckboxProps) {
           "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
 
           // Disabled
-          "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:data-unchecked:bg-muted",
 
           // Invalid
           "data-invalid:border-destructive aria-invalid:border-destructive",

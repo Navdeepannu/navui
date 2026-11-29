@@ -26,7 +26,7 @@ export function PopoverContent<Payload = unknown>({
       {...props}
       className={(state) =>
         cn(
-          "flex w-80 max-w-[calc(100vw-2rem)] max-h-(--available-height) min-w-0 origin-(--transform-origin) flex-col gap-4 overflow-y-auto overscroll-contain rounded-lg border border-border bg-popover p-4 text-[13px] leading-5 text-popover-foreground shadow-md outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+          "flex w-80 max-w-[calc(100vw-2rem)] max-h-(--available-height) min-w-0 origin-(--transform-origin) flex-col gap-4 overflow-y-auto overscroll-contain rounded-lg border border-border bg-popover p-4 text-[13px] leading-5 text-popover-foreground shadow-md outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:transition-[opacity,scale] motion-safe:duration-150 motion-safe:data-starting-style:scale-[0.98] motion-safe:data-ending-style:scale-[0.98]",
           typeof className === "function" ? className(state) : className,
         )
@@ -44,7 +44,7 @@ export function PopoverTitle({
       {...props}
       className={(state) =>
         cn(
-          "text-[13px] leading-5 font-medium",
+          "text-sm leading-5 font-medium",
           typeof className === "function" ? className(state) : className,
         )
       }

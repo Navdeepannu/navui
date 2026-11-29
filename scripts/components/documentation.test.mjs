@@ -248,11 +248,11 @@ test("one highlighter supports every documentation language, Vesper/GitHub Light
 
 test("preview sizes keep simple controls compact, custom compositions large, and retain content-driven growth", () => {
   assert.equal(getComponentPreviewSize("button"), "compact");
-  assert.equal(getComponentPreviewSize("dialog"), "compact");
+  assert.equal(getComponentPreviewSize("dialog"), "overlay");
   assert.equal(getComponentPreviewSize("animated-numbers"), "default");
   assert.equal(
     clampBlockPreviewHeight(100, previewMinimumHeights.compact),
-    400,
+    280,
   );
   assert.equal(
     clampBlockPreviewHeight(900, previewMinimumHeights.compact),

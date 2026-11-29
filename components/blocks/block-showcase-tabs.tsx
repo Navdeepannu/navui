@@ -20,10 +20,7 @@ import {
 } from "@/components/blocks/block-preview-frame";
 import { BlockSourceExplorer } from "@/components/blocks/block-source-explorer";
 import { DocumentationCommand } from "@/components/documentation/package-manager-preference";
-import {
-  type ComponentPreviewSize,
-  previewMinimumHeights,
-} from "@/components/documentation/preview-size";
+import type { ComponentPreviewSize } from "@/components/documentation/preview-size";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "cn";
@@ -79,9 +76,11 @@ export function BlockShowcaseTabs({
       className="gap-0"
     >
       <div
+        data-foundation-toolbar={isComponent || undefined}
         className={cn(
           "relative mb-3 flex min-w-0 items-center gap-2 py-1",
           previewSize && "flex-wrap",
+          isComponent && "mb-2 gap-y-1 py-0 sm:mb-3 sm:gap-y-2 sm:py-1",
         )}
       >
         <div
@@ -104,6 +103,7 @@ export function BlockShowcaseTabs({
           <div
             role="group"
             aria-label="Preview width"
+            data-preview-controls=""
             className="hidden h-9 items-center gap-0.5 rounded-lg bg-muted p-0.75 sm:flex"
           >
             {previewWidths.map(({ value, label, icon: Icon }) => {
@@ -125,7 +125,10 @@ export function BlockShowcaseTabs({
                   title={`${label} preview`}
                   onClick={() => selectPreviewWidth(value)}
                 >
-                  <Icon aria-hidden="true" className="size-3.5" />
+                  <Icon
+                    aria-hidden="true"
+                    className={isComponent ? "size-4" : "size-3.5"}
+                  />
                 </Button>
               );
             })}
@@ -136,15 +139,18 @@ export function BlockShowcaseTabs({
           className={cn(
             "ms-auto flex min-w-48 flex-1 items-center justify-end gap-2",
             previewSize && "max-xl:min-w-0 max-xl:basis-full",
+            isComponent && "max-sm:flex-wrap max-sm:gap-1",
           )}
         >
           <DocumentationCommand
             commands={commands}
             className="showcase-command h-9 min-w-0 flex-1 overflow-hidden rounded-lg border-transparent bg-muted"
-            commandClassName="px-2 [&_code]:text-[11px] [&_svg]:size-3.5"
           />
 
-          <div className="flex h-9 shrink-0 items-center gap-0.5 rounded-lg bg-muted p-0.75">
+          <div
+            data-preview-controls=""
+            className="flex h-9 shrink-0 items-center gap-0.5 rounded-lg bg-muted p-0.75"
+          >
             <Button
               render={
                 <Link
@@ -182,7 +188,12 @@ export function BlockShowcaseTabs({
         keepMounted={isComponent}
         className="min-w-0"
       >
-        <div className="flex min-w-0 flex-col gap-3">
+        <div
+          className={cn(
+            "flex min-w-0 flex-col gap-3",
+            isComponent && "gap-2 sm:gap-3",
+          )}
+        >
           <BlockPreviewFrame
             frameRef={frameRef}
             blockId={blockId}
@@ -190,9 +201,7 @@ export function BlockShowcaseTabs({
             reloadKey={reloadKey}
             title={title}
             width={previewWidth}
-            minimumHeight={
-              previewSize ? previewMinimumHeights[previewSize] : undefined
-            }
+            previewSize={previewSize}
           />
           {isComponent && (
             <AgentView

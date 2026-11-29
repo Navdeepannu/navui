@@ -12,7 +12,7 @@ export function DocumentationLayout({
       <main
         id={contentId}
         data-documentation-content=""
-        className="flex min-w-0 flex-col gap-10"
+        className="flex min-w-0 flex-col gap-6 sm:gap-10"
       >
         {children}
       </main>

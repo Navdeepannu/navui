@@ -29,7 +29,7 @@ export type KeyboardShortcutProps = {
 };
 
 const defaultKeyClassName =
-  "transition-shadow duration-75 motion-reduce:transition-none";
+  "font-mono text-xs leading-4 motion-safe:transition-shadow motion-safe:duration-100";
 
 const defaultPressedKeyClassName =
   "ring-1 ring-ring ring-offset-1 ring-offset-background";

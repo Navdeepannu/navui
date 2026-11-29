@@ -378,7 +378,7 @@ export function AgentView({
         <CollapsibleTrigger
           aria-label="Agent View"
           aria-describedby={statusId}
-          className="group flex min-h-14 w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-lg px-4 py-3 text-start outline-none hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          className="group flex min-h-12 w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-lg px-3 py-2 text-start outline-none hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:min-h-14 sm:gap-x-3 sm:px-4 sm:py-3"
         >
           <ScanSearchIcon aria-hidden="true" className="size-4 shrink-0" />
           <span className="text-sm font-medium leading-5">Agent View</span>

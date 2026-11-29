@@ -61,7 +61,7 @@ export function MenuItem({
       {...props}
       className={(state) =>
         cn(
-          "flex min-h-8 min-w-0 cursor-default items-center gap-2 rounded-sm px-3 py-1.5 outline-none pointer-coarse:min-h-11 data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-65 motion-safe:transition-colors motion-safe:duration-100 [&_svg]:size-4 [&_svg]:shrink-0 data-destructive:text-destructive data-destructive:data-highlighted:bg-destructive/10 data-destructive:data-highlighted:text-destructive",
+          "flex min-h-8 min-w-0 cursor-default items-center gap-1.5 wrap-anywhere rounded-sm px-3 py-1.5 outline-none pointer-coarse:min-h-10 data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-65 motion-safe:transition-colors motion-safe:duration-100 [&_svg]:size-4 [&_svg]:shrink-0 data-destructive:text-destructive data-destructive:data-highlighted:bg-destructive/10 data-destructive:data-highlighted:text-destructive",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -78,7 +78,7 @@ export function MenuCheckboxItem({
       {...props}
       className={(state) =>
         cn(
-          "flex min-h-8 min-w-0 cursor-default items-center gap-2 rounded-sm px-3 py-1.5 outline-none pointer-coarse:min-h-11 data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-65 motion-safe:transition-colors motion-safe:duration-100 [&_svg]:size-4 [&_svg]:shrink-0",
+          "flex min-h-8 min-w-0 cursor-default items-center gap-1.5 wrap-anywhere rounded-sm px-3 py-1.5 outline-none pointer-coarse:min-h-10 data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-65 motion-safe:transition-colors motion-safe:duration-100 [&_svg]:size-4 [&_svg]:shrink-0",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -95,7 +95,7 @@ export function MenuRadioItem({
       {...props}
       className={(state) =>
         cn(
-          "flex min-h-8 min-w-0 cursor-default items-center gap-2 rounded-sm px-3 py-1.5 outline-none pointer-coarse:min-h-11 data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-65 motion-safe:transition-colors motion-safe:duration-100 [&_svg]:size-4 [&_svg]:shrink-0",
+          "flex min-h-8 min-w-0 cursor-default items-center gap-1.5 wrap-anywhere rounded-sm px-3 py-1.5 outline-none pointer-coarse:min-h-10 data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-65 motion-safe:transition-colors motion-safe:duration-100 [&_svg]:size-4 [&_svg]:shrink-0",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -112,7 +112,7 @@ export function MenuSubTrigger({
       {...props}
       className={(state) =>
         cn(
-          "flex min-h-8 min-w-0 cursor-default items-center gap-2 rounded-sm px-3 py-1.5 outline-none pointer-coarse:min-h-11 data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-65 motion-safe:transition-colors motion-safe:duration-100 [&_svg]:size-4 [&_svg]:shrink-0 data-open:bg-accent",
+          "flex min-h-8 min-w-0 cursor-default items-center gap-1.5 wrap-anywhere rounded-sm px-3 py-1.5 outline-none pointer-coarse:min-h-10 data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-wait data-pending:opacity-65 motion-safe:transition-colors motion-safe:duration-100 [&_svg]:size-4 [&_svg]:shrink-0 data-open:bg-accent",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -146,7 +146,7 @@ export function MenuGroupLabel({
       {...props}
       className={(state) =>
         cn(
-          "px-3 py-1.5 text-xs font-medium text-muted-foreground",
+          "px-3 py-1.5 text-[13px] leading-5 font-medium text-muted-foreground",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -180,7 +180,7 @@ export function MenuShortcut({
       {...props}
       className={(state) =>
         cn(
-          "ms-auto ps-4 font-mono text-[11px] text-muted-foreground",
+          "ms-auto ps-4 font-mono text-xs leading-4 text-muted-foreground",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -214,7 +214,7 @@ export function MenuItemIndicator({
       {...props}
       className={(state) =>
         cn(
-          "flex size-4 shrink-0 items-center justify-center data-unchecked:opacity-0 data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:transition-opacity motion-safe:duration-100 [&_svg]:size-4",
+          "flex size-4 shrink-0 items-center justify-center data-unchecked:opacity-0 data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:transition-opacity motion-safe:duration-150 [&_svg]:size-4",
           typeof className === "function" ? className(state) : className,
         )
       }

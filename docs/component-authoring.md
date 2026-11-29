@@ -6,38 +6,132 @@ New NavUI items omit Portfolio provenance. Adapted code retains its MIT notice.
 
 ## Neutral visual foundation
 
-Use Geist and the existing shadcn semantic colors in both themes. Keep component
-dimensions in Tailwind utilities. Default controls use 13px text, 12px horizontal
-padding, and an 8px `rounded-md` radius. Use medium weight for action labels and
-16px icons with 6px between the icon and label. Popovers and cards can use
-`rounded-lg` (10px) or `rounded-xl` (14px). These radii derive from one shared
-`--radius`.
+Use Geist for UI and Geist Mono only for technical values, code and keyboard
+shortcuts. Reuse the semantic light/dark tokens; do not copy color values into
+components. Button is the geometry reference. Keep registry items portable by
+styling each item locally rather than adding a runtime styling dependency.
 
-Use 24px, 28px, 32px, and 40px at `xs`, `sm`, `default`, and `lg`.
-Match icon button squares to the corresponding text heights. Enlarge Button,
-Input, and SelectTrigger to a 44px minimum target when the primary pointer is
-coarse. Use minimum heights on buttons so long labels can wrap. Use 8–12px gaps
-in action groups and 24px between sections. Match neighboring control heights
-when composing a row.
+| Role                                          | Size / line height | Weight |
+| --------------------------------------------- | ------------------ | ------ |
+| Control label                                 | 13px / 20px        | 500    |
+| Input value, dropdown option, supporting text | 13px / 20px        | 400    |
+| Popover title                                 | 14px / 20px        | 500    |
+| Dialog title                                  | 16px / 24px        | 600    |
+| Tooltip and keyboard shortcut                 | 12px / 16px        | 400    |
 
-Use primary for the strongest action, secondary or outline for alternatives,
-ghost for quiet actions, and destructive for actions that remove data. Use a
-link appearance for low-emphasis actions or links composed through SDK render.
-Use accent to show hover and selected states. Use a 2px focus outline with a
-2px offset. Preserve SDK disabled and pending semantics. Keep pending labels
-stable and reserve space for the indicator. Check contrast in both themes.
+Editable inputs remain 16px on narrow screens and coarse pointers. Use 13px only
+with `sm:pointer-fine`. Do not shrink text to fit content. Group legends may use
+heading typography when they introduce an entire form section.
 
-Use short CSS transitions for color and feedback, with Button using 150ms.
-Dialog coordinates backdrop opacity and a 2% content scale change over 180ms
-using SDK presence attributes. Custom-rendered surfaces keep opacity-only
-motion so a composed layout animation can own scale. In long dialogs, scroll
-the body while the header and footer stay in view. Tabs animate the SDK's
-measured indicator and leave the panels still by default. Target SDK presence
-attributes with selectors such as `data-[selected]`.
-Use Motion for paired
-card/media layout and distinctive pointer effects. Gate movement, scale and blur
-with reduced motion, including when a preference changes. Do not hide content
-until an entrance animation runs. Unique component variants are not design systems.
+| Geometry                            | Specification                                                  |
+| ----------------------------------- | -------------------------------------------------------------- |
+| xs / sm / default / lg controls     | 24 / 28 / 32 / 40px                                            |
+| Default horizontal padding / radius | 12px / 8px (`rounded-md`)                                      |
+| Default icon / icon-to-text gap     | 16px / 6px                                                     |
+| Checkbox                            | 16px square, 4px radius (0.4 × the base radius)                |
+| Radio                               | 16px circle                                                    |
+| Switch                              | 34 × 20px                                                      |
+| Coarse-pointer target               | Prefer 44px for standalone actions; preserve visible variants |
+
+Use minimum heights on buttons and selects so wrapping remains possible. The xs
+button/select removes vertical padding to fit a 20px line inside 24px. Inputs use
+native single-line heights. Textarea keeps its natural, resizable content height.
+Small checkbox/radio indicators and compact icon-only variants may use 12px icons
+where a 16px icon cannot fit; standard control icons remain 16px.
+
+Visual size and hit area are separate contracts. Never apply a blanket coarse-pointer
+44px minimum to every control variant. Buttons retain 24/28/32/40px visuals and
+reserve 10/8/6/2px margins around their invisible hit areas, making each target at
+least 44px without overlapping its neighbor. Do not cancel those margins or clip
+them with an overflow container; align composed rows with `items-center` and allow
+wrapping. Icon variants follow the same policy. Combobox trigger/clear controls
+reserve 6px around their 32px visuals; chip remove controls reserve 4px around 24px
+visuals (32px targets within the dense composite).
+
+Native editable fields and Select retain their visual sizes and align with each
+other; native inputs cannot acquire a reliable pseudo-element hit area. Use associated
+labels, at least 8–12px separation between field groups, and default or large fields
+for touch-first forms. Keep editable input text at 16px on narrow screens or coarse
+pointers. Dropdown rows and Tabs use a 40px coarse-pointer minimum with unchanged
+horizontal padding and 20px line height; options retain 6px vertical padding.
+Checkbox, Radio and Switch retain invisible 44px hit areas; reserve enough space
+in their enclosing labels/settings rows to avoid overlap.
+
+Use a semantic 2px focus ring with a 2px background offset and the control's own
+radius. Tabs use an inset 2px ring so their scrolling list cannot clip the focus
+indicator. Invalid fields keep an opaque destructive border/ring, including while
+open. Disabled and read-only controls do not acquire enabled hover feedback.
+Checkbox and Radio keep their 16px visible size; touch targets expand invisibly.
+The Combobox chips container owns the input's focus ring. Its embedded input has
+no border or ring, while chip-removal buttons keep their own focus indicator.
+Read-only values remain full contrast; disabled values use subdued text/opacity.
+Menu's disabled items retain SDK keyboard discoverability without activation.
+
+Control edges use `--input`, independently of decorative `--border`. The light
+input token is neutral OKLCH 0.63; the dark token composites white at 40%. Tests
+convert OKLCH to sRGB, composite alpha in sRGB and calculate WCAG luminance.
+Across background/card/popover/muted, input boundaries exceed 3:1 in both themes;
+focus and destructive indicators also exceed 3:1 and supporting text exceeds
+4.5:1. Disabled controls are exempt from these interactive-boundary checks.
+Do not brighten decorative borders to improve control contrast.
+
+| Floating surface         | Radius              | Padding                      |
+| ------------------------ | ------------------- | ---------------------------- |
+| Select / Combobox / Menu | 10px (`rounded-lg`) | 4px                          |
+| Popover                  | 10px (`rounded-lg`) | 16px                         |
+| Dialog                   | 14px (`rounded-xl`) | 20–24px                      |
+| Tooltip                  | 6px (`rounded-sm`)  | 4px vertical, 8px horizontal |
+
+Use popover semantic colors for floating content, including Dialog, and inverted
+foreground/background for Tooltip. Keep SDK collision handling, available-height
+constraints, scrolling and focus ownership. Use accent for option highlights,
+subtle elevation for popups, and reserved indicator space for selection.
+
+| Interaction                      | Duration          |
+| -------------------------------- | ----------------- |
+| Hover colors                     | 100ms             |
+| Press / focus                    | 100–150ms / 150ms |
+| Checkbox / Radio / Switch        | 150ms             |
+| Dropdown / Popover               | 150ms             |
+| Dialog / measured Tabs indicator | 180ms             |
+| Tooltip                          | 120ms             |
+
+Use CSS transitions and gate motion with `motion-safe`. Where hover and focus
+share a control, transition colors at 100ms and box-shadow at 150ms. Selection
+controls retain 150ms color/selection feedback. Dropdown/Popover uses opacity and
+0.98-to-1 scale; Dialog coordinates backdrop opacity and subtle scale. Custom
+Dialog renderers keep opacity-only motion so their own renderer can own scale.
+Switch uses thumb translation, Checkbox/Radio use indicator opacity/scale, Tabs
+uses SDK-measured offsets, and Tooltip uses a slight directional translation.
+Keep the Tabs indicator's left-origin measurement and `--active-tab-left` paired.
+Do not add springs, entrance delays, a second popup state store or a Motion
+library dependency for foundation behavior.
+
+Preview height specifications live only in `components/documentation/preview-size.ts`:
+Desktop minima remain 280px for compact controls, 320px for forms/Tabs and default
+examples, 480px for overlays, and 640px for large custom examples. Below a 640px
+iframe viewport, use 256px compact, 360px form/default, and 480px overlay/large minima.
+The parent observes the actual iframe width, including viewport controls; the preview
+stage uses the matching responsive policy. Store reported content height separately
+from these floors so resizing back to mobile can shrink the frame. These are minima,
+not fixed heights: content can grow via the existing resize reporter. Subtract the
+shared iframe chrome allowance in the stage so both sides agree. Overlays start
+toward the top to leave room below their trigger; preserve SDK overflow protection.
+Block preview defaults and all 45 blocks remain unchanged.
+
+Component documentation uses a 24px section gap below 640px (40px desktop), 8px
+between toolbar/preview and preview/Agent View (12px desktop), and 24px vertical
+preview padding (32px desktop). The mobile Agent View disclosure has a 48px minimum,
+12px horizontal and 8px vertical padding; it can wrap for long counts/statuses.
+Keep the expanded inspector unchanged. Mobile toolbar visuals use 32px groups and
+16px icons; wrap the command/actions intentionally. On coarse pointers, reserve
+44px hit slots for tabs and icon actions; the command itself may be 44px high.
+Keep these toolbar rules scoped to component documentation, away from block layouts.
+
+The internal composition fixture is `scripts/testing/fixtures/foundation-settings.tsx`.
+Use it for DOM tests and clean-consumer verification; never register it or publish
+another documentation page for it. Documentation toolbar and TOC adjustments stay
+scoped to their instances. Keep Agent View unchanged during foundation work.
 
 ## UI SDK contract (installed beta.17)
 

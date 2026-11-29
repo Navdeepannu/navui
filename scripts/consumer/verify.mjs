@@ -116,6 +116,8 @@ run(process.execPath, [
   "@navui/popover",
   "@navui/tooltip",
   "@navui/menu",
+  "@navui/dialog",
+  "@navui/tabs",
   "--cwd",
   dir,
   "--yes",
@@ -137,6 +139,22 @@ const overlays = (
   await readFile(path.join(root, "scripts/consumer/overlays.tsx"), "utf8")
 ).replaceAll("@/registry/components/", "@/components/navui/");
 await writeFile(path.join(dir, "app/overlays/page.tsx"), overlays);
+await mkdir(path.join(dir, "components"), { recursive: true });
+const composition = (
+  await readFile(
+    path.join(root, "scripts/testing/fixtures/foundation-settings.tsx"),
+    "utf8",
+  )
+).replaceAll("@/registry/components/", "@/components/navui/");
+await writeFile(
+  path.join(dir, "components/foundation-settings.tsx"),
+  composition,
+);
+await mkdir(path.join(dir, "app/foundation"));
+await writeFile(
+  path.join(dir, "app/foundation/page.tsx"),
+  'import Settings from "@/components/foundation-settings"; export default function Page(){ return <Settings />; }',
+);
 for (const name of ["popover", "tooltip", "menu"]) {
   const installed = await readFile(
     path.join(dir, `components/navui/${name}.tsx`),
@@ -232,6 +250,17 @@ try {
   }
   console.log(
     "PASS: Popover, Tooltip and Menu installed independently; generic payloads and selections typecheck.",
+  );
+  const foundationResponse = await fetch(`http://127.0.0.1:${port}/foundation`);
+  const foundationHtml = await foundationResponse.text();
+  if (
+    !foundationResponse.ok ||
+    !foundationHtml.includes("Foundation composition fixture") ||
+    !foundationHtml.includes('data-slot="combobox-chips"')
+  )
+    throw new Error("Foundation composition did not render independently");
+  console.log(
+    "PASS: all 14 SDK primitives install and the internal foundation composition typechecks, builds and renders.",
   );
 } finally {
   if (server.exitCode === null) {

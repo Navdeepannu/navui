@@ -8,6 +8,11 @@ import {
   clampBlockPreviewHeight,
   isBlockPreviewHeightPayload,
 } from "@/components/blocks/block-preview-height";
+import {
+  getPreviewMinimumHeight,
+  previewMobileBreakpoint,
+  type ComponentPreviewSize,
+} from "@/components/documentation/preview-size";
 
 export type BlockPreviewWidth = "full" | 768 | 390;
 
@@ -18,6 +23,7 @@ type BlockPreviewFrameProps = {
   title: string;
   width: BlockPreviewWidth;
   minimumHeight?: number;
+  previewSize?: ComponentPreviewSize;
   frameRef?: RefObject<HTMLIFrameElement | null>;
   embedded?: boolean;
 };
@@ -29,12 +35,28 @@ export function BlockPreviewFrame({
   title,
   width,
   minimumHeight = BLOCK_PREVIEW_MIN_HEIGHT_PX,
+  previewSize,
   frameRef,
   embedded = false,
 }: BlockPreviewFrameProps) {
   const localRef = useRef<HTMLIFrameElement>(null);
   const iframeRef = frameRef ?? localRef;
-  const [frameHeight, setFrameHeight] = useState(minimumHeight);
+  const [contentHeight, setContentHeight] = useState(0);
+  const [isNarrow, setIsNarrow] = useState(width === 390);
+
+  useEffect(() => {
+    const frame = iframeRef.current;
+    if (!previewSize || !frame) return;
+    const measureWidth = (width: number) => {
+      if (width > 0) setIsNarrow(width < previewMobileBreakpoint);
+    };
+    measureWidth(frame.getBoundingClientRect().width);
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry) measureWidth(entry.contentRect.width);
+    });
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, [iframeRef, previewSize]);
 
   function measureLoadedPreview() {
     const previewRoot = iframeRef.current?.contentDocument?.querySelector(
@@ -45,7 +67,7 @@ export function BlockPreviewFrame({
       iframeRef.current?.contentDocument?.documentElement.scrollHeight;
 
     if (contentHeight && contentHeight > 0) {
-      setFrameHeight(clampBlockPreviewHeight(contentHeight, minimumHeight));
+      setContentHeight(contentHeight);
     }
   }
 
@@ -56,15 +78,22 @@ export function BlockPreviewFrame({
       if (!isBlockPreviewHeightPayload(event.data)) return;
       if (event.data.blockId !== blockId) return;
 
-      setFrameHeight(clampBlockPreviewHeight(event.data.height, minimumHeight));
+      setContentHeight(event.data.height);
     };
 
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [blockId, minimumHeight, iframeRef]);
+  }, [blockId, iframeRef]);
 
   const frameWidth = width === "full" ? "100%" : `min(100%, ${width}px)`;
-  const iframeHeight = Math.max(frameHeight - BLOCK_PREVIEW_CHROME_PX, 1);
+  const responsiveMinimum = previewSize
+    ? getPreviewMinimumHeight(previewSize, isNarrow ? 390 : 768)
+    : minimumHeight;
+  const effectiveHeight = clampBlockPreviewHeight(
+    contentHeight,
+    responsiveMinimum,
+  );
+  const iframeHeight = Math.max(effectiveHeight - BLOCK_PREVIEW_CHROME_PX, 1);
 
   return (
     <div
@@ -73,7 +102,7 @@ export function BlockPreviewFrame({
           ? "mx-auto max-w-full overflow-hidden"
           : "mx-auto max-w-full overflow-hidden rounded-xl ring-1 ring-border/70 transition-[width,height] duration-200 ease-out motion-reduce:transition-none"
       }
-      style={{ width: frameWidth, height: frameHeight }}
+      style={{ width: frameWidth, height: effectiveHeight }}
     >
       <iframe
         ref={iframeRef}

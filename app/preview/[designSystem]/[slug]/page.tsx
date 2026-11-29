@@ -1,8 +1,11 @@
 import {
   getComponentPreviewSize,
-  previewSizeClasses,
+  previewMinimumHeights,
+  mobilePreviewMinimumHeights,
 } from "@/components/documentation/preview-size";
+import type { CSSProperties } from "react";
 import { cn } from "cn";
+import { BLOCK_PREVIEW_CHROME_PX } from "@/components/blocks/block-preview-height";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -91,10 +94,17 @@ export default async function BlockPreviewPage({
           <BlockPreviewBoundary blockId={previewId}>
             <div
               data-navui-agent-demo
+              style={
+                {
+                  "--preview-min-desktop": `${previewMinimumHeights[getComponentPreviewSize(item.slug)] - BLOCK_PREVIEW_CHROME_PX}px`,
+                  "--preview-min-mobile": `${mobilePreviewMinimumHeights[getComponentPreviewSize(item.slug)] - BLOCK_PREVIEW_CHROME_PX}px`,
+                } as CSSProperties
+              }
               className={cn(
-                "flex w-full justify-center px-3 py-8 sm:px-6",
-                item.slug === "combobox" ? "items-start" : "items-center",
-                previewSizeClasses[getComponentPreviewSize(item.slug)],
+                "component-preview-stage flex w-full justify-center px-3 py-6 sm:px-6 sm:py-8",
+                getComponentPreviewSize(item.slug) === "overlay"
+                  ? "items-start"
+                  : "items-center",
               )}
             >
               <Preview />

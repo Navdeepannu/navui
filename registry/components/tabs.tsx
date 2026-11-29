@@ -13,7 +13,8 @@ export { Tabs } from "@ui-sdk/react/tabs";
 
 const listVariants = {
   filled: "gap-1 rounded-lg bg-muted p-1",
-  underline: "gap-0.5 border-b border-border data-[orientation=vertical]:border-e data-[orientation=vertical]:border-b-0",
+  underline:
+    "gap-0.5 border-b border-border data-[orientation=vertical]:border-e data-[orientation=vertical]:border-b-0",
 };
 
 export type TabsListProps = ComponentProps<typeof SdkList> & {
@@ -51,8 +52,8 @@ export function TabsTab({
       {...props}
       className={(state) =>
         cn(
-          "relative z-10 inline-flex min-h-8 shrink-0 items-center justify-center gap-1.5 rounded-md px-3 py-0.5 text-[13px] leading-4 font-medium whitespace-nowrap text-muted-foreground outline-none data-[orientation=vertical]:justify-start pointer-coarse:min-h-11 [&_svg]:size-4 [&_svg]:shrink-0",
-          "not-data-disabled:hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-[selected]:bg-background data-[selected]:text-foreground data-[selected]:shadow-xs data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          "relative z-10 inline-flex min-h-8 shrink-0 items-center justify-center gap-1.5 rounded-md px-3 py-0.5 text-[13px] leading-5 font-medium whitespace-nowrap text-muted-foreground outline-none data-[orientation=vertical]:justify-start pointer-coarse:min-h-10 [&_svg]:size-4 [&_svg]:shrink-0",
+          "not-data-disabled:hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring data-[selected]:bg-background data-[selected]:text-foreground data-[selected]:shadow-xs data-disabled:cursor-not-allowed data-disabled:opacity-50",
           "group-has-[[data-slot=tabs-indicator]]/tabs-list:data-[selected]:bg-transparent group-has-[[data-slot=tabs-indicator]]/tabs-list:data-[selected]:shadow-none",
           "group-data-[variant=underline]/tabs-list:rounded-none group-data-[variant=underline]/tabs-list:data-[selected]:bg-transparent group-data-[variant=underline]/tabs-list:data-[selected]:shadow-none",
           "after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 group-data-[variant=underline]/tabs-list:data-[selected]:after:bg-foreground group-has-[[data-slot=tabs-indicator]]/tabs-list:after:hidden data-[orientation=vertical]:after:inset-y-0 data-[orientation=vertical]:after:inset-s-auto data-[orientation=vertical]:after:h-auto data-[orientation=vertical]:after:w-0.5",
@@ -89,7 +90,7 @@ export function TabsPanel({
       {...props}
       className={(state) =>
         cn(
-          "min-w-0 py-4 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          "min-w-0 rounded-md py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           typeof className === "function" ? className(state) : className,
         )
       }

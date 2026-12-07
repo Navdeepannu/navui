@@ -6,10 +6,11 @@ const metrics = [
   { value: 3.2, suffix: 'x', decimalPlaces: 1, label: 'Return on spend' },
 ]
 
-export default function AnimatedNumbersShowcase() {
+export default function AnimatedNumbersShowcase({ presentation }: { presentation?: "gallery" } = {}) {
+  const gallery = presentation === "gallery";
   return (
-    <dl className="grid w-full max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-3">
-      {metrics.map(({ label, ...metric }) => (
+    <dl className={gallery ? "grid w-full max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border" : "grid w-full max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-3"}>
+      {(gallery ? metrics.slice(0, 2) : metrics).map(({ label, ...metric }) => (
         <div key={label} className="flex min-w-0 flex-col bg-background p-5 sm:p-6">
           <dd className="text-2xl font-semibold tracking-tight sm:text-3xl">
             <AnimatedNumber {...metric} />

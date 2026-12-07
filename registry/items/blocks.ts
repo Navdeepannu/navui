@@ -1,8 +1,8 @@
-import { blockCatalog } from "@/registry/catalog";
+import { blockImplementations } from "@/registry/catalog";
 import { blockComponents } from "@/registry/components";
 import type { BlockDefinition } from "@/registry/types";
 
-export const blockDefinitions: readonly BlockDefinition[] = blockCatalog.map(
+export const blockDefinitions: readonly BlockDefinition[] = blockImplementations.map(
   (block) => ({
     ...block,
     registry: {

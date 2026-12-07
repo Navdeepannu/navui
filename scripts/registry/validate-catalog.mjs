@@ -33,6 +33,8 @@ export function validateBlockCatalog(
   const ids = new Map();
   const registryNames = new Map();
   const routes = new Map();
+  const implementations = new Map();
+  const concepts = new Map();
   const installTargets = new Map();
 
   for (const block of blocks) {
@@ -42,7 +44,7 @@ export function validateBlockCatalog(
     const expectedRegistryName = isComponent ? block.slug : `${block.designSystem}-${block.slug}`;
     const expectedSource = isComponent ? `registry/components/${block.slug}.tsx` :
       `registry/blocks/${block.designSystem}/${block.category}/` +
-      `${block.slug}/${block.slug}.tsx`;
+      `${block.concept ?? block.slug}/${block.slug}.tsx`;
     const expectedTarget = isComponent ? `components/navui/${block.slug}.tsx` :
       `components/blocks/${block.designSystem}/${block.category}/` +
       `${block.slug}.tsx`;
@@ -58,6 +60,17 @@ export function validateBlockCatalog(
       owner,
     );
     addDuplicateError(errors, routes, "preview route", routeKey, owner);
+
+    if (!isComponent && block.concept) {
+      const classification = `${block.collection}/${block.category}`;
+      const existing = concepts.get(block.concept);
+      if (existing && existing !== classification) {
+        errors.push(`${owner}: all versions of ${block.concept} must share a collection and category.`);
+      }
+      concepts.set(block.concept, classification);
+      addDuplicateError(errors, implementations, "concept implementation",
+        `${block.designSystem}/${block.concept}/${block.implementation}`, owner);
+    }
 
     if (!isComponent && !knownDesignSystems.has(block.designSystem)) {
       errors.push(`${owner}: unknown design system "${block.designSystem}".`);

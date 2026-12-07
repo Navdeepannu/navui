@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion",
+  "title": "Accordion",
+  "description": "Expandable sections for product questions, setup guides and grouped settings.",
+  "dependencies": [
+    "@ui-sdk/core@0.1.0-beta.17",
+    "@ui-sdk/react@0.1.0-beta.17",
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/components/accordion.tsx",
+      "content": "\"use client\";\n\nimport * as Sdk from \"@ui-sdk/react/accordion\";\nimport type { ComponentProps } from \"react\";\nimport { ChevronDownIcon } from \"lucide-react\";\nimport { cn } from \"cn\";\n\nexport { Accordion, AccordionHeader, createAccordionController } from \"@ui-sdk/react/accordion\";\nexport type { AccordionOptions, AccordionController, AccordionValueChangeReason } from \"@ui-sdk/react/accordion\";\n\ntype AccordionItemProps<T extends string> = Omit<ComponentProps<typeof Sdk.AccordionItem<string>>, \"value\"> & { value?: T };\n\nexport function AccordionItem<T extends string = string>({ className, ...props }: AccordionItemProps<T>) {\n  return <Sdk.AccordionItem {...props} className={state => cn(\n    \"min-w-0 border-b border-border last:border-b-0\",\n    typeof className === \"function\" ? className(state) : className,\n  )} />;\n}\n\nexport function AccordionTrigger({ className, children, ...props }: ComponentProps<typeof Sdk.AccordionTrigger>) {\n  return <Sdk.AccordionTrigger {...props} className={state => cn(\n    \"group/accordion-trigger flex min-h-10 w-full items-center justify-between gap-3 rounded-md py-3 text-start wrap-anywhere text-[13px] leading-5 font-medium outline-none pointer-coarse:min-h-11\",\n    \"not-data-disabled:hover:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-disabled:cursor-not-allowed data-disabled:opacity-50 motion-safe:transition-[color,box-shadow] motion-safe:duration-150\",\n    typeof className === \"function\" ? className(state) : className,\n  )}>{state => <>\n    {typeof children === \"function\" ? children(state) : children}\n    <ChevronDownIcon aria-hidden=\"true\" className=\"size-4 shrink-0 text-muted-foreground group-data-open/accordion-trigger:rotate-180 motion-safe:transition-transform motion-safe:duration-180\" />\n  </>}</Sdk.AccordionTrigger>;\n}\n\nexport function AccordionPanel({ className, children, ...props }: ComponentProps<typeof Sdk.AccordionPanel>) {\n  return <Sdk.AccordionPanel {...props} className={state => cn(\n    \"h-(--accordion-panel-height) overflow-hidden text-[13px] leading-5 text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring data-starting-style:h-0 data-ending-style:h-0 motion-safe:transition-[height] motion-safe:duration-180 motion-safe:ease-out\",\n    typeof className === \"function\" ? className(state) : className,\n  )}>{state => <div className=\"min-w-0 px-1 pt-1 pb-4 wrap-anywhere\">{typeof children === \"function\" ? children(state) : children}</div>}</Sdk.AccordionPanel>;\n}\n",
+      "type": "registry:ui",
+      "target": "components/navui/accordion.tsx"
+    },
+    {
+      "path": "registry/components/LICENSE",
+      "content": "MIT License\n\nCopyright (c) 2026 Navdeep Singh\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/navui/LICENSE"
+    }
+  ],
+  "type": "registry:ui"
+}

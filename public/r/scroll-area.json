@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area",
+  "title": "Scroll Area",
+  "description": "Native scrolling with measured custom scrollbars for activity feeds and wide collections.",
+  "dependencies": [
+    "@ui-sdk/core@0.1.0-beta.17",
+    "@ui-sdk/react@0.1.0-beta.17",
+    "cn"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/components/scroll-area.tsx",
+      "content": "\"use client\";\n\nimport * as Sdk from \"@ui-sdk/react/scroll-area\";\nimport type { ComponentProps } from \"react\";\nimport { cn } from \"cn\";\n\nexport { createScrollAreaController, ScrollAreaScrollToEnd } from \"@ui-sdk/react/scroll-area\";\nexport type { ScrollAreaOptions, ScrollAreaController, ScrollAreaType } from \"@ui-sdk/react/scroll-area\";\n\nexport function ScrollArea({ className, ...props }: ComponentProps<typeof Sdk.ScrollArea>) {\n  return <Sdk.ScrollArea {...props} className={state => cn(\n    \"relative min-h-0 min-w-0 overflow-hidden rounded-md\",\n    typeof className === \"function\" ? className(state) : className,\n  )} />;\n}\n\nexport function ScrollAreaViewport({ className, ...props }: ComponentProps<typeof Sdk.ScrollAreaViewport>) {\n  return <Sdk.ScrollAreaViewport {...props} className={state => cn(\n    \"size-full min-w-0 rounded-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring\",\n    typeof className === \"function\" ? className(state) : className,\n  )} />;\n}\n\nexport function ScrollAreaContent({ className, ...props }: ComponentProps<typeof Sdk.ScrollAreaContent>) {\n  return <Sdk.ScrollAreaContent {...props} className={state => cn(\n    \"min-w-0 text-[13px] leading-5\",\n    typeof className === \"function\" ? className(state) : className,\n  )} />;\n}\n\nexport function ScrollAreaScrollbar({ className, orientation = \"vertical\", ...props }: ComponentProps<typeof Sdk.ScrollAreaScrollbar>) {\n  return <Sdk.ScrollAreaScrollbar {...props} orientation={orientation} className={state => cn(\n    \"flex touch-none select-none p-0.5 opacity-0 data-visible:opacity-100 data-[orientation=vertical]:w-2.5 data-[orientation=horizontal]:h-2.5 pointer-coarse:data-[orientation=vertical]:w-4 pointer-coarse:data-[orientation=horizontal]:h-4 motion-safe:transition-opacity motion-safe:duration-150\",\n    typeof className === \"function\" ? className(state) : className,\n  )} />;\n}\n\nexport function ScrollAreaThumb({ className, ...props }: ComponentProps<typeof Sdk.ScrollAreaThumb>) {\n  return <Sdk.ScrollAreaThumb {...props} className={state => cn(\n    \"relative shrink-0 rounded-full data-[orientation=vertical]:w-full data-[orientation=horizontal]:h-full bg-muted-foreground/80 hover:bg-muted-foreground data-dragging:bg-muted-foreground motion-safe:transition-colors motion-safe:duration-100\",\n    typeof className === \"function\" ? className(state) : className,\n  )} />;\n}\n\nexport function ScrollAreaCorner(props: ComponentProps<typeof Sdk.ScrollAreaCorner>) {\n  return <Sdk.ScrollAreaCorner {...props} />;\n}\n",
+      "type": "registry:ui",
+      "target": "components/navui/scroll-area.tsx"
+    },
+    {
+      "path": "registry/components/LICENSE",
+      "content": "MIT License\n\nCopyright (c) 2026 Navdeep Singh\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/navui/LICENSE"
+    }
+  ],
+  "type": "registry:ui"
+}

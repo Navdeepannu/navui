@@ -181,7 +181,7 @@ export function BlockSourceExplorer({ files }: BlockSourceExplorerProps) {
           </div>
           <nav
             aria-label="Source files"
-            className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2.5"
+            className="min-h-0 flex-1 overflow-y-auto p-2.5"
           >
             <FileTree
               nodes={tree}

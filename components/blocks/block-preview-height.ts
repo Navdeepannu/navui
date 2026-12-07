@@ -1,5 +1,5 @@
 export const BLOCK_PREVIEW_HEIGHT_MESSAGE = "navui-block-preview-height";
-export const BLOCK_PREVIEW_CHROME_PX = 10;
+export const BLOCK_PREVIEW_CHROME_PX = 12;
 export const BLOCK_PREVIEW_MIN_HEIGHT_PX = 680;
 
 export type BlockPreviewHeightPayload = {
@@ -11,9 +11,10 @@ export type BlockPreviewHeightPayload = {
 export function clampBlockPreviewHeight(
   contentHeight: number,
   minimumHeight = BLOCK_PREVIEW_MIN_HEIGHT_PX,
+  chrome = BLOCK_PREVIEW_CHROME_PX,
 ) {
   return Math.max(
-    Math.ceil(contentHeight) + BLOCK_PREVIEW_CHROME_PX,
+    Math.ceil(contentHeight) + chrome,
     minimumHeight,
   );
 }

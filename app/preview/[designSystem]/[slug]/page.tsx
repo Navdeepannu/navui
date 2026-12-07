@@ -3,14 +3,15 @@ import {
   previewMinimumHeights,
   mobilePreviewMinimumHeights,
 } from "@/components/documentation/preview-size";
+import { blockHref } from "@/registry/block-selection";
 import type { CSSProperties } from "react";
-import { cn } from "cn";
 import { BLOCK_PREVIEW_CHROME_PX } from "@/components/blocks/block-preview-height";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { BlockPreviewBoundary } from "@/components/blocks/block-preview-boundary";
 import { BlockPreviewResizeReporter } from "@/components/blocks/block-preview-resize-reporter";
+import { HeaderOnePreview } from "@/components/blocks/header-one-preview";
 import { BlockPreviewShell } from "@/components/blocks/block-preview-shell";
 import { DesignSystemRoot } from "@/components/design-system-root";
 import { PreviewAgentBridge } from "@/components/documentation/preview-agent-bridge";
@@ -83,7 +84,7 @@ export default async function BlockPreviewPage({
       <div
         data-block-preview-page
         data-block-preview-root
-        className="min-h-0 bg-background text-foreground"
+        className="min-h-0 bg-showcase-surface text-foreground"
       >
         <BlockPreviewResizeReporter blockId={previewId} />
         <PreviewAgentBridge previewId={previewId} />
@@ -100,12 +101,7 @@ export default async function BlockPreviewPage({
                   "--preview-min-mobile": `${mobilePreviewMinimumHeights[getComponentPreviewSize(item.slug)] - BLOCK_PREVIEW_CHROME_PX}px`,
                 } as CSSProperties
               }
-              className={cn(
-                "component-preview-stage flex w-full justify-center px-3 py-6 sm:px-6 sm:py-8",
-                getComponentPreviewSize(item.slug) === "overlay"
-                  ? "items-start"
-                  : "items-center",
-              )}
+              className="component-preview-stage flex w-full items-center justify-center px-3 py-6 sm:px-6 sm:py-8"
             >
               <Preview />
             </div>
@@ -121,19 +117,20 @@ export default async function BlockPreviewPage({
   if (!block) notFound();
 
   const Block = block.component;
-  const backPath = `/blocks/${block.designSystem}/${block.category}#${block.slug}`;
+  const backPath = `${blockHref(`/blocks/${block.designSystem}/${block.category}`, block.slug === block.concept || block.implementation === "independent" ? {} : { implementation: block.implementation })}#${block.concept}`;
 
   return (
     <DesignSystemRoot
       designSystem={block.designSystem}
       data-block-preview-page
       data-block-preview-root
+      data-block-category={block.category}
       className="min-h-0"
     >
       <BlockPreviewResizeReporter blockId={block.id} />
       <BlockPreviewShell backPath={backPath} title={block.title}>
         <BlockPreviewBoundary blockId={block.id}>
-          <Block />
+          {block.concept === "header-one" ? <HeaderOnePreview Header={Block} /> : <Block />}
         </BlockPreviewBoundary>
       </BlockPreviewShell>
     </DesignSystemRoot>

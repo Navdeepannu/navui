@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider",
+  "title": "Slider",
+  "description": "Adjust a number or range with accessible thumbs, keyboard controls and native form values.",
+  "dependencies": [
+    "@ui-sdk/core@0.1.0-beta.17",
+    "@ui-sdk/react@0.1.0-beta.17",
+    "cn"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/components/slider.tsx",
+      "content": "\"use client\";\n\nimport * as Sdk from \"@ui-sdk/react/slider\";\nimport type { ComponentProps } from \"react\";\nimport { cn } from \"cn\";\n\nexport { Slider, createSliderController } from \"@ui-sdk/react/slider\";\nexport type { SliderOptions, SliderController, SliderValueChangeDetails, SliderValueCommitDetails } from \"@ui-sdk/react/slider\";\n\nexport function SliderControl({\n  className,\n  ...props\n}: ComponentProps<typeof Sdk.SliderControl>) {\n  return (\n    <Sdk.SliderControl\n      {...props}\n      className={(state) =>\n        cn(\n          \"flex h-8 w-full items-center justify-center px-3.5 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-40 data-[orientation=vertical]:w-8 data-[orientation=vertical]:px-0 data-[orientation=vertical]:py-3.5 pointer-coarse:h-11 pointer-coarse:px-5.5 pointer-coarse:data-[orientation=vertical]:h-full pointer-coarse:data-[orientation=vertical]:w-11 pointer-coarse:data-[orientation=vertical]:px-0 pointer-coarse:data-[orientation=vertical]:py-5.5 data-disabled:cursor-not-allowed data-disabled:opacity-50\",\n          typeof className === \"function\" ? className(state) : className,\n        )\n      }\n    />\n  );\n}\n\nexport function SliderTrack({\n  className,\n  ...props\n}: ComponentProps<typeof Sdk.SliderTrack>) {\n  return (\n    <Sdk.SliderTrack\n      {...props}\n      className={(state) =>\n        cn(\n          \"relative h-1 w-full rounded-full bg-input data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1\",\n          typeof className === \"function\" ? className(state) : className,\n        )\n      }\n    />\n  );\n}\n\nexport function SliderIndicator({\n  className,\n  ...props\n}: ComponentProps<typeof Sdk.SliderIndicator>) {\n  return (\n    <Sdk.SliderIndicator\n      {...props}\n      className={(state) =>\n        cn(\n          \"h-full rounded-full bg-primary data-[orientation=vertical]:w-full\",\n          typeof className === \"function\" ? className(state) : className,\n        )\n      }\n    />\n  );\n}\n\nexport function SliderThumb({\n  className,\n  ...props\n}: ComponentProps<typeof Sdk.SliderThumb>) {\n  return (\n    <Sdk.SliderThumb\n      {...props}\n      className={(state) =>\n        cn(\n          \"size-4 rounded-full border border-input bg-background outline-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background data-disabled:cursor-not-allowed motion-safe:transition-[background-color,border-color,box-shadow] motion-safe:duration-150\",\n          state.readOnly ? \"cursor-default bg-muted\" : \"cursor-grab data-dragging:cursor-grabbing\",\n          typeof className === \"function\" ? className(state) : className,\n        )\n      }\n    />\n  );\n}\n\nexport function SliderValue({\n  className,\n  ...props\n}: ComponentProps<typeof Sdk.SliderValue>) {\n  return (\n    <Sdk.SliderValue\n      {...props}\n      className={(state) =>\n        cn(\n          \"text-[13px] leading-5 text-muted-foreground tabular-nums wrap-anywhere\",\n          typeof className === \"function\" ? className(state) : className,\n        )\n      }\n    />\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/navui/slider.tsx"
+    },
+    {
+      "path": "registry/components/LICENSE",
+      "content": "MIT License\n\nCopyright (c) 2026 Navdeep Singh\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/navui/LICENSE"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -13,5 +13,5 @@ export default async function DesignSystemLayout({
   const { designSystem } = await params;
   if (!isDesignSystemId(designSystem) || !getDesignSystem(designSystem))
     notFound();
-  return <LibraryLayout section="blocks">{children}</LibraryLayout>;
+  return <LibraryLayout section="blocks" designSystem={designSystem}>{children}</LibraryLayout>;
 }

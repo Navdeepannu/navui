@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "resizable",
+  "title": "Resizable",
+  "description": "Adjustable panels with discoverable dividers, keyboard sizing, collapse, and controller-driven restoration.",
+  "dependencies": [
+    "@ui-sdk/core@0.1.0-beta.17",
+    "@ui-sdk/react@0.1.0-beta.17",
+    "cn"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/components/resizable.tsx",
+      "content": "\"use client\";\n\nimport * as Sdk from \"@ui-sdk/react/resizable\";\nimport type { ComponentProps } from \"react\";\nimport { cn } from \"cn\";\n\nexport type * from \"@ui-sdk/react/resizable\";\nexport { createResizableController } from \"@ui-sdk/react/resizable\";\n\nexport function Resizable({ className, ...props }: ComponentProps<typeof Sdk.Resizable>) {\n  return <Sdk.Resizable {...props} className={state => cn(\n    \"flex w-full min-w-0 data-[orientation=vertical]:flex-col\",\n    typeof className === \"function\" ? className(state) : className,\n  )} />;\n}\n\nexport function ResizablePanel({ className, ...props }: ComponentProps<typeof Sdk.ResizablePanel>) {\n  return <Sdk.ResizablePanel {...props} className={state => cn(\n    \"min-w-0 overflow-hidden\",\n    typeof className === \"function\" ? className(state) : className,\n  )} />;\n}\n\nexport function ResizableHandle({ className, children, ...props }: ComponentProps<typeof Sdk.ResizableHandle>) {\n  return <Sdk.ResizableHandle {...props} className={state => cn(\n    \"group/resize relative flex w-3 shrink-0 items-center justify-center self-stretch bg-background outline-none data-[orientation=vertical]:h-3 data-[orientation=vertical]:w-auto\",\n    \"before:absolute before:inset-y-0 before:start-1/2 before:w-px before:bg-border data-[orientation=vertical]:before:inset-x-0 data-[orientation=vertical]:before:top-1/2 data-[orientation=vertical]:before:h-px data-[orientation=vertical]:before:w-auto\",\n    \"data-hovering:bg-muted data-dragging:bg-accent focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring data-disabled:opacity-50 motion-safe:transition-colors motion-safe:duration-100\",\n    typeof className === \"function\" ? className(state) : className,\n  )}>{children ?? <span aria-hidden=\"true\" className=\"relative h-7 w-1 rounded-full bg-input group-data-[orientation=vertical]/resize:h-1 group-data-[orientation=vertical]/resize:w-7 group-data-dragging/resize:bg-foreground group-focus-visible/resize:bg-foreground\" />}</Sdk.ResizableHandle>;\n}\n",
+      "type": "registry:ui",
+      "target": "components/navui/resizable.tsx"
+    },
+    {
+      "path": "registry/components/LICENSE",
+      "content": "MIT License\n\nCopyright (c) 2026 Navdeep Singh\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/navui/LICENSE"
+    }
+  ],
+  "type": "registry:ui"
+}

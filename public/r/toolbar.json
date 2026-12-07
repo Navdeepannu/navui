@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toolbar",
+  "title": "Toolbar",
+  "description": "A shared keyboard focus order for grouped actions, toggles, and fields.",
+  "dependencies": [
+    "cn",
+    "@ui-sdk/core@0.1.0-beta.17",
+    "@ui-sdk/react@0.1.0-beta.17"
+  ],
+  "registryDependencies": [
+    "@navui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/components/toolbar.tsx",
+      "content": "\"use client\";\n\nimport * as Sdk from \"@ui-sdk/react/toolbar\";\nimport type { ComponentProps } from \"react\";\nimport { cn } from \"cn\";\nimport { Button } from \"./button\";\n\nexport type * from \"@ui-sdk/react/toolbar\";\nexport { ToolbarInput, ToolbarLink } from \"@ui-sdk/react/toolbar\";\n\nexport function Toolbar({ className, ...props }: ComponentProps<typeof Sdk.Toolbar>) {\n  return <Sdk.Toolbar {...props} className={state => cn(\n    \"flex max-w-full items-center gap-1 rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-sm data-[orientation=vertical]:w-fit data-[orientation=vertical]:flex-col\",\n    typeof className === \"function\" ? className(state) : className,\n  )} />;\n}\n\nexport function ToolbarGroup({ className, ...props }: ComponentProps<typeof Sdk.ToolbarGroup>) {\n  return <Sdk.ToolbarGroup {...props} className={state => cn(\n    \"flex min-w-0 items-center gap-1 data-[orientation=vertical]:flex-col\",\n    typeof className === \"function\" ? className(state) : className,\n  )} />;\n}\n\nexport function ToolbarSeparator({ className, ...props }: ComponentProps<typeof Sdk.ToolbarSeparator>) {\n  return <Sdk.ToolbarSeparator {...props} className={state => cn(\n    \"mx-1 h-5 w-px shrink-0 bg-border data-[orientation=horizontal]:mx-0 data-[orientation=horizontal]:my-1 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full\",\n    typeof className === \"function\" ? className(state) : className,\n  )} />;\n}\n\nexport function ToolbarButton(props: ComponentProps<typeof Sdk.ToolbarButton>) {\n  return <Sdk.ToolbarButton render={<Button variant=\"ghost\" />} {...props} />;\n}\n",
+      "type": "registry:ui",
+      "target": "components/navui/toolbar.tsx"
+    },
+    {
+      "path": "registry/components/LICENSE",
+      "content": "MIT License\n\nCopyright (c) 2026 Navdeep Singh\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/navui/LICENSE"
+    }
+  ],
+  "type": "registry:ui"
+}

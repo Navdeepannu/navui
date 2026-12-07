@@ -30,6 +30,7 @@ async function mount(element) {
   document.body.append(host);
   root = createRoot(host);
   await act(() => root.render(element));
+  await act(async () => { await new Promise(resolve => setTimeout(resolve, 35)); });
 }
 
 test("touch targets reserve space without collapsing visible Button and Input size variants", async () => {
@@ -95,18 +96,18 @@ test("iframe width drives its floor, content can grow and shrink, and the frame 
       ...overrides,
     })));
   }
-  await report(630);
+  await report(640 - BLOCK_PREVIEW_CHROME_PX);
   await act(() => observer([{ contentRect: { width: 390 } }]));
-  await report(470);
+  await report(480 - BLOCK_PREVIEW_CHROME_PX);
   assert.equal(frame.parentElement.style.height, "480px");
   assert.equal(frame.style.height, `${480 - BLOCK_PREVIEW_CHROME_PX}px`);
   await report(900);
-  assert.equal(frame.parentElement.style.height, "910px");
+  assert.equal(frame.parentElement.style.height, `${900 + BLOCK_PREVIEW_CHROME_PX}px`);
   await report(100, { origin: "https://untrusted.example" });
   await report(100, { source: window });
   await report(100, { data: { type: BLOCK_PREVIEW_HEIGHT_MESSAGE, blockId: "another-preview", height: 100 } });
-  assert.equal(frame.parentElement.style.height, "910px");
-  await report(470);
+  assert.equal(frame.parentElement.style.height, `${900 + BLOCK_PREVIEW_CHROME_PX}px`);
+  await report(480 - BLOCK_PREVIEW_CHROME_PX);
   assert.equal(frame.parentElement.style.height, "480px");
   await act(() => observer([{ contentRect: { width: 768 } }]));
   assert.equal(frame.parentElement.style.height, "640px");
@@ -117,7 +118,7 @@ test("iframe width drives its floor, content can grow and shrink, and the frame 
   assert.ok(disconnected);
 });
 
-test("block frames retain their default floor and do not install the component width observer", async () => {
+test("block frames reserve loading space, fit reported content and do not install the component width observer", async () => {
   globalThis.ResizeObserver = class {
     constructor() { assert.fail("block preview must not install a component width observer"); }
   };
@@ -126,8 +127,14 @@ test("block frames retain their default floor and do not install the component w
     reloadKey: 0, width: "full",
   }));
   const frame = host.querySelector("iframe");
-  assert.equal(frame.parentElement.style.height, "680px");
-  assert.equal(frame.style.height, `${680 - BLOCK_PREVIEW_CHROME_PX}px`);
+  assert.equal(frame.parentElement.style.height, "240px");
+  assert.equal(frame.style.height, "238px");
+  await act(() => window.dispatchEvent(new window.MessageEvent("message", {
+    origin: window.location.origin, source: frame.contentWindow,
+    data: { type: BLOCK_PREVIEW_HEIGHT_MESSAGE, blockId: "base/example", height: 100 },
+  })));
+  assert.equal(frame.parentElement.style.height, "102px");
+  assert.equal(frame.style.height, "100px");
 });
 
 test("responsive stage, toolbar and disclosure styles stay documentation-scoped", async () => {
@@ -139,5 +146,5 @@ test("responsive stage, toolbar and disclosure styles stay documentation-scoped"
   assert.match(css, /\[data-foundation-toolbar\] \[role="tab"\]::before[\s\S]*?inset: -0.375rem 0/);
   assert.match(css, /\[data-foundation-toolbar\] \[data-preview-controls\][\s\S]*?gap: 0.75rem/);
   const agent = await readFile("components/documentation/agent-view.tsx", "utf8");
-  assert.match(agent, /min-h-12 w-full[\s\S]*?sm:min-h-14/);
+  assert.match(agent, /min-h-10 w-full[\s\S]*?pointer-coarse:min-h-11/);
 });

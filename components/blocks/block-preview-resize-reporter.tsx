@@ -18,12 +18,24 @@ export function BlockPreviewResizeReporter({
       "[data-block-preview-root]",
     );
 
+    let lastHeight = 0;
+    let pending = 0;
     const reportHeight = () => {
+      pending = 0;
+      const content = blockId.startsWith("components/")
+        ? previewRoot
+        : previewRoot?.firstElementChild;
+      const navigation = previewRoot?.querySelector("header > nav");
       const height = Math.ceil(
-        previewRoot?.scrollHeight ?? document.documentElement.scrollHeight,
+        Math.max(
+          content?.scrollHeight ?? document.documentElement.scrollHeight,
+          navigation?.getBoundingClientRect().bottom ?? 0,
+          previewRoot?.dataset.blockCategory === "header" ? 320 : 0,
+        ),
       );
 
-      if (height <= 0) return;
+      if (height <= 0 || height === lastHeight) return;
+      lastHeight = height;
 
       window.parent.postMessage(
         { type: BLOCK_PREVIEW_HEIGHT_MESSAGE, blockId, height },
@@ -33,25 +45,24 @@ export function BlockPreviewResizeReporter({
 
     reportHeight();
 
-    const resizeObserver = new ResizeObserver(reportHeight);
+    const schedule = () => {
+      if (!pending) pending = window.requestAnimationFrame(reportHeight);
+    };
+    const resizeObserver = new ResizeObserver(schedule);
     if (previewRoot) resizeObserver.observe(previewRoot);
-    resizeObserver.observe(document.documentElement);
+    if (previewRoot?.firstElementChild)
+      resizeObserver.observe(previewRoot.firstElementChild);
+    const navigation = previewRoot?.querySelector("header > nav");
+    if (navigation) resizeObserver.observe(navigation);
 
-    const mutationObserver = new MutationObserver(reportHeight);
-    mutationObserver.observe(document.body, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-    });
-
-    window.addEventListener("load", reportHeight);
-    window.addEventListener("resize", reportHeight);
+    window.addEventListener("load", schedule);
+    window.addEventListener("resize", schedule);
 
     return () => {
       resizeObserver.disconnect();
-      mutationObserver.disconnect();
-      window.removeEventListener("load", reportHeight);
-      window.removeEventListener("resize", reportHeight);
+      window.cancelAnimationFrame(pending);
+      window.removeEventListener("load", schedule);
+      window.removeEventListener("resize", schedule);
     };
   }, [blockId]);
 

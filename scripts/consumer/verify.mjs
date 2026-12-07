@@ -100,6 +100,43 @@ console.log(
 run("pnpm", ["install", "--ignore-scripts"]);
 run(process.execPath, ["node_modules/next/dist/bin/next", "build"]);
 const cli = path.join(root, "node_modules/shadcn/dist/index.js");
+console.log("Phase: verify unlisted AI Review Workspace compatibility");
+run(process.execPath, [cli, "add", "@navui/ai-review-workspace", "--cwd", dir, "--yes"]);
+await mkdir(path.join(dir, "app/review"));
+const review = (await readFile(path.join(root, "scripts/consumer/review-workspace.tsx"), "utf8")).replaceAll("@/registry/components/", "@/components/navui/");
+await writeFile(path.join(dir, "app/review/page.tsx"), review);
+run(process.execPath, ["node_modules/typescript/bin/tsc", "--noEmit"]);
+console.log("PASS: AI Review Workspace installs independently with its complete primitive closure.");
+console.log("Phase: verify Rich Text Editor and unlisted composition compatibility");
+run(process.execPath, [cli, "add", "@navui/rich-text-editor", "@navui/search-filter-builder", "@navui/reasoning-trail", "@navui/segment-spotlight", "--cwd", dir, "--yes"]);
+await mkdir(path.join(dir, "app/creative"));
+const creative = (await readFile(path.join(root, "scripts/consumer/creative-compositions.tsx"), "utf8")).replaceAll("@/registry/components/", "@/components/navui/");
+await writeFile(path.join(dir, "app/creative/page.tsx"), creative);
+run(process.execPath, ["node_modules/typescript/bin/tsc", "--noEmit"]);
+console.log("PASS: three creative compositions install independently with their declared foundations.");
+console.log("Phase: install six active originals and two archived compatibility items, including unlisted compatibility dependencies");
+run(process.execPath, [cli, "add", "@navui/animated-numbers", "@navui/contribution-graph", "@navui/expandable-card", "@navui/keyboard-shortcut", "@navui/magnetic-button", "@navui/proximity-nav", "@navui/rail-nav", "@navui/rich-text-editor", "--cwd", dir, "--yes"]);
+await mkdir(path.join(dir, "app/originals"));
+const originals = (await readFile(path.join(root, "scripts/consumer/original-collection.tsx"), "utf8")).replaceAll("@/registry/components/", "@/components/navui/");
+await writeFile(path.join(dir, "app/originals/page.tsx"), originals);
+run(process.execPath, ["node_modules/typescript/bin/tsc", "--noEmit"]);
+console.log("PASS: six active originals and two archived compatibility items install and typecheck in a clean consumer.");
+console.log("Phase: independently install numeric control and feedback payloads");
+run(process.execPath, [cli, "add", "@navui/slider", "@navui/progress", "--cwd", dir, "--yes"]);
+await mkdir(path.join(dir, "app/numeric"));
+const numeric = (await readFile(path.join(root, "scripts/consumer/numeric-feedback.tsx"), "utf8"))
+  .replaceAll("@/registry/components/", "@/components/navui/");
+await writeFile(path.join(dir, "app/numeric/page.tsx"), numeric);
+run(process.execPath, ["node_modules/typescript/bin/tsc", "--noEmit"]);
+console.log("PASS: Slider and Progress install and typecheck before any other NavUI primitives.");
+console.log("Phase: independently install disclosure and scrolling payloads");
+run(process.execPath, [cli, "add", "@navui/accordion", "@navui/collapsible", "@navui/scroll-area", "--cwd", dir, "--yes"]);
+await mkdir(path.join(dir, "app/disclosures"));
+const disclosures = (await readFile(path.join(root, "scripts/consumer/disclosures-scroll-area.tsx"), "utf8"))
+  .replaceAll("@/registry/components/", "@/components/navui/");
+await writeFile(path.join(dir, "app/disclosures/page.tsx"), disclosures);
+run(process.execPath, ["node_modules/typescript/bin/tsc", "--noEmit"]);
+console.log("PASS: Accordion, Collapsible and Scroll Area install and typecheck before the form/overlay foundation.");
 console.log("Phase: install actual registry payloads");
 run(process.execPath, [
   cli,
@@ -251,6 +288,21 @@ try {
   console.log(
     "PASS: Popover, Tooltip and Menu installed independently; generic payloads and selections typecheck.",
   );
+  const disclosuresResponse = await fetch(`http://127.0.0.1:${port}/disclosures`);
+  const disclosuresHtml = await disclosuresResponse.text();
+  if (!disclosuresResponse.ok) throw new Error("Disclosure consumer route failed");
+  for (const slot of ["accordion", "accordion-item", "accordion-panel", "collapsible", "collapsible-panel", "scroll-area", "scroll-area-viewport", "scroll-area-content", "scroll-area-scrollbar", "scroll-area-corner"]) {
+    if (!disclosuresHtml.includes(`data-slot="${slot}"`)) throw new Error(`Disclosure consumer response missing ${slot}`);
+  }
+  console.log("PASS: typed controlled disclosures, custom trigger rendering and both scroll axes build and render independently.");
+  const numericResponse = await fetch(`http://127.0.0.1:${port}/numeric`);
+  const numericHtml = await numericResponse.text();
+  if (!numericResponse.ok) throw new Error("Numeric consumer route failed");
+  for (const slot of ["slider", "slider-control", "slider-track", "slider-thumb", "progress", "progress-label", "progress-indicator"]) {
+    if (!numericHtml.includes(`data-slot="${slot}"`)) throw new Error(`Numeric response missing ${slot}`);
+  }
+  if (!numericHtml.includes('role="progressbar"') || !numericHtml.includes('type="range"')) throw new Error("Numeric accessibility semantics missing");
+  console.log("PASS: scalar/range Slider generics and unknown Progress build and render independently.");
   const foundationResponse = await fetch(`http://127.0.0.1:${port}/foundation`);
   const foundationHtml = await foundationResponse.text();
   if (
@@ -259,8 +311,18 @@ try {
     !foundationHtml.includes('data-slot="combobox-chips"')
   )
     throw new Error("Foundation composition did not render independently");
+  const reviewResponse = await fetch("http://127.0.0.1:" + port + "/review");
+  const reviewHtml = await reviewResponse.text();
+  if (!reviewResponse.ok || !reviewHtml.includes("Independent review item") || !reviewHtml.includes("Commands"))
+    throw new Error("Review Workspace did not render independently");
+  console.log("PASS: AI Review Workspace production HTTP render.");
+  const creativeResponse = await fetch("http://127.0.0.1:" + port + "/creative");
+  const creativeHtml = await creativeResponse.text();
+  if (!creativeResponse.ok || !creativeHtml.includes('aria-label="Rich text editor"') || !creativeHtml.includes("Add filter") || !creativeHtml.includes("Review source"))
+    throw new Error("Creative compositions did not render independently");
+  console.log("PASS: creative composition routes render in the production consumer.");
   console.log(
-    "PASS: all 14 SDK primitives install and the internal foundation composition typechecks, builds and renders.",
+    "PASS: all 19 SDK primitives install and the internal foundation composition typechecks, builds and renders.",
   );
 } finally {
   if (server.exitCode === null) {

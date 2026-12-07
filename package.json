@@ -9,7 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "registry:source": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/registry/generate.mjs",
-    "registry:build": "pnpm run registry:source && shadcn build registry.json --output public/r",
+    "registry:build": "pnpm run registry:source && shadcn build registry.json --output public/r && pnpm run registry:source --public-index",
     "registry:test": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types --test scripts/registry/*.test.mjs",
     "registry:check": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/registry/generate.mjs --check && shadcn registry validate ./registry.json",
     "check": "pnpm run lint && pnpm run typecheck && pnpm run test:components && pnpm run registry:test && pnpm run registry:check",

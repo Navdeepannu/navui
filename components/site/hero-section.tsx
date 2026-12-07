@@ -1,39 +1,35 @@
-import { Button } from "@/components/ui/button";
+import { Button } from "@/registry/components/button";
 import Image from "next/image";
 import Link from "next/link";
 
 export function HeroSection() {
   return (
     <main>
-      <section className="pt-40 xl:pt-48">
+      <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-8 md:px-4">
           <div className="grid items-end gap-4 md:grid-cols-2 md:gap-6">
             <h1 className="text-balance text-4xl font-semibold tracking-tight md:text-5xl">
-              Build better interfaces, faster.
+              Original React components, thoughtfully designed.
             </h1>
             <div className="flex max-w-lg flex-col gap-4 md:mx-auto">
               <p className="text-sm text-balance text-muted-foreground md:text-base">
-                A growing collection of polished React components and blocks
-                with one neutral foundation and light and dark modes.
-                Customize the source and install through the shadcn registry.
+                Distinctive interactions, purposeful motion, and refined details
+                for real interfaces. An independent design engineering project
+                by Navdeep Singh.
               </p>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <Button
-                  className="rounded-full border-0 shadow-sm ring-1 ring-foreground/6.5"
                   variant="default"
-                  nativeButton={false}
                   render={<Link href="/components" />}
                 >
-                  Browse Components
+                  Explore components
                 </Button>
                 <Button
-                  className="w-fit rounded-full shadow-sm"
                   variant="outline"
-                  nativeButton={false}
                   render={<Link href="/blocks" />}
                 >
-                  Explore Blocks
+                  Explore blocks
                 </Button>
               </div>
             </div>

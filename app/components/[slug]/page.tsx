@@ -3,10 +3,11 @@ import { CompactExample } from "@/components/documentation/compact-example";
 import type { Metadata } from "next";
 import { DocumentationLayout } from "@/components/library/documentation-layout";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 
 import { BlockShowcaseTabs } from "@/components/blocks/block-showcase-tabs";
 import { ComponentDocumentation } from "@/components/catalog/component-documentation";
-import { componentCatalog } from "@/registry/catalog";
+import { componentCatalog, isCustomComponent } from "@/registry/catalog";
 import {
   getComponentDefinition,
   getComponentPreview,
@@ -50,6 +51,11 @@ export default async function ComponentPage({ params }: Props) {
   return (
     <DocumentationLayout contentId={`documentation-${item.slug}`}>
       <header className="flex max-w-3xl flex-col gap-3">
+        {isCustomComponent(item) && (
+          <Link href="/components" className="w-fit rounded-sm text-sm text-muted-foreground underline underline-offset-4 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+            Components
+          </Link>
+        )}
         <h1 className="text-3xl font-semibold tracking-tight font-heading sm:text-3xl">
           {item.title}
         </h1>

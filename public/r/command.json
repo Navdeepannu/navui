@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command",
+  "title": "Command",
+  "description": "Searchable actions with SDK filtering, highlight navigation, disabled states, and asynchronous action feedback.",
+  "dependencies": [
+    "@ui-sdk/core@0.1.0-beta.17",
+    "@ui-sdk/react@0.1.0-beta.17",
+    "cn"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/components/command.tsx",
+      "content": "\"use client\";\n\nimport * as Sdk from \"@ui-sdk/react/command\";\nimport type { ComponentProps } from \"react\";\nimport { cn } from \"cn\";\n\nexport type * from \"@ui-sdk/react/command\";\nexport { CommandItemText, CommandItemIcon, CommandPage, CommandStatus, createCommandController } from \"@ui-sdk/react/command\";\n\nexport function Command({ className, ...props }: ComponentProps<typeof Sdk.Command>) {\n  return <Sdk.Command {...props} className={state => cn(\"flex w-full min-w-0 flex-col text-popover-foreground\", typeof className === \"function\" ? className(state) : className)} />;\n}\nexport function CommandInput({ className, ...props }: ComponentProps<typeof Sdk.CommandInput>) {\n  return <Sdk.CommandInput {...props} className={state => cn(\n    \"h-10 w-full min-w-0 rounded-md border border-input bg-background px-3 text-base leading-5 outline-none disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground read-only:bg-muted aria-invalid:border-destructive placeholder:text-muted-foreground sm:pointer-fine:text-[13px] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:transition-shadow motion-safe:duration-150\",\n    typeof className === \"function\" ? className(state) : className,\n  )} />;\n}\nexport function CommandList({ className, ...props }: ComponentProps<typeof Sdk.CommandList>) {\n  return <Sdk.CommandList {...props} className={state => cn(\"mt-3 max-h-72 min-w-0 overflow-y-auto overscroll-contain p-1\", typeof className === \"function\" ? className(state) : className)} />;\n}\nexport function CommandItem({ className, ...props }: ComponentProps<typeof Sdk.CommandItem>) {\n  return <Sdk.CommandItem {...props} className={state => cn(\n    \"flex min-h-8 min-w-0 cursor-default items-center gap-2 rounded-md px-3 py-2 text-[13px] leading-5 wrap-anywhere outline-none pointer-coarse:min-h-11 data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:opacity-50 data-pending:cursor-wait motion-safe:transition-colors motion-safe:duration-100 [&_svg]:size-4 [&_svg]:shrink-0\",\n    typeof className === \"function\" ? className(state) : className,\n  )} />;\n}\nexport function CommandGroup({ className, ...props }: ComponentProps<typeof Sdk.CommandGroup>) {\n  return <Sdk.CommandGroup {...props} className={state => cn(\"mb-3 last:mb-0\", typeof className === \"function\" ? className(state) : className)} />;\n}\nexport function CommandGroupLabel({ className, ...props }: ComponentProps<typeof Sdk.CommandGroupLabel>) {\n  return <Sdk.CommandGroupLabel {...props} className={state => cn(\"px-3 py-2 text-xs font-medium text-muted-foreground\", typeof className === \"function\" ? className(state) : className)} />;\n}\nexport function CommandEmpty({ className, ...props }: ComponentProps<typeof Sdk.CommandEmpty>) {\n  return <Sdk.CommandEmpty {...props} className={state => cn(\"py-6 text-center text-sm text-muted-foreground\", typeof className === \"function\" ? className(state) : className)} />;\n}\nexport function CommandShortcut({ className, ...props }: ComponentProps<typeof Sdk.CommandShortcut>) {\n  return <Sdk.CommandShortcut {...props} className={state => cn(\"ms-auto shrink-0 font-mono text-xs text-muted-foreground\", typeof className === \"function\" ? className(state) : className)} />;\n}\n",
+      "type": "registry:ui",
+      "target": "components/navui/command.tsx"
+    },
+    {
+      "path": "registry/components/LICENSE",
+      "content": "MIT License\n\nCopyright (c) 2026 Navdeep Singh\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/navui/LICENSE"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { BlockShowcase } from "@/components/blocks/block-showcase";
+import Link from "next/link";
+import { blockHref, readBlockSelection } from "@/registry/block-selection";
 import { DesignSystemRoot } from "@/components/design-system-root";
 import {
   Empty,
@@ -20,9 +22,9 @@ import {
   getBlockCategory,
   isBlockCategoryId,
 } from "@/registry/categories";
-import { readBlockSources } from "@/registry/source";
 
 type BlockCategoryPageProps = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
   params: Promise<{
     designSystem: string;
     category: string;
@@ -66,6 +68,7 @@ export async function generateMetadata({
 
 export default async function BlockCategoryPage({
   params,
+  searchParams,
 }: BlockCategoryPageProps) {
   const { designSystem: designSystemParam, category: categoryParam } =
     await params;
@@ -82,34 +85,49 @@ export default async function BlockCategoryPage({
 
   if (!system || !category) notFound();
 
-  const blocks = getBlocksByCategory(system.id, category.id);
-  const publicSources = await Promise.all(
-          blocks.map(
-            async (block) => [block.id, await readBlockSources(block)] as const,
-          ),
-        );
-  const sourceById = new Map(publicSources);
-
+  const selection = readBlockSelection(await searchParams);
+  const blocks = getBlocksByCategory(system.id, category.id, {
+    collection: selection.collection,
+  });
   return (
     <DesignSystemRoot
       designSystem={system.id}
       className="flex min-h-0 flex-1 flex-col"
     >
       <div className="w-full min-w-0 pb-4">
-        <header className="flex max-w-3xl flex-col gap-3 pb-6">
-          <p className="text-sm text-muted-foreground">NavUI / Blocks</p>
-          <h1 className="text-3xl font-semibold tracking-tight">{category.name}</h1>
-          <p className="text-sm leading-6 text-muted-foreground">{category.description}</p>
+        <header className="flex max-w-3xl flex-col gap-2 pb-4">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-2 text-xs text-muted-foreground"
+          >
+            <Link
+              href={blockHref(`/blocks/${system.id}`, selection)}
+              className="rounded-sm hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              Blocks
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{category.name}</span>
+          </nav>
+          <h1 className="text-2xl font-semibold tracking-tight">
+            {category.name}
+          </h1>
+          <p className="text-sm leading-6 text-muted-foreground">
+            {category.description}
+          </p>
+          <p className="text-xs tabular-nums text-muted-foreground">
+            {blocks.length} {blocks.length === 1 ? "block" : "blocks"}
+          </p>
         </header>
 
         {blocks.length > 0 ? (
-          <div className="mt-8 flex flex-col gap-16 sm:mt-10">
+          <div className="mt-5 flex flex-col gap-12 sm:gap-16">
             {blocks.map((block) => {
               return (
                 <BlockShowcase
-                  key={block.id}
+                  key={block.concept}
                   block={block}
-                  sourceFiles={sourceById.get(block.id)}
+                  selection={selection}
                 />
               );
             })}
@@ -119,8 +137,9 @@ export default async function BlockCategoryPage({
             <EmptyHeader>
               <EmptyTitle>No {category.name.toLowerCase()} yet</EmptyTitle>
               <EmptyDescription>
-                The {system.name} foundation and route are ready. Add the first
-                block to the registry catalog and it will appear here.
+                {system.id === "pro"
+                  ? system.description
+                  : "Return to Blocks to choose another collection."}
               </EmptyDescription>
             </EmptyHeader>
           </Empty>

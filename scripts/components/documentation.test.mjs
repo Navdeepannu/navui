@@ -16,7 +16,7 @@ import {
   getComponentPreviewSize,
   previewMinimumHeights,
 } from "../../components/documentation/preview-size.ts";
-import { clampBlockPreviewHeight } from "../../components/blocks/block-preview-height.ts";
+import { clampBlockPreviewHeight, BLOCK_PREVIEW_CHROME_PX } from "../../components/blocks/block-preview-height.ts";
 import { highlightCode } from "../../lib/highlight-code.ts";
 
 let root, host;
@@ -256,7 +256,7 @@ test("preview sizes keep simple controls compact, custom compositions large, and
   );
   assert.equal(
     clampBlockPreviewHeight(900, previewMinimumHeights.compact),
-    910,
+    900 + BLOCK_PREVIEW_CHROME_PX,
   );
   assert.equal(clampBlockPreviewHeight(100), 680);
 });

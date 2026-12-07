@@ -2,7 +2,7 @@
 
 ## Project purpose
 
-NavUI is a production-quality collection of polished, customizable React components and blocks built with Next.js, TypeScript, Tailwind CSS, shadcn/ui, and accessible UI primitives.
+NavUI is a curated collection of original, thoughtfully designed, production-ready React components by Navdeep Singh. Its differentiation comes from distinctive visual interpretations, refined microinteractions, purposeful motion, typography, geometry, accessibility, and frontend engineering. UI SDK supplies behavior where appropriate; NavUI supplies creative design and engineering. Do not recreate the UI SDK or shadcn catalog. The existing primitive design system is a supporting foundation and reference, not the primary offering. Quality takes priority over catalog size or component sales.
 
 Every public component should be:
 
@@ -38,15 +38,21 @@ For substantial UI work, establish a clear design direction before implementatio
 - Interaction and accessibility requirements.
 - How the result fits NavUI’s neutral visual foundation.
 
-Resolve material requirement conflicts before proceeding. This foundation cleanup authorizes component replacement, consolidation, retirement, and necessary API changes; document breaking changes and update local consumers.
+Resolve material requirement conflicts before proceeding. Preserve working implementations and consumer contracts; a discovery cleanup does not authorize replacement, API changes, or new components. Document necessary breaking changes when a future task explicitly authorizes them.
 
 ## NavUI design architecture
 
-NavUI has one neutral visual foundation with light and dark modes. Existing
-`base-*` registry names, Base block source paths, and `/blocks/base` links are
-compatibility contracts, not a separate product offering.
+NavUI’s Base design system is free and uses a neutral light and dark foundation.
+Pro is a planned paid design system with no published blocks. Block design system,
+implementation family, and collection are independent. Use one catalog to resolve
+published shadcn/ui, UI SDK, and provider-independent variants across Marketing and
+Product. Keep existing `base-*` registry names, source paths, and `/blocks/base` links.
+Base blocks support both families. Share an entry when it is provider-independent.
+Use the stable original item and a separate `-ui-sdk` item when primitives differ.
+Verify both families in clean consumers and keep the same design and behavior.
+See `docs/project-scope.md`, `docs/roadmap.md`, and `docs/block-authoring.md`.
 
-UI SDK owns behavior for new standard interactive components. Useful existing
+UI SDK owns behavior for new standard interactive NavUI components and UI SDK block variants. Useful existing
 components migrate where feasible. Unique visual/data components may remain custom;
 redundant public components should be consolidated or retired. Do not retain obsolete
 APIs through permanent compatibility layers. Use SDK's documented composition and
@@ -62,8 +68,31 @@ Use Button as the reference primitive. The authoring guide defines control sizes
 compact and advanced documentation examples, clean consumer setup, and the
 component definition of done.
 
-Components come first; marketing blocks come later. Preserve all 45 existing Base
-blocks and their dependencies; do not redesign or migrate them in foundation work.
+Compose practical product blocks from the existing NavUI/UI SDK foundation. Preserve
+all 45 existing Base blocks and their dependencies; do not redesign or migrate them
+as part of component-system work. Blocks are a separate long-term strategy for
+professional marketing, product, dashboard and data-heavy interfaces, with future
+premium collections requiring authored design systems. Do not start a new block or
+premium system unless requested.
+Primary navigation is Components and Blocks. Original components are the main
+component list, without a separate Custom Components heading. A supporting
+Primitives group sits below them, collapsed by default and open on primitive pages.
+Preserve /components#custom-components as a compatibility anchor. Resizable, Scroll
+Area, Progress and Collapsible are direct-URL references, omitted from browsing
+and search. Preserve their docs, installs and real dependency relationships.
+AI Review Workspace, Reasoning Trail, Search Filter Builder, Segment Spotlight,
+Expandable Card and Keyboard Shortcut are archived:
+retain sources, examples, tests and unlisted registry payloads, but no active docs,
+previews, search, related links or discovery metadata. Their documentation and
+preview URLs return 404; there is no equivalent replacement. The canonical catalog
+owns status, discovery and registry availability; never hand-edit generated JSON.
+Preserve /design-system outside primary navigation;
+redirect /experiments into Components. Keep canonical builtWith relationships tied
+to actual imports/dependencies. Retain published component URLs and all compatible
+registry names; archived documentation follows the retirement policy above.
+Use CSS-first default microinteractions; do not add foundation animation dependencies. Use native composition for shadcn/Base UI and UI SDK block implementations.
+Future premium collections require authored art direction, not palette swaps. Do not
+add commerce, access gates, authentication, or speculative kit adapters.
 Distribution uses the shadcn CLI and NavUI registry, with no separate CLI. No model
 connection, generic plugin framework or backend belongs here. Agent integration is
 permitted in tests and the documentation-only preview inspector, including scoped,
@@ -84,7 +113,37 @@ Components should consume semantic values such as:
 - `input`
 - `ring`
 
-Avoid raw hex, RGB, or OKLCH values inside reusable components unless the value is part of an intentional standalone visual asset.
+Original components may have distinctive colors, shapes, geometry, illustrations,
+textures and animation when the concept calls for them. Do not force creative work
+into a neutral card. Scope intentional visual values locally; reuse the semantic
+foundation for shared controls, readable content, focus and themes. Avoid arbitrary
+color values unless they belong to that authored visual direction.
+
+## Creative collection standard
+
+Keep Animated Numbers, Contribution Graph, Magnetic Button, Proximity Nav, Rail Nav
+and Rich Text Editor as the primary collection. Segment Spotlight, Expandable
+Card and Keyboard Shortcut are archived and must not reappear in public discovery. The Components overview uses live previews with independent
+footer documentation links and container-based grid sizing. Keep gallery-only
+presentation metadata on canonical entries, separate from registry dependencies.
+Lazy preview loaders share the canonical preview source keys; gallery demos may
+configure existing APIs for local navigation and controlled live previews. Never
+distribute gallery/demo infrastructure in registry items or change component APIs for the showcase. Keep primitives in their supporting text/reference
+presentation. Preserve component state through search; portal overlays must not be
+clipped by gallery canvases. Refine each independently only when requested. Do not
+expand the primitive catalog as an end in itself.
+
+Use https://ui-feed.dev/ and Emil Kowalski's interaction and motion principles as
+design-thinking references, never templates to copy. Explore a familiar behavior
+through useful geometry, physical metaphors, interactive SVG/CSS, typography,
+color, texture, depth or meaningful transitions. One excellent interaction is more
+valuable than a generic interface composed from many primitives. Every new concept
+must be distinctive, useful or adaptable, fully interactive, accessible, responsive,
+portable, installable and worth showcasing independently. Experimental visuals must
+retain predictable interaction behavior. Develop future concepts one at a time.
+
+See `docs/creative-component-system.md` for the current architecture and retirement
+policy. Prior milestone documents are historical, not authorization for more work.
 
 ## Design-engineering quality bar
 

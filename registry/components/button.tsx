@@ -10,7 +10,7 @@ const variants = {
   secondary:
     "border-transparent bg-secondary text-secondary-foreground not-disabled:not-aria-disabled:not-data-disabled:hover:bg-accent",
   outline:
-    "border-input bg-background text-foreground not-disabled:not-aria-disabled:not-data-disabled:hover:bg-accent",
+    "border-border bg-background text-foreground not-disabled:not-aria-disabled:not-data-disabled:hover:bg-accent",
   ghost:
     "border-transparent bg-transparent text-foreground not-disabled:not-aria-disabled:not-data-disabled:hover:bg-accent",
   destructive:
@@ -23,7 +23,8 @@ const sizes = {
   default: "[--touch-inset:6px] min-h-8 px-3",
   lg: "[--touch-inset:2px] min-h-10 px-4",
   icon: "[--touch-inset:6px] size-8 p-0",
-  "icon-xs": "[--touch-inset:10px] size-6 p-0 [&_svg:not([class*='size-'])]:size-3",
+  "icon-xs":
+    "[--touch-inset:10px] size-6 p-0 [&_svg:not([class*='size-'])]:size-3",
   "icon-sm": "[--touch-inset:8px] size-7 p-0",
   "icon-lg": "[--touch-inset:2px] size-10 p-0",
 };

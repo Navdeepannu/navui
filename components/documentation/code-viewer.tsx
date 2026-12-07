@@ -7,7 +7,7 @@ export function CodeFrame({ className, ...props }: ComponentProps<"div">) {
       {...props}
       data-code-frame=""
       className={cn(
-        "relative flex w-full min-w-0 flex-col overflow-hidden rounded-xl bg-muted/60 dark:bg-zinc-900 p-1.5 shadow-inner",
+        "relative flex w-full min-w-0 flex-col overflow-hidden rounded-xl bg-showcase-frame p-1.5 shadow-inner",
         className,
       )}
     />
@@ -20,7 +20,7 @@ export function CodeSurface({ className, ...props }: ComponentProps<"div">) {
       {...props}
       data-code-surface=""
       className={cn(
-        "relative min-h-0 min-w-0 overflow-hidden rounded-lg bg-background shadow-sm",
+        "relative min-h-0 min-w-0 overflow-hidden rounded-lg bg-showcase-surface shadow-sm",
         className,
       )}
     />

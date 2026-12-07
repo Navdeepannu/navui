@@ -3,16 +3,9 @@
 import Link from 'next/link'
 import {
   ArrowRight,
-  BarChart3,
-  BookOpen,
-  Building2,
   ChevronDown,
-  LayoutDashboard,
   Menu,
   NfcIcon,
-  PlugZap,
-  ShieldCheck,
-  Users,
   X,
 } from 'lucide-react'
 import React from 'react'
@@ -28,61 +21,12 @@ import {
 } from '@/components/ui/navigation-menu'
 import { cn } from 'cn'
 
-const menuItems = [
-  {
-    name: 'Features',
-    href: '#features',
-    children: [
-      {
-        name: 'Dashboard',
-        description: 'Track payments and revenue',
-        href: '#dashboard',
-        icon: LayoutDashboard,
-      },
-      {
-        name: 'Integrations',
-        description: 'Connect your payment stack',
-        href: '#integrations',
-        icon: PlugZap,
-      },
-      {
-        name: 'Security',
-        description: 'Built-in fraud protection',
-        href: '#security',
-        icon: ShieldCheck,
-      },
-    ],
-  },
-  {
-    name: 'Solutions',
-    href: '#solutions',
-    children: [
-      {
-        name: 'Startups',
-        description: 'Launch payments faster',
-        href: '#startups',
-        icon: Building2,
-      },
-      {
-        name: 'Teams',
-        description: 'Manage payment operations',
-        href: '#teams',
-        icon: Users,
-      },
-      {
-        name: 'Analytics',
-        description: 'Understand your growth',
-        href: '#analytics',
-        icon: BarChart3,
-      },
-    ],
-  },
-  { name: 'Pricing', href: '#pricing' },
-  { name: 'Docs', href: '#docs', icon: BookOpen },
-]
+import { menuItems } from './hero-section-four-header-content'
 
 export default function HeaderThree() {
   const [menuState, setMenuState] = React.useState(false)
+  const mobileMenuId = React.useId()
+  const menuTrigger = React.useRef<HTMLButtonElement>(null)
   const [isScrolled, setIsScrolled] = React.useState(false)
   const [openDropdown, setOpenDropdown] = React.useState('')
   const [mobileDropdown, setMobileDropdown] = React.useState<string | null>(null)
@@ -119,7 +63,12 @@ export default function HeaderThree() {
   }
 
   return (
-    <header>
+    <header onKeyDown={(event) => {
+      if (event.defaultPrevented || event.key !== 'Escape' || !menuState) return
+      event.preventDefault()
+      closeMobileMenu()
+      menuTrigger.current?.focus()
+    }}>
       <nav
         data-state={menuState && 'active'}
         className="fixed inset-x-0 top-0 z-50 w-full px-4 sm:px-6 lg:px-8"
@@ -158,10 +107,11 @@ export default function HeaderThree() {
 
               <button
                 type="button"
+                ref={menuTrigger}
                 onClick={toggleMobileMenu}
                 aria-label={menuState ? 'Close Menu' : 'Open Menu'}
                 aria-expanded={menuState}
-                aria-controls="header-three-mobile-menu"
+                aria-controls={mobileMenuId}
                 className="relative z-20 -m-2.5 -mr-2 block cursor-pointer p-2.5 lg:hidden"
               >
                 <Menu
@@ -242,7 +192,7 @@ export default function HeaderThree() {
 
             {/* Mobile menu + CTA */}
             <div
-              id="header-three-mobile-menu"
+              id={mobileMenuId}
               className="mx-auto mb-6 hidden w-full max-w-md flex-wrap items-center justify-center space-y-6 rounded-3xl border bg-background p-6 shadow-2xl shadow-zinc-300/20 in-data-[state=active]:block md:flex-nowrap lg:m-0 lg:flex lg:w-fit lg:max-w-none lg:justify-end lg:gap-6 lg:space-y-0 lg:border-transparent lg:bg-transparent lg:p-0 lg:shadow-none lg:in-data-[state=active]:flex dark:shadow-none dark:lg:bg-transparent"
             >
               <div className="w-full lg:hidden">
@@ -255,7 +205,7 @@ export default function HeaderThree() {
                             type="button"
                             onClick={() => toggleMobileDropdown(item.name)}
                             aria-expanded={mobileDropdown === item.name}
-                            aria-controls={`header-three-${item.name.toLowerCase()}-menu`}
+                            aria-controls={`${mobileMenuId}-${item.name.toLowerCase()}`}
                             className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-left font-medium text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
                           >
                             <span>{item.name}</span>
@@ -270,7 +220,7 @@ export default function HeaderThree() {
                           </button>
 
                           <div
-                            id={`header-three-${item.name.toLowerCase()}-menu`}
+                            id={`${mobileMenuId}-${item.name.toLowerCase()}`}
                             className={cn(
                               'grid overflow-hidden transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none',
                               mobileDropdown === item.name

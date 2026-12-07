@@ -1,93 +1,92 @@
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { ChevronRight, Mail, SendHorizontal } from 'lucide-react'
-import Image from 'next/image'
-import Link from 'next/link'
+import { useId, type ReactNode } from "react";
 
-import HeaderOne from './hero-section-one-header'
+export type HeroAction = {
+  label: string;
+  href: string;
+};
 
-export default function HeroSectionOne() {
+export type HeroSectionOneProps = {
+  eyebrow?: string | null;
+  heading?: string;
+  description?: string;
+  primaryAction?: HeroAction | null;
+  secondaryAction?: HeroAction;
+  /** Pass a product image or illustration, or null for a text-only hero. */
+  preview?: ReactNode;
+  className?: string;
+};
+
+const actionClass =
+  "inline-flex min-h-11 max-w-full items-center justify-center rounded-md px-5 py-2.5 text-center text-sm font-medium outline-none [overflow-wrap:anywhere] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:transition-colors";
+
+export default function HeroSectionOne({
+  eyebrow = "Team workspace",
+  heading = "Find the context. Move the work forward.",
+  description = "Keep project notes, decisions, and handoffs together so your team can pick up where work left off.",
+  primaryAction,
+  secondaryAction,
+  preview = <WorkspacePreview />,
+  className,
+}: HeroSectionOneProps = {}) {
+  const headingId = useId();
+  const previewId = useId();
+  const action = primaryAction === undefined && preview
+    ? { label: "See the workspace", href: `#${previewId}` }
+    : primaryAction;
+
   return (
-    <section className="overflow-hidden bg-background text-foreground">
-      <HeaderOne />
-
-      <div className="mt-20 flex flex-col items-center justify-center gap-6 px-4 py-16 sm:mt-10 md:py-24">
-        <Badge
-          render={<Link href="#announcement" />}
-          variant="outline"
-          className="group gap-1 border-border/70 bg-muted/70 px-3 py-1.5 text-sm text-foreground shadow-sm ring-1 ring-foreground/5 transition-[background-color,color,box-shadow] duration-200 hover:bg-accent hover:text-accent-foreground hover:shadow-md"
-        >
-          Now available for teams and individuals
-          <ChevronRight
-            aria-hidden="true"
-            className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
-          />
-        </Badge>
-
-        <div className="mx-auto flex max-w-3xl flex-col items-center justify-center gap-4 text-center">
-          <h1 className="bg-linear-to-b from-zinc-950 via-zinc-800 to-zinc-600 bg-clip-text text-4xl leading-[1.15] font-semibold tracking-tight text-balance text-transparent md:text-5xl md:leading-[1.1] dark:from-white dark:via-zinc-200 dark:to-zinc-500">
-            Your personal AI workspace, built around how you actually work
+    <section aria-labelledby={headingId} className={`bg-background text-foreground ${className ?? ""}`}>
+      <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-9 px-5 py-14 sm:gap-12 sm:px-8 md:py-20">
+        <div className="flex min-w-0 w-full max-w-2xl flex-col items-center text-center">
+          {eyebrow && <p className="mb-3 text-sm font-medium text-muted-foreground">{eyebrow}</p>}
+          <h1 id={headingId} className="max-w-[17ch] text-balance break-words text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+            {heading}
           </h1>
-
-          <p className="max-w-xl text-base leading-relaxed text-balance text-muted-foreground md:text-lg">
-            A smart assistant that connects your notes, conversations, and files into one searchable
-            workspace — so you can find answers instantly and stay focused on real work.
+          <p className="mt-4 max-w-[48ch] text-pretty break-words text-base leading-relaxed text-muted-foreground sm:text-lg">
+            {description}
           </p>
-        </div>
-
-        <div className="w-full pt-6">
-          <form className="mx-auto max-w-sm">
-            <div className="relative grid grid-cols-[1fr_auto] items-center rounded-full border border-border/80 bg-background pr-1 shadow-sm ring-1 shadow-zinc-950/5 ring-foreground/5 transition-[background-color,border-color,box-shadow] duration-200 focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/30 dark:bg-muted/30 dark:shadow-black/30">
-              <Mail
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-4 my-auto size-4 text-muted-foreground"
-              />
-
-              <input
-                type="email"
-                name="email"
-                required
-                placeholder="Enter your email"
-                autoComplete="email"
-                aria-label="Email address"
-                className="h-12 w-full bg-transparent pl-11 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring/50 md:text-base"
-              />
-
-              <div className="pr-1">
-                <Button
-                  type="submit"
-                  size="sm"
-                  className="rounded-full bg-linear-to-t from-zinc-800 via-zinc-900 to-black px-5 text-white shadow-sm ring-1 ring-white/10 transition-[opacity,box-shadow] duration-200 hover:opacity-90 hover:shadow-md dark:from-zinc-200 dark:via-zinc-100 dark:to-white dark:text-zinc-950 dark:ring-black/10"
-                >
-                  <span className="hidden sm:inline">Get started</span>
-                  <SendHorizontal
-                    data-icon="inline-end"
-                    aria-hidden="true"
-                    className="size-4 sm:hidden"
-                    strokeWidth={2}
-                  />
-                </Button>
-              </div>
+          {(action || secondaryAction) && (
+            <div className="mt-6 flex w-full flex-wrap justify-center gap-2.5">
+              {action && <a href={action.href} className={`${actionClass} bg-primary text-primary-foreground hover:bg-primary/90`}>{action.label}</a>}
+              {secondaryAction && <a href={secondaryAction.href} className={`${actionClass} border border-border hover:bg-muted`}>{secondaryAction.label}</a>}
             </div>
-          </form>
+          )}
         </div>
-      </div>
 
-      <div className="relative mx-auto max-w-6xl mask-b-from-40% px-4">
-        <div className="rounded-2xl shadow-2xl shadow-zinc-950/15 dark:shadow-black/50">
-          <div className="relative rounded-2xl border border-border/70 bg-muted/60 p-2 ring-1 ring-foreground/5 dark:bg-muted/30">
-            <Image
-              src="https://p1r7j2dwef.ufs.sh/f/nrPqHGLL1RTlE9oUC13H4OTvGY1JlWfro8aBDtuimbCQEPpN"
-              alt="AI workspace product dashboard"
-              width={2700}
-              height={1440}
-              priority
-              sizes="(max-width: 768px) 100vw, 1152px"
-              className="h-auto w-full rounded-xl border border-border/70 bg-background object-contain"
-            />
-          </div>
-        </div>
+        {preview && <div id={previewId} tabIndex={-1} className="w-full min-w-0 max-w-4xl scroll-mt-20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">{preview}</div>}
       </div>
     </section>
-  )
+  );
+}
+
+function WorkspacePreview() {
+  return (
+    <figure className="overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-sm">
+      <figcaption className="flex items-center gap-2.5 border-b border-border px-4 py-3 text-sm font-medium sm:px-5">
+        <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-md bg-muted text-xs">W</span>
+        Studio workspace
+      </figcaption>
+      <div className="grid sm:grid-cols-[11rem_minmax(0,1fr)]">
+        <div className="hidden border-e border-border bg-muted/35 px-4 py-5 sm:block">
+          <p className="px-2 text-xs font-medium text-muted-foreground">Projects</p>
+          <ul className="mt-3 flex flex-col gap-1.5 text-sm">
+            <li className="rounded-md bg-muted px-2 py-1.5 font-medium">Website launch</li>
+            <li className="px-2 py-1.5 text-muted-foreground">Design system</li>
+            <li className="px-2 py-1.5 text-muted-foreground">Team handbook</li>
+          </ul>
+        </div>
+        <div className="min-w-0 px-4 py-5 sm:px-6 sm:py-6">
+          <p className="text-xs font-medium text-muted-foreground">Website launch / Notes</p>
+          <h2 className="mt-1 text-xl font-semibold tracking-tight">Launch brief</h2>
+          <p className="mt-2 max-w-[48ch] text-sm leading-6 text-muted-foreground">
+            The next review covers the homepage and the sign-up flow.
+          </p>
+          <dl className="mt-4 grid gap-3 border-t border-border pt-4 text-sm sm:grid-cols-2">
+            <div><dt className="text-xs text-muted-foreground">Decision</dt><dd className="mt-1 font-medium">Keep one primary action</dd></div>
+            <div><dt className="text-xs text-muted-foreground">Next step</dt><dd className="mt-1 font-medium">Review the mobile layout</dd></div>
+          </dl>
+        </div>
+      </div>
+    </figure>
+  );
 }

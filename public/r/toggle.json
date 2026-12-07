@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle",
+  "title": "Toggle",
+  "description": "Pressed-state actions with consistent geometry, grouped selection, and quiet tactile feedback.",
+  "dependencies": [
+    "cn",
+    "@ui-sdk/core@0.1.0-beta.17",
+    "@ui-sdk/react@0.1.0-beta.17"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/components/toggle.tsx",
+      "content": "\"use client\";\n\nimport * as Sdk from \"@ui-sdk/react/toggle\";\nimport type { ComponentProps } from \"react\";\nimport { cn } from \"cn\";\n\nexport type * from \"@ui-sdk/react/toggle\";\nexport { ToggleIcon, createToggleController, createToggleGroupController } from \"@ui-sdk/react/toggle\";\n\nconst sizes = {\n  xs: \"[--touch-inset:10px] min-h-6 px-2 py-0\",\n  sm: \"[--touch-inset:8px] min-h-7 px-2.5\",\n  default: \"[--touch-inset:6px] min-h-8 px-3\",\n  lg: \"[--touch-inset:2px] min-h-10 px-4\",\n  icon: \"[--touch-inset:6px] size-8 p-0\",\n};\nexport type ToggleProps = ComponentProps<typeof Sdk.Toggle> & { size?: keyof typeof sizes };\n\nexport function Toggle({ className, size = \"default\", ...props }: ToggleProps) {\n  return <Sdk.Toggle {...props} className={state => cn(\n    \"relative inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md border border-transparent py-0.5 text-[13px] leading-5 font-medium text-muted-foreground outline-none pointer-coarse:m-(--touch-inset) pointer-coarse:before:absolute pointer-coarse:before:-inset-(--touch-inset) pointer-coarse:before:rounded-[inherit]\",\n    \"not-data-disabled:hover:bg-accent not-data-disabled:hover:text-accent-foreground data-pressed:border-input data-pressed:bg-background data-pressed:text-foreground data-pressed:shadow-xs\",\n    \"focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring data-disabled:cursor-not-allowed data-disabled:opacity-50\",\n    \"motion-safe:transition-[color,background-color,border-color,box-shadow,translate] motion-safe:duration-150 motion-safe:active:not-data-disabled:translate-y-px [&_svg]:size-4 [&_svg]:shrink-0\",\n    sizes[size],\n    typeof className === \"function\" ? className(state) : className,\n  )} />;\n}\n\nexport function ToggleGroup<T extends string = string>({ className, ...props }: ComponentProps<typeof Sdk.ToggleGroup<T>>) {\n  return <Sdk.ToggleGroup<T> {...props} className={state => cn(\n    \"flex max-w-full items-center gap-1 data-[orientation=vertical]:flex-col\",\n    typeof className === \"function\" ? className(state) : className,\n  )} />;\n}\n",
+      "type": "registry:ui",
+      "target": "components/navui/toggle.tsx"
+    },
+    {
+      "path": "registry/components/LICENSE",
+      "content": "MIT License\n\nCopyright (c) 2026 Navdeep Singh\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/navui/LICENSE"
+    }
+  ],
+  "type": "registry:ui"
+}

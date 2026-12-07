@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
         { source: `/components/${item.slug}`, destination: `/components/${item.replacement}`, permanent: true },
         { source: `/preview/components/${item.slug}`, destination: `/preview/components/${item.replacement}`, permanent: true },
       ] : []),
-      { source: "/blocks/:system(iris|pro)/:path*", destination: "/blocks/base/:path*", permanent: true },
+      { source: "/blocks/iris/:path*", destination: "/blocks/base/:path*", permanent: true },
       { source: "/preview/:system(iris|pro)/:slug", destination: "/preview/base/:slug", permanent: true },
     ];
   },

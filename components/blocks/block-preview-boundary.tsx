@@ -35,7 +35,9 @@ export class BlockPreviewBoundary extends Component<
     return (
       <div className="mx-auto flex min-h-80 max-w-lg items-center px-6 py-16 text-sm text-muted-foreground">
         <div>
-          <p className="font-medium text-foreground">Preview failed to render</p>
+          <p className="font-medium text-foreground">
+            Preview failed to render
+          </p>
           <p className="mt-2">
             Block <code className="text-foreground">{this.props.blockId}</code>{" "}
             threw an error inside its isolated preview.

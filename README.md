@@ -1,15 +1,22 @@
 # NavUI
 
-NavUI is an open-source collection of polished, customizable React components
-built primarily on UI SDK, on one neutral foundation with light and dark modes.
+NavUI is an independent design engineering project by Navdeep Singh.
 
-UI SDK owns standard control behavior. Distinctive visual and data components
-remain custom where that adds value. We build finished reusable components and
-examples first, then compose marketing blocks later. The 45 existing blocks remain
-available without redesign in this foundation pass.
+A curated collection of original, thoughtfully designed React components.
+Distinctive interactions, refined microinteractions, purposeful motion, typography
+and geometry demonstrate design and frontend engineering.
+
+UI SDK provides accessible behavior and state management. NavUI authors the
+semantic tokens, typography, geometry, variants, interaction feedback, motion,
+and composition. The neutral light/dark foundation remains the starting point.
+
+- **Components:** original reusable interactions, with primitives as supporting references.
+- **Blocks:** practical composed interfaces and reusable sections.
 
 Distribution uses the **shadcn CLI and NavUI registry**. There is no separate NavUI
-CLI, model connection, agent bridge, or backend.
+CLI or backend. Documentation preview inspection stays local to the website.
+
+See the [creative component direction and architecture](docs/creative-component-system.md).
 
 ## Develop and preview
 
@@ -18,15 +25,19 @@ pnpm install
 pnpm dev
 ```
 
-- `/components`: searchable component collection.
+- `/design-system`: visual and interaction foundation.
+- `/components`: live interactive gallery, search, and a collapsed Primitives reference group.
+- `/components#custom-components`: retained anchor for the original collection.
+- `/experiments`: compatibility redirect into Components.
 - `/components/tabs`: preview, source, install, usage, props, and notes.
 - `/preview/components/tabs`: isolated interactive preview.
-- `/blocks` or `/blocks/base`: retained 45-block collection.
+- `/blocks` or `/blocks/base`: 45 concepts with collection and implementation filters.
+- `/blocks/pro`: planned paid design system with no published blocks.
 - `/playground/project-settings`: existing local UI SDK form.
 
-Base source paths and public `base-*` item names remain stable. The retired
-style routes redirect to the retained collection. There is no style selector or
-paid source/install restriction.
+Base source paths and public `base-*` item names remain stable. Header One
+has shadcn/Base UI and UI SDK variants with separate install items. See the
+[block authoring guide](docs/block-authoring.md) and [release roadmap](docs/roadmap.md).
 
 ## Install in a consumer
 
@@ -61,6 +72,11 @@ website code are excluded; migrated items include the original MIT notice.
 
 `registry/catalog.ts` is the single canonical metadata source for components and
 blocks. Runtime import maps only connect those entries to implementations/demos.
+Original-component membership uses the optional `collection: "custom"` field in that
+same catalog; it does not change install names or file targets. `builtWith` slugs
+connect actual dependencies to published components in both directions. Archived
+components retain unlisted installation payloads, while direct-URL behavior
+references stay outside prominent discovery. See the architecture guide for policy.
 Navigation, documentation, preview routing, source views, and distribution derive
 from that catalog. Do not hand-edit generated JSON.
 

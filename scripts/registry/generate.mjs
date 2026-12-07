@@ -2,12 +2,13 @@ import { readFile, writeFile, readdir, unlink } from "node:fs/promises";
 import path from "node:path";
 
 import { designSystems } from "../../config/design-systems.ts";
-import { registryCatalog } from "../../registry/catalog.ts";
+import { registryCatalog, isRegistryItemAvailable } from "../../registry/catalog.ts";
 import { blockCategories } from "../../registry/categories.ts";
 import { validateBlockCatalog } from "./validate-catalog.mjs";
 
 const root = process.cwd();
 const outputPath = path.join(root, "registry.json");
+const publicIndexOnly = process.argv.includes("--public-index");
 const checkOnly = process.argv.includes("--check");
 
 validateBlockCatalog(registryCatalog, {
@@ -20,10 +21,7 @@ const registry = {
   name: "navui",
   homepage: "https://navui.dev",
   items: registryCatalog
-    .filter(
-      (block) =>
-        block.status === "published",
-    )
+    .filter(isRegistryItemAvailable)
     .map((block) => ({
       name: block.registryName,
       type: block.registry.type,
@@ -39,9 +37,16 @@ const registry = {
     })),
 };
 
+const listedNames = new Set(registryCatalog.filter(item => item.status === "published").map(item => item.registryName));
+const publicIndex = { ...registry, items: registry.items.filter(item => listedNames.has(item.name)) };
+const publicIndexPath = path.join(root, "public/r/registry.json");
+
 const nextContents = `${JSON.stringify(registry, null, 2)}\n`;
 
-if (checkOnly) {
+if (publicIndexOnly) {
+  await writeFile(publicIndexPath, `${JSON.stringify(publicIndex, null, 2)}\n`);
+  console.log("Generated listed public registry index.");
+} else if (checkOnly) {
   let currentContents = "";
 
   try {
@@ -50,7 +55,8 @@ if (checkOnly) {
     // A missing registry is reported as drift below.
   }
 
-  if (currentContents !== nextContents) {
+  const publicContents = await readFile(publicIndexPath, "utf8").catch(() => "");
+  if (currentContents !== nextContents || publicContents !== `${JSON.stringify(publicIndex, null, 2)}\n`) {
     console.error(
       "registry.json is out of date. Run `pnpm run registry:build`.",
     );

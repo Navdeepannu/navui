@@ -15,6 +15,9 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
+  --color-showcase-frame: var(--showcase-frame);
+  --color-showcase-surface: var(--showcase-surface);
+
   /* Surfaces */
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -110,8 +113,11 @@
      Core canvas
      -------------------------------------------------------- */
 
-  --background: oklch(0.995 0 0);
+  --background: oklch(0.9938 0.0013 106.42);
   --foreground: oklch(0.17 0 0);
+
+  --showcase-frame: var(--muted);
+  --showcase-surface: var(--card);
 
   /* --------------------------------------------------------
      Elevated surfaces
@@ -271,8 +277,11 @@
 .dark {
   /* Core canvas */
 
-  --background: oklch(0.115 0 0);
+  --background: oklch(0.173 0 0);
   --foreground: oklch(0.95 0 0);
+
+  --showcase-frame: oklch(0.21 0 0);
+  --showcase-surface: oklch(0.16 0 0);
 
   /* Elevated surfaces */
 
@@ -406,7 +415,6 @@ html {
   max-height: 28rem;
   min-width: 0;
   overflow: auto;
-  overscroll-behavior: contain;
   outline: none;
 }
 .code-content:focus-visible {
@@ -653,3 +661,44 @@ html {
     border-radius: inherit;
   }
 }
+
+/* Static gallery documents never run block scripts or entrance animations. */
+[data-block-thumbnail] {
+  min-height: 100svh;
+  overflow: hidden;
+}
+[data-block-thumbnail] *,
+[data-block-thumbnail] *::before,
+[data-block-thumbnail] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+[data-block-thumbnail] [style*="opacity:0"] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+[data-block-thumbnail]:is([data-category="header"], [data-category="footer"], [data-category="logo-cloud"], [data-category="stats"], [data-category="cta"]) {
+  display: flex;
+  align-items: center;
+}
+[data-block-thumbnail] > * { width: 100%; }
+body:has([data-block-preview-root], [data-block-thumbnail]) nextjs-portal {
+  display: none;
+}
+[data-block-thumbnail] [style*="filter:blur"] { filter: none !important; }
+[data-block-thumbnail][data-category="header"] > header > nav {
+  position: relative;
+  inset: auto;
+}
+[data-block-thumbnail] .tabular-nums:has(> .sr-only) > [aria-hidden] { display: none; }
+[data-block-thumbnail] .tabular-nums > .sr-only {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  white-space: normal;
+}
+[data-block-toolbar] [role="tab"],
+[data-block-toolbar] [data-slot="tabs-list"] { min-height: 2rem; }

@@ -42,6 +42,29 @@ export function BlockPreviewFrame({
   const localRef = useRef<HTMLIFrameElement>(null);
   const iframeRef = frameRef ?? localRef;
   const [contentHeight, setContentHeight] = useState(0);
+  const isComponent = blockId.startsWith("components/");
+  const [loaded, setLoaded] = useState(isComponent);
+  const hostRef = useRef<HTMLDivElement>(null);
+  const chrome = isComponent ? BLOCK_PREVIEW_CHROME_PX : 2;
+
+  useEffect(() => {
+    if (isComponent || !hostRef.current) return;
+    if (typeof IntersectionObserver === "undefined") {
+      const frame = requestAnimationFrame(() => setLoaded(true));
+      return () => cancelAnimationFrame(frame);
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setLoaded(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "320px" },
+    );
+    observer.observe(hostRef.current);
+    return () => observer.disconnect();
+  }, [isComponent]);
   const [isNarrow, setIsNarrow] = useState(width === 390);
 
   useEffect(() => {
@@ -56,14 +79,16 @@ export function BlockPreviewFrame({
     });
     observer.observe(frame);
     return () => observer.disconnect();
-  }, [iframeRef, previewSize]);
+  }, [iframeRef, previewSize, loaded]);
 
   function measureLoadedPreview() {
     const previewRoot = iframeRef.current?.contentDocument?.querySelector(
       "[data-block-preview-root]",
     );
     const contentHeight =
-      previewRoot?.scrollHeight ??
+      (!previewSize
+        ? previewRoot?.firstElementChild?.scrollHeight
+        : previewRoot?.scrollHeight) ??
       iframeRef.current?.contentDocument?.documentElement.scrollHeight;
 
     if (contentHeight && contentHeight > 0) {
@@ -85,35 +110,50 @@ export function BlockPreviewFrame({
     return () => window.removeEventListener("message", onMessage);
   }, [blockId, iframeRef]);
 
-  const frameWidth = width === "full" ? "100%" : `min(100%, ${width}px)`;
+  const frameWidth =
+    width === "full"
+      ? "100%"
+      : `min(100%, ${width + (embedded ? 0 : chrome)}px)`;
   const responsiveMinimum = previewSize
     ? getPreviewMinimumHeight(previewSize, isNarrow ? 390 : 768)
-    : minimumHeight;
+    : contentHeight > 0
+      ? 0
+      : Math.min(minimumHeight, 240);
   const effectiveHeight = clampBlockPreviewHeight(
     contentHeight,
     responsiveMinimum,
+    chrome,
   );
-  const iframeHeight = Math.max(effectiveHeight - BLOCK_PREVIEW_CHROME_PX, 1);
+  const iframeHeight = Math.max(effectiveHeight - chrome, 1);
 
   return (
     <div
+      ref={hostRef}
       className={
         embedded
           ? "mx-auto max-w-full overflow-hidden"
-          : "mx-auto max-w-full overflow-hidden rounded-xl ring-1 ring-border/70 transition-[width,height] duration-200 ease-out motion-reduce:transition-none"
+          : isComponent
+            ? "mx-auto max-w-full overflow-hidden rounded-xl bg-showcase-frame p-1.5 shadow-inner transition-[width,height] duration-200 ease-out motion-reduce:transition-none"
+            : "mx-auto max-w-full overflow-hidden rounded-lg border border-border bg-background [overflow-anchor:none]"
       }
       style={{ width: frameWidth, height: effectiveHeight }}
     >
-      <iframe
-        ref={iframeRef}
-        key={`${blockId}-${reloadKey}`}
-        src={previewPath}
-        title={`${title} preview`}
-        loading="lazy"
-        className="block w-full rounded-lg border-0 bg-background"
-        style={{ height: iframeHeight }}
-        onLoad={measureLoadedPreview}
-      />
+      {loaded && (
+        <iframe
+          ref={iframeRef}
+          key={`${blockId}-${reloadKey}`}
+          src={previewPath}
+          title={`${title} preview`}
+          loading="lazy"
+          className={
+            isComponent
+              ? "block w-full rounded-lg border-0 bg-background"
+              : "block w-full border-0 bg-background"
+          }
+          style={{ height: iframeHeight }}
+          onLoad={measureLoadedPreview}
+        />
+      )}
     </div>
   );
 }

@@ -22,6 +22,7 @@ import {
 import { Checkbox } from "@/registry/components/checkbox";
 import { Switch } from "@/registry/components/switch";
 import { CheckIcon, ChevronDownIcon } from "lucide-react";
+import { RichTextEditor } from "@/registry/components/rich-text-editor";
 
 const regions = ["Canada", "Europe", "United States"];
 const initial = {
@@ -43,7 +44,7 @@ export default function ProjectSettingsPage() {
   const [feedback, setFeedback] = useState("");
   return (
     <main className="mx-auto flex w-full max-w-lg flex-col gap-8 px-5 py-24 text-foreground sm:px-6 sm:py-28">
-      <header className="flex flex-col gap-2">
+      {/* <header className="flex flex-col gap-2">
         <h1 className="font-heading text-2xl font-semibold tracking-tight">
           Project settings
         </h1>
@@ -216,7 +217,8 @@ export default function ProjectSettingsPage() {
         <pre className="whitespace-pre-wrap wrap-anywhere rounded-md bg-muted p-4 text-xs leading-6">
           {submitted ? JSON.stringify(submitted, null, 2) : "Not submitted"}
         </pre>
-      </section>
+      </section> */}
+      <RichTextEditor />
     </main>
   );
 }

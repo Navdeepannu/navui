@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { BlockCategoryCard } from "@/components/blocks/block-category-card";
+import { BlockSelectionControls } from "@/components/blocks/block-selection";
+import { blockHref, readBlockSelection } from "@/registry/block-selection";
 import { DesignSystemRoot } from "@/components/design-system-root";
 import {
   Empty,
@@ -17,6 +19,7 @@ import {
 import { getBlockCategorySummaries } from "@/registry/blocks";
 
 type DesignSystemPageProps = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
   params: Promise<{ designSystem: string }>;
 };
 
@@ -44,6 +47,7 @@ export async function generateMetadata({
 
 export default async function DesignSystemPage({
   params,
+  searchParams,
 }: DesignSystemPageProps) {
   const { designSystem: designSystemParam } = await params;
 
@@ -52,7 +56,8 @@ export default async function DesignSystemPage({
   const system = getDesignSystem(designSystemParam);
   if (!system) notFound();
 
-  const categories = getBlockCategorySummaries(system.id);
+  const selection = readBlockSelection(await searchParams);
+  const categories = getBlockCategorySummaries(system.id, selection);
   const availableCategories = categories.filter(
     (category) => category.count > 0,
   );
@@ -63,13 +68,24 @@ export default async function DesignSystemPage({
       className="flex min-h-0 flex-1 flex-col"
     >
       <main className="w-full min-w-0 pb-6">
-        <header className="pb-8"><h1 className="text-2xl font-semibold tracking-tight">NavUI blocks</h1><p className="mt-2 text-sm text-muted-foreground">Reusable sections built on a neutral foundation. Light and dark by default.</p></header>
+        <header className="pb-4">
+          <h1 className="text-2xl font-semibold tracking-tight">Blocks</h1>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
+            Explore production-ready sections and interfaces for your next
+            project.
+          </p>
+        </header>
+        <BlockSelectionControls
+          system={system.id}
+          path={`/blocks/${system.id}`}
+          selection={selection}
+        />
         {availableCategories.length > 0 ? (
-          <section aria-labelledby="category-heading" className="mt-2">
+          <section aria-labelledby="category-heading" className="mt-5">
             <h2 id="category-heading" className="sr-only">
               Categories
             </h2>
-            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:gap-4">
+            <div className="grid gap-4 @min-[32rem]:grid-cols-2 @min-[58rem]:grid-cols-3">
               {availableCategories.map((category) => {
                 const previewBlock = category.previewBlock;
 
@@ -78,11 +94,14 @@ export default async function DesignSystemPage({
                     key={category.id}
                     categoryName={category.name}
                     blockCount={category.count}
-                    href={`/blocks/${system.id}/${category.id}`}
+                    href={blockHref(
+                      `/blocks/${system.id}/${category.id}`,
+                      selection,
+                    )}
                     preview={
                       previewBlock
                         ? {
-                            path: `/preview/${previewBlock.designSystem}/${previewBlock.slug}`,
+                            path: `/preview/thumbnails/${previewBlock.designSystem}/${category.thumbnail}`,
                             title: previewBlock.title,
                           }
                         : undefined
@@ -95,10 +114,15 @@ export default async function DesignSystemPage({
         ) : (
           <Empty className="mt-6 min-h-80 border">
             <EmptyHeader>
-              <EmptyTitle>No published {system.name} blocks yet</EmptyTitle>
+              <EmptyTitle>
+                {system.id === "pro"
+                  ? "No published Pro blocks yet"
+                  : "No blocks match these filters"}
+              </EmptyTitle>
               <EmptyDescription>
-                The design-system route and navigation are ready for the first
-                registry block.
+                {system.id === "pro"
+                  ? system.description
+                  : "Choose another collection or implementation to browse available blocks."}
               </EmptyDescription>
             </EmptyHeader>
           </Empty>

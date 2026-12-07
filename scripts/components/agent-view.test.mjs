@@ -320,6 +320,9 @@ test("typed actions respect cancellation, checked state and real SDK choice quer
       command: { action: "setChecked", value: true },
     }),
   );
+  await eventually(() => entry("Backups").checked === true && f.replies.some(
+    reply => reply.data.type === "action-result" && reply.data.requestId === "checked",
+  ));
   assert.equal(entry("Backups").checked, true);
   f.receive({
     type: "action",
@@ -367,17 +370,18 @@ test("typed actions respect cancellation, checked state and real SDK choice quer
       command: { action: "clear" },
     }),
   );
-  await eventually(() => entry("Project").value === null);
-  await settle(
-    () =>
-      f.receive({
-        type: "action",
-        requestId: "cancel",
-        ref: entry("Locked").ref,
-        command: { action: "setValue", value: "Blocked" },
-      }),
-    1200,
-  );
+  await eventually(() => entry("Project").value === null && f.replies.some(
+    reply => reply.data.type === "action-result" && reply.data.requestId === "clear",
+  ));
+  await settle(() => f.receive({
+    type: "action",
+    requestId: "cancel",
+    ref: entry("Locked").ref,
+    command: { action: "setValue", value: "Blocked" },
+  }));
+  await eventually(() => f.replies.some(
+    reply => reply.data.type === "action-result" && reply.data.requestId === "cancel",
+  ));
   assert.equal(entry("Locked").value, "Original");
   const cancelled = f.replies.find(
     (reply) =>
@@ -553,6 +557,9 @@ test("inspector uses Components by default, validates updates, highlights change
   assert.ok(!host.textContent.includes("Live note"));
   await settle(() => window.dispatchEvent(messageEvent(valid)));
   assert.ok(host.textContent.includes("Live note"));
+  const status = host.querySelector('[aria-label="Agent View"] [role="status"]');
+  assert.ok(status.classList.contains("sr-only"));
+  assert.match(status.textContent, /Live/);
   assert.deepEqual(
     [...host.querySelectorAll("thead th")].map((el) => el.textContent),
     ["Component", "State", "Action"],

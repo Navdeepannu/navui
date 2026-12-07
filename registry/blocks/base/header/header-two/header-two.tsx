@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
-import { useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { Hexagon, PanelRight, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import LogoMark from './header-two-logo'
@@ -68,10 +68,23 @@ function DesktopNavbar() {
 
 function MobileNavbar() {
   const [open, setOpen] = useState(false)
+  const mobileMenuId = useId()
+  const menuTrigger = useRef<HTMLButtonElement>(null)
+  const closeMenu = () => {
+    setOpen(false)
+    menuTrigger.current?.focus()
+  }
   const shouldReduceMotion = useReducedMotion()
 
   return (
-    <nav className="relative z-50 flex justify-between bg-neutral-900 px-4 py-3 md:hidden">
+    <nav
+      className="relative z-50 flex justify-between bg-neutral-900 px-4 py-3 md:hidden"
+      onKeyDown={(event) => {
+        if (event.defaultPrevented || event.key !== 'Escape' || !open) return
+        event.preventDefault()
+        closeMenu()
+      }}
+    >
       <div className="flex items-center gap-2">
         <Hexagon aria-hidden="true" className="size-6 fill-muted stroke-neutral-300 stroke-2" />
         <span className="font-semibold text-muted">Nav UI</span>
@@ -81,7 +94,8 @@ function MobileNavbar() {
         type="button"
         aria-label="Open navigation menu"
         aria-expanded={open}
-        aria-controls="header-two-mobile-menu"
+        aria-controls={mobileMenuId}
+        ref={menuTrigger}
         onClick={() => {
           setOpen(!open)
         }}
@@ -92,7 +106,7 @@ function MobileNavbar() {
       <AnimatePresence>
         {open && (
           <motion.div
-            id="header-two-mobile-menu"
+            id={mobileMenuId}
             initial={
               shouldReduceMotion ? { opacity: 0 } : { opacity: 0, backdropFilter: 'blur(0px)' }
             }
@@ -121,7 +135,7 @@ function MobileNavbar() {
               <button
                 type="button"
                 aria-label="Close navigation menu"
-                onClick={() => setOpen(false)}
+                onClick={closeMenu}
               >
                 <X aria-hidden="true" className="absolute top-4 right-4 size-6 text-muted" />
               </button>
@@ -137,7 +151,7 @@ function MobileNavbar() {
                 >
                   <Link
                     href={item.href}
-                    onClick={() => setOpen(false)}
+                    onClick={closeMenu}
                     className="text-2xl font-medium text-neutral-400 transition-colors duration-200 hover:text-white dark:text-neutral-400"
                   >
                     {item.name}

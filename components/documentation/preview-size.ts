@@ -29,8 +29,11 @@ const compact = new Set([
   "radio-group",
   "magnetic-button",
   "keyboard-shortcut",
+  "collapsible",
+  "slider",
+  "progress",
 ]);
-const forms = new Set(["field", "tabs"]);
+const forms = new Set(["field", "tabs", "accordion", "scroll-area"]);
 const overlays = new Set([
   "dialog",
   "select",
@@ -39,7 +42,7 @@ const overlays = new Set([
   "tooltip",
   "menu",
 ]);
-const large = new Set(["expandable-card", "rail-nav", "proximity-nav"]);
+const large = new Set(["ai-review-workspace", "resizable", "command", "rich-text-editor", "search-filter-builder", "reasoning-trail", "segment-spotlight", "expandable-card", "rail-nav", "proximity-nav"]);
 export function getComponentPreviewSize(slug: string): ComponentPreviewSize {
   if (overlays.has(slug)) return "overlay";
   if (forms.has(slug)) return "form";

@@ -1,5 +1,10 @@
 # UI SDK foundation and existing-component decisions
 
+Historical implementation record. The current direction and future work policy are
+in [Creative component system](creative-component-system.md). Earlier next-batch
+or workspace plans below are superseded; they do not authorize new work.
+
+
 This supersedes the preservation-only guidance of Phase 1. Local source was audited;
 the Portfolio import and single-theme migration were not repeated. Blocks are deferred.
 
@@ -91,3 +96,12 @@ Finish those components before composing new marketing blocks.
   NavUI's locked toolchain builds successfully; its working versions were preserved.
 - No deploy, push, model connection or application agent bridge. The pre-existing
   localhost dev server was reused; no additional persistent server was started.
+
+
+### Formatting Toolbar to Rich Text Editor
+
+The public Formatting Toolbar page and preview redirect to Rich Text Editor.
+Install `@navui/rich-text-editor` and import `RichTextEditor` from
+`@/components/navui/rich-text-editor`. Use `defaultValue` for initial text or
+marked runs and `onValueChange` for the edited text, runs, and sanitized HTML.
+Custom toolbars can still compose the shared Toolbar and Toggle primitives.

@@ -372,13 +372,13 @@ export function AgentView({
   return (
     <Collapsible
       data-agent-view=""
-      className="@container/agent-inspector min-w-0 overflow-hidden rounded-lg border border-border bg-muted/20 font-sans text-[13px] leading-5"
+      className="@container/agent-inspector min-w-0 overflow-hidden rounded-lg border border-border bg-showcase-surface font-sans text-[13px] leading-5"
     >
       <h3>
         <CollapsibleTrigger
           aria-label="Agent View"
           aria-describedby={statusId}
-          className="group flex min-h-12 w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-lg px-3 py-2 text-start outline-none hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:min-h-14 sm:gap-x-3 sm:px-4 sm:py-3"
+          className="group flex min-h-10 w-full items-center gap-2 rounded-lg px-3 py-2 text-start outline-none hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring pointer-coarse:min-h-11"
         >
           <ScanSearchIcon aria-hidden="true" className="size-4 shrink-0" />
           <span className="text-sm font-medium leading-5">Agent View</span>
@@ -391,7 +391,7 @@ export function AgentView({
           <span
             id={statusId}
             role="status"
-            className="ms-auto flex items-center gap-2 text-[13px] font-normal leading-5 text-muted-foreground"
+            className={status === "live" ? "sr-only" : "ms-auto flex items-center gap-2 text-[13px] font-normal leading-5 text-muted-foreground"}
           >
             <span
               aria-hidden="true"
@@ -415,7 +415,7 @@ export function AgentView({
           </span>
           <ChevronDownIcon
             aria-hidden="true"
-            className="size-4 shrink-0 group-data-open:rotate-180 motion-safe:transition-transform motion-safe:duration-150"
+            className={cn("size-4 shrink-0 group-data-open:rotate-180 motion-safe:transition-transform motion-safe:duration-150", status === "live" && "ms-auto")}
           />
         </CollapsibleTrigger>
       </h3>
@@ -456,7 +456,7 @@ export function AgentView({
           )}
           <TabsPanel
             value="components"
-            className="m-0 max-h-[36rem] min-w-0 overflow-y-auto overscroll-contain"
+            className="m-0 max-h-[36rem] min-w-0 overflow-y-auto"
           >
             {!snapshot.length ? (
               <p className="p-4 text-[13px] leading-5 text-muted-foreground">

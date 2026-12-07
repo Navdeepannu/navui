@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "collapsible",
+  "title": "Collapsible",
+  "description": "An accessible disclosure for advanced settings and optional technical information.",
+  "dependencies": [
+    "@ui-sdk/core@0.1.0-beta.17",
+    "@ui-sdk/react@0.1.0-beta.17",
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/components/collapsible.tsx",
+      "content": "\"use client\";\n\nimport * as Sdk from \"@ui-sdk/react/collapsible\";\nimport type { ComponentProps } from \"react\";\nimport { ChevronDownIcon } from \"lucide-react\";\nimport { cn } from \"cn\";\n\nexport { Collapsible, createCollapsibleController } from \"@ui-sdk/react/collapsible\";\nexport type { CollapsibleOptions, CollapsibleController, CollapsibleOpenChangeReason } from \"@ui-sdk/react/collapsible\";\n\nexport function CollapsibleTrigger({ className, children, ...props }: ComponentProps<typeof Sdk.CollapsibleTrigger>) {\n  return <Sdk.CollapsibleTrigger {...props} className={state => cn(\n    \"group/collapsible-trigger inline-flex min-h-8 max-w-full items-center gap-1.5 rounded-md px-1 py-1 text-start wrap-anywhere text-[13px] leading-5 font-medium outline-none pointer-coarse:min-h-11\",\n    \"not-data-disabled:hover:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-disabled:cursor-not-allowed data-disabled:opacity-50 motion-safe:transition-[color,box-shadow] motion-safe:duration-150\",\n    typeof className === \"function\" ? className(state) : className,\n  )}>{state => <>\n    <ChevronDownIcon aria-hidden=\"true\" className=\"size-4 shrink-0 text-muted-foreground group-data-open/collapsible-trigger:rotate-180 motion-safe:transition-transform motion-safe:duration-180\" />\n    {typeof children === \"function\" ? children(state) : children}\n  </>}</Sdk.CollapsibleTrigger>;\n}\n\nexport function CollapsiblePanel({ className, children, ...props }: ComponentProps<typeof Sdk.CollapsiblePanel>) {\n  return <Sdk.CollapsiblePanel {...props} className={state => cn(\n    \"h-(--collapsible-panel-height) overflow-hidden text-[13px] leading-5 text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring data-starting-style:h-0 data-ending-style:h-0 motion-safe:transition-[height] motion-safe:duration-180 motion-safe:ease-out\",\n    typeof className === \"function\" ? className(state) : className,\n  )}>{state => <div className=\"min-w-0 px-1 pt-3 pb-1 wrap-anywhere\">{typeof children === \"function\" ? children(state) : children}</div>}</Sdk.CollapsiblePanel>;\n}\n",
+      "type": "registry:ui",
+      "target": "components/navui/collapsible.tsx"
+    },
+    {
+      "path": "registry/components/LICENSE",
+      "content": "MIT License\n\nCopyright (c) 2026 Navdeep Singh\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/navui/LICENSE"
+    }
+  ],
+  "type": "registry:ui"
+}

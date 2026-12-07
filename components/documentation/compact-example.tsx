@@ -11,9 +11,9 @@ export function CompactExample({
   file: BlockSourceFile;
 }) {
   return (
-    <div className="min-w-0 rounded-xl border border-border">
+    <div className="flex min-w-0 flex-col gap-1.5 rounded-xl bg-showcase-frame p-1.5 shadow-inner">
       {/* Component preview */}
-      <div className="grid min-h-36 min-w-0 place-items-center p-6 sm:min-h-40 sm:p-8">
+      <div className="grid min-h-36 min-w-0 place-items-center rounded-lg bg-showcase-surface p-6 shadow-sm sm:min-h-40 sm:p-8">
         {children}
       </div>
 
@@ -23,7 +23,7 @@ export function CompactExample({
         collapsible
         compact
         expandOnly
-        frameClassName="rounded-t-none shadow-none"
+        frameClassName="rounded-none bg-transparent p-0 shadow-none"
       />
     </div>
   );

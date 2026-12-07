@@ -17,13 +17,16 @@ import {
   type LibraryNavigationData,
 } from "./library-navigation";
 import { ScrollNavigation } from "./scroll-navigation";
+import { primaryNavigation } from "@/config/site";
 
 export function MobileNavigation({
   navigation,
   pathname,
+  activeSection = pathname,
 }: {
   navigation?: LibraryNavigationData;
   pathname: string;
+  activeSection?: string;
 }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -58,17 +61,15 @@ export function MobileNavigation({
         </div>
         <nav
           aria-label="Main navigation"
-          className="flex shrink-0 gap-4 px-5 text-sm font-medium"
+          className="grid shrink-0 grid-cols-2 gap-x-4 gap-y-1 px-5 text-sm font-medium"
         >
-          {[
-            { href: "/components", title: "Components" },
-            { href: "/blocks", title: "Blocks" },
-          ].map((item) => (
+          {primaryNavigation.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="rounded-sm py-2 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+              aria-current={(activeSection === item.href || activeSection.startsWith(`${item.href}/`)) ? "page" : undefined}
+              className="flex min-h-11 items-center rounded-sm py-2 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:underline"
             >
               {item.title}
             </Link>

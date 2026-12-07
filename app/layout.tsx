@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { getLibraryNavigation } from "@/components/library/library-layout";
 
+import Script from "next/script";
 import { Navbar } from "@/components/site/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { siteConfig } from "@/config/site";
@@ -30,9 +31,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           enableSystem
           disableTransitionOnChange
         >
-          <Navbar componentNavigation={getLibraryNavigation("components")} blockNavigation={getLibraryNavigation("blocks")} />
+          <Navbar
+            componentNavigation={getLibraryNavigation("components")}
+            blockNavigation={getLibraryNavigation("blocks")}
+            proBlockNavigation={getLibraryNavigation("blocks", "pro")}
+          />
           {children}
         </ThemeProvider>
+        <Script
+          src="https://cloud.umami.is/script.js"
+          data-website-id="6ff9bf35-8e51-42c7-b412-b886fc1f4463"
+          data-domains="navui.dev,www.navui.dev"
+          data-exclude-hash="true"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

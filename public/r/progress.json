@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress",
+  "title": "Progress",
+  "description": "Task completion with determinate, indeterminate and completed readings.",
+  "dependencies": [
+    "@ui-sdk/core@0.1.0-beta.17",
+    "@ui-sdk/react@0.1.0-beta.17",
+    "cn"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/components/progress.tsx",
+      "content": "\"use client\";\n\nimport * as Sdk from \"@ui-sdk/react/progress\";\nimport type { ComponentProps } from \"react\";\nimport { cn } from \"cn\";\n\nexport type { ProgressOptions } from \"@ui-sdk/react/progress\";\n\nexport function Progress({\n  className,\n  ...props\n}: ComponentProps<typeof Sdk.Progress>) {\n  return (\n    <Sdk.Progress\n      {...props}\n      className={(state) =>\n        cn(\n          \"grid w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2\",\n          typeof className === \"function\" ? className(state) : className,\n        )\n      }\n    />\n  );\n}\n\nexport function ProgressLabel({\n  className,\n  ...props\n}: ComponentProps<typeof Sdk.ProgressLabel>) {\n  return (\n    <Sdk.ProgressLabel\n      {...props}\n      className={(state) =>\n        cn(\n          \"min-w-0 text-[13px] leading-5 font-medium wrap-anywhere\",\n          typeof className === \"function\" ? className(state) : className,\n        )\n      }\n    />\n  );\n}\n\nexport function ProgressValue({\n  className,\n  children,\n  ...props\n}: ComponentProps<typeof Sdk.ProgressValue>) {\n  return (\n    <Sdk.ProgressValue\n      {...props}\n      className={(state) => cn(\n        \"text-end text-[13px] leading-5 text-muted-foreground tabular-nums wrap-anywhere\",\n        typeof className === \"function\" ? className(state) : className,\n      )}\n    >\n      {children ?? ((state) => state.value === null ? \"Working…\" : state.text)}\n    </Sdk.ProgressValue>\n  );\n}\n\nexport function ProgressTrack({\n  className,\n  ...props\n}: ComponentProps<typeof Sdk.ProgressTrack>) {\n  return (\n    <Sdk.ProgressTrack\n      {...props}\n      className={(state) =>\n        cn(\n          \"relative col-span-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\",\n          typeof className === \"function\" ? className(state) : className,\n        )\n      }\n    />\n  );\n}\n\nexport function ProgressIndicator({\n  className,\n  ...props\n}: ComponentProps<typeof Sdk.ProgressIndicator>) {\n  return (\n    <Sdk.ProgressIndicator\n      {...props}\n      className={(state) =>\n        cn(\n          \"h-full rounded-full bg-primary motion-safe:transition-[width] motion-safe:duration-180 data-indeterminate:mx-auto data-indeterminate:w-1/3 motion-safe:data-indeterminate:animate-pulse\",\n          typeof className === \"function\" ? className(state) : className,\n        )\n      }\n    />\n  );\n}\n\n",
+      "type": "registry:ui",
+      "target": "components/navui/progress.tsx"
+    },
+    {
+      "path": "registry/components/LICENSE",
+      "content": "MIT License\n\nCopyright (c) 2026 Navdeep Singh\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/navui/LICENSE"
+    }
+  ],
+  "type": "registry:ui"
+}

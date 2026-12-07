@@ -1,3 +1,34 @@
+import AiReviewWorkspaceEmpty from "@/components/examples/ai-review-workspace-empty";
+import AiReviewWorkspaceRecovery from "@/components/examples/ai-review-workspace-recovery";
+import AiReviewWorkspace from "@/components/examples/ai-review-workspace";
+import Command from "@/components/examples/command";
+import Resizable from "@/components/examples/resizable";
+import ReasoningTrail from "@/components/examples/reasoning-trail";
+import SearchFilterBuilder from "@/components/examples/search-filter-builder";
+import RichTextEditor from "@/components/examples/rich-text-editor";
+import Toggle from "@/components/examples/toggle";
+import Toolbar from "@/components/examples/toolbar";
+import Slider from "@/components/examples/slider";
+import SliderRange from "@/components/examples/slider-range";
+import SliderStates from "@/components/examples/slider-states";
+import SliderVertical from "@/components/examples/slider-vertical";
+import SliderScrub from "@/components/examples/slider-scrub";
+import Progress from "@/components/examples/progress";
+import ProgressStates from "@/components/examples/progress-states";
+import ProgressFiles from "@/components/examples/progress-files";
+import ProgressWorkflow from "@/components/examples/progress-workflow";
+import Accordion from "@/components/examples/accordion";
+import AccordionMultiple from "@/components/examples/accordion-multiple";
+import AccordionControlled from "@/components/examples/accordion-controlled";
+import AccordionGuide from "@/components/examples/accordion-guide";
+import Collapsible from "@/components/examples/collapsible";
+import CollapsibleControlled from "@/components/examples/collapsible-controlled";
+import CollapsibleCustomTrigger from "@/components/examples/collapsible-custom-trigger";
+import CollapsibleDiagnostics from "@/components/examples/collapsible-diagnostics";
+import ScrollArea from "@/components/examples/scroll-area";
+import ScrollAreaHorizontal from "@/components/examples/scroll-area-horizontal";
+import ScrollAreaBothAxes from "@/components/examples/scroll-area-both-axes";
+import ScrollAreaLatest from "@/components/examples/scroll-area-latest";
 import Popover from "@/components/examples/popover";
 import PopoverSettings from "@/components/examples/popover-settings";
 import PopoverIcon from "@/components/examples/popover-icon";
@@ -78,16 +109,28 @@ import KeyboardShortcutWithSound from "@/components/examples/keyboard-shortcut-w
 import MagneticButton from "@/components/examples/magnetic-button";
 import ProximityNav from "@/components/examples/proximity-nav";
 import RailNav from "@/components/examples/rail-nav";
+import SegmentSpotlight from "@/components/examples/segment-spotlight";
 import RailNavCompact from "@/components/examples/rail-nav-compact";
 import { componentCatalog } from "@/registry/catalog";
 import type { ComponentCatalogEntry } from "@/registry/types";
 
 type CatalogItem = (typeof componentCatalog)[number];
-type PreviewSource =
+export type PreviewSource =
   | CatalogItem["preview"]
   | CatalogItem["examples"][number]["source"];
 
 const previews = {
+  "components/examples/ai-review-workspace-empty.tsx": AiReviewWorkspaceEmpty,
+  "components/examples/ai-review-workspace-recovery.tsx": AiReviewWorkspaceRecovery,
+  "components/examples/ai-review-workspace.tsx": AiReviewWorkspace,
+  "components/examples/command.tsx": Command,
+  "components/examples/resizable.tsx": Resizable,
+  "components/examples/reasoning-trail.tsx": ReasoningTrail,
+  "components/examples/search-filter-builder.tsx": SearchFilterBuilder,
+  "components/examples/rich-text-editor.tsx": RichTextEditor,
+  "components/examples/toggle.tsx": Toggle,
+  "components/examples/toolbar.tsx": Toolbar,
+  "components/examples/segment-spotlight.tsx": SegmentSpotlight,
   "components/examples/popover.tsx": Popover,
   "components/examples/popover-settings.tsx": PopoverSettings,
   "components/examples/popover-icon.tsx": PopoverIcon,
@@ -169,6 +212,27 @@ const previews = {
   "components/examples/proximity-nav.tsx": ProximityNav,
   "components/examples/rail-nav.tsx": RailNav,
   "components/examples/rail-nav-compact.tsx": RailNavCompact,
+  "components/examples/accordion.tsx": Accordion,
+  "components/examples/accordion-multiple.tsx": AccordionMultiple,
+  "components/examples/accordion-controlled.tsx": AccordionControlled,
+  "components/examples/accordion-guide.tsx": AccordionGuide,
+  "components/examples/collapsible.tsx": Collapsible,
+  "components/examples/collapsible-controlled.tsx": CollapsibleControlled,
+  "components/examples/collapsible-custom-trigger.tsx": CollapsibleCustomTrigger,
+  "components/examples/collapsible-diagnostics.tsx": CollapsibleDiagnostics,
+  "components/examples/scroll-area.tsx": ScrollArea,
+  "components/examples/scroll-area-horizontal.tsx": ScrollAreaHorizontal,
+  "components/examples/scroll-area-both-axes.tsx": ScrollAreaBothAxes,
+  "components/examples/scroll-area-latest.tsx": ScrollAreaLatest,
+  "components/examples/slider.tsx": Slider,
+  "components/examples/slider-range.tsx": SliderRange,
+  "components/examples/slider-states.tsx": SliderStates,
+  "components/examples/slider-vertical.tsx": SliderVertical,
+  "components/examples/slider-scrub.tsx": SliderScrub,
+  "components/examples/progress.tsx": Progress,
+  "components/examples/progress-states.tsx": ProgressStates,
+  "components/examples/progress-files.tsx": ProgressFiles,
+  "components/examples/progress-workflow.tsx": ProgressWorkflow,
 } satisfies Record<PreviewSource, ComponentType>;
 
 export const publishedComponents: readonly ComponentCatalogEntry[] =

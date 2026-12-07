@@ -16,132 +16,7 @@ import {
 } from '@/components/ui/navigation-menu'
 import { cn } from 'cn'
 
-type NavigationLink = {
-  name: string
-  href: string
-}
-
-type NavigationGroup = {
-  title: string
-  items: NavigationLink[]
-}
-
-type NavigationItem =
-  | {
-      name: string
-      href: string
-      groups?: never
-    }
-  | {
-      name: string
-      href?: never
-      groups: NavigationGroup[]
-    }
-
-const navigationItems: NavigationItem[] = [
-  {
-    name: 'Products',
-    groups: [
-      {
-        title: 'Platform',
-        items: [
-          {
-            name: 'Cloud Hosting',
-            href: '#',
-          },
-          {
-            name: 'Edge Network',
-            href: '#',
-          },
-          {
-            name: 'Data Storage',
-            href: '#',
-          },
-          {
-            name: 'Monitoring',
-            href: '#',
-          },
-        ],
-      },
-      {
-        title: 'Developer Tools',
-        items: [
-          {
-            name: 'Automation',
-            href: '#',
-          },
-          {
-            name: 'Preview Environments',
-            href: '#',
-          },
-          {
-            name: 'Analytics',
-            href: '#',
-          },
-          {
-            name: 'Integrations',
-            href: '#',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    name: 'Resources',
-    groups: [
-      {
-        title: 'Learn',
-        items: [
-          {
-            name: 'Guides',
-            href: '#',
-          },
-          {
-            name: 'Articles',
-            href: '#',
-          },
-          {
-            name: 'Examples',
-            href: '#',
-          },
-          {
-            name: 'Courses',
-            href: '#',
-          },
-        ],
-      },
-      {
-        title: 'Connect',
-        items: [
-          {
-            name: 'Community',
-            href: '#',
-          },
-          {
-            name: 'Customer Stories',
-            href: '#',
-          },
-          {
-            name: 'Events',
-            href: '#',
-          },
-          {
-            name: 'Support',
-            href: '#',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    name: 'Pricing',
-    href: '#',
-  },
-  {
-    name: 'Docs',
-    href: '#',
-  },
-]
+import { navigationItems } from './header-four-content'
 
 type PlaceholderLinkProps = Omit<ComponentPropsWithoutRef<typeof Link>, 'href' | 'onSelect'> & {
   href: string
@@ -172,6 +47,8 @@ PlaceholderLink.displayName = 'PlaceholderLink'
 
 export default function HeaderFour() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const mobileMenuId = React.useId()
+  const menuTrigger = React.useRef<HTMLButtonElement>(null)
   const [hoveredItem, setHoveredItem] = useState<string | null>(null)
   const shouldReduceMotion = useReducedMotion()
 
@@ -180,7 +57,15 @@ export default function HeaderFour() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b bg-background/90 backdrop-blur-xl">
+    <header
+      className="sticky top-0 z-50 border-b bg-background/90 backdrop-blur-xl"
+      onKeyDown={(event) => {
+        if (event.defaultPrevented || event.key !== 'Escape' || !mobileMenuOpen) return
+        event.preventDefault()
+        closeMobileMenu()
+        menuTrigger.current?.focus()
+      }}
+    >
       <nav
         aria-label="Primary navigation"
         className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
@@ -299,7 +184,8 @@ export default function HeaderFour() {
           className="lg:hidden"
           aria-label={mobileMenuOpen ? 'Close navigation' : 'Open navigation'}
           aria-expanded={mobileMenuOpen}
-          aria-controls="mobile-navigation"
+          aria-controls={mobileMenuId}
+          ref={menuTrigger}
           onClick={() => setMobileMenuOpen((current) => !current)}
         >
           {mobileMenuOpen ? (
@@ -311,7 +197,7 @@ export default function HeaderFour() {
       </nav>
 
       <div
-        id="mobile-navigation"
+        id={mobileMenuId}
         className={cn('border-t lg:hidden', mobileMenuOpen ? 'block' : 'hidden')}
       >
         <div className="mx-auto max-h-[calc(100dvh-4rem)] max-w-7xl overflow-y-auto px-4 py-4 sm:px-6">

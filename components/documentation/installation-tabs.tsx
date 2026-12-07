@@ -12,28 +12,15 @@ export function InstallationTabs({
 }) {
   return (
     <Tabs defaultValue="cli">
-      <TabsList
-        aria-label="Installation method"
-        className="gap-4 rounded-none bg-transparent p-0"
-      >
-        <TabsTab
-          value="cli"
-          className="rounded-none border-b-2 border-transparent px-0 data-[selected]:border-foreground data-[selected]:bg-transparent data-[selected]:text-foreground data-[selected]:shadow-none"
-        >
-          Command
-        </TabsTab>
-        <TabsTab
-          value="manual"
-          className="rounded-none border-b-2 border-transparent px-0 data-[selected]:border-foreground data-[selected]:bg-transparent data-[selected]:text-foreground data-[selected]:shadow-none"
-        >
-          Manual
-        </TabsTab>
+      <TabsList variant="underline" aria-label="Installation method">
+        <TabsTab value="cli">Command</TabsTab>
+        <TabsTab value="manual">Manual</TabsTab>
       </TabsList>
-      <TabsPanel value="cli" className="flex flex-col gap-4 py-4">
-        {command}
+      <TabsPanel value="cli">
+        <div className="flex flex-col gap-4">{command}</div>
       </TabsPanel>
-      <TabsPanel value="manual" className="flex flex-col gap-5 py-4">
-        {manual}
+      <TabsPanel value="manual">
+        <div className="flex flex-col gap-5">{manual}</div>
       </TabsPanel>
     </Tabs>
   );

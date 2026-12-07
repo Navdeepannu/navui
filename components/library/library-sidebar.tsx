@@ -36,11 +36,15 @@ export function LibrarySidebar({
       className="border-e border-border border-dashed mask-y-from-90% sticky top-16 hidden h-[calc(100dvh-4rem)] min-w-0 flex-col md:flex"
     >
       {!navigation.groups && (
-        <p className="px-5 pt-8 pb-1 text-xs font-medium text-muted-foreground">
+        <p
+          className={`px-5 pb-2 text-xs font-medium text-muted-foreground ${navigation.blocks ? "pt-6" : "pt-8"}`}
+        >
           {navigation.title}
         </p>
       )}
-      <ScrollNavigation>
+      <ScrollNavigation
+        className={navigation.blocks ? "flex-1 pt-0 pb-6" : undefined}
+      >
         <LibraryNavigation navigation={navigation} pathname={pathname} />
       </ScrollNavigation>
     </aside>

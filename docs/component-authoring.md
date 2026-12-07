@@ -4,11 +4,22 @@ Use `registry/catalog.ts` as the only metadata source. Runtime maps connect its
 preview paths to examples; the existing registry pipeline generates distribution.
 New NavUI items omit Portfolio provenance. Adapted code retains its MIT notice.
 
+## Creative direction
+
+Original components lead the collection. Do not expand the primitive catalog to
+mirror UI SDK or shadcn. Develop one distinctive, useful interaction at a time;
+composition is valuable only when it improves the result. Follow the current
+[collection architecture](creative-component-system.md), including archival and
+direct-URL reference policy. Existing geometry and tokens remain the starting point
+for shared controls. Original components may use their own intentional colors,
+shapes, SVG/CSS geometry, illustrations, textures and motion; retain predictable
+behavior, contrast, focus, reduced motion, responsiveness and portability.
+
 ## Neutral visual foundation
 
 Use Geist for UI and Geist Mono only for technical values, code and keyboard
-shortcuts. Reuse the semantic light/dark tokens; do not copy color values into
-components. Button is the geometry reference. Keep registry items portable by
+shortcuts. Reuse the semantic light/dark tokens for shared UI; scope any
+intentional creative visual values to the component instead of changing tokens. Button is the geometry reference. Keep registry items portable by
 styling each item locally rather than adding a runtime styling dependency.
 
 | Role                                          | Size / line height | Weight |
@@ -23,14 +34,14 @@ Editable inputs remain 16px on narrow screens and coarse pointers. Use 13px only
 with `sm:pointer-fine`. Do not shrink text to fit content. Group legends may use
 heading typography when they introduce an entire form section.
 
-| Geometry                            | Specification                                                  |
-| ----------------------------------- | -------------------------------------------------------------- |
-| xs / sm / default / lg controls     | 24 / 28 / 32 / 40px                                            |
-| Default horizontal padding / radius | 12px / 8px (`rounded-md`)                                      |
-| Default icon / icon-to-text gap     | 16px / 6px                                                     |
-| Checkbox                            | 16px square, 4px radius (0.4 × the base radius)                |
-| Radio                               | 16px circle                                                    |
-| Switch                              | 34 × 20px                                                      |
+| Geometry                            | Specification                                                 |
+| ----------------------------------- | ------------------------------------------------------------- |
+| xs / sm / default / lg controls     | 24 / 28 / 32 / 40px                                           |
+| Default horizontal padding / radius | 12px / 8px (`rounded-md`)                                     |
+| Default icon / icon-to-text gap     | 16px / 6px                                                    |
+| Checkbox                            | 16px square, 4px radius (0.4 × the base radius)               |
+| Radio                               | 16px circle                                                   |
+| Switch                              | 34 × 20px                                                     |
 | Coarse-pointer target               | Prefer 44px for standalone actions; preserve visible variants |
 
 Use minimum heights on buttons and selects so wrapping remains possible. The xs
@@ -115,14 +126,14 @@ The parent observes the actual iframe width, including viewport controls; the pr
 stage uses the matching responsive policy. Store reported content height separately
 from these floors so resizing back to mobile can shrink the frame. These are minima,
 not fixed heights: content can grow via the existing resize reporter. Subtract the
-shared iframe chrome allowance in the stage so both sides agree. Overlays start
-toward the top to leave room below their trigger; preserve SDK overflow protection.
+shared iframe chrome allowance in the stage so both sides agree. Keep overlay
+examples centered in the shared stage and preserve SDK overflow protection.
 Block preview defaults and all 45 blocks remain unchanged.
 
 Component documentation uses a 24px section gap below 640px (40px desktop), 8px
 between toolbar/preview and preview/Agent View (12px desktop), and 24px vertical
-preview padding (32px desktop). The mobile Agent View disclosure has a 48px minimum,
-12px horizontal and 8px vertical padding; it can wrap for long counts/statuses.
+preview padding (32px desktop). The Agent View disclosure has a 40px minimum (44px on coarse pointers),
+12px horizontal and 8px vertical padding.
 Keep the expanded inspector unchanged. Mobile toolbar visuals use 32px groups and
 16px icons; wrap the command/actions intentionally. On coarse pointers, reserve
 44px hit slots for tabs and icon actions; the command itself may be 44px high.
@@ -174,7 +185,7 @@ See `docs/agent-inspector-and-overlays.md` for the live protocol and verificatio
 ### Inspector layout and documentation typography
 
 Every iframe-backed component showcase uses the shared Agent View disclosure,
-collapsed by default and placed 12px below the full-width preview. Keep the entire
+collapsed by default and placed 8px below the full-width preview on mobile (12px desktop). Keep the entire
 header interactive through SDK Collapsible, with an inspection icon, live count,
 status and chevron. Never put an inspector toggle in the toolbar or split the
 preview canvas. Expanding the inspector must not remount or resize the iframe.
@@ -206,7 +217,8 @@ are Geist 13px/20px medium; group headings are Geist 14px/20px medium; descripti
 are Geist 14px/22px regular. Absent defaults are muted plain em dashes. Preserve
 ownership policy, required semantics, API data and upstream SDK links.
 
-Keep Live in the disclosure header and offer Reconnect only for recovery. Retained
+Keep Live announced but visually hidden in the disclosure header; show connecting
+and interrupted status visibly. Offer Reconnect only for recovery. Retained
 snapshots are stale after a transport error or timeout; disable execution until
 a fresh snapshot arrives. Opening an editor initializes it from the latest SDK
 value. While editing, preserve the draft. Reject outdated choice searches and
@@ -292,6 +304,24 @@ component and copied source come from that same file. Use installed import paths
 in the copied source and identify any demo dependencies. Keep SDK API details in
 the upstream reference and document NavUI-owned props in the table.
 
+### Border conventions
+
+Use border-border for decorative surfaces and outline
+buttons. Use border-input where a control's visible
+boundary is necessary for identification. Keep keyboard
+focus indicators independent of resting borders.
+
+### Scroll conventions
+
+Allow native scroll chaining for inline scrollable
+content by default.
+
+Use overscroll containment intentionally for overlays
+and independent navigation regions.
+
+Do not implement manual wheel or touch event forwarding
+when native CSS scrolling is sufficient.
+
 ## Using NavUI in a new app
 
 1. Set up React, Tailwind CSS v4, and shadcn. Start from a neutral semantic theme
@@ -320,3 +350,84 @@ props, and delegates existing behavior to UI SDK. Verify keyboard and pointer
 interaction, accessibility, both themes, responsive sizing, and reduced motion
 where relevant. Confirm the registry installs in a separate app. Include
 copyable examples and document the NavUI-specific API. Button is the reference.
+
+
+## Disclosure and scrolling primitives (beta.17)
+
+Accordion, Collapsible and Scroll Area are independent canonical registry items.
+Keep the Base UI Accordion used by the 45 retained blocks unchanged. Documentation
+inspectors continue to use their existing SDK disclosure; do not migrate or expand
+Agent View while adding new components. Its successful Live status is visually
+hidden but remains announced; connecting and interrupted states stay visible.
+
+Accordion values are always arrays, including single expansion. Preserve the
+root's generic string values, multiple/collapsible modes, item and root disabled
+semantics, item-level and root-level cancellation, and completion callbacks.
+Triggers belong inside an appropriately leveled AccordionHeader. The installed
+SDK follows the current APG pattern: Tab, Enter and Space, without Arrow/Home/End
+navigation. Disabled triggers stay focusable and announce aria-disabled.
+
+Collapsible uses open/defaultOpen and cancelable onOpenChange, with render for
+custom triggers. Panels may keepMounted to preserve form drafts. Both disclosure
+panels transition the SDK-measured height at 180ms using data-starting-style and
+data-ending-style; SDK owns presence and measurement. Keep padding on an inner
+body, chevrons decorative, text at 13px/20px, and focus rings rounded and 2px.
+Use motion-safe for height, chevron and optional example fade/translation effects.
+Do not introduce a second open state or a Motion dependency in these wrappers.
+
+Scroll Area uses the SDK viewport as its native scroller. Size the root, make the
+viewport fill it and place children in ScrollAreaContent. Render only the custom
+scrollbars needed, plus ScrollAreaCorner for both axes. SDK sets overflow, thumb
+size/offset, visibility, keyboard tab stops and pointer behavior; never replace
+those with parallel measurements or wheel/key handlers. Keep custom tracks 10px
+(16px on coarse pointers), with a restrained semantic thumb and 150ms visibility
+transition. Native touch scrolling remains on the viewport. Overscroll containment
+is opt-in for bounded nested surfaces, rather than imposed globally. Use named
+regions where helpful and the SDK controller for smooth navigation; it already
+respects reduced motion. Layout, dragging, native keyboard scrolling and animation
+feel require manual browser verification, separate from source/DOM tests.
+
+
+## Numeric controls and feedback (beta.17)
+
+Slider and Progress are independently installable registry items. They add
+no dependency on the documentation shell or each other. Field/Button used
+in examples are explicit example dependencies, rather than hidden wrapper imports.
+Keep existing blocks and their legacy progress/slider dependencies unchanged.
+
+Slider keeps the SDK scalar/array generic, native range inputs, bounds, snapping,
+neighbor distance, controllers, formatting, cancellation and commit lifecycle.
+Name a single thumb with FieldLabel or aria-label; name the group and each indexed
+thumb in a range. Focus belongs to the hidden native range input inside its thumb,
+so use a rounded 2px has-focus-visible ring on the thumb. Disabled sliders are not
+focusable or submitted; read-only sliders retain focus and submission. Ranges
+submit as start/end, and uncontrolled values reset through the SDK. The consuming
+form owns reset policy for controlled values. Do not invent read-only state data
+attributes: the installed Slider exposes readOnly through its render state.
+
+Use a 4px track, 16px thumb and reserved control space: 32px high with 14px end
+padding, or 44px high with 22px end padding for coarse pointers. The shared control
+provides touch space and SDK chooses the nearest thumb. Do not enlarge individual
+thumbs with overlapping pseudo-elements in ranges. Vertical controls apply the
+same geometry on the other axis. SDK owns positioning, RTL, key/pointer
+input and gesture behavior. Never transition thumb position during interaction.
+Optional value hints may fade/translate at 150ms through SDK focus/drag state.
+
+Progress describes a task. Keep it read-only, with no fabricated disabled,
+editable, cancellation or form-submission APIs. Use the neutral 6px rounded track,
+primary indicator, 13px/20px labels and values, and naturally wrapping text.
+Use ProgressLabel for its name and SDK format/locale/getValueLabel for spoken
+readings. ProgressValue stays aria-hidden to avoid duplicate announcements.
+
+Unknown Progress is null (or omitted), has no aria-valuenow, and says Working…
+visually. A short neutral indicator pulses only under motion-safe; reduced motion
+leaves a static unknown indicator, never an invented percentage. Determinate
+Progress width changes may ease at 180ms under motion-safe. Do not simulate
+real work with automatic timers or add competing live announcements for every
+update. Motion examples use explicit local demo controls or application state.
+
+Verify keyboard changes and commits in distinct event turns for controlled Slider
+state. DOM tests do not implement native label-click focus or computed RTL
+inheritance: check name/description associations, focus the input explicitly and
+provide the test's computed direction. Leave native pointer dragging, touch,
+label-click focus, RTL layout and animation feel for manual browser verification.

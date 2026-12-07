@@ -25,7 +25,13 @@ export type BlockSourceFile = {
   highlightedCode: string;
 };
 
+export type BlockCollection = "marketing" | "product";
+export type BlockImplementation = "shadcn" | "ui-sdk" | "independent";
+
 export type BlockCatalogEntry = {
+  concept: string;
+  collection: BlockCollection;
+  implementation: BlockImplementation;
   id: `${DesignSystemId}/${string}`;
   registryName: string;
   designSystem: DesignSystemId;
@@ -36,6 +42,7 @@ export type BlockCatalogEntry = {
   status: BlockStatus;
   registry: {
     type: "registry:block";
+    unlisted?: boolean;
     dependencies: readonly string[];
     registryDependencies: readonly string[];
     files: readonly [RegistryFile, ...RegistryFile[]];
@@ -46,7 +53,19 @@ export type BlockDefinition = BlockCatalogEntry & {
   component: ComponentType;
 };
 
+export type GalleryPresentation = {
+  size?: "compact" | "standard" | "wide" | "tall";
+  columnSpan?: 1 | 2;
+  rowSpan?: 1 | 2;
+  align?: "center" | "start";
+  background?: "background" | "muted";
+};
+
 export type ComponentCatalogEntry = {
+  gallery?: GalleryPresentation;
+  collection?: "custom";
+  discovery?: "reference";
+  builtWith?: readonly string[];
   id: `components/${string}`;
   registryName: string;
   slug: string;
@@ -74,6 +93,7 @@ export type ComponentCatalogEntry = {
   provenance?: { repository: string; commit: string; path: string };
   registry: {
     type: "registry:ui";
+    unlisted?: boolean;
     dependencies: readonly string[];
     registryDependencies: readonly string[];
     files: readonly [RegistryFile, ...RegistryFile[]];

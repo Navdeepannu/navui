@@ -1,3 +1,4 @@
+import { selectBlocks, type BlockSelection } from "@/registry/block-selection";
 import type { DesignSystemId } from "@/config/design-systems";
 import {
   blockCategories,
@@ -18,14 +19,13 @@ export function getBlocksByDesignSystem(designSystem: DesignSystemId) {
 export function getBlocksByCategory(
   designSystem: DesignSystemId,
   category: BlockCategoryId,
+  selection: BlockSelection = {},
 ) {
-  return getBlocksByDesignSystem(designSystem).filter(
-    (block) => block.category === category,
-  );
+  return selectBlocks(getBlocksByDesignSystem(designSystem).filter(block => block.category === category), selection);
 }
 
-export function getBlockCategorySummaries(designSystem: DesignSystemId) {
-  const blocks = getBlocksByDesignSystem(designSystem);
+export function getBlockCategorySummaries(designSystem: DesignSystemId, selection: BlockSelection = {}) {
+  const blocks = selectBlocks(getBlocksByDesignSystem(designSystem), selection);
 
   return blockCategories.map((category) => {
     const categoryBlocks = blocks.filter(
@@ -35,7 +35,7 @@ export function getBlockCategorySummaries(designSystem: DesignSystemId) {
     return {
       ...category,
       count: categoryBlocks.length,
-      previewBlock: categoryBlocks[0],
+      previewBlock: categoryBlocks.find(block => block.concept === category.thumbnail) ?? categoryBlocks[0],
     };
   });
 }

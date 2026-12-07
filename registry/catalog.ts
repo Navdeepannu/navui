@@ -1,7 +1,8 @@
+import type { DesignSystemId } from "@/config/design-systems";
 import type { BlockCategoryId } from "@/registry/categories";
 import type { BlockCatalogEntry, ComponentCatalogEntry, RegistryFile } from "@/registry/types";
 
-type BaseBlockInput<Slug extends string> = {
+type BlockInput<Slug extends string> = {
   slug: Slug;
   title: string;
   description: string;
@@ -9,13 +10,20 @@ type BaseBlockInput<Slug extends string> = {
   dependencies?: readonly string[];
   registryDependencies?: readonly string[];
   supportingFiles?: readonly string[];
+  sharedFiles?: readonly string[];
+  implementation?: BlockCatalogEntry["implementation"];
+  collection?: BlockCatalogEntry["collection"];
+  concept?: string;
+  status?: BlockCatalogEntry["status"];
+  unlisted?: boolean;
 };
 
-function defineBaseBlock<const Slug extends string>(
-  input: BaseBlockInput<Slug>,
+function defineBlock<const System extends DesignSystemId, const Slug extends string>(
+  system: System,
+  input: BlockInput<Slug>,
 ) {
-  const sourceRoot = `registry/blocks/base/${input.category}/${input.slug}`;
-  const targetRoot = `components/blocks/base/${input.category}`;
+  const sourceRoot = `registry/blocks/${system}/${input.category}/${input.concept ?? input.slug}`;
+  const targetRoot = `components/blocks/${system}/${input.category}`;
   const files: [RegistryFile, ...RegistryFile[]] = [
     {
       source: `${sourceRoot}/${input.slug}.tsx`,
@@ -27,25 +35,45 @@ function defineBaseBlock<const Slug extends string>(
       target: `${targetRoot}/${filename}`,
       type: "registry:component" as const,
     })),
+    ...(input.sharedFiles ?? []).map((filename) => ({
+      source: `${sourceRoot}/${filename}`,
+      target: `${targetRoot}/${filename}`,
+      type: "registry:component" as const,
+      shared: true,
+    })),
   ];
 
   return {
-    id: `base/${input.slug}` as const,
-    registryName: `base-${input.slug}` as const,
-    designSystem: "base" as const,
+    concept: input.concept ?? input.slug,
+    collection: input.collection ?? (["login", "sign-up", "forgot-password"].includes(input.category) ? "product" : "marketing"),
+    implementation: input.implementation ?? (input.registryDependencies?.length ? "shadcn" : "independent"),
+    id: `${system}/${input.slug}` as const,
+    registryName: `${system}-${input.slug}` as const,
+    designSystem: system,
     slug: input.slug,
     title: input.title,
     description: input.description,
     category: input.category,
-    status: "published" as const,
+    status: input.status ?? "published",
     registry: {
       type: "registry:block" as const,
+      ...(input.unlisted ? { unlisted: true } : {}),
       dependencies: input.dependencies ?? [],
       registryDependencies: input.registryDependencies ?? [],
       files,
     },
   } satisfies BlockCatalogEntry;
 }
+
+function defineBaseBlock<const Slug extends string>(input: BlockInput<Slug>) {
+  return defineBlock("base", input);
+}
+
+const headerOneConcept = {
+  title: "Header One",
+  description: "A responsive marketing header with account actions and an accessible mobile navigation dialog.",
+  category: "header",
+} as const;
 
 export const blockCatalog = [
   defineBaseBlock({
@@ -171,6 +199,7 @@ export const blockCatalog = [
       "A two-column FAQ layout with accessible accordion answers and a support prompt.",
     category: "faqs",
     registryDependencies: ["accordion"],
+    sharedFiles: ["faq-section-one-questions.ts"],
   }),
   defineBaseBlock({
     slug: "faqs-section-two",
@@ -179,6 +208,7 @@ export const blockCatalog = [
       "A centered FAQ section with accessible accordions and a follow-up contact link.",
     category: "faqs",
     registryDependencies: ["accordion"],
+    sharedFiles: ["faqs-section-two-questions.ts"],
   }),
   defineBaseBlock({
     slug: "faq-section-three",
@@ -187,14 +217,17 @@ export const blockCatalog = [
       "An editorial FAQ section with a large introduction and accessible accordion rows.",
     category: "faqs",
     registryDependencies: ["accordion"],
+    sharedFiles: ["faq-section-three-questions.ts"],
   }),
   defineBaseBlock({
     slug: "feature-section-two",
     title: "Feature Section Two",
     description:
-      "An expandable workflow feature section with autoplay, reduced-motion handling, and three interactive illustrations.",
+      "A keyboard-accessible workflow feature section with optional cycling and three interactive illustrations.",
     category: "features",
-    dependencies: ["cn", "motion"],
+    implementation: "shadcn",
+    dependencies: ["cn", "motion", "@base-ui/react"],
+    sharedFiles: ["feature-section-two-shared.tsx"],
   }),
   defineBaseBlock({
     slug: "footer-section-one",
@@ -204,7 +237,7 @@ export const blockCatalog = [
     category: "footer",
     dependencies: ["lucide-react"],
     registryDependencies: ["button"],
-    supportingFiles: ["footer-section-one-logo.tsx"],
+    sharedFiles: ["footer-section-one-logo.tsx"],
   }),
   defineBaseBlock({
     slug: "footer-section-two",
@@ -244,13 +277,12 @@ export const blockCatalog = [
   }),
   defineBaseBlock({
     slug: "header-one",
-    title: "Header One",
-    description:
-      "A responsive marketing header with animated mobile navigation and account actions.",
-    category: "header",
-    dependencies: ["lucide-react", "motion"],
+    ...headerOneConcept,
+    dependencies: ["@base-ui/react", "class-variance-authority", "lucide-react"],
     registryDependencies: ["button"],
+    implementation: "shadcn",
     supportingFiles: ["header-one-logo.tsx"],
+    sharedFiles: ["header-one-shared.tsx"],
   }),
   defineBaseBlock({
     slug: "header-two",
@@ -260,7 +292,7 @@ export const blockCatalog = [
     category: "header",
     dependencies: ["lucide-react", "motion"],
     registryDependencies: ["button"],
-    supportingFiles: ["header-two-logo.tsx"],
+    sharedFiles: ["header-two-logo.tsx"],
   }),
   defineBaseBlock({
     slug: "header-three",
@@ -270,6 +302,7 @@ export const blockCatalog = [
     category: "header",
     dependencies: ["cn", "lucide-react"],
     registryDependencies: ["button", "navigation-menu"],
+    sharedFiles: ["header-three-content.tsx"],
   }),
   defineBaseBlock({
     slug: "header-four",
@@ -279,19 +312,16 @@ export const blockCatalog = [
     category: "header",
     dependencies: ["cn", "lucide-react", "motion"],
     registryDependencies: ["button", "navigation-menu"],
+    sharedFiles: ["header-four-content.tsx"],
   }),
   defineBaseBlock({
     slug: "hero-section-one",
     title: "Hero Section One",
-    description:
-      "A dark product hero with badges, dual actions, and the matching responsive header.",
+    description: "A centered workspace hero with configurable copy, native action links, and a replaceable product preview.",
     category: "hero",
-    dependencies: ["lucide-react", "motion"],
-    registryDependencies: ["badge", "button"],
-    supportingFiles: [
-      "hero-section-one-header.tsx",
-      "hero-section-one-logo.tsx",
-    ],
+    implementation: "independent",
+    status: "archived",
+    unlisted: true,
   }),
   defineBaseBlock({
     slug: "hero-section-two",
@@ -301,12 +331,8 @@ export const blockCatalog = [
     category: "hero",
     dependencies: ["cn", "lucide-react", "motion"],
     registryDependencies: ["button"],
-    supportingFiles: [
-      "hero-section-two-animated-group.tsx",
-      "hero-section-two-header.tsx",
-      "hero-section-two-logo.tsx",
-      "hero-section-two-text-effect.tsx",
-    ],
+    supportingFiles: ["hero-section-two-header.tsx"],
+    sharedFiles: ["hero-section-two-layout.tsx", "hero-section-two-animated-group.tsx", "hero-section-two-logo.tsx", "hero-section-two-text-effect.tsx"],
   }),
   defineBaseBlock({
     slug: "hero-section-three",
@@ -325,11 +351,8 @@ export const blockCatalog = [
     category: "hero",
     dependencies: ["cn", "lucide-react", "motion"],
     registryDependencies: ["button", "label", "navigation-menu"],
-    supportingFiles: [
-      "hero-section-four-header.tsx",
-      "hero-section-four-illustration.tsx",
-      "hero-section-four-logo-cloud.tsx",
-    ],
+    supportingFiles: ["hero-section-four-header.tsx"],
+    sharedFiles: ["hero-section-four-header-content.tsx", "hero-section-four-illustration.tsx", "hero-section-four-logo-cloud.tsx"],
   }),
   defineBaseBlock({
     slug: "logo-cloud-one",
@@ -377,7 +400,7 @@ export const blockCatalog = [
     category: "pricing",
     dependencies: ["cn", "lucide-react", "motion"],
     registryDependencies: ["badge", "button", "card"],
-    supportingFiles: ["pricing-section-one-animated-number.tsx"],
+    sharedFiles: ["pricing-section-one-content.ts", "pricing-section-one-animated-number.tsx"],
   }),
   defineBaseBlock({
     slug: "sign-up-one",
@@ -387,7 +410,7 @@ export const blockCatalog = [
     category: "sign-up",
     dependencies: ["cn", "lucide-react"],
     registryDependencies: ["button", "input", "label"],
-    supportingFiles: ["sign-up-one-logo.tsx"],
+    sharedFiles: ["sign-up-one-logo.tsx"],
   }),
   defineBaseBlock({
     slug: "sign-up-two",
@@ -397,7 +420,7 @@ export const blockCatalog = [
     category: "sign-up",
     dependencies: ["cn", "lucide-react", "shaders"],
     registryDependencies: ["button", "input", "label"],
-    supportingFiles: ["sign-up-two-logo.tsx"],
+    sharedFiles: ["sign-up-two-logo.tsx"],
   }),
   defineBaseBlock({
     slug: "stats-section-one",
@@ -455,13 +478,118 @@ export const blockCatalog = [
   }),
 ] as const satisfies readonly BlockCatalogEntry[];
 
-export type BlockId = (typeof blockCatalog)[number]["id"];
+type SdkBlockPart = "accordion" | "badge" | "button" | "input" | "label"
+  | "navigation-menu" | "pricing-card" | "textarea";
+
+type SdkBlockCompanion = {
+  parts: readonly SdkBlockPart[];
+  files?: readonly string[];
+};
+
+const sdkBlockDependencies = ["@ui-sdk/core@0.1.0-beta.17", "@ui-sdk/react@0.1.0-beta.17"];
+
+function defineSdkBlock<const Slug extends (typeof blockCatalog)[number]["slug"]>(
+  slug: Slug,
+  companion: SdkBlockCompanion,
+) {
+  const block = blockCatalog.find((entry) => entry.slug === slug);
+  if (!block) throw new Error(`Unknown Base block: ${slug}`);
+
+  const usesSdk = companion.parts.some((part) =>
+    part === "accordion" || part === "button" || part === "input" || part === "navigation-menu",
+  );
+  const usesRecipes = companion.parts.some((part) => part === "button" || part === "badge");
+  const dependencies = [...new Set([
+    ...block.registry.dependencies,
+    "cn",
+    ...(usesSdk ? sdkBlockDependencies : []),
+    ...(companion.parts.includes("accordion") ? ["lucide-react"] : []),
+    ...(usesRecipes ? ["class-variance-authority"] : []),
+  ])];
+
+  const variant = defineBaseBlock({
+    slug: `${slug}-ui-sdk`,
+    concept: slug,
+    category: block.category,
+    title: block.title,
+    description: block.description,
+    collection: block.collection,
+    dependencies,
+    implementation: "ui-sdk",
+    supportingFiles: companion.files,
+  });
+
+  variant.registry.files.push(
+    ...block.registry.files.filter((file) => file.shared),
+    ...companion.parts.map((part): RegistryFile => ({
+      source: `registry/blocks/base/sdk/${part}.tsx`,
+      target: `components/blocks/sdk/${part}.tsx`,
+      type: "registry:component",
+      shared: true,
+    })),
+  );
+  return variant;
+}
+
+const sdkBlockVariants = [
+  defineBaseBlock({
+    slug: "feature-section-two-ui-sdk",
+    concept: "feature-section-two",
+    title: "Feature Section Two",
+    description: "A keyboard-accessible workflow feature section with optional cycling and three interactive illustrations.",
+    category: "features",
+    implementation: "ui-sdk",
+    dependencies: ["cn", "motion", ...sdkBlockDependencies],
+    sharedFiles: ["feature-section-two-shared.tsx"],
+  }),
+  defineSdkBlock("contact-section-four", { parts: ["button", "input", "label", "textarea"] }),
+  defineSdkBlock("cta-section-one", { parts: ["button"] }),
+  defineSdkBlock("cta-section-two", { parts: ["button"] }),
+  defineSdkBlock("cta-section-three", { parts: ["button"] }),
+  defineSdkBlock("faq-section-one", { parts: ["accordion"] }),
+  defineSdkBlock("faqs-section-two", { parts: ["accordion"] }),
+  defineSdkBlock("faq-section-three", { parts: ["accordion"] }),
+  defineSdkBlock("footer-section-one", { parts: ["button"] }),
+  defineSdkBlock("forgot-password-one", { parts: ["button", "input", "label"] }),
+  defineSdkBlock("forgot-password-two", { parts: ["button", "input", "label"] }),
+  defineSdkBlock("forgot-password-three", { parts: ["button", "input", "label"] }),
+  defineSdkBlock("header-two", { parts: ["button"] }),
+  defineSdkBlock("header-three", { parts: ["button", "navigation-menu"] }),
+  defineSdkBlock("header-four", { parts: ["button", "navigation-menu"] }),
+  defineSdkBlock("hero-section-two", { parts: ["button"], files: ["hero-section-two-header-ui-sdk.tsx"] }),
+  defineSdkBlock("hero-section-three", { parts: ["button"] }),
+  defineSdkBlock("hero-section-four", { parts: ["button", "label", "navigation-menu"], files: ["hero-section-four-header-ui-sdk.tsx"] }),
+  defineSdkBlock("pricing-section-one", { parts: ["badge", "button", "pricing-card"] }),
+  defineSdkBlock("sign-up-one", { parts: ["button", "input", "label"] }),
+  defineSdkBlock("sign-up-two", { parts: ["button", "input", "label"] }),
+  defineSdkBlock("teams-section-four", { parts: ["badge"] }),
+  defineSdkBlock("teams-section-five", { parts: ["badge"] }),
+  defineSdkBlock("testimonial-section-one", { parts: ["badge", "button"] }),
+] as const;
+
+export const blockImplementations = [
+  ...blockCatalog,
+  ...sdkBlockVariants,
+  defineBaseBlock({
+    slug: "header-one-ui-sdk",
+    concept: "header-one",
+    ...headerOneConcept,
+    implementation: "ui-sdk",
+    dependencies: ["@ui-sdk/core@0.1.0-beta.17", "@ui-sdk/react@0.1.0-beta.17", "lucide-react"],
+    sharedFiles: ["header-one-shared.tsx"],
+  }),
+] as const satisfies readonly BlockCatalogEntry[];
+
+
+export type BlockId = (typeof blockImplementations)[number]["id"];
 
 export const componentCatalog = [
   {
     "id": "components/animated-numbers",
+    "collection": "custom",
     "registryName": "animated-numbers",
     "slug": "animated-numbers",
+  "gallery": { "size": "compact" },
     "title": "Animated Numbers",
     "description": "An accessible number counter that animates into view with locale-aware formatting, prefixes, suffixes, decimals, delays, and reduced-motion support.",
     "category": "interactive",
@@ -636,7 +764,7 @@ export const componentCatalog = [
       },
       {
         "prop": "size",
-        "type": "\"xs\" | \"sm\" | \"default\" | \"lg\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
+        "type": "\"xs\" | \"sm\" | \"default\" | \"lg\" | \"icon\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
         "description": "Text buttons and square icon buttons use 24, 28, 32, or 40 pixels. The minimum target is 44 pixels on touch-first devices.",
         "default": "\"default\""
       }
@@ -669,8 +797,10 @@ export const componentCatalog = [
   },
   {
     "id": "components/contribution-graph",
+    "collection": "custom",
     "registryName": "contribution-graph",
     "slug": "contribution-graph",
+  "gallery": { "size": "wide" },
     "title": "Contribution Graph",
     "description": "A clean, accessible contribution calendar with built-in data normalization, keyboard navigation, day tooltips, and responsive latest-day visibility.",
     "category": "data-display",
@@ -862,12 +992,15 @@ export function ProjectDetails() {
   },
   {
     "id": "components/expandable-card",
+    "builtWith": ["dialog"],
+    "collection": "custom",
     "registryName": "expandable-card",
     "slug": "expandable-card",
+  "gallery": { "size": "tall" },
     "title": "Expandable Card",
     "description": "A compound card-dialog component for composing a compact trigger and a fully custom expanded experience with shared-layout motion.",
     "category": "interactive",
-    "status": "published",
+    "status": "archived",
     "tags": [
       "interactive",
       "motion",
@@ -914,6 +1047,7 @@ export function ProjectDetails() {
       "path": "src/registry/components/expandable-card/expandable-card.tsx"
     },
     "registry": {
+      "unlisted": true,
       "type": "registry:ui",
       "dependencies": [
         "cn",
@@ -942,12 +1076,14 @@ export function ProjectDetails() {
   },
   {
     "id": "components/keyboard-shortcut",
+    "collection": "custom",
     "registryName": "keyboard-shortcut",
     "slug": "keyboard-shortcut",
+  "gallery": { "size": "compact" },
     "title": "Keyboard Shortcut",
     "description": "A keyboard shortcut display that reacts to each pressed key, triggers a callback when the full chord is held, and optionally plays key sounds.",
     "category": "interactive",
-    "status": "published",
+    "status": "archived",
     "tags": [
       "keyboard",
       "shortcut",
@@ -1030,6 +1166,7 @@ export function ProjectDetails() {
       "path": "src/registry/components/keyboard-shortcut/keyboard-shortcut.tsx"
     },
     "registry": {
+      "unlisted": true,
       "type": "registry:ui",
       "dependencies": [
         "cn",
@@ -1059,8 +1196,11 @@ export function ProjectDetails() {
   },
   {
     "id": "components/magnetic-button",
+    "builtWith": ["button"],
+    "collection": "custom",
     "registryName": "magnetic-button",
     "slug": "magnetic-button",
+  "gallery": { "size": "compact" },
     "title": "Magnetic Button",
     "description": "A shadcn-compatible button that subtly follows the cursor using spring-based motion.",
     "category": "buttons",
@@ -1137,8 +1277,10 @@ export function ProjectDetails() {
   },
   {
     "id": "components/proximity-nav",
+    "collection": "custom",
     "registryName": "proximity-nav",
     "slug": "proximity-nav",
+  "gallery": { "size": "tall" },
     "title": "Proximity Nav",
     "description": "A route-aware sidebar navigation whose guide lines stretch toward the pointer, with controlled active state and a navigation-free preview mode.",
     "category": "interactive",
@@ -1229,8 +1371,10 @@ export function ProjectDetails() {
   },
   {
     "id": "components/rail-nav",
+    "collection": "custom",
     "registryName": "rail-nav",
     "slug": "rail-nav",
+  "gallery": { "size": "tall" },
     "title": "Rail Nav",
     "description": "A compact motion rail that preserves its line-to-link reveal while supporting anchors, application routes, custom observer targets, and controlled state.",
     "category": "interactive",
@@ -1559,7 +1703,7 @@ export function WorkEmail() {
     "api": [
       {
         "prop": "controlSize",
-        "type": "\"xs\" | \"sm\" | \"default\" | \"lg\"",
+        "type": "\"xs\" | \"sm\" | \"default\" | \"lg\" | \"icon\"",
         "default": "\"default\"",
         "description": "Sets the input height to 24, 28, 32, or 40 pixels. Match Button and SelectTrigger’s size prop to align them. The native numeric size attribute remains available."
       }
@@ -1646,7 +1790,7 @@ export function WorkEmail() {
     "api": [
       {
         "prop": "size",
-        "type": "\"xs\" | \"sm\" | \"default\" | \"lg\"",
+        "type": "\"xs\" | \"sm\" | \"default\" | \"lg\" | \"icon\"",
         "default": "\"default\"",
         "description": "Set on SelectTrigger to match Button and Input at 24, 28, 32, or 40 pixels."
       }
@@ -2282,11 +2426,1024 @@ export function EmailNotifications() {
       ]
     }
   }
+,
+{
+  "id": "components/accordion",
+  "registryName": "accordion",
+  "slug": "accordion",
+  "title": "Accordion",
+  "description": "Expandable sections for product questions, setup guides and grouped settings.",
+  "category": "layout",
+  "status": "published",
+  "tags": [
+    "ui-sdk",
+    "accessibility",
+    "accordion"
+  ],
+  "usageExample": "import { Accordion, AccordionItem, AccordionHeader, AccordionTrigger, AccordionPanel } from \"@/components/navui/accordion\";\n\nexport function Questions() {\n  return <Accordion defaultValue={[\"project\"]}>\n    <AccordionItem value=\"project\">\n      <AccordionHeader><AccordionTrigger>What belongs in a project?</AccordionTrigger></AccordionHeader>\n      <AccordionPanel>Keep related work and handoff notes together.</AccordionPanel>\n    </AccordionItem>\n  </Accordion>;\n}",
+  "api": [],
+  "notes": [
+    "The SDK value is always an array, including single expansion. Use multiple for independent panels, and collapsible=false when one panel must remain open.",
+    "AccordionHeader renders h3; use render to choose a heading level appropriate to your document. Triggers support Tab, Enter and Space. The installed SDK deliberately does not implement Arrow/Home/End navigation for Accordion.",
+    "Root, item and trigger disabled states remain focusable for discovery. onValueChange and item onOpenChange supply details.cancel(); controlled state stays in the consuming application.",
+    "Panel height uses --accordion-panel-height with SDK starting/ending presence attributes. keepMounted preserves fields while closed; reduced motion removes transitions. The chevron is decorative."
+  ],
+  "preview": "components/examples/accordion.tsx",
+  "examples": [
+    {
+      "id": "multiple",
+      "title": "Grouped settings with multiple open panels",
+      "description": "Each item can open independently; billing demonstrates a disabled item.",
+      "source": "components/examples/accordion-multiple.tsx",
+      "presentation": "compact"
+    },
+    {
+      "id": "controlled",
+      "title": "Controlled selection and disabled states",
+      "description": "One topic stays open with collapsible=false. Uses NavUI Button to return to the overview; the organization accordion is disabled.",
+      "source": "components/examples/accordion-controlled.tsx",
+      "presentation": "compact"
+    },
+    {
+      "id": "guide",
+      "title": "A guided project setup",
+      "description": "Numbered steps pair measured panel expansion with a short fade and translation to orient the reader. All movement respects reduced motion.",
+      "source": "components/examples/accordion-guide.tsx",
+      "presentation": "compact"
+    }
+  ],
+  "registry": {
+    "type": "registry:ui",
+    "dependencies": [
+      "@ui-sdk/core@0.1.0-beta.17",
+      "@ui-sdk/react@0.1.0-beta.17",
+      "cn",
+      "lucide-react"
+    ],
+    "registryDependencies": [],
+    "files": [
+      {
+        "source": "registry/components/accordion.tsx",
+        "target": "components/navui/accordion.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "source": "registry/components/LICENSE",
+        "target": "components/navui/LICENSE",
+        "type": "registry:file",
+        "shared": true
+      }
+    ]
+  }
+},
+{
+  "id": "components/collapsible",
+  "registryName": "collapsible",
+  "slug": "collapsible",
+  "discovery": "reference",
+  "title": "Collapsible",
+  "description": "An accessible disclosure for advanced settings and optional technical information.",
+  "category": "layout",
+  "status": "published",
+  "tags": [
+    "ui-sdk",
+    "accessibility",
+    "collapsible"
+  ],
+  "usageExample": "import { Collapsible, CollapsibleTrigger, CollapsiblePanel } from \"@/components/navui/collapsible\";\n\nexport function AdvancedSettings() {\n  return <Collapsible>\n    <CollapsibleTrigger>Advanced settings</CollapsibleTrigger>\n    <CollapsiblePanel>Additional project configuration.</CollapsiblePanel>\n  </Collapsible>;\n}",
+  "api": [],
+  "notes": [
+    "Use defaultOpen for uncontrolled state, or open with onOpenChange for controlled state. details.cancel() can prevent a requested change.",
+    "Use render for a custom button or heading structure. Do not nest a button inside the trigger; the custom-trigger example uses NavUI Button.",
+    "A disabled disclosure stays focusable and reports aria-disabled. SDK owns the trigger/panel association, presence, and keyboard activation.",
+    "The panel uses --collapsible-panel-height. keepMounted retains form drafts; hiddenUntilFound makes hidden text discoverable where the browser supports it. Height and chevron transitions respect reduced motion."
+  ],
+  "preview": "components/examples/collapsible.tsx",
+  "examples": [
+    {
+      "id": "controlled",
+      "title": "Controlled settings with a persistent draft",
+      "description": "keepMounted retains the build command while closed. The second disclosure is disabled. Uses NavUI Button and Input.",
+      "source": "components/examples/collapsible-controlled.tsx",
+      "presentation": "compact"
+    },
+    {
+      "id": "custom-trigger",
+      "title": "Compose a custom trigger",
+      "description": "The SDK render prop composes a single NavUI Button with disclosure semantics.",
+      "source": "components/examples/collapsible-custom-trigger.tsx",
+      "presentation": "compact"
+    },
+    {
+      "id": "diagnostics",
+      "title": "Progressive build diagnostics",
+      "description": "A short fade and translation accompany measured expansion so optional diagnostic steps appear as one group. Reduced motion removes movement.",
+      "source": "components/examples/collapsible-diagnostics.tsx",
+      "presentation": "compact"
+    }
+  ],
+  "registry": {
+    "type": "registry:ui",
+    "dependencies": [
+      "@ui-sdk/core@0.1.0-beta.17",
+      "@ui-sdk/react@0.1.0-beta.17",
+      "cn",
+      "lucide-react"
+    ],
+    "registryDependencies": [],
+    "files": [
+      {
+        "source": "registry/components/collapsible.tsx",
+        "target": "components/navui/collapsible.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "source": "registry/components/LICENSE",
+        "target": "components/navui/LICENSE",
+        "type": "registry:file",
+        "shared": true
+      }
+    ]
+  }
+},
+{
+  "id": "components/scroll-area",
+  "registryName": "scroll-area",
+  "slug": "scroll-area",
+  "discovery": "reference",
+  "title": "Scroll Area",
+  "description": "Native scrolling with measured custom scrollbars for activity feeds and wide collections.",
+  "category": "layout",
+  "status": "published",
+  "tags": [
+    "ui-sdk",
+    "accessibility",
+    "scroll-area"
+  ],
+  "usageExample": "import { ScrollArea, ScrollAreaViewport, ScrollAreaContent, ScrollAreaScrollbar, ScrollAreaThumb } from \"@/components/navui/scroll-area\";\n\nexport function Activity() {\n  return <ScrollArea className=\"h-64 w-full\" type=\"auto\">\n    <ScrollAreaViewport role=\"region\" aria-label=\"Project activity\">\n      <ScrollAreaContent>Scrollable project activity</ScrollAreaContent>\n    </ScrollAreaViewport>\n    <ScrollAreaScrollbar><ScrollAreaThumb /></ScrollAreaScrollbar>\n  </ScrollArea>;\n}",
+  "api": [],
+  "notes": [
+    "Give ScrollArea a bounded height and, for horizontal content, a bounded width. The viewport is the native scroller; content and thumb measurement belong to the SDK.",
+    "Render one ScrollAreaScrollbar per custom axis and add ScrollAreaCorner when both axes are present. Without custom bars, native scrollbars remain available.",
+    "Name important viewports with role=region and aria-label. SDK supplies a tab stop when overflowing content has no focusable descendants; native keyboard scrolling stays intact.",
+    "type controls visibility: auto, always, scroll or hover. Use controller/createScrollAreaController for navigation and stickToEnd for following growing content. Smooth controller scrolling respects prefers-reduced-motion.",
+    "Touch scrolling remains native on the viewport; only custom scrollbar tracks disable touch gestures for dragging. Nested containment is opt-in through viewport className, as shown in the matrix."
+  ],
+  "preview": "components/examples/scroll-area.tsx",
+  "examples": [
+    {
+      "id": "horizontal",
+      "title": "A horizontal component collection",
+      "description": "Render a horizontal scrollbar and a content-width row. Native touch and trackpad scrolling stay available.",
+      "source": "components/examples/scroll-area-horizontal.tsx",
+      "presentation": "compact"
+    },
+    {
+      "id": "both-axes",
+      "title": "A workspace dependency matrix",
+      "description": "Two scrollbars and the SDK corner share measured geometry. This bounded matrix opts into overscroll containment.",
+      "source": "components/examples/scroll-area-both-axes.tsx",
+      "presentation": "compact"
+    },
+    {
+      "id": "latest",
+      "title": "Navigate long activity with smooth scrolling",
+      "description": "The SDK controller moves to either end without a parallel scroll store. Uses NavUI Button; smooth movement becomes instant with reduced motion.",
+      "source": "components/examples/scroll-area-latest.tsx",
+      "presentation": "compact"
+    }
+  ],
+  "registry": {
+    "type": "registry:ui",
+    "dependencies": [
+      "@ui-sdk/core@0.1.0-beta.17",
+      "@ui-sdk/react@0.1.0-beta.17",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      {
+        "source": "registry/components/scroll-area.tsx",
+        "target": "components/navui/scroll-area.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "source": "registry/components/LICENSE",
+        "target": "components/navui/LICENSE",
+        "type": "registry:file",
+        "shared": true
+      }
+    ]
+  }
+},
+{
+  "id": "components/slider",
+  "registryName": "slider",
+  "slug": "slider",
+  "title": "Slider",
+  "description": "Adjust a number or range with accessible thumbs, keyboard controls and native form values.",
+  "category": "forms",
+  "status": "published",
+  "tags": [
+    "ui-sdk",
+    "accessibility",
+    "slider"
+  ],
+  "usageExample": "import { Slider, SliderControl, SliderTrack, SliderIndicator, SliderThumb, SliderValue } from \"@/components/navui/slider\";\n\nexport function Volume() {\n  return <Slider defaultValue={60} aria-label=\"Volume\">\n    <SliderValue />\n    <SliderControl><SliderTrack>\n      <SliderIndicator /><SliderThumb aria-label=\"Volume\" />\n    </SliderTrack></SliderControl>\n  </Slider>;\n}",
+  "api": [],
+  "notes": [
+    "Name a single thumb through FieldLabel or aria-label. For ranges, name the group and each indexed thumb separately. Field-based examples use NavUI Field.",
+    "Scalar values stay numbers and ranges stay arrays. Use value/onValueChange for controlled state or defaultValue for uncontrolled state. details.cancel() can veto a change; onValueCommit reports the end of an interaction.",
+    "The native range input inside each thumb owns focus. Arrow keys, Shift/largeStep, Page Up/Down and Home/End are SDK-owned, including RTL and vertical behavior. The thumb uses a rounded 2px has-focus-visible ring.",
+    "Disabled sliders are not focusable or submitted. Read-only sliders remain focusable and submitted. Named scalar values submit as numbers and ranges as start/end strings; uncontrolled defaults reset through SDK.",
+    "The thin track and 16px thumb remain visually compact. The shared control is 32px high, or 44px on coarse pointers, with reserved endpoint space. SDK nearest-thumb handling stays intact without overlapping pseudo-element thumb targets. Thumb positions never transition during dragging; only the optional hint animates."
+  ],
+  "preview": "components/examples/slider.tsx",
+  "examples": [
+    {
+      "id": "range",
+      "title": "A budget range",
+      "description": "Two named thumbs preserve their order and a minimum distance. Uses NavUI Field.",
+      "source": "components/examples/slider-range.tsx",
+      "presentation": "compact"
+    },
+    {
+      "id": "states",
+      "title": "Controlled, disabled and read-only settings",
+      "description": "Live values and commit callbacks stay separate. Uses NavUI Field and Button.",
+      "source": "components/examples/slider-states.tsx",
+      "presentation": "compact"
+    },
+    {
+      "id": "vertical",
+      "title": "Vertical channel levels",
+      "description": "Two independent sliders use the SDK vertical orientation and native keyboard controls.",
+      "source": "components/examples/slider-vertical.tsx",
+      "presentation": "compact"
+    },
+    {
+      "id": "scrub",
+      "title": "A position hint beside the active thumb",
+      "description": "The SDK thumb state supplies the reading. A small focus/drag hint follows the thumb, with reduced-motion-aware appearance. Uses NavUI Field.",
+      "source": "components/examples/slider-scrub.tsx",
+      "presentation": "compact"
+    }
+  ],
+  "registry": {
+    "type": "registry:ui",
+    "dependencies": [
+      "@ui-sdk/core@0.1.0-beta.17",
+      "@ui-sdk/react@0.1.0-beta.17",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      {
+        "source": "registry/components/slider.tsx",
+        "target": "components/navui/slider.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "source": "registry/components/LICENSE",
+        "target": "components/navui/LICENSE",
+        "type": "registry:file",
+        "shared": true
+      }
+    ]
+  }
+},
+{
+  "id": "components/progress",
+  "registryName": "progress",
+  "slug": "progress",
+  "discovery": "reference",
+  "title": "Progress",
+  "description": "Task completion with determinate, indeterminate and completed readings.",
+  "category": "feedback",
+  "status": "published",
+  "tags": [
+    "ui-sdk",
+    "accessibility",
+    "progress"
+  ],
+  "usageExample": "import { Progress, ProgressLabel, ProgressValue, ProgressTrack, ProgressIndicator } from \"@/components/navui/progress\";\n\nexport function ExportStatus() {\n  return <Progress value={40}>\n    <ProgressLabel>Preparing export</ProgressLabel><ProgressValue />\n    <ProgressTrack><ProgressIndicator /></ProgressTrack>\n  </Progress>;\n}",
+  "api": [],
+  "notes": [
+    "Use Progress for work moving toward completion. These read-only parts do not add disabled, editable, cancellation or form-submission APIs.",
+    "ProgressLabel names the progressbar. Use min/max and getValueLabel for counts or descriptive spoken values. ProgressValue is hidden from screen readers to avoid repeating the same value.",
+    "Pass null, or omit value, while the amount of work is unknown. SDK omits aria-valuenow. The visible value says Working\u2026; the short neutral indicator pulses only when motion is allowed and remains static under reduced motion.",
+    "The consuming application supplies value changes. The primary preview and workflow examples use NavUI Button for local demonstration controls; no network task or timer is simulated.",
+    "Determinate width changes ease over 180ms under motion-safe. Do not add competing live announcements for every progress update."
+  ],
+  "preview": "components/examples/progress.tsx",
+  "examples": [
+    {
+      "id": "states",
+      "title": "Queued, indeterminate and complete",
+      "description": "Unknown work uses null and is never presented as a made-up percentage.",
+      "source": "components/examples/progress-states.tsx",
+      "presentation": "compact"
+    },
+    {
+      "id": "files",
+      "title": "A bounded file-preparation task",
+      "description": "A 0\u201312 range supplies both the fill and a descriptive spoken value. Uses NavUI Button.",
+      "source": "components/examples/progress-files.tsx",
+      "presentation": "compact"
+    },
+    {
+      "id": "workflow",
+      "title": "A staged project export",
+      "description": "A short fill transition connects discrete workflow stages; reduced motion makes updates immediate. Uses NavUI Button.",
+      "source": "components/examples/progress-workflow.tsx",
+      "presentation": "compact"
+    }
+  ],
+  "registry": {
+    "type": "registry:ui",
+    "dependencies": [
+      "@ui-sdk/core@0.1.0-beta.17",
+      "@ui-sdk/react@0.1.0-beta.17",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      {
+        "source": "registry/components/progress.tsx",
+        "target": "components/navui/progress.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "source": "registry/components/LICENSE",
+        "target": "components/navui/LICENSE",
+        "type": "registry:file",
+        "shared": true
+      }
+    ]
+  }
+},
+{
+  "id": "components/segment-spotlight",
+  "collection": "custom",
+  "registryName": "segment-spotlight",
+  "slug": "segment-spotlight",
+  "title": "Segment Spotlight",
+  "description": "A spatial canvas that connects toolbar actions to related interface fragments through focus and motion.",
+  "category": "interaction",
+  "status": "archived",
+  "tags": [
+    "canvas",
+    "motion",
+    "toolbar",
+    "experiment"
+  ],
+  "usageExample": "import { SegmentSpotlight, SegmentSpotlightViewport, SegmentSpotlightSegment, SegmentSpotlightToolbar, SegmentSpotlightTrigger } from \"@/components/navui/segment-spotlight\";\n\nexport function Example() {\n  return (\n    <SegmentSpotlight activationMode=\"click\">\n      <SegmentSpotlightViewport>\n        <SegmentSpotlightSegment value=\"draft\" className=\"left-8 top-8\">Draft</SegmentSpotlightSegment>\n      </SegmentSpotlightViewport>\n      <SegmentSpotlightToolbar aria-label=\"Highlight fragments\">\n        <SegmentSpotlightTrigger value=\"draft\">Highlight draft</SegmentSpotlightTrigger>\n      </SegmentSpotlightToolbar>\n    </SegmentSpotlight>\n  );\n}",
+  "api": [
+    {
+      "prop": "value / defaultValue",
+      "type": "string | null",
+      "default": "null",
+      "description": "The active toolbar value, controlled or uncontrolled."
+    },
+    {
+      "prop": "onValueChange",
+      "type": "(value: string | null) => void",
+      "default": "\u2014",
+      "description": "Receives the highlighted group."
+    },
+    {
+      "prop": "activationMode",
+      "type": "\"hover\" | \"click\"",
+      "default": "\"hover\"",
+      "description": "Highlight on pointer hover and keyboard focus, or explicit activation."
+    },
+    {
+      "prop": "targets",
+      "type": "string[]",
+      "default": "[value]",
+      "description": "Segment values highlighted by a trigger."
+    }
+  ],
+  "notes": [
+    "Explores how an action can reveal relationships across a spatial interface without moving the underlying content.",
+    "UI SDK Toolbar owns the single tab stop and arrow-key navigation. Every icon-only trigger requires an accessible name.",
+    "Hover mode also responds to keyboard focus; touch activates through a press. Click mode waits for explicit activation.",
+    "Reduced motion removes the default entrance, translation, scale, and blur effects. Highlight borders and pressed state remain available.",
+    "Canvas positions are authored per composition. Adapt them for content length and narrow viewports before embedding."
+  ],
+  "preview": "components/examples/segment-spotlight.tsx",
+  "examples": [],
+  "registry": {
+    "unlisted": true,
+    "type": "registry:ui",
+    "dependencies": [
+      "@ui-sdk/core@0.1.0-beta.17",
+      "@ui-sdk/react@0.1.0-beta.17",
+      "@radix-ui/react-use-controllable-state",
+      "motion",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      {
+        "source": "registry/components/segment-spotlight.tsx",
+        "target": "components/navui/segment-spotlight.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "source": "registry/components/LICENSE",
+        "target": "components/navui/LICENSE",
+        "type": "registry:file",
+        "shared": true
+      }
+    ]
+  }
+}
+,
+{
+  "id": "components/toolbar",
+  "registryName": "toolbar",
+  "slug": "toolbar",
+  "title": "Toolbar",
+  "description": "A shared keyboard focus order for grouped actions, toggles, and fields.",
+  "category": "foundations",
+  "status": "published",
+  "tags": [
+    "ui-sdk",
+    "keyboard",
+    "css-motion"
+  ],
+  "usageExample": "import { Toolbar, ToolbarButton } from \"@/components/navui/toolbar\";\nexport function Example() {\n  return <Toolbar aria-label=\"Document\"><ToolbarButton onClick={() => {}}>Save draft</ToolbarButton></Toolbar>;\n}",
+  "api": [],
+  "notes": [
+    "UI SDK owns one tab stop, arrow navigation, orientation, disabled discovery, and cancellation. Render inputs and links through the appropriate toolbar parts.",
+    "Compose Tooltip with icon-only controls and keep accessible names explicit."
+  ],
+  "preview": "components/examples/toolbar.tsx",
+  "examples": [],
+  "registry": {
+    "type": "registry:ui",
+    "dependencies": [
+      "cn",
+      "@ui-sdk/core@0.1.0-beta.17",
+      "@ui-sdk/react@0.1.0-beta.17"
+    ],
+    "registryDependencies": [
+      "@navui/button"
+    ],
+    "files": [
+      {
+        "source": "registry/components/toolbar.tsx",
+        "target": "components/navui/toolbar.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "source": "registry/components/LICENSE",
+        "target": "components/navui/LICENSE",
+        "type": "registry:file",
+        "shared": true
+      }
+    ]
+  },
+  "builtWith": [
+    "button"
+  ]
+},
+{
+  "id": "components/toggle",
+  "registryName": "toggle",
+  "slug": "toggle",
+  "title": "Toggle",
+  "description": "Pressed-state actions with consistent geometry, grouped selection, and quiet tactile feedback.",
+  "category": "foundations",
+  "status": "published",
+  "tags": [
+    "ui-sdk",
+    "keyboard",
+    "css-motion"
+  ],
+  "usageExample": "import { ToggleGroup, Toggle } from \"@/components/navui/toggle\";\nexport function Example() {\n  return <ToggleGroup multiple aria-label=\"Text style\"><Toggle value=\"bold\">Bold</Toggle><Toggle value=\"italic\">Italic</Toggle></ToggleGroup>;\n}",
+  "api": [
+    {
+      "prop": "size",
+      "type": "\"xs\" | \"sm\" | \"default\" | \"lg\" | \"icon\"",
+      "default": "\"default\"",
+      "description": "Shared 24/28/32/40px visuals and a 32px icon control; coarse-pointer hit areas reserve surrounding space."
+    }
+  ],
+  "notes": [
+    "Arrow keys move focus; Enter or Space changes the pressed state. SDK owns selection and cancelable changes.",
+    "The default CSS press and state transitions respect reduced motion. Coarse-pointer targets reserve space for 44px hit areas while preserving the visible geometry."
+  ],
+  "preview": "components/examples/toggle.tsx",
+  "examples": [],
+  "registry": {
+    "type": "registry:ui",
+    "dependencies": [
+      "cn",
+      "@ui-sdk/core@0.1.0-beta.17",
+      "@ui-sdk/react@0.1.0-beta.17"
+    ],
+    "registryDependencies": [],
+    "files": [
+      {
+        "source": "registry/components/toggle.tsx",
+        "target": "components/navui/toggle.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "source": "registry/components/LICENSE",
+        "target": "components/navui/LICENSE",
+        "type": "registry:file",
+        "shared": true
+      }
+    ]
+  }
+},
+{
+  "id": "components/rich-text-editor",
+  "registryName": "rich-text-editor",
+  "slug": "rich-text-editor",
+  "gallery": {
+    "size": "standard"
+  },
+  "title": "Rich Text Editor",
+  "description": "A single editable surface with selection-aware formatting, safe links, and undo and redo.",
+  "category": "composition",
+  "status": "published",
+  "tags": [
+    "contenteditable",
+    "formatting",
+    "text",
+    "keyboard",
+    "links"
+  ],
+  "usageExample": "\"use client\";\n\nimport { useId } from \"react\";\nimport { RichTextEditor } from \"@/components/navui/rich-text-editor\";\n\nexport default function Example() {\n  const labelId = useId();\n  return (\n    <div className=\"w-full max-w-lg space-y-2\">\n      <p className=\"text-sm font-medium\" id={labelId}>Issue description</p>\n      <RichTextEditor\n        aria-labelledby={labelId}\n        defaultValue={[\n          { text: \"Improve the onboarding experience.\\n\" },\n          { text: \"Select any text\", marks: [\"bold\"] },\n          { text: \" to format it, or add a link to the design reference.\" },\n        ]}\n        placeholder=\"Write a description…\"\n      />\n      <p className=\"text-xs text-muted-foreground\">\n        Select text to format it. With the keyboard, select text and press Alt+F10.\n      </p>\n    </div>\n  );\n}",
+  "api": [
+    {
+      "prop": "defaultValue",
+      "type": "string | readonly TextRun[]",
+      "default": "\"\"",
+      "description": "Initial plain text or runs with optional marks and links."
+    },
+    {
+      "prop": "onValueChange",
+      "type": "(value: RichTextValue) => void",
+      "default": "—",
+      "description": "Receives plain text, normalized runs, and sanitized HTML."
+    },
+    {
+      "prop": "readOnly / disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Read-only keeps the text focusable. Disabled removes it from the tab order."
+    },
+    {
+      "prop": "placeholder",
+      "type": "string",
+      "default": "\"Write something…\"",
+      "description": "Hint shown when the editor is empty."
+    },
+    {
+      "prop": "id / className",
+      "type": "string",
+      "default": "—",
+      "description": "Identify the text field or style its wrapper."
+    },
+    {
+      "prop": "aria-label / aria-labelledby",
+      "type": "string",
+      "default": "\"Rich text editor\"",
+      "description": "Provide an accessible name or reference a visible label."
+    }
+  ],
+  "notes": [
+    "Select text with a pointer or press Alt+F10 after selecting with the keyboard. Escape returns to the editor.",
+    "Use Cmd/Ctrl+B, I, U or Shift+X on selected text. Cmd/Ctrl+Z undoes and Cmd/Ctrl+Shift+Z redoes. Cmd/Ctrl+K stays available to the host app.",
+    "Paste inserts plain text. The link control accepts absolute HTTP and HTTPS URLs and can edit or remove a selected link."
+  ],
+  "preview": "components/examples/rich-text-editor.tsx",
+  "examples": [],
+  "registry": {
+    "type": "registry:ui",
+    "dependencies": [
+      "lucide-react",
+      "react-dom"
+    ],
+    "registryDependencies": [
+      "@navui/toolbar",
+      "@navui/toggle",
+      "@navui/tooltip",
+      "@navui/input",
+      "@navui/button"
+    ],
+    "files": [
+      {
+        "source": "registry/components/rich-text-editor.tsx",
+        "target": "components/navui/rich-text-editor.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "source": "registry/components/rich-text-editor-engine.ts",
+        "target": "components/navui/rich-text-editor-engine.ts",
+        "type": "registry:lib"
+      },
+      {
+        "source": "registry/components/LICENSE",
+        "target": "components/navui/LICENSE",
+        "type": "registry:file",
+        "shared": true
+      }
+    ]
+  },
+  "collection": "custom",
+  "builtWith": [
+    "toolbar",
+    "toggle",
+    "tooltip",
+    "input",
+    "button"
+  ]
+},
+{
+  "id": "components/search-filter-builder",
+  "registryName": "search-filter-builder",
+  "slug": "search-filter-builder",
+  "title": "Search Filter Builder",
+  "description": "Build readable AND conditions from searchable choices, then remove or clear them without losing context.",
+  "category": "composition",
+  "status": "archived",
+  "tags": [
+    "composition",
+    "keyboard",
+    "css-motion"
+  ],
+  "usageExample": "import { useState } from \"react\";\nimport { SearchFilterBuilder, type SearchFilter } from \"@/components/navui/search-filter-builder\";\nconst fields = [{ value: \"status\", label: \"Status\", options: [\"Open\", \"Done\"] }];\nexport function Example() {\n  const [value, setValue] = useState<SearchFilter[]>([]);\n  return <SearchFilterBuilder fields={fields} value={value} onValueChange={setValue} />;\n}",
+  "api": [
+    {
+      "prop": "fields",
+      "type": "readonly SearchFilterField[]",
+      "default": "\u2014",
+      "description": "Unique field keys, labels, and available string options."
+    },
+    {
+      "prop": "value",
+      "type": "readonly SearchFilter[]",
+      "default": "\u2014",
+      "description": "Unique AND conditions with field and value."
+    },
+    {
+      "prop": "onValueChange",
+      "type": "(value: SearchFilter[]) => void",
+      "default": "\u2014",
+      "description": "Receives the next complete condition list."
+    },
+    {
+      "prop": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Disable adding, removing, and clearing conditions."
+    }
+  ],
+  "notes": [
+    "Provide unique field keys, unique option strings per field, and unique field/value pairs. The controlled value is an AND query; the consuming application performs filtering.",
+    "SDK Select and Combobox own selection, typeahead, popup dismissal, and focus. Duplicate conditions cannot be added.",
+    "Removing a filter returns keyboard focus to Add filter. Popup transitions respect reduced motion."
+  ],
+  "preview": "components/examples/search-filter-builder.tsx",
+  "examples": [],
+  "registry": {
+    "unlisted": true,
+    "type": "registry:ui",
+    "dependencies": [
+      "cn",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@navui/button",
+      "@navui/field",
+      "@navui/popover",
+      "@navui/select",
+      "@navui/combobox"
+    ],
+    "files": [
+      {
+        "source": "registry/components/search-filter-builder.tsx",
+        "target": "components/navui/search-filter-builder.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "source": "registry/components/LICENSE",
+        "target": "components/navui/LICENSE",
+        "type": "registry:file",
+        "shared": true
+      }
+    ]
+  },
+  "collection": "custom",
+  "builtWith": [
+    "button",
+    "field",
+    "popover",
+    "select",
+    "combobox"
+  ]
+},
+{
+  "id": "components/reasoning-trail",
+  "registryName": "reasoning-trail",
+  "slug": "reasoning-trail",
+  "title": "Reasoning Trail",
+  "description": "An inspectable task trail with progress, concise explanations, and explicit queued, running, complete, and failure states.",
+  "category": "composition",
+  "status": "archived",
+  "tags": [
+    "composition",
+    "keyboard",
+    "css-motion"
+  ],
+  "usageExample": "import { ReasoningTrail } from \"@/components/navui/reasoning-trail\";\nexport function Example() {\n  return <ReasoningTrail steps={[\n    { id: \"sources\", title: \"Compare sources\", status: \"complete\", detail: \"Compared the supplied project notes.\" },\n    { id: \"draft\", title: \"Prepare draft\", status: \"running\", detail: \"Preparing a summary for review.\" },\n  ]} />;\n}",
+  "api": [
+    { "prop": "variant", "type": '"default" | "plain"', "default": '"default"', "description": "Use plain for an embedded workspace without a nested card surface." },
+    { "prop": "headingLevel", "type": "2 | 3 | 4", "default": "2", "description": "Choose the semantic heading level for the surrounding document hierarchy." },
 
+    {
+      "prop": "steps",
+      "type": "readonly ReasoningStep[]",
+      "default": "\u2014",
+      "description": "Stable id, title, status and ReactNode detail for each step."
+    },
+    {
+      "prop": "label",
+      "type": "string",
+      "default": "\"Reasoning trail\"",
+      "description": "Visible section heading and accessible name."
+    },
+    {
+      "prop": "actions",
+      "type": "ReactNode",
+      "default": "\u2014",
+      "description": "Optional task controls owned by the consuming application."
+    }
+  ],
+  "notes": [
+    "The application supplies stable step ids, statuses, and user-facing explanations. This UI makes no model requests and does not reveal private model reasoning.",
+    "Each step is a named disclosure with SDK keyboard, focus, and measured presence behavior. Status text accompanies every icon.",
+    "Progress counts completed steps. The loading icon and default transitions respect reduced motion. Empty steps render an explicit waiting state."
+  ],
+  "preview": "components/examples/reasoning-trail.tsx",
+  "examples": [],
+  "registry": {
+    "unlisted": true,
+    "type": "registry:ui",
+    "dependencies": [
+      "cn",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@navui/collapsible",
+      "@navui/progress"
+    ],
+    "files": [
+      {
+        "source": "registry/components/reasoning-trail.tsx",
+        "target": "components/navui/reasoning-trail.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "source": "registry/components/LICENSE",
+        "target": "components/navui/LICENSE",
+        "type": "registry:file",
+        "shared": true
+      }
+    ]
+  },
+  "collection": "custom",
+  "builtWith": [
+    "collapsible",
+    "progress"
+  ]
+}
+,
+{
+  "id": "components/resizable",
+  "registryName": "resizable",
+  "slug": "resizable",
+  "discovery": "reference",
+  "title": "Resizable",
+  "description": "Adjustable panels with discoverable dividers, keyboard sizing, collapse, and controller-driven restoration.",
+  "category": "foundations",
+  "status": "published",
+  "tags": [
+    "review",
+    "ui-sdk",
+    "keyboard"
+  ],
+  "usageExample": "import { Resizable, ResizablePanel, ResizableHandle } from \"@/components/navui/resizable\";\nexport function Example() {\n  return <Resizable className=\"min-h-64\">\n    <ResizablePanel defaultSize={35} minSize={20} collapsible>Queue</ResizablePanel>\n    <ResizableHandle aria-label=\"Resize queue\" />\n    <ResizablePanel defaultSize={65} minSize={35}>Document</ResizablePanel>\n  </Resizable>;\n}",
+  "api": [],
+  "notes": [
+    "Focus the handle to resize with arrows, Shift plus arrows, Home, and End. Enter collapses or restores a collapsible adjacent panel.",
+    "SDK owns pointer capture, size bounds, RTL, collapse, and accessible separator values. No CSS size transition is added during dragging.",
+    "Provide a label on each handle. Pixel and percentage minimums must fit the available container; choose a single-panel alternative for narrow interfaces."
+  ],
+  "preview": "components/examples/resizable.tsx",
+  "examples": [],
+  "registry": {
+    "type": "registry:ui",
+    "dependencies": [
+      "@ui-sdk/core@0.1.0-beta.17",
+      "@ui-sdk/react@0.1.0-beta.17",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      {
+        "source": "registry/components/resizable.tsx",
+        "target": "components/navui/resizable.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "source": "registry/components/LICENSE",
+        "target": "components/navui/LICENSE",
+        "type": "registry:file",
+        "shared": true
+      }
+    ]
+  }
+},
+{
+  "id": "components/command",
+  "registryName": "command",
+  "slug": "command",
+  "title": "Command",
+  "description": "Searchable actions with SDK filtering, highlight navigation, disabled states, and asynchronous action feedback.",
+  "category": "foundations",
+  "status": "published",
+  "tags": [
+    "review",
+    "ui-sdk",
+    "keyboard"
+  ],
+  "usageExample": "import { Command, CommandInput, CommandList, CommandGroup, CommandItem, CommandEmpty } from \"@/components/navui/command\";\nexport function Example() {\n  return <Command onAction={(value) => console.log(value)}>\n    <CommandInput aria-label=\"Find actions\" />\n    <CommandEmpty>No matching actions.</CommandEmpty>\n    <CommandList><CommandGroup aria-label=\"Document actions\"><CommandItem value=\"draft\">Create draft</CommandItem></CommandGroup></CommandList>\n  </Command>;\n}",
+  "api": [],
+  "notes": [
+    "The input keeps focus while arrows move the active command; Enter activates it. SDK owns search, disabled skipping, pending actions, cancellation, and accessible state.",
+    "Compose with Dialog for a command palette. Give both dialog and input accessible names. Scope shortcuts to the consuming interface rather than registering page-wide shortcuts by default."
+  ],
+  "preview": "components/examples/command.tsx",
+  "examples": [],
+  "registry": {
+    "type": "registry:ui",
+    "dependencies": [
+      "@ui-sdk/core@0.1.0-beta.17",
+      "@ui-sdk/react@0.1.0-beta.17",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      {
+        "source": "registry/components/command.tsx",
+        "target": "components/navui/command.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "source": "registry/components/LICENSE",
+        "target": "components/navui/LICENSE",
+        "type": "registry:file",
+        "shared": true
+      }
+    ]
+  }
+},
+{
+  "id": "components/ai-review-workspace",
+  "registryName": "ai-review-workspace",
+  "slug": "ai-review-workspace",
+  "title": "AI Review Workspace",
+  "description": "A focused queue-to-decision workspace with resizable panes, inspectable explanations, contextual commands, and recoverable review actions.",
+  "category": "composition",
+  "status": "archived",
+  "collection": "custom",
+  "builtWith": [
+    "resizable",
+    "command",
+    "tabs",
+    "button",
+    "input",
+    "field",
+    "textarea",
+    "dialog",
+    "reasoning-trail"
+  ],
+  "tags": [
+    "review",
+    "composition",
+    "keyboard"
+  ],
+  "usageExample": "import { useState } from \"react\";\nimport { AIReviewWorkspace, type AIReviewItem } from \"@/components/navui/ai-review-workspace\";\nexport function Example() {\n  const [items, setItems] = useState<AIReviewItem[]>([{\n    id: \"review-1\", title: \"Review a release draft\", category: \"Release note\",\n    summary: \"Check accuracy before approving.\", status: \"pending\",\n    output: \"Workspace owners can export completed reviews.\",\n    reasoning: [{ id: \"brief\", title: \"Read the brief\", status: \"complete\", detail: \"Compared the draft with the supplied brief.\" }],\n    details: [{ label: \"Source\", value: \"Local release brief\" }],\n  }]);\n  return <AIReviewWorkspace items={items} onDecision={(id, decision) => {\n    setItems(current => current.map(item => item.id === id ? { ...item, status: decision.status } : item));\n  }} />;\n}",
+  "api": [
+    {
+      "prop": "items",
+      "type": "readonly AIReviewItem[]",
+      "default": "\u2014",
+      "description": "Unique stable ids, title, category, summary, controlled review status, ReactNode output, reasoning steps and details."
+    },
+    {
+      "prop": "onDecision",
+      "type": "(id: string, decision: ReviewDecision) => void | Promise<void>",
+      "default": "\u2014",
+      "description": "Commit the updated items before resolving. Throw to keep the decision pending and expose retry feedback. No persistence is supplied."
+    },
+    {
+      "prop": "label",
+      "type": "string",
+      "default": "\"AI Review Workspace\"",
+      "description": "Visible workspace heading and accessible name."
+    }
+  ],
+  "notes": [
+    "At containers narrower than 46rem, selecting an item opens its detail and focuses the heading. Back to queue and the persistent Queue action restore navigation.",
+    "Resizable handles support arrows, Shift plus arrows, Home/End and Enter collapse. Queue and Restore default layout provide button alternatives. Dragging has no delayed size animation.",
+    "Ctrl/Command+Shift+K opens commands only while focus is within this instance. SDK scopes isolate separate workspaces and documentation controls.",
+    "SDK Tabs, Command and Dialog own keyboard selection, filtering, modality and focus recovery. Status text and live messages explain decisions without depending on color.",
+    "Review statuses are controlled by items. Provide user-facing task explanations, not private model reasoning. This component does not connect to AI, publish output, or persist decisions.",
+    "Save failures preserve requested-change feedback. Concurrent saves are blocked; navigating the queue during a save does not change the action's target.",
+    "CSS motion is limited to selection, focus, SDK popup presence and the measured tab indicator, with reduced-motion guards."
+  ],
+  "preview": "components/examples/ai-review-workspace.tsx",
+  "examples": [
+    {
+      "id": "recovery",
+      "title": "Save failure and retry",
+      "description": "The first local save fails. Feedback stays available for the next attempt.",
+      "source": "components/examples/ai-review-workspace-recovery.tsx"
+    },
+    {
+      "id": "empty",
+      "title": "An empty queue",
+      "description": "No placeholder decision actions appear when there is nothing to review.",
+      "source": "components/examples/ai-review-workspace-empty.tsx"
+    }
+  ],
+  "registry": {
+    "unlisted": true,
+    "type": "registry:ui",
+    "dependencies": [
+      "@ui-sdk/core@0.1.0-beta.17",
+      "@ui-sdk/react@0.1.0-beta.17",
+      "cn",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@navui/resizable",
+      "@navui/command",
+      "@navui/tabs",
+      "@navui/button",
+      "@navui/input",
+      "@navui/field",
+      "@navui/textarea",
+      "@navui/dialog",
+      "@navui/reasoning-trail"
+    ],
+    "files": [
+      {
+        "source": "registry/components/ai-review-workspace.tsx",
+        "target": "components/navui/ai-review-workspace.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "source": "registry/components/LICENSE",
+        "target": "components/navui/LICENSE",
+        "type": "registry:file",
+        "shared": true
+      }
+    ]
+  }
+}
 ] as const satisfies readonly ComponentCatalogEntry[];
 
 export type ComponentSlug = (typeof componentCatalog)[number]["slug"];
 
-export const registryCatalog = [...blockCatalog, ...componentCatalog];
+export const registryCatalog = [...blockImplementations, ...componentCatalog];
 
-export const retiredComponents = [{ slug: "animated-tabs", replacement: "tabs" }, { slug: "package-manager-command" }, { slug: "segment-spotlight" }] as const;
+export const retiredComponents = [{ slug: "animated-tabs", replacement: "tabs" }, { slug: "package-manager-command" }, { slug: "meter" }, { slug: "ai-review-workspace" }, { slug: "reasoning-trail" }, { slug: "search-filter-builder" }, { slug: "formatting-toolbar", replacement: "rich-text-editor" }, { slug: "segment-spotlight" }, { slug: "expandable-card" }, { slug: "keyboard-shortcut" }] as const;
+
+export function isCustomComponent(item: ComponentCatalogEntry) {
+  return item.collection === "custom";
+}
+
+export function isDiscoverableComponent(item: ComponentCatalogEntry) {
+  return item.status === "published" && item.discovery !== "reference";
+}
+
+export function isRegistryItemAvailable(item: BlockCatalogEntry | ComponentCatalogEntry) {
+  return item.status === "published" || ("unlisted" in item.registry && item.registry.unlisted === true);
+}
+
+export function getComponentRelationships(item: ComponentCatalogEntry) {
+  const published: readonly ComponentCatalogEntry[] = componentCatalog.filter(item => item.status === "published");
+  return {
+    foundations: published.filter(candidate => item.builtWith?.includes(candidate.slug)),
+    compositions: published.filter(candidate => candidate.builtWith?.includes(item.slug)),
+  };
+}

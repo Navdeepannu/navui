@@ -315,18 +315,40 @@ test("library navigation uses Proximity Nav with route-driven active links and c
   );
 });
 
-test("component navigation groups SDK primitives and custom components", async () => {
+test("component navigation leads with originals and opens supporting primitives on direct primitive routes", async () => {
   const { getLibraryNavigation } = await import("../../components/library/library-navigation-data.ts");
   const { LibraryNavigation } = await import("../../components/library/library-navigation.tsx");
   const navigation = getLibraryNavigation("components");
-  assert.deepEqual(navigation.groups.map((group) => group.title), ["Primitives", "Custom"]);
-  assert.ok(navigation.groups[0].items.some((item) => item.title === "Field"));
-  assert.ok(navigation.groups[1].items.some((item) => item.title === "Magnetic Button"));
-  assert.ok(navigation.groups[1].items.some((item) => item.title === "Proximity Nav"));
-  await mount(h(LibraryNavigation, { navigation, pathname: "/components/field" }));
-  assert.deepEqual(
-    [...host.querySelectorAll("nav.library-proximity")].map((nav) => nav.getAttribute("aria-label")),
-    ["Primitives navigation", "Custom navigation"],
-  );
+  assert.deepEqual(navigation.groups.map((group) => group.title), ["Primitives"]);
+  assert.equal(navigation.items.length, 6);
+  assert.ok(navigation.items.some(item => item.title === "Rich Text Editor"));
+  assert.ok(navigation.groups[0].items.some(item => item.title === "Field"));
+  const links = [...navigation.items, ...navigation.groups[0].items];
+  for (const slug of ["ai-review-workspace", "reasoning-trail", "search-filter-builder", "segment-spotlight", "expandable-card", "keyboard-shortcut", "resizable", "scroll-area", "progress", "collapsible"]) {
+    assert.ok(!links.some(item => item.href === `/components/${slug}`));
+  }
+  await mount(h(LibraryNavigation, { navigation, pathname: "/components" }));
+  assert.equal(host.querySelector("button").getAttribute("aria-expanded"), "false");
+  assert.equal(host.querySelectorAll("nav.library-proximity a").length, 6);
+  await settle(() => host.querySelector("button").click());
+  assert.equal(host.querySelector("button").getAttribute("aria-expanded"), "true");
+  await settle(() => root.render(h(LibraryNavigation, { navigation, pathname: "/components/field" })));
   assert.equal(host.querySelector('[aria-current="page"]').textContent, "Field");
+  await settle(() => root.render(h(LibraryNavigation, { navigation, pathname: "/components/magnetic-button" })));
+  assert.equal(host.querySelector("button").getAttribute("aria-expanded"), "false");
+  await settle(() => root.render(h(LibraryNavigation, { navigation, pathname: "/components/collapsible" })));
+  assert.equal(host.querySelector("button").getAttribute("aria-expanded"), "true");
+});
+
+test("Blocks navigation counts compatible concepts and preserves filters on category links", async () => {
+  const { getLibraryNavigation } = await import("../../components/library/library-navigation-data.ts");
+  const { getFilteredCategoryItems } = await import("../../components/library/library-navigation.tsx");
+  const filters = { implementation: "ui-sdk", collection: "marketing" };
+  const items = getFilteredCategoryItems(getLibraryNavigation("blocks"), "/blocks/base/hero", filters);
+  assert.equal(items.find(item => item.category === "header").count, 4);
+  const hero = items.find(item => item.category === "hero");
+  assert.equal(hero.count, 3);
+  assert.equal(hero.href, "/blocks/base/hero?collection=marketing&implementation=ui-sdk");
+  assert.ok(!items.some(item => item.category === "sign-up"));
+  assert.deepEqual(getFilteredCategoryItems(getLibraryNavigation("blocks", "pro"), "/blocks/pro", filters).map(item => item.title), ["All categories"]);
 });

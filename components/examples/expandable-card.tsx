@@ -66,14 +66,15 @@ const cards = [
   },
 ]
 
-export default function Page() {
+export default function Page({ presentation }: { presentation?: "gallery" } = {}) {
+  const gallery = presentation === "gallery";
   return (
-    <section className="mx-auto grid max-w-5xl gap-4 px-4 py-12 sm:grid-cols-2 lg:grid-cols-3">
-      {cards.map((card) => (
+    <section className={gallery ? "mx-auto w-full max-w-xs" : "mx-auto grid max-w-5xl gap-4 px-4 py-12 sm:grid-cols-2 lg:grid-cols-3"}>
+      {(gallery ? cards.slice(0, 1) : cards).map((card) => (
         <ExpandableCard key={card.title}>
           <ExpandableCardTrigger>
             <ExpandableCardMedia className="aspect-4/3 p-1">
-              <Image loading="eager" width={1200} height={800} sizes="(max-width: 640px) 100vw, 400px" src={card.image} alt="" className="h-full w-full rounded-xl object-cover" />
+              <Image loading={gallery ? "lazy" : "eager"} width={1200} height={800} sizes="(max-width: 640px) 100vw, 400px" src={card.image} alt="" className="h-full w-full rounded-xl object-cover" />
             </ExpandableCardMedia>
 
             <span className="block p-4">
@@ -93,7 +94,7 @@ export default function Page() {
 
           <ExpandableCardContent>
             <ExpandableCardMedia className="aspect-video">
-              <Image loading="eager" width={1200} height={800} sizes="(max-width: 640px) 100vw, 400px" src={card.image} alt="" className="h-full w-full object-cover" />
+              <Image loading={gallery ? "lazy" : "eager"} width={1200} height={800} sizes="(max-width: 640px) 100vw, 400px" src={card.image} alt="" className="h-full w-full object-cover" />
             </ExpandableCardMedia>
 
             <ExpandableCardHeader>

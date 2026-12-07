@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { getComponentRelationships } from "@/registry/catalog";
 import type { ReactNode } from "react";
 import { ApiReference } from "@/components/documentation/api-reference";
 import {
@@ -24,6 +26,7 @@ export async function ComponentDocumentation({
   item: ComponentCatalogEntry;
   children?: ReactNode;
 }) {
+  const relationships = getComponentRelationships(item);
   const accessibilityNotes = getAccessibilityNotes(item);
   const usageCode = getUsageCode(item);
   const commands = getBlockInstallCommands(item);
@@ -54,6 +57,18 @@ export async function ComponentDocumentation({
   ]);
   return (
     <>
+      {(relationships.foundations.length > 0 || relationships.compositions.length > 0) && (
+        <section aria-labelledby="built-with-heading" className="flex flex-col gap-3">
+          <h2 id="built-with-heading" className="text-xl font-semibold tracking-tight">
+            {item.collection === "custom" ? "Built with" : `Built with ${item.title}`}
+          </h2>
+          <ul className="flex flex-wrap gap-x-5 gap-y-3 text-sm">
+            {(item.collection === "custom" ? relationships.foundations : relationships.compositions).map(related => (
+              <li key={related.slug}><Link href={`/components/${related.slug}`} className="rounded-sm underline underline-offset-4 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">{related.title}</Link></li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section
         aria-labelledby="installation-heading"
         className="flex min-w-0 flex-col gap-4"

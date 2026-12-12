@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-integration-one",
+  "title": "Integration One",
+  "description": "An integration map that shows what moves between source, build and incident tools.",
+  "dependencies": [
+    "simple-icons"
+  ],
+  "registryDependencies": [
+    "@navui/floating-logos"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/base/integrations/integration-one/integration-one.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport {\n  siDocker,\n  siFlydotio,\n  siGithub,\n  siGitlab,\n  siNpm,\n  siVercel,\n} from \"simple-icons\";\n\nimport { FloatingLogos } from \"@/components/illustrations/floating-logos\";\n\ntype ToolGroup = {\n  label: string;\n  tools: readonly {\n    id: string;\n    name: string;\n    wordmark?: ReactNode;\n    icon?: ReactNode;\n  }[];\n};\n\nfunction BrandIcon({ path, className }: { path: string; className?: string }) {\n  return (\n    <svg\n      viewBox=\"0 0 24 24\"\n      fill=\"currentColor\"\n      aria-hidden=\"true\"\n      className={className}\n    >\n      <path d={path} />\n    </svg>\n  );\n}\n\nconst defaultGroups: readonly ToolGroup[] = [\n  {\n    label: \"Source\",\n    tools: [\n      {\n        id: \"github\",\n        name: \"GitHub\",\n        icon: <BrandIcon path={siGithub.path} />,\n      },\n      {\n        id: \"gitlab\",\n        name: \"GitLab\",\n        icon: <BrandIcon path={siGitlab.path} className=\"text-[#FC6D26]\" />,\n      },\n    ],\n  },\n  {\n    label: \"Build\",\n    tools: [\n      {\n        id: \"docker\",\n        name: \"Docker\",\n        icon: <BrandIcon path={siDocker.path} className=\"text-[#2496ED]\" />,\n      },\n      {\n        id: \"npm\",\n        name: \"npm\",\n        icon: <BrandIcon path={siNpm.path} className=\"text-[#CB3837]\" />,\n      },\n    ],\n  },\n  {\n    label: \"Deploy\",\n    tools: [\n      {\n        id: \"vercel\",\n        name: \"Vercel\",\n        icon: <BrandIcon path={siVercel.path} />,\n      },\n      {\n        id: \"fly\",\n        name: \"Fly.io\",\n        icon: (\n          <BrandIcon\n            path={siFlydotio.path}\n            className=\"text-[#6945B9] dark:text-[#B9A3FF]\"\n          />\n        ),\n      },\n    ],\n  },\n];\n\nexport default function IntegrationOne({\n  title = \"Works with the tools you already love\",\n  description = \"Connect your existing stack and keep building without changing the way you work.\",\n  groups = defaultGroups,\n}: {\n  title?: string;\n  description?: string;\n  groups?: readonly ToolGroup[];\n} = {}) {\n  const tools = groups.flatMap(({ label, tools }) =>\n    tools.map((tool) => ({\n      ...tool,\n      group: label,\n    })),\n  );\n\n  return (\n    <section className=\"overflow-hidden bg-background px-5 py-16 text-foreground sm:px-8 sm:py-24\">\n      <div className=\"mx-auto max-w-5xl\">\n        <div className=\"mx-auto max-w-2xl text-center\">\n          <p className=\"mb-4 text-sm font-medium text-muted-foreground\">\n            Seamless integrations\n          </p>\n\n          <h2 className=\"text-4xl tracking-tight text-balance sm:text-5xl\">\n            {title}\n          </h2>\n\n          <p className=\"mx-auto mt-4 max-w-md text-base leading-relaxed text-pretty text-muted-foreground\">\n            {description}\n          </p>\n        </div>\n\n        <FloatingLogos tools={tools} className=\"mt-6\" />\n      </div>\n    </section>\n  );\n}\n\nexport { IntegrationOne };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/integration-one.tsx"
+    }
+  ],
+  "type": "registry:block",
+  "meta": {
+    "category": "integrations",
+    "series": "one",
+    "seriesNumber": 1,
+    "designSystem": "base",
+    "implementation": "shadcn",
+    "logicalId": "integration-one"
+  }
+}

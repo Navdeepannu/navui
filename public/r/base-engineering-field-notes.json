@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-engineering-field-notes",
+  "title": "Blog Two",
+  "description": "An editorial article index with a featured story and a compact reading list.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@navui/block-ui-badge"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/base/blog/blog-two/blog-two.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\nimport { Badge } from \"@/components/ui/badge\";\n\ntype Post = {\n  id: string;\n  topic: string;\n  title: string;\n  description: string;\n  href?: string;\n  media?: ReactNode;\n};\nconst defaultPosts: readonly Post[] = [\n  {\n    id: \"record\",\n    topic: \"Release engineering\",\n    title: \"What belongs in a release record?\",\n    description:\n      \"The smallest useful record captures the revision, the review and the environment that changed.\",\n  },\n  {\n    id: \"artifact\",\n    topic: \"Infrastructure\",\n    title: \"Promote artifacts by digest\",\n    description: \"Make staging and production point to the same build.\",\n  },\n  {\n    id: \"incident\",\n    topic: \"Operations\",\n    title: \"Write a rollback note someone can use\",\n    description: \"Leave a clear trail to the last approved revision.\",\n  },\n];\nexport default function EngineeringFieldNotes({\n  title = \"Engineering field notes\",\n  posts = defaultPosts,\n}: {\n  title?: string;\n  posts?: readonly Post[];\n} = {}) {\n  const [lead, ...otherPosts] = posts;\n\n  function renderPost(post: Post, featured: boolean) {\n    return (\n      <div className=\"p-5 [overflow-wrap:anywhere]\">\n        <Badge\n          variant=\"outline\"\n          className=\"h-auto max-w-full whitespace-normal\"\n        >\n          {post.topic}\n        </Badge>\n        <h3\n          className={\n            featured\n              ? \"mt-3 text-2xl font-medium tracking-tight sm:text-3xl\"\n              : \"mt-3 text-xl font-medium tracking-tight\"\n          }\n        >\n          {post.href ? (\n            <a\n              href={post.href}\n              className=\"rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-ring\"\n            >\n              {post.title} <span aria-hidden=\"true\">↗</span>\n            </a>\n          ) : (\n            post.title\n          )}\n        </h3>\n        <p className=\"mt-2 text-sm leading-relaxed text-muted-foreground\">\n          {post.description}\n        </p>\n      </div>\n    );\n  }\n\n  return (\n    <section className=\"bg-background px-5 py-16 wrap-anywhere text-foreground sm:px-8 sm:py-24\">\n      <div className=\"mx-auto max-w-6xl\">\n        <h2 className=\"border-b border-border pb-5 text-4xl tracking-tight sm:text-6xl\">\n          {title}\n        </h2>\n        {lead && (\n          <div className=\"mt-5 grid gap-5 lg:grid-cols-[1.25fr_0.75fr]\">\n            <article className=\"min-w-0 overflow-hidden rounded-xl border border-border bg-card\">\n              <div className=\"overflow-hidden border-b border-border bg-muted/60 [&_img]:block [&_img]:w-full\">\n                {lead.media ?? (\n                  <svg\n                    aria-hidden=\"true\"\n                    viewBox=\"0 0 480 170\"\n                    fill=\"none\"\n                    className=\"block w-full\"\n                  >\n                    <path\n                      d=\"M0 42h480M0 85h480M0 128h480M60 0v170M120 0v170M180 0v170M240 0v170M300 0v170M360 0v170M420 0v170\"\n                      stroke=\"var(--border)\"\n                    />\n                    <path\n                      d=\"M-5 128h102l45-43h48l47-43h247M142 85l45 43h117l46-43h134\"\n                      stroke=\"var(--chart-2)\"\n                      strokeWidth=\"2\"\n                    />\n                    <circle cx=\"142\" cy=\"85\" r=\"6\" fill=\"var(--chart-2)\" />\n                    <circle cx=\"237\" cy=\"42\" r=\"6\" fill=\"var(--chart-2)\" />\n                    <circle cx=\"304\" cy=\"128\" r=\"6\" fill=\"var(--chart-2)\" />\n                  </svg>\n                )}\n              </div>\n              {renderPost(lead, true)}\n            </article>\n            {otherPosts.length > 0 && (\n              <ul className=\"min-w-0 divide-y divide-border border-y border-border\">\n                {otherPosts.map((post) => (\n                  <li\n                    key={post.id}\n                    className=\"grid min-w-0 gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center\"\n                  >\n                    {renderPost(post, false)}\n                    {post.media && (\n                      <div className=\"mx-5 mb-4 max-w-20 overflow-hidden rounded-md sm:mx-0 sm:me-4 sm:mb-0 [&_img]:block [&_img]:w-full\">\n                        {post.media}\n                      </div>\n                    )}\n                  </li>\n                ))}\n              </ul>\n            )}\n          </div>\n        )}\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/base/blog/engineering-field-notes.tsx"
+    }
+  ],
+  "type": "registry:block",
+  "meta": {
+    "category": "blog",
+    "series": "two",
+    "seriesNumber": 2,
+    "designSystem": "base",
+    "implementation": "shadcn",
+    "logicalId": "blog-two"
+  }
+}

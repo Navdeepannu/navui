@@ -5,11 +5,11 @@ original React components and production-oriented website and application blocks
 
 Blocks have three independent dimensions:
 
-| Dimension | Options |
-| --- | --- |
-| Design system | Base (Free), Pro (Paid) |
+| Dimension      | Options                                                                                                       |
+| -------------- | ------------------------------------------------------------------------------------------------------------- |
+| Design system  | Base (Free), Pro (Paid)                                                                                       |
 | Implementation | shadcn/ui with Base UI as the reference, UI SDK, or provider-independent when no primitive provider is needed |
-| Collection | Marketing and Product |
+| Collection     | Marketing and Product                                                                                         |
 
 Base consumes the installing project's semantic shadcn tokens and light and dark
 theme configuration. Pro is a planned design system with no published inventory.

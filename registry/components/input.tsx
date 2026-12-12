@@ -1,7 +1,7 @@
 "use client";
 
-import { Input as SdkInput } from "@ui-sdk/react/input";
 import type { ComponentProps } from "react";
+import { Input as SdkInput } from "@ui-sdk/react/input";
 import { cn } from "cn";
 
 const controlSizes = {
@@ -42,9 +42,9 @@ export function Input({
           "disabled:cursor-not-allowed disabled:border-input disabled:bg-muted disabled:text-muted-foreground",
 
           // Invalid
-          "data-invalid:border-destructive aria-invalid:border-destructive",
-          "data-invalid:focus-visible:border-destructive aria-invalid:focus-visible:border-destructive",
-          "data-invalid:focus-visible:ring-destructive aria-invalid:focus-visible:ring-destructive",
+          "aria-invalid:border-destructive data-invalid:border-destructive",
+          "aria-invalid:focus-visible:border-destructive data-invalid:focus-visible:border-destructive",
+          "aria-invalid:focus-visible:ring-destructive data-invalid:focus-visible:ring-destructive",
 
           // Transition
           "motion-safe:transition-[color,border-color,box-shadow] motion-safe:duration-[100ms,100ms,150ms]",

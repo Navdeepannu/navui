@@ -1,17 +1,18 @@
 "use client";
 
+import { useRef } from "react";
 import {
   Collapsible,
   CollapsiblePanel,
   CollapsibleTrigger,
 } from "@ui-sdk/react/collapsible";
-import { useRef } from "react";
 import { cn } from "cn";
 
-import { CopyButton } from "@/components/blocks/copy-button";
 import { Button } from "@/registry/components/button";
-import { CodeContent, CodeFrame, CodeSurface } from "./code-viewer";
 import type { BlockSourceFile } from "@/registry/types";
+import { CopyButton } from "@/components/blocks/copy-button";
+
+import { CodeContent, CodeFrame, CodeSurface } from "./code-viewer";
 
 type CodeBlockProps = {
   file: BlockSourceFile;
@@ -76,7 +77,7 @@ export function CodeBlock({
             inert
             data-compact={compact || undefined}
             className={cn(
-              "code-content code-teaser min-h-32 pointer-events-none select-none",
+              "code-content code-teaser pointer-events-none min-h-32 select-none",
               "group-data-open/code:hidden",
               lineNumbers && "code-line-numbers",
             )}

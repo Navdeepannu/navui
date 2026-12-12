@@ -1,13 +1,11 @@
 "use client";
 
 // Copyright (c) 2026 Navdeep Singh. MIT license; see LICENSE.
-
 import { useEffect, useRef, useState, type ReactNode } from "react";
-
 import { matchesShortcut } from "@ui-sdk/core";
+import { cn } from "cn";
 
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
-import { cn } from "cn";
 
 export type KeyboardShortcutKey = {
   key: string;

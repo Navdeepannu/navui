@@ -2,15 +2,16 @@
 
 import type { ComponentProps } from "react";
 import {
+  AlignCenterIcon,
+  AlignLeftIcon,
+  AlignRightIcon,
   BoldIcon,
   ItalicIcon,
   UnderlineIcon,
-  AlignLeftIcon,
-  AlignCenterIcon,
-  AlignRightIcon,
 } from "lucide-react";
-import { Toolbar, ToolbarSeparator } from "./toolbar";
+
 import { Toggle, ToggleGroup } from "./toggle";
+import { Toolbar, ToolbarSeparator } from "./toolbar";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
 
 type GroupProps = ComponentProps<typeof ToggleGroup>;

@@ -1,10 +1,17 @@
-'use client'
+"use client";
 
-import { Button } from '../../sdk/button'
-import { ArrowUpRight, User } from 'lucide-react'
-import Link from 'next/link'
+import Link from "next/link";
+import { ArrowUpRight, User } from "lucide-react";
+import {
+  Blob,
+  FilmGrain,
+  Shader,
+  Swirl,
+  TiltShift,
+  WaveDistortion,
+} from "shaders/react";
 
-import { Shader, Blob, FilmGrain, Swirl, TiltShift, WaveDistortion } from 'shaders/react'
+import { Button } from "../../sdk/button";
 
 export default function HeroSectionThree() {
   return (
@@ -39,7 +46,12 @@ export default function HeroSectionThree() {
                 />
               </WaveDistortion>
             </WaveDistortion>
-            <TiltShift angle={155} center={{ x: 0.5, y: 0.45 }} intensity={80} width={0.5} />
+            <TiltShift
+              angle={155}
+              center={{ x: 0.5, y: 0.45 }}
+              intensity={80}
+              width={0.5}
+            />
             <FilmGrain strength={0.2} />
           </Shader>
         </div>
@@ -82,5 +94,5 @@ export default function HeroSectionThree() {
         </div>
       </div>
     </section>
-  )
+  );
 }

@@ -1,63 +1,16 @@
-'use client'
-import Image from 'next/image'
-import { motion, useReducedMotion } from 'motion/react'
-import { cn } from 'cn'
+"use client";
 
-import { AnimatedGroup } from './hero-section-two-animated-group'
-import type { ReactNode } from 'react'
-import { TextEffect } from './hero-section-two-text-effect'
+import type { ReactNode } from "react";
+import Image from "next/image";
+import { cn } from "cn";
+import { motion, useReducedMotion } from "motion/react";
 
-const Spotlight = () => {
-  return (
-    <svg
-      className={cn(
-        'animate-spotlight pointer-events-none absolute z-1 h-[169%] w-[138%] opacity-0 motion-reduce:animate-none lg:w-[84%]',
-      )}
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 3787 2842"
-      fill="none"
-    >
-      <g filter="url(#filter)">
-        <ellipse
-          cx="1924.71"
-          cy="273.501"
-          rx="1924.71"
-          ry="273.501"
-          transform="matrix(-0.822377 -0.568943 -0.568943 0.822377 3631.88 2291.09)"
-          fill="white"
-          fillOpacity="0.21"
-        ></ellipse>
-      </g>
-      <defs>
-        <filter
-          id="filter"
-          x="0.860352"
-          y="0.838989"
-          width="3785.16"
-          height="2840.26"
-          filterUnits="userSpaceOnUse"
-          colorInterpolationFilters="sRGB"
-        >
-          <feFlood floodOpacity="0" result="BackgroundImageFix"></feFlood>
-          <feBlend
-            mode="normal"
-            in="SourceGraphic"
-            in2="BackgroundImageFix"
-            result="shape"
-          ></feBlend>
-          <feGaussianBlur
-            stdDeviation="151"
-            result="effect1_foregroundBlur_1065_8"
-          ></feGaussianBlur>
-        </filter>
-      </defs>
-    </svg>
-  )
-}
+import { AnimatedGroup } from "./hero-section-two-animated-group";
+import { TextEffect } from "./hero-section-two-text-effect";
 
 export function HeroSectionTwoLayout({ header }: { header: ReactNode }) {
-  const label = 'Download the app'
-  const shouldReduceMotion = useReducedMotion()
+  const label = "Download the app";
+  const shouldReduceMotion = useReducedMotion();
 
   const container = {
     rest: {},
@@ -71,7 +24,7 @@ export function HeroSectionTwoLayout({ header }: { header: ReactNode }) {
         staggerChild: 0.025,
       },
     },
-  }
+  };
 
   const char = {
     rest: { y: 0, opacity: 1 },
@@ -80,7 +33,7 @@ export function HeroSectionTwoLayout({ header }: { header: ReactNode }) {
       opacity: 0,
       transition: { duration: 0.18 },
     },
-  }
+  };
 
   const charBack = {
     rest: {
@@ -92,19 +45,17 @@ export function HeroSectionTwoLayout({ header }: { header: ReactNode }) {
       opacity: 1,
       transition: { duration: 0.18 },
     },
-  }
+  };
   return (
     <>
       {header}
 
-      <section className="relative overflow-hidden bg-background">
-        <Spotlight />
-
+      <section className="relative overflow-hidden">
         <div className="mx-auto flex max-w-4xl flex-col items-center justify-center gap-5 px-4 pt-20 text-center sm:pt-24">
           <TextEffect
             as="h1"
             speedReveal={2}
-            preset={shouldReduceMotion ? 'fade' : 'fade-in-blur'}
+            preset={shouldReduceMotion ? "fade" : "fade-in-blur"}
             per="word"
             className="text-4xl font-semibold tracking-tight text-balance text-foreground selection:bg-purple-600/70 sm:text-5xl md:text-6xl lg:text-7xl"
           >
@@ -115,15 +66,16 @@ export function HeroSectionTwoLayout({ header }: { header: ReactNode }) {
             delay={0.2}
             speedReveal={2}
             per="char"
-            preset={shouldReduceMotion ? 'fade' : 'fade-in-blur'}
+            preset={shouldReduceMotion ? "fade" : "fade-in-blur"}
             className="mx-auto max-w-lg text-sm text-balance text-muted-foreground selection:bg-purple-600/70 selection:text-white sm:text-base md:text-lg"
           >
-            Track meals, habits, and workouts in one private app. Stay consistent and focused.
+            Track meals, habits, and workouts in one private app. Stay
+            consistent and focused.
           </TextEffect>
 
           <AnimatedGroup
             as="div"
-            preset={shouldReduceMotion ? 'fade' : 'blur-slide'}
+            preset={shouldReduceMotion ? "fade" : "blur-slide"}
             delay={0.45}
             className="pt-2"
           >
@@ -131,7 +83,7 @@ export function HeroSectionTwoLayout({ header }: { header: ReactNode }) {
               href="#download"
               initial="rest"
               animate="rest"
-              whileHover={shouldReduceMotion ? undefined : 'hover'}
+              whileHover={shouldReduceMotion ? undefined : "hover"}
               className="flex cursor-pointer items-center justify-center gap-2 rounded-full bg-foreground px-5 py-3 font-medium text-background"
             >
               <div aria-hidden="true" className="size-5 *:size-full">
@@ -142,18 +94,29 @@ export function HeroSectionTwoLayout({ header }: { header: ReactNode }) {
                   />
                 </svg>
               </div>
-              <motion.span variants={container} className="relative inline-flex overflow-hidden">
+              <motion.span
+                variants={container}
+                className="relative inline-flex overflow-hidden"
+              >
                 <span className="flex">
-                  {label.split('').map((c, i) => (
-                    <motion.span key={`a-${i}`} variants={char} className="inline-block">
-                      {c === ' ' ? '\u00A0' : c}
+                  {label.split("").map((c, i) => (
+                    <motion.span
+                      key={`a-${i}`}
+                      variants={char}
+                      className="inline-block"
+                    >
+                      {c === " " ? "\u00A0" : c}
                     </motion.span>
                   ))}
                 </span>
                 <span className="absolute top-0 left-0 flex">
-                  {label.split('').map((c, i) => (
-                    <motion.span key={`b-${i}`} variants={charBack} className="inline-block">
-                      {c === ' ' ? '\u00A0' : c}
+                  {label.split("").map((c, i) => (
+                    <motion.span
+                      key={`b-${i}`}
+                      variants={charBack}
+                      className="inline-block"
+                    >
+                      {c === " " ? "\u00A0" : c}
                     </motion.span>
                   ))}
                 </span>
@@ -164,7 +127,7 @@ export function HeroSectionTwoLayout({ header }: { header: ReactNode }) {
           {/* mockup */}
           <AnimatedGroup
             delay={0.8}
-            preset={shouldReduceMotion ? 'fade' : 'blur-slide'}
+            preset={shouldReduceMotion ? "fade" : "blur-slide"}
             as="div"
             className="mt-12 flex w-full justify-center sm:mt-16 md:mt-20"
           >
@@ -196,14 +159,19 @@ export function HeroSectionTwoLayout({ header }: { header: ReactNode }) {
         <div className="relative mx-auto my-12 flex aspect-video w-55 justify-between text-center">
           <div className="absolute inset-0 m-auto size-fit">
             <div className="mx-auto mb-2 size-6 *:size-full">
-              <svg className="dark:text-muted-foreground" viewBox="0 0 814 1000">
+              <svg
+                className="dark:text-muted-foreground"
+                viewBox="0 0 814 1000"
+              >
                 <path
                   fill="currentColor"
                   d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76.5 0-103.7 40.8-165.9 40.8s-105.6-57-155.5-127C46.7 790.7 0 663 0 541.8c0-194.4 126.4-297.5 250.8-297.5 66.1 0 121.2 43.4 162.7 43.4 39.5 0 101.1-46 176.3-46 28.5 0 130.9 2.6 198.3 99.2zm-234-181.5c31.1-36.9 53.1-88.1 53.1-139.3 0-7.1-.6-14.3-1.9-20.1-50.6 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 83.6-55.1 135.5 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 45.4 0 102.5-30.4 135.5-71.3z"
                 ></path>
               </svg>
             </div>
-            <span className="mb-0.5 block text-sm font-medium">Apple Watch Spotlight</span>
+            <span className="mb-0.5 block text-sm font-medium">
+              Apple Watch Spotlight
+            </span>
             <span className="block text-xs font-medium">2026</span>
           </div>
           <svg
@@ -236,5 +204,5 @@ export function HeroSectionTwoLayout({ header }: { header: ReactNode }) {
         </div>
       </section>
     </>
-  )
+  );
 }

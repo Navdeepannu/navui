@@ -1,24 +1,23 @@
-'use client'
+"use client";
 
-import { type ReactNode, useRef } from 'react'
+import { useRef, type ReactNode } from "react";
+import { cn } from "cn";
 import {
   motion,
   useMotionTemplate,
   useMotionValue,
   useReducedMotion,
   useSpring,
-} from 'motion/react'
-
-import { cn } from 'cn'
+} from "motion/react";
 
 type Company = {
-  name: string
-  icon: ReactNode
-}
+  name: string;
+  icon: ReactNode;
+};
 
 const companies: Company[] = [
   {
-    name: 'Cursor',
+    name: "Cursor",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -55,7 +54,7 @@ const companies: Company[] = [
     ),
   },
   {
-    name: 'Better Auth',
+    name: "Better Auth",
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 51.657">
         <path
@@ -66,7 +65,7 @@ const companies: Company[] = [
     ),
   },
   {
-    name: 'Framer',
+    name: "Framer",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -84,7 +83,7 @@ const companies: Company[] = [
     ),
   },
   {
-    name: 'Vercel',
+    name: "Vercel",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -103,7 +102,7 @@ const companies: Company[] = [
     ),
   },
   {
-    name: 'OpenAI',
+    name: "OpenAI",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -133,18 +132,26 @@ const companies: Company[] = [
             d="M1156.12 242.628L1062.1 475.184H1108.28L1128.21 424.354H1235.19L1255.12 475.184H1301.96L1208.61 242.628H1156.12ZM1143.16 385.816L1181.7 288.475L1219.9 385.816H1143.16Z"
             fill="black"
           />
-          <path d="M1363.42 242.628H1319.57V475.184H1363.42V242.628Z" fill="black" />
+          <path
+            d="M1363.42 242.628H1319.57V475.184H1363.42V242.628Z"
+            fill="black"
+          />
         </g>
         <defs>
           <clipPath id="clip0_1637_2932">
-            <rect width="1603.2" height="717.6" fill="white" transform="translate(0 0.0999756)" />
+            <rect
+              width="1603.2"
+              height="717.6"
+              fill="white"
+              transform="translate(0 0.0999756)"
+            />
           </clipPath>
         </defs>
       </svg>
     ),
   },
   {
-    name: 'GitHub',
+    name: "GitHub",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -182,7 +189,7 @@ const companies: Company[] = [
     ),
   },
   {
-    name: 'Shopify',
+    name: "Shopify",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -214,7 +221,10 @@ const companies: Company[] = [
               id="dot_5_"
               d="M351.5,26.7c-4.8,0-8.7,3.8-8.7,8.8c0,4.5,2.8,7.6,7.1,7.6h0.2c4.7,0,8.8-3.2,8.9-8.8    C359.1,29.8,356.1,26.7,351.5,26.7z"
             />
-            <polygon id="i_5_" points="330.3,103.2 345.5,103.2 355.8,49.6 340.5,49.6   " />
+            <polygon
+              id="i_5_"
+              points="330.3,103.2 345.5,103.2 355.8,49.6 340.5,49.6   "
+            />
             <path
               id="f_5_"
               d="M394.2,49.5h-10.5l0.5-2.5c0.9-5.2,3.9-9.8,9-9.8c2.7,0,4.8,0.8,4.8,0.8l3-11.8c0,0-2.6-1.3-8.2-1.3    c-5.4,0-10.7,1.5-14.8,5c-5.2,4.4-7.6,10.7-8.8,17.1l-0.4,2.5h-7l-2.2,11.4h7l-8,42.3h15.1l8-42.3h10.4L394.2,49.5z"
@@ -233,7 +243,7 @@ const companies: Company[] = [
     ),
   },
   {
-    name: 'sheekl',
+    name: "sheekl",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -250,25 +260,25 @@ const companies: Company[] = [
       </svg>
     ),
   },
-]
+];
 
 const springConfig = {
   stiffness: 220,
   damping: 28,
   mass: 0.7,
-}
+};
 
 function seededRandom(index: number, offset = 0) {
-  const value = Math.sin((index + 1) * 999 + offset) * 10000
-  return value - Math.floor(value)
+  const value = Math.sin((index + 1) * 999 + offset) * 10000;
+  return value - Math.floor(value);
 }
 
 function randomBetween(index: number, min: number, max: number, offset = 0) {
-  return min + seededRandom(index, offset) * (max - min)
+  return min + seededRandom(index, offset) * (max - min);
 }
 
 export default function LogoCloudFour() {
-  const shouldReduceMotion = Boolean(useReducedMotion())
+  const shouldReduceMotion = Boolean(useReducedMotion());
 
   return (
     <section className="bg-background py-24">
@@ -279,13 +289,16 @@ export default function LogoCloudFour() {
           </h2>
 
           <p className="mt-3 text-sm leading-6 text-balance text-zinc-600 sm:text-base dark:text-zinc-400">
-            From design and code to auth, deployment, and AI, these are the platforms behind
-            fast-moving product teams.
+            From design and code to auth, deployment, and AI, these are the
+            platforms behind fast-moving product teams.
           </p>
         </div>
 
         <div className="relative isolate">
-          <div role="list" className="relative z-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+          <div
+            role="list"
+            className="relative z-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"
+          >
             {companies.map((company, index) => (
               <LogoCell
                 key={company.name}
@@ -298,7 +311,7 @@ export default function LogoCloudFour() {
         </div>
       </div>
     </section>
-  )
+  );
 }
 
 function LogoCell({
@@ -306,22 +319,22 @@ function LogoCell({
   index,
   shouldReduceMotion,
 }: {
-  company: Company
-  index: number
-  shouldReduceMotion: boolean
+  company: Company;
+  index: number;
+  shouldReduceMotion: boolean;
 }) {
-  const cellRef = useRef<HTMLDivElement>(null)
+  const cellRef = useRef<HTMLDivElement>(null);
 
-  const mouseX = useMotionValue(0)
-  const mouseY = useMotionValue(0)
-  const glowOpacity = useMotionValue(0)
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const glowOpacity = useMotionValue(0);
 
-  const smoothX = useSpring(mouseX, springConfig)
-  const smoothY = useSpring(mouseY, springConfig)
-  const smoothOpacity = useSpring(glowOpacity, springConfig)
+  const smoothX = useSpring(mouseX, springConfig);
+  const smoothY = useSpring(mouseY, springConfig);
+  const smoothOpacity = useSpring(glowOpacity, springConfig);
 
-  const blinkDuration = randomBetween(index, 5.5, 10, 1)
-  const blinkDelay = randomBetween(index, 0, 3.8, 2)
+  const blinkDuration = randomBetween(index, 5.5, 10, 1);
+  const blinkDelay = randomBetween(index, 0, 3.8, 2);
 
   const softCardGlow = useMotionTemplate`
   radial-gradient(
@@ -330,7 +343,7 @@ function LogoCell({
     rgb(var(--glow-card) / 0.04) 34%,
     transparent 70%
   )
-`
+`;
 
   const borderGlow = useMotionTemplate`
   radial-gradient(
@@ -339,29 +352,31 @@ function LogoCell({
     rgb(var(--glow-border) / 0.45) 38%,
     transparent 72%
   )
-`
+`;
   function handlePointerMove(event: React.PointerEvent<HTMLDivElement>) {
-    const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    const hasFinePointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    ).matches;
 
-    if (shouldReduceMotion || !hasFinePointer) return
+    if (shouldReduceMotion || !hasFinePointer) return;
 
-    const rect = cellRef.current?.getBoundingClientRect()
+    const rect = cellRef.current?.getBoundingClientRect();
 
-    if (!rect) return
+    if (!rect) return;
 
-    mouseX.set(event.clientX - rect.left)
-    mouseY.set(event.clientY - rect.top)
+    mouseX.set(event.clientX - rect.left);
+    mouseY.set(event.clientY - rect.top);
   }
 
   function handlePointerEnter(event: React.PointerEvent<HTMLDivElement>) {
-    if (shouldReduceMotion) return
+    if (shouldReduceMotion) return;
 
-    handlePointerMove(event)
-    glowOpacity.set(1)
+    handlePointerMove(event);
+    glowOpacity.set(1);
   }
 
   function handlePointerLeave() {
-    glowOpacity.set(0)
+    glowOpacity.set(0);
   }
 
   return (
@@ -393,9 +408,10 @@ function LogoCell({
         style={{
           background: borderGlow,
           opacity: smoothOpacity,
-          WebkitMask: 'linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)',
-          WebkitMaskComposite: 'xor',
-          maskComposite: 'exclude',
+          WebkitMask:
+            "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
+          WebkitMaskComposite: "xor",
+          maskComposite: "exclude",
         }}
       />
 
@@ -403,10 +419,10 @@ function LogoCell({
 
       <motion.div
         className={cn(
-          'relative z-10 flex items-center justify-center text-zinc-950/90 transition-transform duration-300 group-hover/cell:scale-103 dark:text-white/90',
-          'motion-reduce:transition-none motion-reduce:group-hover/cell:scale-100',
-          '[&_svg]:h-8 [&_svg]:w-auto [&_svg]:max-w-32',
-          '[&_svg_*]:fill-current',
+          "relative z-10 flex items-center justify-center text-zinc-950/90 transition-transform duration-300 group-hover/cell:scale-103 dark:text-white/90",
+          "motion-reduce:transition-none motion-reduce:group-hover/cell:scale-100",
+          "[&_svg]:h-8 [&_svg]:w-auto [&_svg]:max-w-32",
+          "[&_svg_*]:fill-current",
         )}
         animate={
           shouldReduceMotion
@@ -414,13 +430,13 @@ function LogoCell({
             : {
                 opacity: [1, 1, 0.35, 1, 0.55, 1, 1],
                 filter: [
-                  'grayscale(1) brightness(0.9)',
-                  'grayscale(1) brightness(0.9)',
-                  'grayscale(1) brightness(1.45)',
-                  'grayscale(1) brightness(0.85)',
-                  'grayscale(1) brightness(1.25)',
-                  'grayscale(1) brightness(0.95)',
-                  'grayscale(1) brightness(0.9)',
+                  "grayscale(1) brightness(0.9)",
+                  "grayscale(1) brightness(0.9)",
+                  "grayscale(1) brightness(1.45)",
+                  "grayscale(1) brightness(0.85)",
+                  "grayscale(1) brightness(1.25)",
+                  "grayscale(1) brightness(0.95)",
+                  "grayscale(1) brightness(0.9)",
                 ],
               }
         }
@@ -428,31 +444,45 @@ function LogoCell({
           duration: blinkDuration,
           delay: blinkDelay,
           repeat: Number.POSITIVE_INFINITY,
-          ease: 'easeInOut',
+          ease: "easeInOut",
           times: [0, 0.7, 0.73, 0.76, 0.8, 0.84, 1],
         }}
       >
         {company.icon}
       </motion.div>
     </div>
-  )
+  );
 }
 function FadedCellLines() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-10"
+    >
       <span className="absolute top-0 left-0 h-px w-full bg-linear-to-r from-transparent via-zinc-300/75 to-transparent transition duration-300 group-hover/cell:via-lime-300/95 group-hover/cell:shadow-[0_0_18px_rgb(190_242_100/0.85)] dark:via-white/15" />
       <span className="absolute bottom-0 left-0 h-px w-full bg-linear-to-r from-transparent via-zinc-300/75 to-transparent transition duration-300 group-hover/cell:via-lime-300/95 group-hover/cell:shadow-[0_0_18px_rgb(190_242_100/0.85)] dark:via-white/15" />
       <span className="absolute top-0 left-0 h-full w-px bg-linear-to-b from-transparent via-zinc-300/75 to-transparent transition duration-300 group-hover/cell:via-lime-300/95 group-hover/cell:shadow-[0_0_18px_rgb(190_242_100/0.85)] dark:via-white/15" />
       <span className="absolute top-0 right-0 h-full w-px bg-linear-to-b from-transparent via-zinc-300/75 to-transparent transition duration-300 group-hover/cell:via-lime-300/95 group-hover/cell:shadow-[0_0_18px_rgb(190_242_100/0.85)] dark:via-white/15" />
     </div>
-  )
+  );
 }
 
-function CornerDots({ index, shouldReduceMotion }: { index: number; shouldReduceMotion: boolean }) {
-  const duration = randomBetween(index, 2.5, 4.8, 3)
-  const delay = randomBetween(index, 0, 2.2, 4)
+function CornerDots({
+  index,
+  shouldReduceMotion,
+}: {
+  index: number;
+  shouldReduceMotion: boolean;
+}) {
+  const duration = randomBetween(index, 2.5, 4.8, 3);
+  const delay = randomBetween(index, 0, 2.2, 4);
 
-  const dots = ['left-0 top-0', 'right-0 top-0', 'bottom-0 left-0', 'bottom-0 right-0']
+  const dots = [
+    "left-0 top-0",
+    "right-0 top-0",
+    "bottom-0 left-0",
+    "bottom-0 right-0",
+  ];
 
   return (
     <>
@@ -461,11 +491,11 @@ function CornerDots({ index, shouldReduceMotion }: { index: number; shouldReduce
           key={position}
           aria-hidden="true"
           className={cn(
-            'pointer-events-none absolute z-30 size-1 rounded-full bg-zinc-400/70 transition duration-300 group-hover/cell:bg-lime-300 group-hover/cell:shadow-[0_0_14px_rgb(190_242_100/0.95)] dark:bg-white/35',
-            position.includes('left') && '-translate-x-1/2',
-            position.includes('right') && 'translate-x-1/2',
-            position.includes('top') && '-translate-y-1/2',
-            position.includes('bottom') && 'translate-y-1/2',
+            "pointer-events-none absolute z-30 size-1 rounded-full bg-zinc-400/70 transition duration-300 group-hover/cell:bg-lime-300 group-hover/cell:shadow-[0_0_14px_rgb(190_242_100/0.95)] dark:bg-white/35",
+            position.includes("left") && "-translate-x-1/2",
+            position.includes("right") && "translate-x-1/2",
+            position.includes("top") && "-translate-y-1/2",
+            position.includes("bottom") && "translate-y-1/2",
             position,
           )}
           animate={
@@ -480,10 +510,10 @@ function CornerDots({ index, shouldReduceMotion }: { index: number; shouldReduce
             duration,
             delay: delay + dotIndex * 0.2,
             repeat: Number.POSITIVE_INFINITY,
-            ease: 'easeInOut',
+            ease: "easeInOut",
           }}
         />
       ))}
     </>
-  )
+  );
 }

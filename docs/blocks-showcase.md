@@ -12,23 +12,24 @@ preference for the individual block picker. It does not filter out concepts or
 remove another available family. The breadcrumb returns to the filtered overview.
 The Pro empty state reflects its actual unpublished inventory.
 
-Category cards use one keyboard-accessible link, a consistent 16:10 canvas, compact
-metadata, and container-based one/two/three-column sizing. `registry/categories.ts`
+Category cards use one keyboard-accessible link, natural-height preview canvases,
+compact metadata, and container-based one/two/three-column sizing. `registry/categories.ts`
 owns the representative thumbnail concept for each category; resolution still uses
 published canonical block definitions. Thumbnails never create registry variants.
 
 ## Static thumbnails
 
 `/preview/thumbnails/<system>/<slug>/<light|dark>` prerenders the real representative
-block. The gallery mounts these documents near the viewport and unloads distant
-documents. Each iframe forbids scripts, forms, navigation, and interaction through
+block. The gallery preloads these documents 300px before the viewport and retains
+mounted documents when they scroll away. Each iframe forbids scripts, forms, navigation, and interaction through
 its sandbox and inert gallery wrapper. `allow-same-origin` permits the page's
 stylesheet to load normally; `allow-scripts` is intentionally absent.
 
 The thumbnail document has an explicit theme and no preview shell, resize reporter,
-or agent inspector. Thumbnail-only CSS settles entrance opacity/blur, centers short
-navigation/footer compositions, and shows the existing accessible final number
-text instead of an animation's server-rendered zero. These treatments do not apply
+or agent inspector. Thumbnail-only CSS settles entrance opacity/blur and shows the
+existing accessible final number text instead of an animation's server-rendered
+zero. Natural-size documents measure their flow-root content instead of a
+viewport-sized, vertically centered wrapper. These treatments do not apply
 to interactive previews or installed blocks. Next.js development UI is hidden only
 inside preview documents; no global development configuration was changed.
 
@@ -75,3 +76,78 @@ production browser console around preview lifecycle changes. Additional diagnost
 reload/navigation checks did not reproduce it, so its origin remains unresolved.
 No SDK internals or package pins were changed. Physical touch devices, assistive
 technology, and browser/OS reduced-motion settings were not exercised in this pass.
+
+## Natural category sizing and masonry
+
+This change is limited to Blocks category discovery, including `/blocks`' existing
+redirect to `/blocks/base`. Pages thumbnails keep their portrait canvases.
+`BlockCategoryGrid` retains the same 32rem and 58rem container breakpoints and
+horizontal gap. It places natural-height cards into the next available column,
+then expresses their vertical boundaries as compact CSS Grid tracks. There are no
+uniform rows, dense backfilling, extra column wrappers or DOM reordering; keyboard
+order remains the canonical category order. A single ResizeObserver batches reads
+before guarded placement writes. Card height is auto rather than stretched to the
+allocated grid area, preventing measurement feedback.
+
+`BlockThumbnail` accepts a category-only `estimatedHeight` from the existing
+`getBlockPreviewEstimate` metadata. This reserves a per-block ratio before lazy
+mount. After iframe load (including linked CSS) and `document.fonts.ready`, a
+parent-side observer measures the script-free document's flow-root height at the
+existing 1200px logical width. Scaling preserves the entire measured height:
+`card width × natural height / 1200`. Fonts and later image/layout changes can
+update the size; unchanged measurements do not trigger React state updates.
+
+Thumbnail-only sizing normalizes fixed header positioning and uses the existing
+embedded-preview viewport reference for `min-h-screen` blocks. This preserves
+viewport-based compositions without letting iframe height feed into its own
+measurement. Original block sources, registry payloads, iframe sandbox, source
+URLs, theme synchronization and mount-once lifecycle remain unchanged. A natural
+frame becomes visible only after its styled dimensions are ready, and scrolling
+never resets that readiness.
+
+Existing estimates are approximate, so one first-load correction is possible;
+300px preloading resolves most offscreen corrections before entry. Exact zero
+layout shift would require premeasured dimensions for every representative block
+and its font/image assets. No extra cache or dependency was added. Without
+ResizeObserver, discovery keeps its ordinary responsive Grid fallback.
+
+Automated coverage exercises 360–1440px effective container widths and both
+breakpoints through mocked layout geometry: exact column gaps, vertical packing,
+nonoverlap, preserved catalog and keyboard order, hidden/restored cards, full-height
+scaling, CSS/font readiness, deduplicated size changes, observer cleanup, theme
+switching and retained iframes over repeated scrolling. These are source/DOM
+checks; actual browser layout, optical spacing and layout-shift metrics remain
+manual verification under the code-only instruction.
+
+Validation for this sizing pass: TypeScript, changed-file formatting, registry
+source validation, schema validation (253 items), and the production webpack
+build pass. Scoped lint has no errors and one existing Empty border warning.
+Development coverage passes 16 of 17 checks across category sizing, preview
+lifecycle and showcase behavior. The single failure is the previously documented
+showcase viewport fixture expecting `392px` on the iframe's immediate wrapper;
+that unrelated implementation and assertion were left unchanged. All six
+production-mode lifecycle checks pass.
+
+## Split, selection-aware headings
+
+The overview and category routes share the server-rendered `BlockListingHeading`.
+It uses the category page's existing two-column composition: heading at the left,
+description at the right, stacked below the 40rem container breakpoint. Styling,
+semantic colors and typography come from the existing category header.
+
+The heading derives the selected implementation and collection from canonical
+`implementationLabels` and `collectionLabels`, and the design name from the
+validated route. Examples include “shadcn/ui Base / Marketing blocks” and
+“UI SDK Pro / Product blocks.” All libraries leaves the provider prefix neutral;
+All collections reads “Marketing & Product blocks.” Category headings retain their
+category name and description, add the selected collection to the context line,
+and keep the existing initial-implementation-preference note. The former
+hardcoded “Shadcn” label is removed.
+
+No filter defaults, URL behavior, inventory, preview keys or client state changed.
+Automated checks exercise all 18 design/library/collection combinations, category
+context and preview retention. These 12 focused tests and TypeScript pass; scoped
+lint has no errors and two existing Empty border warnings. Browser typography and
+responsive composition remain manual verification under the code-only instruction.
+
+Changed-file formatting and the production webpack build also pass.

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+
 import type { BlockSourceFile } from "@/registry/types";
 
 import { CodeBlock } from "./code-block";

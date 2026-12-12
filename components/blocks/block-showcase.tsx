@@ -1,9 +1,11 @@
-import { type BlockSelection } from "@/registry/block-selection";
 import { getBlocksByDesignSystem } from "@/registry/blocks";
-import { BlockShowcaseTabs } from "@/components/blocks/block-showcase-tabs";
+import { getBlockPreviewEstimate } from "@/registry/block-preview-estimates";
+import { type BlockSelection } from "@/registry/block-selection";
 import { getBlockInstallCommands } from "@/registry/install";
-import { readBlockSources } from "@/registry/source";
+import { readBlockPresentation } from "@/registry/source";
 import type { BlockDefinition } from "@/registry/types";
+import { getBlockDocumentation } from "@/components/blocks/block-documentation";
+import { BlockShowcaseTabs } from "@/components/blocks/block-showcase-tabs";
 
 export async function BlockShowcase({
   block,
@@ -19,22 +21,29 @@ export async function BlockShowcase({
     implementations.map(async (item) => ({
       blockId: item.id,
       implementation: item.implementation,
-      previewPath: `/preview/${item.designSystem}/${item.slug}`,
+      previewEstimate: getBlockPreviewEstimate(item),
+      previewPath: `/preview/${item.designSystem}/${item.canonicalSlug}`,
       commands: getBlockInstallCommands(item),
-      sourceFiles: await readBlockSources(item),
-      dependencies: item.registry.dependencies,
-      registryDependencies: item.registry.registryDependencies,
+      ...(await readBlockPresentation(item)),
+      documentation: getBlockDocumentation(item),
     })),
   );
   const initial = presentations.find((item) => item.blockId === block.id);
   if (!initial) return null;
 
   return (
-    <article id={block.concept} className="scroll-mt-24">
+    <article id={block.logicalId} className="scroll-mt-24">
+      {[...new Set([block.concept, block.formerLogicalId])].map(
+        (alias) =>
+          alias &&
+          alias !== block.logicalId && (
+            <span key={alias} id={alias} className="block scroll-mt-24" />
+          ),
+      )}
       <BlockShowcaseTabs
         key={selection.implementation ?? "default"}
         {...initial}
-        title={block.title}
+        title={block.canonicalTitle}
         description={block.description}
         presentations={presentations}
         initialFamily={

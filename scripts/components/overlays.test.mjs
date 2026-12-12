@@ -1,41 +1,44 @@
 import assert from "node:assert/strict";
-import { test, afterEach } from "node:test";
-import { createElement as h, act, createRef, useState } from "react";
+import { readFile } from "node:fs/promises";
+import { afterEach, test } from "node:test";
+
+import { act, createRef, createElement as h, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { createAgent } from "@ui-sdk/react/agent";
+
+import EditProjectName from "../../components/examples/popover-settings.tsx";
+import DisabledPublish from "../../components/examples/tooltip-disabled.tsx";
 import { Button } from "../../registry/components/button.tsx";
 import { Input } from "../../registry/components/input.tsx";
 import {
-  Popover,
-  PopoverTrigger,
-  PopoverContent,
-  PopoverTitle,
-  PopoverDescription,
-  PopoverClose,
-  createPopoverController,
-} from "../../registry/components/popover.tsx";
-import {
-  Tooltip,
-  TooltipTrigger,
-  TooltipContent,
-  TooltipShortcut,
-} from "../../registry/components/tooltip.tsx";
-import {
   Menu,
-  MenuTrigger,
+  MenuCheckboxItem,
   MenuContent,
   MenuGroup,
   MenuItem,
-  MenuSub,
-  MenuSubTrigger,
-  MenuSubContent,
-  MenuCheckboxItem,
   MenuRadioGroup,
   MenuRadioItem,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
+  MenuTrigger,
 } from "../../registry/components/menu.tsx";
-import DisabledPublish from "../../components/examples/tooltip-disabled.tsx";
-import EditProjectName from "../../components/examples/popover-settings.tsx";
-import { readFile } from "node:fs/promises";
+import {
+  createPopoverController,
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from "../../registry/components/popover.tsx";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipShortcut,
+  TooltipTrigger,
+} from "../../registry/components/tooltip.tsx";
+
 let root, host;
 const agent = createAgent();
 async function settle(fn, ms = 25) {

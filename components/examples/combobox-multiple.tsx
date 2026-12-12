@@ -1,22 +1,21 @@
 "use client";
+
 import { useState } from "react";
+import { CheckIcon, XIcon } from "lucide-react";
+
 import {
   Combobox,
-  ComboboxLabel,
-  ComboboxInput,
-  ComboboxContent,
-  ComboboxEmpty,
-  ComboboxList,
-  ComboboxItem,
-  ComboboxItemIndicator,
-} from "@/registry/components/combobox";
-import { CheckIcon } from "lucide-react";
-import {
-  ComboboxChips,
   ComboboxChip,
   ComboboxChipRemove,
+  ComboboxChips,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxItemIndicator,
+  ComboboxLabel,
+  ComboboxList,
 } from "@/registry/components/combobox";
-import { XIcon } from "lucide-react";
 
 const labels = [
   "Design",

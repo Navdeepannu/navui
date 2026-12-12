@@ -1,23 +1,26 @@
-import Link from "next/link";
-import { getComponentRelationships } from "@/registry/catalog";
 import type { ReactNode } from "react";
-import { ApiReference } from "@/components/documentation/api-reference";
+import Link from "next/link";
+
+import { getComponentRelationships } from "@/registry/catalog";
 import {
-  getUsageCode,
-  getUsageIntroduction,
-  getAccessibilityNotes,
-} from "@/components/documentation/component-content";
-import { CodeBlock } from "@/components/documentation/code-block";
-import { CommandBlock } from "@/components/documentation/command-block";
-import { InstallationTabs } from "@/components/documentation/installation-tabs";
+  getBlockInstallCommands,
+  type BlockInstallCommands,
+} from "@/registry/install";
 import {
+  getSourceDependencies,
   highlightCode,
   readBlockSources,
-  getSourceDependencies,
 } from "@/registry/source";
-import type { BlockInstallCommands } from "@/registry/install";
-import { getBlockInstallCommands } from "@/registry/install";
 import type { ComponentCatalogEntry } from "@/registry/types";
+import { ApiReference } from "@/components/documentation/api-reference";
+import { CodeBlock } from "@/components/documentation/code-block";
+import { CommandBlock } from "@/components/documentation/command-block";
+import {
+  getAccessibilityNotes,
+  getUsageCode,
+  getUsageIntroduction,
+} from "@/components/documentation/component-content";
+import { InstallationTabs } from "@/components/documentation/installation-tabs";
 
 export async function ComponentDocumentation({
   item,
@@ -57,14 +60,33 @@ export async function ComponentDocumentation({
   ]);
   return (
     <>
-      {(relationships.foundations.length > 0 || relationships.compositions.length > 0) && (
-        <section aria-labelledby="built-with-heading" className="flex flex-col gap-3">
-          <h2 id="built-with-heading" className="text-xl font-semibold tracking-tight">
-            {item.collection === "custom" ? "Built with" : `Built with ${item.title}`}
+      {(relationships.foundations.length > 0 ||
+        relationships.compositions.length > 0) && (
+        <section
+          aria-labelledby="built-with-heading"
+          className="flex flex-col gap-3"
+        >
+          <h2
+            id="built-with-heading"
+            className="text-xl font-semibold tracking-tight"
+          >
+            {item.collection === "custom"
+              ? "Built with"
+              : `Built with ${item.title}`}
           </h2>
           <ul className="flex flex-wrap gap-x-5 gap-y-3 text-sm">
-            {(item.collection === "custom" ? relationships.foundations : relationships.compositions).map(related => (
-              <li key={related.slug}><Link href={`/components/${related.slug}`} className="rounded-sm underline underline-offset-4 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">{related.title}</Link></li>
+            {(item.collection === "custom"
+              ? relationships.foundations
+              : relationships.compositions
+            ).map((related) => (
+              <li key={related.slug}>
+                <Link
+                  href={`/components/${related.slug}`}
+                  className="rounded-sm underline underline-offset-4 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                >
+                  {related.title}
+                </Link>
+              </li>
             ))}
           </ul>
         </section>

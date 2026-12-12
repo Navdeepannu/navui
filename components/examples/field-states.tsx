@@ -15,11 +15,15 @@ export default function FieldValidation() {
         <FieldLabel>Contact email</FieldLabel>
         <Input type="email" required defaultValue="alex@" />
         <FieldError match="valueMissing">Enter a contact email.</FieldError>
-        <FieldError match="typeMismatch">Enter a complete email address.</FieldError>
+        <FieldError match="typeMismatch">
+          Enter a complete email address.
+        </FieldError>
       </Field>
       <div className="flex flex-wrap gap-2">
         <Button type="submit">Validate</Button>
-        <Button type="reset" variant="outline">Reset</Button>
+        <Button type="reset" variant="outline">
+          Reset
+        </Button>
       </div>
     </form>
   );

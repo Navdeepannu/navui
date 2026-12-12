@@ -1,11 +1,13 @@
 "use client";
+
 import { useState } from "react";
-import { Textarea } from "@/registry/components/textarea";
+
 import {
   Field,
-  FieldLabel,
   FieldDescription,
+  FieldLabel,
 } from "@/registry/components/field";
+import { Textarea } from "@/registry/components/textarea";
 
 export default function Example() {
   const [bio, setBio] = useState("I design useful tools for small teams.");

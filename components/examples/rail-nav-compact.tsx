@@ -1,18 +1,18 @@
-'use client'
+"use client";
 
-import { useState } from 'react'
+import { useState } from "react";
 
-import { RailNav } from '@/registry/components/rail-nav'
+import { RailNav } from "@/registry/components/rail-nav";
 
 const items = [
-  { label: 'Overview', href: '#gallery-overview' },
-  { label: 'Installation', href: '#gallery-installation' },
-  { label: 'Usage', href: '#gallery-usage' },
-  { label: 'Components', href: '#components' },
-] as const
+  { label: "Overview", href: "#gallery-overview" },
+  { label: "Installation", href: "#gallery-installation" },
+  { label: "Usage", href: "#gallery-usage" },
+  { label: "Components", href: "#components" },
+] as const;
 
 export default function RailNavGalleryPreview() {
-  const [value, setValue] = useState<string>(items[0].href)
+  const [value, setValue] = useState<string>(items[0].href);
 
   return (
     <div className="grid w-full max-w-md grid-cols-[minmax(0,1fr)_8rem] items-start gap-4 px-2 sm:px-4">
@@ -40,5 +40,5 @@ export default function RailNavGalleryPreview() {
         className="block pt-3"
       />
     </div>
-  )
+  );
 }

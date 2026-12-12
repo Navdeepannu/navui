@@ -1,8 +1,8 @@
-'use client'
+"use client";
 
 // Copyright (c) 2026 Navdeep Singh. MIT license; see LICENSE.
-
-import * as React from 'react'
+import * as React from "react";
+import { cn } from "cn";
 import {
   motion,
   useMotionValue,
@@ -11,33 +11,31 @@ import {
   useTransform,
   type MotionValue,
   type Transition,
-} from 'motion/react'
-
-import { cn } from 'cn'
+} from "motion/react";
 
 const springConfig: Transition = {
-  type: 'spring',
+  type: "spring",
   stiffness: 420,
   damping: 34,
   mass: 0.7,
-}
+};
 
-const INACTIVE_POINTER_POSITION = Number.POSITIVE_INFINITY
+const INACTIVE_POINTER_POSITION = Number.POSITIVE_INFINITY;
 
 export type ProximityNavItem = {
-  title: string
-  href: string
-}
+  title: string;
+  href: string;
+};
 
 export type ProximityNavProps = {
-  items: readonly ProximityNavItem[]
-  activeHref?: string
-  defaultActiveHref?: string
-  preventNavigation?: boolean
-  onActiveHrefChange?: (href: string) => void
-  label?: string
-  className?: string
-}
+  items: readonly ProximityNavItem[];
+  activeHref?: string;
+  defaultActiveHref?: string;
+  preventNavigation?: boolean;
+  onActiveHrefChange?: (href: string) => void;
+  label?: string;
+  className?: string;
+};
 
 export function ProximityNav({
   items,
@@ -45,22 +43,25 @@ export function ProximityNav({
   defaultActiveHref,
   preventNavigation = false,
   onActiveHrefChange,
-  label = 'Navigation',
+  label = "Navigation",
   className,
 }: ProximityNavProps) {
-  const mouseY = useMotionValue(INACTIVE_POINTER_POSITION)
+  const mouseY = useMotionValue(INACTIVE_POINTER_POSITION);
 
   const [internalActiveHref, setInternalActiveHref] = React.useState(
-    defaultActiveHref ?? items[0]?.href ?? '',
-  )
+    defaultActiveHref ?? items[0]?.href ?? "",
+  );
 
-  const currentHref = activeHref ?? internalActiveHref
+  const currentHref = activeHref ?? internalActiveHref;
 
-  function handleItemClick(event: React.MouseEvent<HTMLAnchorElement>, href: string) {
-    if (preventNavigation) event.preventDefault()
-    setInternalActiveHref(href)
+  function handleItemClick(
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) {
+    if (preventNavigation) event.preventDefault();
+    setInternalActiveHref(href);
 
-    onActiveHrefChange?.(href)
+    onActiveHrefChange?.(href);
   }
 
   return (
@@ -69,8 +70,8 @@ export function ProximityNav({
       onPointerMove={(event) => mouseY.set(event.clientY)}
       onPointerLeave={() => mouseY.set(INACTIVE_POINTER_POSITION)}
       className={cn(
-        'sticky top-20 h-fit w-64 shrink-0 rounded-2xl',
-        'bg-background/80 p-3 shadow-md ring-1 ring-foreground/6.5',
+        "sticky top-20 h-fit w-64 shrink-0 rounded-2xl",
+        "bg-background/80 p-3 shadow-md ring-1 ring-foreground/6.5",
         className,
       )}
     >
@@ -87,7 +88,7 @@ export function ProximityNav({
         ))}
       </ul>
     </motion.nav>
-  )
+  );
 }
 
 function ProximityNavItem({
@@ -97,15 +98,15 @@ function ProximityNavItem({
   mouseY,
   onClick,
 }: {
-  item: ProximityNavItem
-  isActive: boolean
-  showTrailingLine: boolean
-  mouseY: MotionValue<number>
-  onClick: (event: React.MouseEvent<HTMLAnchorElement>, href: string) => void
+  item: ProximityNavItem;
+  isActive: boolean;
+  showTrailingLine: boolean;
+  mouseY: MotionValue<number>;
+  onClick: (event: React.MouseEvent<HTMLAnchorElement>, href: string) => void;
 }) {
-  const [isInteracting, setIsInteracting] = React.useState(false)
-  const shouldReduceMotion = useReducedMotion()
-  const isHighlighted = isActive || isInteracting
+  const [isInteracting, setIsInteracting] = React.useState(false);
+  const shouldReduceMotion = useReducedMotion();
+  const isHighlighted = isActive || isInteracting;
 
   return (
     <li className="relative">
@@ -114,25 +115,30 @@ function ProximityNavItem({
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 left-0 flex -translate-y-1/2 items-center"
       >
-        <ProximityBar mouseY={mouseY} isActive={isActive} idleOpacity={0.35} peakOpacity={0.85} />
+        <ProximityBar
+          mouseY={mouseY}
+          isActive={isActive}
+          idleOpacity={0.35}
+          peakOpacity={0.85}
+        />
       </span>
 
       <a
         href={item.href}
-        aria-current={isActive ? 'page' : undefined}
+        aria-current={isActive ? "page" : undefined}
         onClick={(event) => onClick(event, item.href)}
         onPointerEnter={() => setIsInteracting(true)}
         onPointerLeave={() => setIsInteracting(false)}
         onFocus={() => setIsInteracting(true)}
         onBlur={() => setIsInteracting(false)}
         className={cn(
-          'flex min-w-0 items-center py-1 pl-14 text-sm',
-          'rounded-sm text-muted-foreground outline-none',
-          'transition-colors duration-200',
-          'hover:text-foreground focus-visible:text-foreground',
-          'focus-visible:ring-2 focus-visible:ring-ring/50',
-          'focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-          isActive && 'font-medium text-foreground',
+          "flex min-w-0 items-center py-1 pl-14 text-sm",
+          "rounded-sm text-muted-foreground outline-none",
+          "transition-colors duration-200",
+          "hover:text-foreground focus-visible:text-foreground",
+          "focus-visible:ring-2 focus-visible:ring-ring/50",
+          "focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          isActive && "font-medium text-foreground",
         )}
       >
         <motion.span
@@ -155,7 +161,7 @@ function ProximityNavItem({
         </span>
       )}
     </li>
-  )
+  );
 }
 
 function ProximityBar({
@@ -164,36 +170,36 @@ function ProximityBar({
   idleOpacity,
   peakOpacity = 1,
 }: {
-  mouseY: MotionValue<number>
-  isActive?: boolean
-  idleOpacity: number
-  peakOpacity?: number
+  mouseY: MotionValue<number>;
+  isActive?: boolean;
+  idleOpacity: number;
+  peakOpacity?: number;
 }) {
-  const ref = React.useRef<HTMLSpanElement>(null)
-  const shouldReduceMotion = useReducedMotion()
+  const ref = React.useRef<HTMLSpanElement>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   const proximity = useTransform(mouseY, (pointerY) => {
-    const bounds = ref.current?.getBoundingClientRect()
+    const bounds = ref.current?.getBoundingClientRect();
 
-    if (!bounds) return 0
+    if (!bounds) return 0;
 
-    const centerY = bounds.top + bounds.height / 2
-    const distance = Math.abs(pointerY - centerY)
+    const centerY = bounds.top + bounds.height / 2;
+    const distance = Math.abs(pointerY - centerY);
 
     // Change 70 to adjust the pointer activation distance.
-    return Math.max(0, 1 - Math.min(distance, 70) / 70)
-  })
+    return Math.max(0, 1 - Math.min(distance, 70) / 70);
+  });
 
   // Resting width: 22px. Maximum animated width: 42px.
-  const targetWidth = useTransform(proximity, (value) => 22 + 20 * value ** 2)
+  const targetWidth = useTransform(proximity, (value) => 22 + 20 * value ** 2);
 
   const targetOpacity = useTransform(
     proximity,
     (value) => idleOpacity + (peakOpacity - idleOpacity) * value,
-  )
+  );
 
-  const width = useSpring(targetWidth, springConfig)
-  const opacity = useSpring(targetOpacity, springConfig)
+  const width = useSpring(targetWidth, springConfig);
+  const opacity = useSpring(targetOpacity, springConfig);
 
   return (
     <motion.span
@@ -204,10 +210,10 @@ function ProximityBar({
       }}
       className="block h-px rounded-full bg-foreground"
     />
-  )
+  );
 }
 
 function normalizeHref(href: string) {
-  const pathname = href.split(/[?#]/)[0]
-  return pathname.replace(/\/$/, '') || '/'
+  const pathname = href.split(/[?#]/)[0];
+  return pathname.replace(/\/$/, "") || "/";
 }

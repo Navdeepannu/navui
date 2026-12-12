@@ -1,11 +1,16 @@
 "use client";
 
-import * as Sdk from "@ui-sdk/react/slider";
 import type { ComponentProps } from "react";
+import * as Sdk from "@ui-sdk/react/slider";
 import { cn } from "cn";
 
 export { Slider, createSliderController } from "@ui-sdk/react/slider";
-export type { SliderOptions, SliderController, SliderValueChangeDetails, SliderValueCommitDetails } from "@ui-sdk/react/slider";
+export type {
+  SliderOptions,
+  SliderController,
+  SliderValueChangeDetails,
+  SliderValueCommitDetails,
+} from "@ui-sdk/react/slider";
 
 export function SliderControl({
   className,
@@ -67,8 +72,10 @@ export function SliderThumb({
       {...props}
       className={(state) =>
         cn(
-          "size-4 rounded-full border border-input bg-background outline-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background data-disabled:cursor-not-allowed motion-safe:transition-[background-color,border-color,box-shadow] motion-safe:duration-150",
-          state.readOnly ? "cursor-default bg-muted" : "cursor-grab data-dragging:cursor-grabbing",
+          "size-4 rounded-full border border-input bg-background outline-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background motion-safe:transition-[background-color,border-color,box-shadow] motion-safe:duration-150 data-disabled:cursor-not-allowed",
+          state.readOnly
+            ? "cursor-default bg-muted"
+            : "cursor-grab data-dragging:cursor-grabbing",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -85,7 +92,7 @@ export function SliderValue({
       {...props}
       className={(state) =>
         cn(
-          "text-[13px] leading-5 text-muted-foreground tabular-nums wrap-anywhere",
+          "text-[13px] leading-5 wrap-anywhere text-muted-foreground tabular-nums",
           typeof className === "function" ? className(state) : className,
         )
       }

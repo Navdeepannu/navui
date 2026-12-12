@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-customer-story-one",
+  "title": "Customer Story One",
+  "description": "An editorial customer story with company context, adoption metrics and linked chapters.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@navui/base-page-customer-story-one"
+  ],
+  "files": [
+    {
+      "path": "registry/pages/base/customer-stories/customer-story-one.tsx",
+      "content": "export { default, CustomerStoryOne } from \"@/components/pages/customer-story-one\";\n",
+      "type": "registry:component",
+      "target": "@components/blocks/customer-story-one.tsx"
+    }
+  ],
+  "type": "registry:block",
+  "meta": {
+    "category": "customer-stories",
+    "collection": "page",
+    "series": "one",
+    "seriesNumber": 1,
+    "designSystem": "base",
+    "implementation": "independent",
+    "logicalId": "customer-story-one"
+  }
+}

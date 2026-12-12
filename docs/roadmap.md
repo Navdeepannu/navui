@@ -12,24 +12,24 @@ payloads. Hero Section One is archived with its source and unlisted install payl
 retained; its public listing and preview are removed. Login is reserved and empty.
 Pro has no published entries. The inventory below counts published concepts.
 
-| Category | Collection | Concepts | Provider-independent | Separate implementations |
-| --- | --- | ---: | ---: | ---: |
-| blog | marketing | 1 | 1 | 0 |
-| contact | marketing | 4 | 3 | 1 |
-| content | marketing | 5 | 5 | 0 |
-| cta | marketing | 3 | 0 | 3 |
-| faqs | marketing | 3 | 0 | 3 |
-| features | marketing | 1 | 0 | 1 |
-| footer | marketing | 2 | 1 | 1 |
-| forgot-password | product | 3 | 0 | 3 |
-| header | marketing | 4 | 0 | 4 |
-| hero | marketing | 3 | 0 | 3 |
-| logo-cloud | marketing | 5 | 5 | 0 |
-| pricing | marketing | 1 | 0 | 1 |
-| sign-up | product | 2 | 0 | 2 |
-| stats | marketing | 1 | 1 | 0 |
-| teams | marketing | 5 | 3 | 2 |
-| testimonials | marketing | 1 | 0 | 1 |
+| Category        | Collection | Concepts | Provider-independent | Separate implementations |
+| --------------- | ---------- | -------: | -------------------: | -----------------------: |
+| blog            | marketing  |        1 |                    1 |                        0 |
+| contact         | marketing  |        4 |                    3 |                        1 |
+| content         | marketing  |        5 |                    5 |                        0 |
+| cta             | marketing  |        3 |                    0 |                        3 |
+| faqs            | marketing  |        3 |                    0 |                        3 |
+| features        | marketing  |        1 |                    0 |                        1 |
+| footer          | marketing  |        2 |                    1 |                        1 |
+| forgot-password | product    |        3 |                    0 |                        3 |
+| header          | marketing  |        4 |                    0 |                        4 |
+| hero            | marketing  |        3 |                    0 |                        3 |
+| logo-cloud      | marketing  |        5 |                    5 |                        0 |
+| pricing         | marketing  |        1 |                    0 |                        1 |
+| sign-up         | product    |        2 |                    0 |                        2 |
+| stats           | marketing  |        1 |                    1 |                        0 |
+| teams           | marketing  |        5 |                    3 |                        2 |
+| testimonials    | marketing  |        1 |                    0 |                        1 |
 
 The static/editorial Blog, Content, Stats, and Logo Cloud sections are
 usable starting points and need no alternate primitive implementation. Teams One
@@ -50,53 +50,53 @@ dependencies in the canonical catalog. Their IDs append `-ui-sdk`. Several legac
 Next.js Link or Image and assume a Next.js consumer. Provider-independent refers
 to primitive dependencies, so it does not imply framework independence.
 
-| Concept | Available families | Original npm packages | Original registry items | Audit disposition |
-| --- | --- | --- | --- | --- |
-| `base-blog-section-one` | Shared | cn, lucide-react | — | Usable starting point from source audit |
-| `base-contact-section-one` | Shared | lucide-react | — | Supply links or form handling |
-| `base-contact-section-two` | Shared | — | — | Supply links or form handling |
-| `base-contact-section-three` | Shared | — | — | Supply links or form handling |
-| `base-contact-section-four` | Separate | — | button, input, label, textarea | Supply links or form handling |
-| `base-content-section-one` | Shared | motion | — | Usable starting point from source audit |
-| `base-content-section-two` | Shared | cn, lucide-react | — | Usable starting point from source audit |
-| `base-content-section-three` | Shared | cn, lucide-react, motion | — | Usable starting point from source audit |
-| `base-content-section-four` | Shared | cn, lucide-react, motion | — | Usable starting point from source audit |
-| `base-content-section-five` | Shared | cn, lucide-react | — | Usable starting point from source audit |
-| `base-cta-section-one` | Separate | cn, lucide-react | button | Supply CTA destinations |
-| `base-cta-section-two` | Separate | cn | button | Supply CTA destinations |
-| `base-cta-section-three` | Separate | cn | button | Supply CTA destinations |
-| `base-faq-section-one` | Separate | — | accordion | Usable accordion layout. Verify provider behavior |
-| `base-faqs-section-two` | Separate | — | accordion | Usable accordion layout. Verify provider behavior |
-| `base-faq-section-three` | Separate | — | accordion | Usable accordion layout. Verify provider behavior |
-| `base-feature-section-two` | Separate | @base-ui/react, cn, motion | — | Accessible workflow tabs with optional cycling; see refinement below |
-| `base-footer-section-one` | Separate | lucide-react | button | Usable layout. Verify upstream components and links |
-| `base-footer-section-two` | Shared | lucide-react | — | Usable starting point from source audit |
-| `base-forgot-password-one` | Separate | lucide-react | button, input, label | UI example. Supply auth actions |
-| `base-forgot-password-two` | Separate | lucide-react | button, input, label | UI example. Supply auth actions |
-| `base-forgot-password-three` | Separate | lucide-react | button, input, label | UI example. Supply auth actions |
-| `base-header-one` | Separate | @base-ui/react, class-variance-authority, lucide-react | button | Reference verified |
-| `base-header-two` | Separate | lucide-react, motion | button | Refine mobile navigation and focus |
-| `base-header-three` | Separate | cn, lucide-react | button, navigation-menu | Refine mobile navigation and focus |
-| `base-header-four` | Separate | cn, lucide-react, motion | button, navigation-menu | Refine mobile navigation and focus |
-| `base-hero-section-one` | Archived | — | — | Unlisted compatibility payload; no public preview |
-| `base-hero-section-two` | Separate | cn, lucide-react, motion | button | Review motion, responsive header, and actions |
-| `base-hero-section-three` | Separate | lucide-react, shaders | button | Review motion, responsive header, and actions |
-| `base-hero-section-four` | Separate | cn, lucide-react, motion | button, label, navigation-menu | Review motion, responsive header, and actions |
-| `base-logo-cloud-one` | Shared | — | — | Usable starting point from source audit |
-| `base-logo-cloud-two` | Shared | lucide-react | — | Usable starting point from source audit |
-| `base-logo-cloud-three` | Shared | — | — | Usable starting point from source audit |
-| `base-logo-cloud-four` | Shared | cn, motion | — | Usable starting point from source audit |
-| `base-logo-cloud-five` | Shared | motion | — | Usable starting point from source audit |
-| `base-pricing-section-one` | Separate | cn, lucide-react, motion | badge, button, card | Usable pricing layout. Supply plan actions |
-| `base-sign-up-one` | Separate | cn, lucide-react | button, input, label | UI example. Supply auth actions |
-| `base-sign-up-two` | Separate | cn, lucide-react, shaders | button, input, label | UI example. Supply auth actions |
-| `base-stats-section-one` | Shared | cn, motion | — | Usable starting point from source audit |
-| `base-teams-section-one` | Shared | — | — | Usable starting point from source audit |
-| `base-teams-section-two` | Shared | — | — | Usable starting point from source audit |
-| `base-teams-section-three` | Shared | — | — | Usable starting point from source audit |
-| `base-teams-section-four` | Separate | — | badge | Usable layout. Verify upstream components and links |
-| `base-teams-section-five` | Separate | — | badge | Usable layout. Verify upstream components and links |
-| `base-testimonial-section-one` | Separate | lucide-react | badge, button | Usable layout. Verify upstream components and links |
+| Concept                        | Available families | Original npm packages                                  | Original registry items        | Audit disposition                                                    |
+| ------------------------------ | ------------------ | ------------------------------------------------------ | ------------------------------ | -------------------------------------------------------------------- |
+| `base-blog-section-one`        | Shared             | cn, lucide-react                                       | —                              | Usable starting point from source audit                              |
+| `base-contact-section-one`     | Shared             | lucide-react                                           | —                              | Supply links or form handling                                        |
+| `base-contact-section-two`     | Shared             | —                                                      | —                              | Supply links or form handling                                        |
+| `base-contact-section-three`   | Shared             | —                                                      | —                              | Supply links or form handling                                        |
+| `base-contact-section-four`    | Separate           | —                                                      | button, input, label, textarea | Supply links or form handling                                        |
+| `base-content-section-one`     | Shared             | motion                                                 | —                              | Usable starting point from source audit                              |
+| `base-content-section-two`     | Shared             | cn, lucide-react                                       | —                              | Usable starting point from source audit                              |
+| `base-content-section-three`   | Shared             | cn, lucide-react, motion                               | —                              | Usable starting point from source audit                              |
+| `base-content-section-four`    | Shared             | cn, lucide-react, motion                               | —                              | Usable starting point from source audit                              |
+| `base-content-section-five`    | Shared             | cn, lucide-react                                       | —                              | Usable starting point from source audit                              |
+| `base-cta-section-one`         | Separate           | cn, lucide-react                                       | button                         | Supply CTA destinations                                              |
+| `base-cta-section-two`         | Separate           | cn                                                     | button                         | Supply CTA destinations                                              |
+| `base-cta-section-three`       | Separate           | cn                                                     | button                         | Supply CTA destinations                                              |
+| `base-faq-section-one`         | Separate           | —                                                      | accordion                      | Usable accordion layout. Verify provider behavior                    |
+| `base-faqs-section-two`        | Separate           | —                                                      | accordion                      | Usable accordion layout. Verify provider behavior                    |
+| `base-faq-section-three`       | Separate           | —                                                      | accordion                      | Usable accordion layout. Verify provider behavior                    |
+| `base-feature-section-one`     | Separate           | @base-ui/react, cn, motion                             | —                              | Accessible workflow tabs with optional cycling; see refinement below |
+| `base-footer-section-one`      | Separate           | lucide-react                                           | button                         | Usable layout. Verify upstream components and links                  |
+| `base-footer-section-two`      | Shared             | lucide-react                                           | —                              | Usable starting point from source audit                              |
+| `base-forgot-password-one`     | Separate           | lucide-react                                           | button, input, label           | UI example. Supply auth actions                                      |
+| `base-forgot-password-two`     | Separate           | lucide-react                                           | button, input, label           | UI example. Supply auth actions                                      |
+| `base-forgot-password-three`   | Separate           | lucide-react                                           | button, input, label           | UI example. Supply auth actions                                      |
+| `base-header-one`              | Archived           | @base-ui/react, class-variance-authority, lucide-react | button                         | Unlisted compatibility payloads for both families                    |
+| `base-header-two`              | Separate           | lucide-react, motion                                   | button                         | Refine mobile navigation and focus                                   |
+| `base-header-three`            | Separate           | cn, lucide-react                                       | button, navigation-menu        | Refine mobile navigation and focus                                   |
+| `base-header-four`             | Separate           | cn, lucide-react, motion                               | button, navigation-menu        | Refine mobile navigation and focus                                   |
+| `base-hero-section-one`        | Archived           | —                                                      | —                              | Unlisted compatibility payload; no public preview                    |
+| `base-hero-section-two`        | Separate           | cn, lucide-react, motion                               | button                         | Review motion, responsive header, and actions                        |
+| `base-hero-section-three`      | Separate           | lucide-react, shaders                                  | button                         | Review motion, responsive header, and actions                        |
+| `base-hero-section-four`       | Separate           | cn, lucide-react, motion                               | button, label, navigation-menu | Review motion, responsive header, and actions                        |
+| `base-logo-cloud-one`          | Shared             | —                                                      | —                              | Usable starting point from source audit                              |
+| `base-logo-cloud-two`          | Shared             | lucide-react                                           | —                              | Usable starting point from source audit                              |
+| `base-logo-cloud-three`        | Shared             | —                                                      | —                              | Usable starting point from source audit                              |
+| `base-logo-cloud-four`         | Shared             | cn, motion                                             | —                              | Usable starting point from source audit                              |
+| `base-logo-cloud-five`         | Shared             | motion                                                 | —                              | Usable starting point from source audit                              |
+| `base-pricing-section-one`     | Separate           | cn, lucide-react, motion                               | badge, button, card            | Usable pricing layout. Supply plan actions                           |
+| `base-sign-up-one`             | Separate           | cn, lucide-react                                       | button, input, label           | UI example. Supply auth actions                                      |
+| `base-sign-up-two`             | Separate           | cn, lucide-react, shaders                              | button, input, label           | UI example. Supply auth actions                                      |
+| `base-stats-section-one`       | Shared             | cn, motion                                             | —                              | Usable starting point from source audit                              |
+| `base-teams-section-one`       | Shared             | —                                                      | —                              | Usable starting point from source audit                              |
+| `base-teams-section-two`       | Shared             | —                                                      | —                              | Usable starting point from source audit                              |
+| `base-teams-section-three`     | Shared             | —                                                      | —                              | Usable starting point from source audit                              |
+| `base-teams-section-four`      | Separate           | —                                                      | badge                          | Usable layout. Verify upstream components and links                  |
+| `base-teams-section-five`      | Separate           | —                                                      | badge                          | Usable layout. Verify upstream components and links                  |
+| `base-testimonial-section-one` | Separate           | lucide-react                                           | badge, button                  | Usable layout. Verify upstream components and links                  |
 
 ## Reference decision
 
@@ -190,12 +190,12 @@ Reviewed the four preview routes at desktop and narrow widths and inspected
 source, dependencies, and registry manifests. These are audit findings, not
 individual release signoffs for all four blocks.
 
-| Block | Composition and content | Accessibility, theme, and installation |
-| --- | --- | --- |
-| Hero One | Strong centered copy, one conversion path, and a product surface that explains the workspace. The initial heading began more than 240 px down and occupied four lines on mobile. | The icon-only mobile submit had no accessible name. The form had no production submission contract. The preview depended on a remote Next Image and hardcoded gradients. Kept the copy-to-product composition and refined it as the shared reference. |
-| Hero Two | Clear wellness story and recognizable phone photography. Word reveals, animated actions, and the large spotlight compete with the headline and increase the time before the message settles. | Reduced-motion handling exists, but the animated text and headline accessibility need review. The Next Image hosts, Motion supporting files, and shadcn Button are consumer requirements. Validate the full media set and real download destinations before release. |
-| Hero Three | The split of headline, short description, and two actions is direct. The viewport-height layout pushes the headline down, and the shader dominates the palette. | Semantic section colors sit under fixed-color shaders. Reduced motion hides the canvas via CSS, which alone does not establish that shader work stops. Review WebGL fallback and action wrapping. The registry needs the shader package, shadcn Button, and Next Link. |
-| Hero Four | Specific expense-workflow copy and a useful process illustration. Navigation, lead capture, logos, and animated statistics increase density and push the heading down. | The email control has a visible label but needs production submission behavior. Review navigation focus and parity, theme-specific decoration, and motion costs. Consumer dependencies include Next Link, Motion, and three shadcn primitives. |
+| Block      | Composition and content                                                                                                                                                                      | Accessibility, theme, and installation                                                                                                                                                                                                                                 |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hero One   | Strong centered copy, one conversion path, and a product surface that explains the workspace. The initial heading began more than 240 px down and occupied four lines on mobile.             | The icon-only mobile submit had no accessible name. The form had no production submission contract. The preview depended on a remote Next Image and hardcoded gradients. Kept the copy-to-product composition and refined it as the shared reference.                  |
+| Hero Two   | Clear wellness story and recognizable phone photography. Word reveals, animated actions, and the large spotlight compete with the headline and increase the time before the message settles. | Reduced-motion handling exists, but the animated text and headline accessibility need review. The Next Image hosts, Motion supporting files, and shadcn Button are consumer requirements. Validate the full media set and real download destinations before release.   |
+| Hero Three | The split of headline, short description, and two actions is direct. The viewport-height layout pushes the headline down, and the shader dominates the palette.                              | Semantic section colors sit under fixed-color shaders. Reduced motion hides the canvas via CSS, which alone does not establish that shader work stops. Review WebGL fallback and action wrapping. The registry needs the shader package, shadcn Button, and Next Link. |
+| Hero Four  | Specific expense-workflow copy and a useful process illustration. Navigation, lead capture, logos, and animated statistics increase density and push the heading down.                       | The email control has a visible label but needs production submission behavior. Review navigation focus and parity, theme-specific decoration, and motion costs. Consumer dependencies include Next Link, Motion, and three shadcn primitives.                         |
 
 ### Hero One design decisions
 
@@ -251,7 +251,7 @@ Automatic cycling is opt-in with a visible pause control. Hover/focus and hidden
 pages pause it; deliberate selection stops it until Play. A changing reduced-motion
 preference disables cycling and fades. Default artwork remains externally hosted;
 its dependency and image-free configuration are explicit in
-[Feature Section Two](feature-section-two.md).
+[Feature Section One](feature-section-two.md).
 
 The existing public types, named illustration exports, original identifier, and
 consumer entrypoint are preserved. The deliberate behavior change is the

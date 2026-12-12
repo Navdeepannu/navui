@@ -1,7 +1,7 @@
 "use client";
 
-import * as Sdk from "@ui-sdk/react/tooltip";
 import type { ComponentProps } from "react";
+import * as Sdk from "@ui-sdk/react/tooltip";
 import { cn } from "cn";
 
 export {
@@ -23,8 +23,8 @@ export function TooltipContent<Payload = unknown>({
       className={(state) =>
         cn(
           "flex max-w-[min(16rem,calc(100vw-2rem))] origin-(--transform-origin) items-center gap-1.5 rounded-sm bg-foreground px-2 py-1 text-xs leading-4 text-background shadow-sm",
-          "data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:transition-[opacity,translate] motion-safe:duration-120 data-instant:transition-none",
-          "motion-safe:data-[side=top]:data-starting-style:translate-y-1 motion-safe:data-[side=top]:data-ending-style:translate-y-1 motion-safe:data-[side=bottom]:data-starting-style:-translate-y-1 motion-safe:data-[side=bottom]:data-ending-style:-translate-y-1 motion-safe:data-[side=left]:data-starting-style:translate-x-1 motion-safe:data-[side=left]:data-ending-style:translate-x-1 motion-safe:data-[side=right]:data-starting-style:-translate-x-1 motion-safe:data-[side=right]:data-ending-style:-translate-x-1",
+          "data-ending-style:opacity-0 data-instant:transition-none data-starting-style:opacity-0 motion-safe:transition-[opacity,translate] motion-safe:duration-120",
+          "motion-safe:data-[side=bottom]:data-ending-style:-translate-y-1 motion-safe:data-[side=bottom]:data-starting-style:-translate-y-1 motion-safe:data-[side=left]:data-ending-style:translate-x-1 motion-safe:data-[side=left]:data-starting-style:translate-x-1 motion-safe:data-[side=right]:data-ending-style:-translate-x-1 motion-safe:data-[side=right]:data-starting-style:-translate-x-1 motion-safe:data-[side=top]:data-ending-style:translate-y-1 motion-safe:data-[side=top]:data-starting-style:translate-y-1",
           typeof className === "function" ? className(state) : className,
         )
       }

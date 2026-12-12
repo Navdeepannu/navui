@@ -1,6 +1,6 @@
-'use client'
+"use client";
 
-import { Fragment } from 'react'
+import { Fragment } from "react";
 import {
   Accessibility,
   Activity,
@@ -10,7 +10,7 @@ import {
   Share2,
   Users,
   type LucideIcon,
-} from 'lucide-react'
+} from "lucide-react";
 
 import {
   SegmentSpotlight,
@@ -21,76 +21,105 @@ import {
   SegmentSpotlightTrigger,
   SegmentSpotlightViewport,
   type SegmentSpotlightVariant,
-} from '@/registry/components/segment-spotlight'
+} from "@/registry/components/segment-spotlight";
 
 const segments: Array<{
-  value: string
-  label: string
-  variant: SegmentSpotlightVariant
-  className: string
+  value: string;
+  label: string;
+  variant: SegmentSpotlightVariant;
+  className: string;
 }> = [
   {
-    value: 'comments',
-    label: 'Comments',
-    variant: 'blue',
-    className: 'left-[6%] top-[12%] -rotate-3 sm:left-[18%] sm:top-[20%]',
-  },
-  { value: 'cms', label: 'CMS Drafts', variant: 'purple', className: 'left-[50%] top-[8%] sm:left-[39%] sm:top-[17%]' },
-  {
-    value: 'accessibility',
-    label: 'Accessibility',
-    variant: 'green',
-    className: 'right-[4%] top-[24%] rotate-1 sm:right-[28%] sm:top-[20%]',
-  },
-  { value: 'share', label: 'Share', variant: 'pink', className: 'left-[10%] top-[30%] rotate-6 sm:left-auto sm:right-[18%] sm:top-[24%]' },
-  {
-    value: 'flags',
-    label: 'Feature Flags',
-    variant: 'teal',
-    className: 'left-[6%] top-[64%] rotate-2 sm:left-[22%] sm:top-[58%]',
+    value: "comments",
+    label: "Comments",
+    variant: "blue",
+    className: "left-[6%] top-[12%] -rotate-3 sm:left-[18%] sm:top-[20%]",
   },
   {
-    value: 'collaborators',
-    label: 'Collaborators',
-    variant: 'orange',
-    className: 'right-[5%] top-[74%] -rotate-1 sm:right-auto sm:left-[47%] sm:top-[61%]',
+    value: "cms",
+    label: "CMS Drafts",
+    variant: "purple",
+    className: "left-[50%] top-[8%] sm:left-[39%] sm:top-[17%]",
   },
   {
-    value: 'layout',
-    label: 'Layout Shift',
-    variant: 'red',
-    className: 'left-[20%] top-[86%] -rotate-3 sm:left-auto sm:right-[23%] sm:top-[58%]',
+    value: "accessibility",
+    label: "Accessibility",
+    variant: "green",
+    className: "right-[4%] top-[24%] rotate-1 sm:right-[28%] sm:top-[20%]",
   },
-]
+  {
+    value: "share",
+    label: "Share",
+    variant: "pink",
+    className:
+      "left-[10%] top-[30%] rotate-6 sm:left-auto sm:right-[18%] sm:top-[24%]",
+  },
+  {
+    value: "flags",
+    label: "Feature Flags",
+    variant: "teal",
+    className: "left-[6%] top-[64%] rotate-2 sm:left-[22%] sm:top-[58%]",
+  },
+  {
+    value: "collaborators",
+    label: "Collaborators",
+    variant: "orange",
+    className:
+      "right-[5%] top-[74%] -rotate-1 sm:right-auto sm:left-[47%] sm:top-[61%]",
+  },
+  {
+    value: "layout",
+    label: "Layout Shift",
+    variant: "red",
+    className:
+      "left-[20%] top-[86%] -rotate-3 sm:left-auto sm:right-[23%] sm:top-[58%]",
+  },
+];
 
 type SpotlightFocus = {
-  value: string
-  label: string
-  icon: LucideIcon
-  targets: string[]
-  separator?: boolean
-}
+  value: string;
+  label: string;
+  icon: LucideIcon;
+  targets: string[];
+  separator?: boolean;
+};
 
 const focuses: SpotlightFocus[] = [
-  { value: 'comments', label: 'Comments', icon: MessageCircle, targets: ['comments'] },
-  { value: 'cms', label: 'CMS Drafts', icon: FileText, targets: ['cms'], separator: true },
-  { value: 'flags', label: 'Feature Flags', icon: Flag, targets: ['flags'] },
   {
-    value: 'collaborators',
-    label: 'Collaborators',
+    value: "comments",
+    label: "Comments",
+    icon: MessageCircle,
+    targets: ["comments"],
+  },
+  {
+    value: "cms",
+    label: "CMS Drafts",
+    icon: FileText,
+    targets: ["cms"],
+    separator: true,
+  },
+  { value: "flags", label: "Feature Flags", icon: Flag, targets: ["flags"] },
+  {
+    value: "collaborators",
+    label: "Collaborators",
     icon: Users,
-    targets: ['collaborators'],
+    targets: ["collaborators"],
     separator: true,
   },
   {
-    value: 'accessibility',
-    label: 'Accessibility',
+    value: "accessibility",
+    label: "Accessibility",
     icon: Accessibility,
-    targets: ['accessibility'],
+    targets: ["accessibility"],
   },
-  { value: 'layout', label: 'Layout Shift', icon: Activity, targets: ['layout'] },
-  { value: 'share', label: 'Share', icon: Share2, targets: ['share'] },
-]
+  {
+    value: "layout",
+    label: "Layout Shift",
+    icon: Activity,
+    targets: ["layout"],
+  },
+  { value: "share", label: "Share", icon: Share2, targets: ["share"] },
+];
 
 export default function SegmentSpotlightShowcase() {
   return (
@@ -115,7 +144,7 @@ export default function SegmentSpotlightShowcase() {
             className="absolute top-[42%] left-1/2 z-30 max-w-[calc(100%-1rem)] -translate-x-1/2 gap-0 overflow-x-auto p-1.5 sm:gap-1 sm:p-2"
           >
             {focuses.map((focus) => {
-              const Icon = focus.icon
+              const Icon = focus.icon;
 
               return (
                 <Fragment key={focus.value}>
@@ -130,11 +159,11 @@ export default function SegmentSpotlightShowcase() {
                   </SegmentSpotlightTrigger>
                   {focus.separator ? <SegmentSpotlightSeparator /> : null}
                 </Fragment>
-              )
+              );
             })}
           </SegmentSpotlightToolbar>
         </SegmentSpotlightViewport>
       </SegmentSpotlight>
     </div>
-  )
+  );
 }

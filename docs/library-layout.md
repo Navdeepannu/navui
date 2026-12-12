@@ -28,19 +28,15 @@ unchanged. The current local form-component commit was preserved.
   references. Gallery/category pages retain their content and preview tools.
 
 Sidebar and header use `library-divider`: the same semantic border color, dashed
-style and one-pixel width. Border ownership is outside the masked scroll viewport.
+style and one-pixel width. Border ownership is outside the scroll viewport.
 Main content uses document scrolling, without a second rounded application frame.
 Components listing uses container-based card columns; Blocks has no TOC reservation.
 
 ## Scrolling and responsive rules
 
-The existing `shadcn/tailwind.css` import supplies `scroll-fade`, with a subtle 16px
-mask and 24px reveal distance. Modern browsers use its CSS scroll timelines; older
-browsers get a minimal passive edge listener because the packaged fallback fades
-both edges statically. A ResizeObserver watches viewport/content size in both paths.
-Real-browser testing found a native timeline can retain its last mask after resizing
-away overflow, so `data-overflow=false` removes the mask explicitly. There is no new
-scrolling dependency. Keyboard focus removes the mask so focused links stay clear.
+Application-shell main and category scroll containers now use native scrolling
+without fades, masks, fade listeners or fade ResizeObservers. See
+`docs/sidebar-application-shell.md` for the current shell architecture.
 
 Both sidebar and documentation TOC persist at 768px and above. At smaller widths,
 the SDK drawer replaces the sidebar. Main content and independently scrollable code
@@ -58,7 +54,6 @@ Reviewed shadcn/ui source at `0e5b2e621a9ee4cf6a604bbe6c5c0d5b70561eb4`:
 - [documentation layout](https://github.com/shadcn-ui/ui/blob/0e5b2e621a9ee4cf6a604bbe6c5c0d5b70561eb4/apps/v4/app/%28app%29/docs/layout.tsx)
 - [documentation sidebar](https://github.com/shadcn-ui/ui/blob/0e5b2e621a9ee4cf6a604bbe6c5c0d5b70561eb4/apps/v4/components/docs-sidebar.tsx)
 - [table of contents](https://github.com/shadcn-ui/ui/blob/0e5b2e621a9ee4cf6a604bbe6c5c0d5b70561eb4/apps/v4/components/docs-toc.tsx)
-- [scroll-fade documentation](https://github.com/shadcn-ui/ui/blob/0e5b2e621a9ee4cf6a604bbe6c5c0d5b70561eb4/apps/v4/content/docs/utils/scroll-fade.mdx)
 - [Evil Charts outline reference](https://evilcharts.com/docs/recharts/line-chart/static#buffer-line)
 
 NavUI uses the installed shadcn CSS utility and its own small layout components,

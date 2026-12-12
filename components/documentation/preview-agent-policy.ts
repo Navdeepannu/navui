@@ -1,5 +1,6 @@
 import type { AgentAction, AgentComponent } from "@ui-sdk/react/agent";
 import { elementOf } from "@ui-sdk/react/observe";
+
 import type { DemoAction, DemoCommand } from "./preview-agent-protocol";
 
 export function belongsToDemo(

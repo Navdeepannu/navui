@@ -4,22 +4,21 @@ Historical implementation record. The current direction and future work policy a
 in [Creative component system](creative-component-system.md). Earlier next-batch
 or workspace plans below are superseded; they do not authorize new work.
 
-
 This supersedes the preservation-only guidance of Phase 1. Local source was audited;
 the Portfolio import and single-theme migration were not repeated. Blocks are deferred.
 
-| Existing component | Decision | Implemented evidence |
-| --- | --- | --- |
-| Animated Numbers | Keep unique | Locale-aware in-view counter; final value remains available to screen readers and reduced motion skips counting. No artificial SDK wrapper. |
-| Animated Tabs | Consolidate / retire legacy item | Canonical SDK `tabs` owns selection, roving focus, indicator measurement, orientation, cancellation and panel presence. Workflow motion is an example. Old implementation, Radix helper and registry output removed; equivalent page URLs redirect. |
-| Contribution Graph | Keep unique | Contribution normalization and calendar navigation remain custom. Invalid calendar dates are now rejected; duplicate and missing dates have regression tests. Native scroll preserves keyboard access to older history. |
-| Expandable Card | Rebuild | SDK Dialog owns open state, focus, Escape, scrolling and presence. Motion pairs card/media layout IDs only, with reduced-motion guards. Canonical Dialog is a declared registry dependency. |
-| Keyboard Shortcut | Keep unique / fix behavior | SDK `matchesShortcut` matches exact modifier chords. Editing, IME and repeat are ignored by default; editable opt-in, key-up/blur reset and listener cleanup are explicit. |
-| Magnetic Button | Rebuild composition | Distinctive pointer enhancement over canonical SDK Button. Native props/ref/callbacks and disabled/pending behavior come from Button. Reduced-motion and disabled changes reset the visual origin. |
-| Package Manager Command | Rebuild | SDK Select alone owns package selection; SDK Button owns press/pending copying. Partial command sets, controlled state, cancellation, clipboard success/error and cleanup are retained. One implementation still powers docs. |
-| Proximity Nav | Keep unique / remove framework coupling | Native anchors replace Next Link/usePathname. Router-specific activeHref comes from the consumer. Focus/pointer guide lines and reduced motion remain distinctive. |
-| Rail Nav | Keep unique | Custom line-to-link reveal, controlled expansion and optional section observation remain useful. Caller-canceled link events no longer change selection. Its small controlled-state utility remains an intentional dependency. |
-| Segment Spotlight | Rebuild interaction / keep unique canvas | Spatial many-target highlights are not tabs or radios. SDK Toolbar owns one tab stop and arrow navigation; custom target mapping owns the canvas preview. Click mode does not select on focus; default motion guards cover scale, translation and blur. |
+| Existing component      | Decision                                 | Implemented evidence                                                                                                                                                                                                                                    |
+| ----------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Animated Numbers        | Keep unique                              | Locale-aware in-view counter; final value remains available to screen readers and reduced motion skips counting. No artificial SDK wrapper.                                                                                                             |
+| Animated Tabs           | Consolidate / retire legacy item         | Canonical SDK `tabs` owns selection, roving focus, indicator measurement, orientation, cancellation and panel presence. Workflow motion is an example. Old implementation, Radix helper and registry output removed; equivalent page URLs redirect.     |
+| Contribution Graph      | Keep unique                              | Contribution normalization and calendar navigation remain custom. Invalid calendar dates are now rejected; duplicate and missing dates have regression tests. Native scroll preserves keyboard access to older history.                                 |
+| Expandable Card         | Rebuild                                  | SDK Dialog owns open state, focus, Escape, scrolling and presence. Motion pairs card/media layout IDs only, with reduced-motion guards. Canonical Dialog is a declared registry dependency.                                                             |
+| Keyboard Shortcut       | Keep unique / fix behavior               | SDK `matchesShortcut` matches exact modifier chords. Editing, IME and repeat are ignored by default; editable opt-in, key-up/blur reset and listener cleanup are explicit.                                                                              |
+| Magnetic Button         | Rebuild composition                      | Distinctive pointer enhancement over canonical SDK Button. Native props/ref/callbacks and disabled/pending behavior come from Button. Reduced-motion and disabled changes reset the visual origin.                                                      |
+| Package Manager Command | Rebuild                                  | SDK Select alone owns package selection; SDK Button owns press/pending copying. Partial command sets, controlled state, cancellation, clipboard success/error and cleanup are retained. One implementation still powers docs.                           |
+| Proximity Nav           | Keep unique / remove framework coupling  | Native anchors replace Next Link/usePathname. Router-specific activeHref comes from the consumer. Focus/pointer guide lines and reduced motion remain distinctive.                                                                                      |
+| Rail Nav                | Keep unique                              | Custom line-to-link reveal, controlled expansion and optional section observation remain useful. Caller-canceled link events no longer change selection. Its small controlled-state utility remains an intentional dependency.                          |
+| Segment Spotlight       | Rebuild interaction / keep unique canvas | Spatial many-target highlights are not tabs or radios. SDK Toolbar owns one tab stop and arrow navigation; custom target mapping owns the canvas preview. Click mode does not select on focus; default motion guards cover scale, translation and blur. |
 
 ## Reference implementations
 
@@ -96,7 +95,6 @@ Finish those components before composing new marketing blocks.
   NavUI's locked toolchain builds successfully; its working versions were preserved.
 - No deploy, push, model connection or application agent bridge. The pre-existing
   localhost dev server was reused; no additional persistent server was started.
-
 
 ### Formatting Toolbar to Rich Text Editor
 

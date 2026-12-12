@@ -1,7 +1,7 @@
 "use client";
 
-import { Button as SdkButton } from "@ui-sdk/react/button";
 import type { ComponentProps } from "react";
+import { Button as SdkButton } from "@ui-sdk/react/button";
 import { cn } from "cn";
 
 const variants = {
@@ -50,7 +50,7 @@ export function Button({
           "relative pointer-coarse:m-(--touch-inset) pointer-coarse:max-w-[calc(100%-var(--touch-inset)*2)] pointer-coarse:before:absolute pointer-coarse:before:-inset-(--touch-inset) pointer-coarse:before:rounded-[inherit]",
           "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "motion-safe:transition-[background-color,border-color,color,opacity,box-shadow,translate] motion-safe:duration-[100ms,100ms,100ms,150ms,150ms,150ms] motion-safe:active:not-aria-disabled:not-disabled:not-aria-[haspopup]:translate-y-px",
-          "disabled:cursor-not-allowed disabled:opacity-65 data-disabled:cursor-not-allowed data-disabled:opacity-65 data-pending:cursor-wait data-pending:opacity-90",
+          "disabled:cursor-not-allowed disabled:opacity-65 data-pending:cursor-wait data-pending:opacity-90 data-disabled:cursor-not-allowed data-disabled:opacity-65",
           "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
           variants[variant],
           sizes[size],

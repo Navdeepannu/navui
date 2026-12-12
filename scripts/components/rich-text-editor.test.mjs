@@ -1,13 +1,26 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
+
 import { act, createElement as h } from "react";
 import { createRoot } from "react-dom/client";
+
+import {
+  readEditor,
+  readSelection,
+  restoreSelection,
+  safeHref,
+  writeEditor,
+} from "../../registry/components/rich-text-editor-engine.ts";
 import { RichTextEditor } from "../../registry/components/rich-text-editor.tsx";
-import { readEditor, readSelection, restoreSelection, safeHref, writeEditor } from "../../registry/components/rich-text-editor-engine.ts";
 
 let root, host;
-const wait = () => new Promise(resolve => setTimeout(resolve, 40));
-async function settle(fn) { await act(async () => { fn?.(); await wait(); }); }
+const wait = () => new Promise((resolve) => setTimeout(resolve, 40));
+async function settle(fn) {
+  await act(async () => {
+    fn?.();
+    await wait();
+  });
+}
 afterEach(async () => {
   if (root) await act(() => root.unmount());
   host?.remove();
@@ -15,17 +28,25 @@ afterEach(async () => {
 });
 
 function key(target, key, modifiers = {}) {
-  return target.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...modifiers }));
+  return target.dispatchEvent(
+    new KeyboardEvent("keydown", {
+      key,
+      bubbles: true,
+      cancelable: true,
+      ...modifiers,
+    }),
+  );
 }
 function pointer(target, type, pointerType = "mouse") {
   const event = new MouseEvent(type, { bubbles: true });
   Object.assign(event, { pointerId: 1, isPrimary: true, pointerType });
   target.dispatchEvent(event);
 }
-const button = name => document.querySelector(`button[aria-label="${name}"]`);
+const button = (name) => document.querySelector(`button[aria-label="${name}"]`);
 
 async function mount(props) {
-  window.Range.prototype.getBoundingClientRect = () => new DOMRect(120, 115, 180, 40);
+  window.Range.prototype.getBoundingClientRect = () =>
+    new DOMRect(120, 115, 180, 40);
   host = document.createElement("div");
   document.body.append(host);
   root = createRoot(host);
@@ -36,9 +57,18 @@ async function mount(props) {
 test("multiline offsets round-trip and normalized links reject unsafe destinations", () => {
   const editor = document.createElement("div");
   document.body.append(editor);
-  const runs = [{ text: "One", marks: ["bold"] }, { text: "\n\n" }, { text: "Two", href: "javascript:alert(1)" }];
+  const runs = [
+    { text: "One", marks: ["bold"] },
+    { text: "\n\n" },
+    { text: "Two", href: "javascript:alert(1)" },
+  ];
   writeEditor(editor, runs);
-  assert.equal(readEditor(editor).runs.map(run => run.text).join(""), "One\n\nTwo");
+  assert.equal(
+    readEditor(editor)
+      .runs.map((run) => run.text)
+      .join(""),
+    "One\n\nTwo",
+  );
   assert.equal(editor.querySelector("a"), null);
   assert.equal(safeHref("https://user:secret@example.com"), undefined);
   restoreSelection(editor, { from: 4, to: 7 });
@@ -48,7 +78,12 @@ test("multiline offsets round-trip and normalized links reject unsafe destinatio
 
 test("pointer selection waits for release, keyboard and toolbar synchronize overlapping marks, and history restores runs", async () => {
   let value;
-  const editor = await mount({ defaultValue: "Alpha\nBeta", onValueChange: next => { value = next; } });
+  const editor = await mount({
+    defaultValue: "Alpha\nBeta",
+    onValueChange: (next) => {
+      value = next;
+    },
+  });
   await settle(() => {
     editor.focus();
     pointer(editor, "pointerdown");
@@ -62,7 +97,10 @@ test("pointer selection waits for release, keyboard and toolbar synchronize over
   assert.equal(button("Bold").getAttribute("aria-pressed"), "true");
   await settle(() => button("Italic").click());
   assert.equal(button("Italic").getAttribute("aria-pressed"), "true");
-  assert.deepEqual(value.runs.map(run => run.marks), [["bold", "italic"], [], ["bold", "italic"], []]);
+  assert.deepEqual(
+    value.runs.map((run) => run.marks),
+    [["bold", "italic"], [], ["bold", "italic"], []],
+  );
   await settle(() => key(editor, "z", { ctrlKey: true }));
   assert.deepEqual(value.runs[0].marks, ["bold"]);
   await settle(() => key(editor, "z", { ctrlKey: true, shiftKey: true }));
@@ -72,7 +110,12 @@ test("pointer selection waits for release, keyboard and toolbar synchronize over
 
 test("keyboard access and touch selection support safe link add, edit, and remove with saved selection", async () => {
   let value;
-  const editor = await mount({ defaultValue: "Design reference", onValueChange: next => { value = next; } });
+  const editor = await mount({
+    defaultValue: "Design reference",
+    onValueChange: (next) => {
+      value = next;
+    },
+  });
   await settle(() => {
     editor.focus();
     restoreSelection(editor, { from: 0, to: 6 });
@@ -92,7 +135,10 @@ test("keyboard access and touch selection support safe link add, edit, and remov
   const input = document.querySelector('input[aria-label="Link URL"]');
   assert.equal(document.activeElement, input);
   function enter(url) {
-    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(input, url);
+    Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    ).set.call(input, url);
     input.dispatchEvent(new Event("input", { bubbles: true }));
   }
   await settle(() => enter("javascript:alert(1)"));
@@ -107,18 +153,31 @@ test("keyboard access and touch selection support safe link add, edit, and remov
     document.dispatchEvent(new Event("selectionchange"));
   });
   await settle(() => button("Edit link").click());
-  assert.equal(document.querySelector('input[aria-label="Link URL"]').value, "https://example.com/design");
+  assert.equal(
+    document.querySelector('input[aria-label="Link URL"]').value,
+    "https://example.com/design",
+  );
   await settle(() => button("Remove link").click());
   assert.equal(value.runs[0].href, undefined);
   assert.equal(document.activeElement, editor);
 });
 
-
 test("native beforeinput history and line breaks keep the multiline document editable", async () => {
   let value;
-  const editor = await mount({ defaultValue: "One", onValueChange: next => { value = next; } });
+  const editor = await mount({
+    defaultValue: "One",
+    onValueChange: (next) => {
+      value = next;
+    },
+  });
   function beforeInput(inputType) {
-    return editor.dispatchEvent(new window.InputEvent("beforeinput", { inputType, cancelable: true, bubbles: true }));
+    return editor.dispatchEvent(
+      new window.InputEvent("beforeinput", {
+        inputType,
+        cancelable: true,
+        bubbles: true,
+      }),
+    );
   }
   await settle(() => {
     editor.focus();
@@ -128,9 +187,17 @@ test("native beforeinput history and line breaks keep the multiline document edi
   assert.equal(value.text, "One\n");
   assert.deepEqual(readSelection(editor), { from: 4, to: 4 });
   await settle(() => {
-    document.getSelection().getRangeAt(0).insertNode(document.createTextNode("Two"));
+    document
+      .getSelection()
+      .getRangeAt(0)
+      .insertNode(document.createTextNode("Two"));
     restoreSelection(editor, { from: 7, to: 7 });
-    editor.dispatchEvent(new window.InputEvent("input", { bubbles: true, inputType: "insertText" }));
+    editor.dispatchEvent(
+      new window.InputEvent("input", {
+        bubbles: true,
+        inputType: "insertText",
+      }),
+    );
   });
   assert.equal(value.text, "One\nTwo");
   await settle(() => beforeInput("historyUndo"));
@@ -142,12 +209,22 @@ test("native beforeinput history and line breaks keep the multiline document edi
 test("floating controls flip below a selection and fit the visible mobile viewport", async () => {
   const editor = await mount({ defaultValue: "Responsive selection" });
   const viewport = new window.EventTarget();
-  Object.assign(viewport, { offsetLeft: 12, offsetTop: 20, width: 300, height: 310 });
+  Object.assign(viewport, {
+    offsetLeft: 12,
+    offsetTop: 20,
+    width: 300,
+    height: 310,
+  });
   const original = Object.getOwnPropertyDescriptor(window, "visualViewport");
-  Object.defineProperty(window, "visualViewport", { configurable: true, value: viewport });
+  Object.defineProperty(window, "visualViewport", {
+    configurable: true,
+    value: viewport,
+  });
   const measure = HTMLElement.prototype.getBoundingClientRect;
-  HTMLElement.prototype.getBoundingClientRect = () => new DOMRect(0, 0, 240, 48);
-  window.Range.prototype.getBoundingClientRect = () => new DOMRect(270, 35, 30, 18);
+  HTMLElement.prototype.getBoundingClientRect = () =>
+    new DOMRect(0, 0, 240, 48);
+  window.Range.prototype.getBoundingClientRect = () =>
+    new DOMRect(270, 35, 30, 18);
   try {
     await settle(() => {
       editor.focus();
@@ -155,7 +232,9 @@ test("floating controls flip below a selection and fit the visible mobile viewpo
       restoreSelection(editor, { from: 0, to: 10 });
       pointer(editor, "pointerup", "touch");
     });
-    const panel = document.querySelector('[aria-label="Text formatting"]').parentElement;
+    const panel = document.querySelector(
+      '[aria-label="Text formatting"]',
+    ).parentElement;
     assert.equal(panel.style.left, "64px");
     assert.equal(panel.style.top, "61px");
   } finally {

@@ -1,26 +1,27 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Textarea } from "@/registry/components/textarea";
-import { Radio, RadioGroup } from "@/registry/components/radio-group";
+
+import { Button } from "@/registry/components/button";
 import {
   Combobox,
-  ComboboxInput,
   ComboboxContent,
-  ComboboxList,
-  ComboboxItem,
   ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
   ComboboxValue,
 } from "@/registry/components/combobox";
 import {
   Field,
+  FieldDescription,
   FieldGroup,
   FieldLabel,
-  FieldDescription,
-  FieldSet,
   FieldLegend,
+  FieldSet,
 } from "@/registry/components/field";
-import { Button } from "@/registry/components/button";
+import { Radio, RadioGroup } from "@/registry/components/radio-group";
+import { Textarea } from "@/registry/components/textarea";
 
 type Reviewer = { id: string; name: string };
 const reviewers: Reviewer[] = [
@@ -125,7 +126,7 @@ export default function ProjectReview() {
           {submitted && (
             <output
               aria-label="Submitted values"
-              className="whitespace-pre-wrap text-xs"
+              className="text-xs whitespace-pre-wrap"
             >
               {JSON.stringify(submitted, null, 2)}
             </output>

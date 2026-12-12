@@ -1,9 +1,9 @@
-import Link from 'next/link'
-import { ArrowLeft, Mail } from 'lucide-react'
+import Link from "next/link";
+import { ArrowLeft, Mail } from "lucide-react";
 
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 export default function ForgotPasswordTwo() {
   return (
@@ -18,7 +18,9 @@ export default function ForgotPasswordTwo() {
               />
             </div>
 
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">Forgot Password?</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">
+              Forgot Password?
+            </h1>
 
             <p className="mt-2 text-sm text-muted-foreground">
               Enter your email and we&apos;ll send you a reset link
@@ -57,10 +59,13 @@ export default function ForgotPasswordTwo() {
               aria-hidden="true"
               className="size-4 shrink-0 transition-transform group-hover:-translate-x-0.5"
             />
-            Back to <span className="font-medium underline underline-offset-2">Sign In</span>
+            Back to{" "}
+            <span className="font-medium underline underline-offset-2">
+              Sign In
+            </span>
           </Link>
         </div>
       </div>
     </section>
-  )
+  );
 }

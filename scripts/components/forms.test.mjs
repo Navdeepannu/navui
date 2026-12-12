@@ -1,27 +1,30 @@
 import assert from "node:assert/strict";
-import { test, afterEach } from "node:test";
-import { createElement as h, act, createRef } from "react";
+import { afterEach, test } from "node:test";
+
+import { act, createRef, createElement as h } from "react";
 import { createRoot } from "react-dom/client";
+
+import Settings from "../../app/(site)/playground/project-settings/page.tsx";
+import SelectReportSections from "../../components/examples/checkbox-indeterminate.tsx";
+import { Checkbox } from "../../registry/components/checkbox.tsx";
 import {
   Field,
-  FieldLabel,
   FieldDescription,
   FieldError,
+  FieldLabel,
   FieldSet,
 } from "../../registry/components/field.tsx";
 import { Input } from "../../registry/components/input.tsx";
 import {
   Select,
-  SelectTrigger,
-  SelectValue,
   SelectContent,
   SelectGroup,
   SelectItem,
+  SelectTrigger,
+  SelectValue,
 } from "../../registry/components/select.tsx";
-import { Checkbox } from "../../registry/components/checkbox.tsx";
 import { Switch } from "../../registry/components/switch.tsx";
-import Settings from "../../app/playground/project-settings/page.tsx";
-import SelectReportSections from "../../components/examples/checkbox-indeterminate.tsx";
+
 let root, host;
 async function settle(action) {
   await act(async () => {
@@ -157,7 +160,7 @@ test("Input controlSize preserves native size and SDK className and render compo
       controlSize: "xs",
       size: 12,
       readOnly: true,
-      className: (state) => state.readOnly ? "w-auto" : undefined,
+      className: (state) => (state.readOnly ? "w-auto" : undefined),
       render: h("input", { "data-custom-input": "" }),
     }),
   );

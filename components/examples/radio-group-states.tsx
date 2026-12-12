@@ -1,12 +1,12 @@
 "use client";
 
-import { Radio, RadioGroup } from "@/registry/components/radio-group";
 import {
   Field,
-  FieldLabel,
   FieldError,
   FieldGroup,
+  FieldLabel,
 } from "@/registry/components/field";
+import { Radio, RadioGroup } from "@/registry/components/radio-group";
 
 const options = ["Daily", "Weekly"];
 export default function Example() {

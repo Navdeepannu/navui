@@ -1,51 +1,51 @@
-'use client'
+"use client";
 
-import React, { type ReactNode } from 'react'
-import { motion, type TargetAndTransition, type Variants } from 'motion/react'
+import React, { type ReactNode } from "react";
+import { motion, type TargetAndTransition, type Variants } from "motion/react";
 
 type DynamicElementProps = {
-  as: React.ElementType
-  children?: ReactNode
-  className?: string
-}
+  as: React.ElementType;
+  children?: ReactNode;
+  className?: string;
+};
 
 const DynamicElement = React.forwardRef<HTMLElement, DynamicElementProps>(
   ({ as: Component, ...props }, ref) => <Component ref={ref} {...props} />,
-)
+);
 
-DynamicElement.displayName = 'DynamicElement'
+DynamicElement.displayName = "DynamicElement";
 
-const MotionElement = motion.create(DynamicElement)
+const MotionElement = motion.create(DynamicElement);
 
 export type PresetType =
-  | 'fade'
-  | 'slide'
-  | 'scale'
-  | 'blur'
-  | 'blur-slide'
-  | 'zoom'
-  | 'flip'
-  | 'bounce'
-  | 'rotate'
-  | 'swing'
+  | "fade"
+  | "slide"
+  | "scale"
+  | "blur"
+  | "blur-slide"
+  | "zoom"
+  | "flip"
+  | "bounce"
+  | "rotate"
+  | "swing";
 
 export type AnimatedGroupProps = {
-  children: ReactNode
-  className?: string
+  children: ReactNode;
+  className?: string;
   variants?: {
-    container?: Variants
-    item?: Variants
-  }
-  preset?: PresetType
-  as?: React.ElementType
-  asChild?: React.ElementType
-  delay?: number
-}
+    container?: Variants;
+    item?: Variants;
+  };
+  preset?: PresetType;
+  as?: React.ElementType;
+  asChild?: React.ElementType;
+  delay?: number;
+};
 
 type AnimationStates = {
-  hidden?: TargetAndTransition
-  visible?: TargetAndTransition
-}
+  hidden?: TargetAndTransition;
+  visible?: TargetAndTransition;
+};
 
 const defaultContainerVariants: AnimationStates = {
   visible: {
@@ -53,12 +53,12 @@ const defaultContainerVariants: AnimationStates = {
       staggerChildren: 0.1,
     },
   },
-}
+};
 
 const defaultItemVariants: AnimationStates = {
   hidden: { opacity: 0 },
   visible: { opacity: 1 },
-}
+};
 
 const presetVariants: Record<PresetType, AnimationStates> = {
   fade: {},
@@ -71,19 +71,19 @@ const presetVariants: Record<PresetType, AnimationStates> = {
     visible: { scale: 1 },
   },
   blur: {
-    hidden: { filter: 'blur(4px)' },
-    visible: { filter: 'blur(0px)' },
+    hidden: { filter: "blur(4px)" },
+    visible: { filter: "blur(0px)" },
   },
-  'blur-slide': {
-    hidden: { filter: 'blur(4px)', y: 20 },
-    visible: { filter: 'blur(0px)', y: 0 },
+  "blur-slide": {
+    hidden: { filter: "blur(4px)", y: 20 },
+    visible: { filter: "blur(0px)", y: 0 },
   },
   zoom: {
     hidden: { scale: 0.5 },
     visible: {
       scale: 1,
       transition: {
-        type: 'spring',
+        type: "spring",
         stiffness: 300,
         damping: 20,
       },
@@ -94,7 +94,7 @@ const presetVariants: Record<PresetType, AnimationStates> = {
     visible: {
       rotateX: 0,
       transition: {
-        type: 'spring',
+        type: "spring",
         stiffness: 300,
         damping: 20,
       },
@@ -105,7 +105,7 @@ const presetVariants: Record<PresetType, AnimationStates> = {
     visible: {
       y: 0,
       transition: {
-        type: 'spring',
+        type: "spring",
         stiffness: 400,
         damping: 10,
       },
@@ -116,7 +116,7 @@ const presetVariants: Record<PresetType, AnimationStates> = {
     visible: {
       rotate: 0,
       transition: {
-        type: 'spring',
+        type: "spring",
         stiffness: 200,
         damping: 15,
       },
@@ -127,13 +127,13 @@ const presetVariants: Record<PresetType, AnimationStates> = {
     visible: {
       rotate: 0,
       transition: {
-        type: 'spring',
+        type: "spring",
         stiffness: 300,
         damping: 8,
       },
     },
   },
-}
+};
 
 function addDefaultVariants(variants: AnimationStates): Variants {
   return {
@@ -145,7 +145,7 @@ function addDefaultVariants(variants: AnimationStates): Variants {
       ...defaultItemVariants.visible,
       ...variants.visible,
     },
-  }
+  };
 }
 
 function AnimatedGroup({
@@ -153,30 +153,33 @@ function AnimatedGroup({
   className,
   variants,
   preset,
-  as = 'div',
-  asChild = 'div',
+  as = "div",
+  asChild = "div",
   delay = 0,
 }: AnimatedGroupProps) {
   const selectedVariants = {
     item: addDefaultVariants(preset ? presetVariants[preset] : {}),
     container: addDefaultVariants(defaultContainerVariants),
-  }
+  };
 
-  const containerVariants = variants?.container ?? selectedVariants.container
-  const baseItemVariants = variants?.item ?? selectedVariants.item
+  const containerVariants = variants?.container ?? selectedVariants.container;
+  const baseItemVariants = variants?.item ?? selectedVariants.item;
 
   const itemVariants: Variants = {
     ...baseItemVariants,
     visible: {
-      ...(typeof baseItemVariants.visible === 'object' ? baseItemVariants.visible : {}),
+      ...(typeof baseItemVariants.visible === "object"
+        ? baseItemVariants.visible
+        : {}),
       transition: {
-        ...(typeof baseItemVariants.visible === 'object' && baseItemVariants.visible.transition
+        ...(typeof baseItemVariants.visible === "object" &&
+        baseItemVariants.visible.transition
           ? baseItemVariants.visible.transition
           : {}),
         delay,
       },
     },
-  }
+  };
 
   return (
     <MotionElement
@@ -192,7 +195,7 @@ function AnimatedGroup({
         </MotionElement>
       ))}
     </MotionElement>
-  )
+  );
 }
 
-export { AnimatedGroup }
+export { AnimatedGroup };

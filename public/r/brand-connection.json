@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-connection",
+  "title": "Brand Connection",
+  "description": "A connection between a product and its customer.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@navui/block-ui-svgs-linear",
+    "@navui/block-ui-svgs-openai",
+    "@navui/connection-knot"
+  ],
+  "files": [
+    {
+      "path": "registry/illustrations/brand-connection.tsx",
+      "content": "import type { ComponentProps, ReactNode } from \"react\";\nimport { cn } from \"cn\";\n\nimport { LinearLogo } from \"@/components/ui/svgs/linear\";\nimport { OpenAILogo } from \"@/components/ui/svgs/openai\";\n\nimport { ConnectionKnot } from \"./connection-knot\";\n\nexport type BrandConnectionProps = Omit<ComponentProps<\"div\">, \"children\"> & {\n  productLogo?: ReactNode;\n  customerLogo?: ReactNode;\n  productName?: string;\n  customerName?: string;\n  width?: number | string;\n  height?: number | string;\n  logoClassName?: string;\n};\n\nexport function BrandConnection({\n  productLogo = <LinearLogo />,\n  customerLogo = <OpenAILogo />,\n  productName = \"Linear\",\n  customerName = \"OpenAI\",\n  className,\n  width,\n  height,\n  style,\n  logoClassName,\n  ...props\n}: BrandConnectionProps) {\n  return (\n    <div\n      role=\"img\"\n      aria-label={props[\"aria-label\"] ?? `${productName} and ${customerName}`}\n      {...props}\n      style={{ width, height, ...style }}\n      className={cn(\n        \"relative isolate flex items-center justify-center overflow-hidden px-5 sm:px-12\",\n        className,\n      )}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"grid w-full max-w-2xl grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_minmax(0,1fr)] items-center\"\n      >\n        <div className=\"relative grid place-items-center p-4\">\n          <div\n            className={cn(\n              \"flex w-full items-center justify-center [&_svg]:h-auto [&_svg]:max-w-full\",\n              logoClassName,\n            )}\n          >\n            {productLogo}\n          </div>\n        </div>\n        <div className=\"min-w-0\">\n          <ConnectionKnot />\n        </div>\n        <div className=\"relative grid place-items-center\">\n          <div\n            className={cn(\n              \"flex w-full items-center justify-center [&_svg]:h-auto [&_svg]:max-w-full\",\n              logoClassName,\n            )}\n          >\n            {customerLogo}\n          </div>\n        </div>\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/illustrations/brand-connection.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

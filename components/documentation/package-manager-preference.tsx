@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore, type ComponentProps } from "react";
+
 import { PackageManagerCommand } from "@/registry/components/package-manager-command";
 import { packageManagerIds, type PackageManagerId } from "@/registry/install";
 

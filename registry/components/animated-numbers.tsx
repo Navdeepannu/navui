@@ -1,9 +1,13 @@
-'use client'
+"use client";
 
 // Copyright (c) 2026 Navdeep Singh. MIT license; see LICENSE.
-
-import type { ComponentPropsWithoutRef } from 'react'
-import { useEffect, useMemo, useRef } from 'react'
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  type ComponentPropsWithoutRef,
+} from "react";
+import { cn } from "cn";
 import {
   animate,
   motion,
@@ -11,42 +15,43 @@ import {
   useMotionValue,
   useReducedMotion,
   useTransform,
-} from 'motion/react'
+} from "motion/react";
 
-import { cn } from 'cn'
-
-export type AnimatedNumberProps = Omit<ComponentPropsWithoutRef<'span'>, 'children'> & {
-  value: number
-  from?: number
-  prefix?: string
-  suffix?: string
-  decimalPlaces?: number
-  duration?: number
-  delay?: number
-  locale?: string
-}
+export type AnimatedNumberProps = Omit<
+  ComponentPropsWithoutRef<"span">,
+  "children"
+> & {
+  value: number;
+  from?: number;
+  prefix?: string;
+  suffix?: string;
+  decimalPlaces?: number;
+  duration?: number;
+  delay?: number;
+  locale?: string;
+};
 
 export function AnimatedNumber({
   value,
   from = 0,
-  prefix = '',
-  suffix = '',
+  prefix = "",
+  suffix = "",
   decimalPlaces = 0,
   duration = 1,
   delay = 0,
-  locale = 'en-US',
+  locale = "en-US",
   className,
   ...props
 }: AnimatedNumberProps) {
-  const ref = useRef<HTMLSpanElement>(null)
-  const shouldReduceMotion = useReducedMotion()
+  const ref = useRef<HTMLSpanElement>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   const isInView = useInView(ref, {
     once: true,
     amount: 0.6,
-  })
+  });
 
-  const animatedValue = useMotionValue(from)
+  const animatedValue = useMotionValue(from);
 
   const formatter = useMemo(
     () =>
@@ -55,37 +60,41 @@ export function AnimatedNumber({
         maximumFractionDigits: decimalPlaces,
       }),
     [decimalPlaces, locale],
-  )
+  );
 
   const formattedValue = useTransform(animatedValue, (currentValue) => {
-    return `${prefix}${formatter.format(currentValue)}${suffix}`
-  })
+    return `${prefix}${formatter.format(currentValue)}${suffix}`;
+  });
 
-  const accessibleValue = `${prefix}${formatter.format(value)}${suffix}`
+  const accessibleValue = `${prefix}${formatter.format(value)}${suffix}`;
 
   useEffect(() => {
     if (shouldReduceMotion) {
-      animatedValue.set(value)
-      return
+      animatedValue.set(value);
+      return;
     }
 
-    if (!isInView) return
+    if (!isInView) return;
 
     const controls = animate(animatedValue, value, {
       duration,
       delay,
       ease: [0.22, 1, 0.36, 1],
-    })
+    });
 
-    return () => controls.stop()
-  }, [animatedValue, delay, duration, isInView, shouldReduceMotion, value])
+    return () => controls.stop();
+  }, [animatedValue, delay, duration, isInView, shouldReduceMotion, value]);
 
   return (
-    <span ref={ref} className={cn('inline-block tabular-nums', className)} {...props}>
+    <span
+      ref={ref}
+      className={cn("inline-block tabular-nums", className)}
+      {...props}
+    >
       <motion.span aria-hidden="true">{formattedValue}</motion.span>
       <span className="sr-only">{accessibleValue}</span>
     </span>
-  )
+  );
 }
 
-export default AnimatedNumber
+export default AnimatedNumber;

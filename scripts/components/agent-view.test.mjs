@@ -1,43 +1,46 @@
 import assert from "node:assert/strict";
-import { test, afterEach } from "node:test";
-import { createElement as h, act, createRef, useState } from "react";
+import { afterEach, test } from "node:test";
+
+import { act, createRef, createElement as h, useState } from "react";
 import { createRoot } from "react-dom/client";
+
+import { BlockShowcaseTabs } from "../../components/blocks/block-showcase-tabs.tsx";
 import { AgentView } from "../../components/documentation/agent-view.tsx";
 import { createPreviewAgentEnvironment } from "../../components/documentation/preview-agent-bridge.tsx";
 import {
-  PREVIEW_AGENT_CHANNEL,
   isPreviewAgentRequest,
+  PREVIEW_AGENT_CHANNEL,
 } from "../../components/documentation/preview-agent-protocol.ts";
-import { BlockShowcaseTabs } from "../../components/blocks/block-showcase-tabs.tsx";
-import { Textarea } from "../../registry/components/textarea.tsx";
-import { Input } from "../../registry/components/input.tsx";
 import { Button } from "../../registry/components/button.tsx";
-import { Switch } from "../../registry/components/switch.tsx";
 import { Checkbox } from "../../registry/components/checkbox.tsx";
 import {
   Combobox,
-  ComboboxInput,
   ComboboxContent,
+  ComboboxInput,
   ComboboxList,
 } from "../../registry/components/combobox.tsx";
 import {
-  Popover,
-  PopoverTrigger,
-  PopoverContent,
-  PopoverTitle,
-} from "../../registry/components/popover.tsx";
-import {
   Dialog,
-  DialogTrigger,
   DialogContent,
   DialogTitle,
+  DialogTrigger,
 } from "../../registry/components/dialog.tsx";
+import { Input } from "../../registry/components/input.tsx";
 import {
   Menu,
-  MenuTrigger,
   MenuContent,
   MenuItem,
+  MenuTrigger,
 } from "../../registry/components/menu.tsx";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTitle,
+  PopoverTrigger,
+} from "../../registry/components/popover.tsx";
+import { Switch } from "../../registry/components/switch.tsx";
+import { Textarea } from "../../registry/components/textarea.tsx";
+
 let host, root, cleanup;
 async function settle(fn, ms = 45) {
   await act(async () => {
@@ -320,9 +323,15 @@ test("typed actions respect cancellation, checked state and real SDK choice quer
       command: { action: "setChecked", value: true },
     }),
   );
-  await eventually(() => entry("Backups").checked === true && f.replies.some(
-    reply => reply.data.type === "action-result" && reply.data.requestId === "checked",
-  ));
+  await eventually(
+    () =>
+      entry("Backups").checked === true &&
+      f.replies.some(
+        (reply) =>
+          reply.data.type === "action-result" &&
+          reply.data.requestId === "checked",
+      ),
+  );
   assert.equal(entry("Backups").checked, true);
   f.receive({
     type: "action",
@@ -370,18 +379,30 @@ test("typed actions respect cancellation, checked state and real SDK choice quer
       command: { action: "clear" },
     }),
   );
-  await eventually(() => entry("Project").value === null && f.replies.some(
-    reply => reply.data.type === "action-result" && reply.data.requestId === "clear",
-  ));
-  await settle(() => f.receive({
-    type: "action",
-    requestId: "cancel",
-    ref: entry("Locked").ref,
-    command: { action: "setValue", value: "Blocked" },
-  }));
-  await eventually(() => f.replies.some(
-    reply => reply.data.type === "action-result" && reply.data.requestId === "cancel",
-  ));
+  await eventually(
+    () =>
+      entry("Project").value === null &&
+      f.replies.some(
+        (reply) =>
+          reply.data.type === "action-result" &&
+          reply.data.requestId === "clear",
+      ),
+  );
+  await settle(() =>
+    f.receive({
+      type: "action",
+      requestId: "cancel",
+      ref: entry("Locked").ref,
+      command: { action: "setValue", value: "Blocked" },
+    }),
+  );
+  await eventually(() =>
+    f.replies.some(
+      (reply) =>
+        reply.data.type === "action-result" &&
+        reply.data.requestId === "cancel",
+    ),
+  );
   assert.equal(entry("Locked").value, "Original");
   const cancelled = f.replies.find(
     (reply) =>
@@ -557,7 +578,9 @@ test("inspector uses Components by default, validates updates, highlights change
   assert.ok(!host.textContent.includes("Live note"));
   await settle(() => window.dispatchEvent(messageEvent(valid)));
   assert.ok(host.textContent.includes("Live note"));
-  const status = host.querySelector('[aria-label="Agent View"] [role="status"]');
+  const status = host.querySelector(
+    '[aria-label="Agent View"] [role="status"]',
+  );
   assert.ok(status.classList.contains("sr-only"));
   assert.match(status.textContent, /Live/);
   assert.deepEqual(

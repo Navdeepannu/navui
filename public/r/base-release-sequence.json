@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-release-sequence",
+  "title": "How It Works One",
+  "description": "A plain-language sequence that shows how a revision moves from proposal to rollout.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@navui/block-ui-badge"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/base/how-it-works/how-it-works-one/how-it-works-one.tsx",
+      "content": "import { Badge } from \"@/components/ui/badge\";\n\ntype Step = { id: string; title: string; detail: string; output: string };\nconst defaultSteps: readonly Step[] = [\n  {\n    id: \"connect\",\n    title: \"Connect a repository\",\n    detail:\n      \"Choose a branch and the environment that receives its preview builds.\",\n    output: \"A release source\",\n  },\n  {\n    id: \"verify\",\n    title: \"Verify the revision\",\n    detail:\n      \"Run your checks and collect the results next to the artifact they validated.\",\n    output: \"A reviewable build\",\n  },\n  {\n    id: \"promote\",\n    title: \"Promote the artifact\",\n    detail:\n      \"Approve the verified artifact before it moves into the protected environment.\",\n    output: \"An auditable deployment\",\n  },\n];\nexport default function ReleaseSequence({\n  title = \"From commit to controlled release.\",\n  steps = defaultSteps,\n}: {\n  title?: string;\n  steps?: readonly Step[];\n} = {}) {\n  return (\n    <section className=\"bg-background px-5 py-16 wrap-anywhere text-foreground sm:px-8 sm:py-24\">\n      <div className=\"mx-auto max-w-6xl\">\n        <h2 className=\"max-w-[18ch] text-4xl tracking-tight text-balance sm:text-6xl\">\n          {title}\n        </h2>\n        {steps.length > 0 && (\n          <ol className=\"mt-10 grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3\">\n            {steps.map((step, index) => (\n              <li\n                key={step.id}\n                className=\"min-w-0 border-t border-border pt-5 [overflow-wrap:anywhere]\"\n              >\n                <div className=\"relative isolate flex min-h-24 items-center overflow-hidden rounded-t-lg bg-muted/50 px-5\">\n                  <div\n                    aria-hidden=\"true\"\n                    className=\"absolute inset-0 -z-10 bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:9px_9px]\"\n                  />\n                  <span\n                    aria-hidden=\"true\"\n                    className=\"grid size-12 place-items-center rounded-lg border border-border bg-background font-mono text-xl tabular-nums shadow-xs\"\n                  >\n                    {String(index + 1).padStart(2, \"0\")}\n                  </span>\n                  <span\n                    aria-hidden=\"true\"\n                    className=\"h-px flex-1 border-t border-dashed border-muted-foreground/40\"\n                  />\n                  <span aria-hidden=\"true\" className=\"text-muted-foreground\">\n                    →\n                  </span>\n                </div>\n                <h3 className=\"mt-5 text-xl font-medium tracking-tight\">\n                  {step.title}\n                </h3>\n                <p className=\"mt-2 leading-relaxed text-muted-foreground\">\n                  {step.detail}\n                </p>\n                <Badge\n                  variant=\"outline\"\n                  className=\"mt-4 h-auto max-w-full whitespace-normal\"\n                >\n                  {step.output}\n                </Badge>\n              </li>\n            ))}\n          </ol>\n        )}\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/base/how-it-works/release-sequence.tsx"
+    }
+  ],
+  "type": "registry:block",
+  "meta": {
+    "category": "how-it-works",
+    "series": "one",
+    "seriesNumber": 1,
+    "designSystem": "base",
+    "implementation": "shadcn",
+    "logicalId": "how-it-works-one"
+  }
+}

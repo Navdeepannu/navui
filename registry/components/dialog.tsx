@@ -1,12 +1,12 @@
 "use client";
 
+import type { ComponentProps } from "react";
 import {
   DialogBackdrop as SdkBackdrop,
   DialogContent as SdkContent,
-  DialogTitle as SdkTitle,
   DialogDescription as SdkDescription,
+  DialogTitle as SdkTitle,
 } from "@ui-sdk/react/dialog";
-import type { ComponentProps } from "react";
 import { cn } from "cn";
 
 export { Dialog, DialogTrigger, DialogClose } from "@ui-sdk/react/dialog";
@@ -20,7 +20,7 @@ export function DialogBackdrop({
       {...props}
       className={(state) =>
         cn(
-          "fixed inset-0 bg-foreground/45 dark:bg-background/65 motion-safe:transition-opacity motion-safe:duration-180 motion-safe:ease-out motion-safe:data-starting-style:opacity-0 motion-safe:data-ending-style:opacity-0",
+          "fixed inset-0 bg-foreground/45 motion-safe:transition-opacity motion-safe:duration-180 motion-safe:ease-out motion-safe:data-ending-style:opacity-0 motion-safe:data-starting-style:opacity-0 dark:bg-background/65",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -39,10 +39,10 @@ export function DialogContent({
       className={(state) =>
         cn(
           "fixed inset-0 m-auto h-fit max-h-[min(calc(var(--visual-viewport-height,100dvh)_-_2rem),42rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto overscroll-contain rounded-xl border border-border bg-popover p-5 text-popover-foreground shadow-lg outline-none",
-          "motion-safe:duration-180 motion-safe:ease-out motion-safe:data-starting-style:opacity-0 motion-safe:data-ending-style:opacity-0",
+          "motion-safe:duration-180 motion-safe:ease-out motion-safe:data-ending-style:opacity-0 motion-safe:data-starting-style:opacity-0",
           render
             ? "motion-safe:transition-opacity"
-            : "motion-safe:transition-[opacity,scale] motion-safe:data-starting-style:scale-98 motion-safe:data-ending-style:scale-98",
+            : "motion-safe:transition-[opacity,scale] motion-safe:data-ending-style:scale-98 motion-safe:data-starting-style:scale-98",
           typeof className === "function" ? className(state) : className,
         )
       }

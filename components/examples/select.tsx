@@ -1,18 +1,18 @@
 "use client";
+
+import { CheckIcon, ChevronDownIcon } from "lucide-react";
+
+import { Field, FieldLabel } from "@/registry/components/field";
 import {
   Select,
-  SelectTrigger,
-  SelectValue,
   SelectContent,
   SelectGroup,
   SelectItem,
   SelectItemIndicator,
+  SelectTrigger,
+  SelectValue,
 } from "@/registry/components/select";
-import {
-  Field,
-  FieldLabel,
-} from "@/registry/components/field";
-import { CheckIcon, ChevronDownIcon } from "lucide-react";
+
 const regions = ["Canada", "Europe", "United States"];
 export default function Example() {
   return (

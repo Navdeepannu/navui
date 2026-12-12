@@ -8,11 +8,19 @@ export default function InputTypes() {
     <FieldGroup className="w-full max-w-sm sm:grid sm:max-w-lg sm:grid-cols-2">
       <Field name="email">
         <FieldLabel>Email address</FieldLabel>
-        <Input type="email" autoComplete="email" placeholder="you@example.com" />
+        <Input
+          type="email"
+          autoComplete="email"
+          placeholder="you@example.com"
+        />
       </Field>
       <Field name="site">
         <FieldLabel>Website</FieldLabel>
-        <Input type="url" autoComplete="url" placeholder="https://example.com" />
+        <Input
+          type="url"
+          autoComplete="url"
+          placeholder="https://example.com"
+        />
       </Field>
       <Field name="phone">
         <FieldLabel>Phone number</FieldLabel>

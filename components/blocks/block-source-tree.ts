@@ -12,8 +12,7 @@ export type BlockSourceTreeDirectory = {
 };
 
 export type BlockSourceTreeNode =
-  | BlockSourceTreeDirectory
-  | BlockSourceTreeFile;
+  BlockSourceTreeDirectory | BlockSourceTreeFile;
 
 function sortTree(nodes: BlockSourceTreeNode[]): BlockSourceTreeNode[] {
   return [...nodes]

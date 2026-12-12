@@ -1,7 +1,7 @@
 "use client";
 
-import * as Sdk from "@ui-sdk/react/progress";
 import type { ComponentProps } from "react";
+import * as Sdk from "@ui-sdk/react/progress";
 import { cn } from "cn";
 
 export type { ProgressOptions } from "@ui-sdk/react/progress";
@@ -48,12 +48,15 @@ export function ProgressValue({
   return (
     <Sdk.ProgressValue
       {...props}
-      className={(state) => cn(
-        "text-end text-[13px] leading-5 text-muted-foreground tabular-nums wrap-anywhere",
-        typeof className === "function" ? className(state) : className,
-      )}
+      className={(state) =>
+        cn(
+          "text-end text-[13px] leading-5 wrap-anywhere text-muted-foreground tabular-nums",
+          typeof className === "function" ? className(state) : className,
+        )
+      }
     >
-      {children ?? ((state) => state.value === null ? "Working…" : state.text)}
+      {children ??
+        ((state) => (state.value === null ? "Working…" : state.text))}
     </Sdk.ProgressValue>
   );
 }
@@ -84,11 +87,10 @@ export function ProgressIndicator({
       {...props}
       className={(state) =>
         cn(
-          "h-full rounded-full bg-primary motion-safe:transition-[width] motion-safe:duration-180 data-indeterminate:mx-auto data-indeterminate:w-1/3 motion-safe:data-indeterminate:animate-pulse",
+          "h-full rounded-full bg-primary data-indeterminate:mx-auto data-indeterminate:w-1/3 motion-safe:transition-[width] motion-safe:duration-180 motion-safe:data-indeterminate:animate-pulse",
           typeof className === "function" ? className(state) : className,
         )
       }
     />
   );
 }
-

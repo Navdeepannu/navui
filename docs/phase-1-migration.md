@@ -7,18 +7,18 @@ and `src/features/navui/catalog/components` were inspected. The published
 [component inventory](https://ui.navdeepsingh.dev/components) matches all ten items.
 Portfolio and its deployed website were not modified.
 
-| Source component | Destination implementation | Npm dependencies | Issue / boundary |
-| --- | --- | --- | --- |
-| animated-numbers | `registry/components/animated-numbers.tsx` | motion, cn | No migration blocker identified |
-| animated-tabs | `registry/components/animated-tabs.tsx` | motion, @radix-ui/react-use-controllable-state, cn, radix-ui | No migration blocker identified |
-| contribution-graph | `registry/components/contribution-graph.tsx` | cn | No migration blocker identified |
-| expandable-card | `registry/components/expandable-card.tsx` | motion, lucide-react, radix-ui, @radix-ui/react-use-controllable-state, cn, class-variance-authority | No migration blocker identified |
-| keyboard-shortcut | `registry/components/keyboard-shortcut.tsx` | cn | Optional sound asset is demo-only |
-| magnetic-button | `registry/components/magnetic-button.tsx` | motion, cn, radix-ui, class-variance-authority | No migration blocker identified |
-| package-manager-command | `registry/components/package-manager-command.tsx` | lucide-react, @radix-ui/react-use-controllable-state, cn, radix-ui, class-variance-authority | No migration blocker identified |
-| proximity-nav | `registry/components/proximity-nav.tsx` | motion, cn, next | Next.js App Router required |
-| rail-nav | `registry/components/rail-nav.tsx` | motion, @radix-ui/react-use-controllable-state, cn | Consumer controls responsive visibility |
-| segment-spotlight | `registry/components/segment-spotlight.tsx` | motion, radix-ui, @radix-ui/react-use-controllable-state, cn | No migration blocker identified |
+| Source component        | Destination implementation                        | Npm dependencies                                                                                     | Issue / boundary                        |
+| ----------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| animated-numbers        | `registry/components/animated-numbers.tsx`        | motion, cn                                                                                           | No migration blocker identified         |
+| animated-tabs           | `registry/components/animated-tabs.tsx`           | motion, @radix-ui/react-use-controllable-state, cn, radix-ui                                         | No migration blocker identified         |
+| contribution-graph      | `registry/components/contribution-graph.tsx`      | cn                                                                                                   | No migration blocker identified         |
+| expandable-card         | `registry/components/expandable-card.tsx`         | motion, lucide-react, radix-ui, @radix-ui/react-use-controllable-state, cn, class-variance-authority | No migration blocker identified         |
+| keyboard-shortcut       | `registry/components/keyboard-shortcut.tsx`       | cn                                                                                                   | Optional sound asset is demo-only       |
+| magnetic-button         | `registry/components/magnetic-button.tsx`         | motion, cn, radix-ui, class-variance-authority                                                       | No migration blocker identified         |
+| package-manager-command | `registry/components/package-manager-command.tsx` | lucide-react, @radix-ui/react-use-controllable-state, cn, radix-ui, class-variance-authority         | No migration blocker identified         |
+| proximity-nav           | `registry/components/proximity-nav.tsx`           | motion, cn, next                                                                                     | Next.js App Router required             |
+| rail-nav                | `registry/components/rail-nav.tsx`                | motion, @radix-ui/react-use-controllable-state, cn                                                   | Consumer controls responsive visibility |
+| segment-spotlight       | `registry/components/segment-spotlight.tsx`       | motion, radix-ui, @radix-ui/react-use-controllable-state, cn                                         | No migration blocker identified         |
 
 The executable manifest is `registry/catalog.ts`; this table records the migration,
 not a second catalog. All ten use their existing public slugs as registry names.

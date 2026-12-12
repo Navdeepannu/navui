@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
+import { cn } from "cn";
 
 import type { DesignSystemId } from "@/config/design-systems";
-import { cn } from "cn";
 
 type DesignSystemRootProps = ComponentProps<"div"> & {
   designSystem: DesignSystemId;

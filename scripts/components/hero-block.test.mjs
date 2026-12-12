@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+
 import Hero from "../../registry/blocks/base/hero/hero-section-one/hero-section-one.tsx";
 
 function render(props) {
@@ -13,9 +15,14 @@ function render(props) {
 test("Hero One exposes a named section and a native action with a real preview destination", () => {
   const surface = render({});
   const section = surface.querySelector("section");
-  assert.equal(section.querySelector("h1").id, section.getAttribute("aria-labelledby"));
+  assert.equal(
+    section.querySelector("h1").id,
+    section.getAttribute("aria-labelledby"),
+  );
   const action = section.querySelector("a");
-  const destination = [...section.querySelectorAll("[id]")].find(node => "#" + node.id === action.getAttribute("href"));
+  const destination = [...section.querySelectorAll("[id]")].find(
+    (node) => "#" + node.id === action.getAttribute("href"),
+  );
   assert.ok(destination.querySelector("figure"));
   assert.equal(destination.tabIndex, -1);
   assert.equal(section.querySelector("form, button"), null);
@@ -30,7 +37,10 @@ test("consumers can replace copy, hide the preview, and supply their own destina
     preview: null,
   });
   assert.equal(surface.querySelector("h1").textContent, "Hand off the launch");
-  assert.deepEqual([...surface.querySelectorAll("a")].map(link => link.getAttribute("href")), ["/brief", "/contact"]);
+  assert.deepEqual(
+    [...surface.querySelectorAll("a")].map((link) => link.getAttribute("href")),
+    ["/brief", "/contact"],
+  );
   assert.equal(surface.querySelector("figure"), null);
   assert.ok(!surface.textContent.includes("Team workspace"));
 });

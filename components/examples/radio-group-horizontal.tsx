@@ -1,7 +1,9 @@
 "use client";
-import { Radio, RadioGroup } from "@/registry/components/radio-group";
-import { FieldSet, FieldLegend } from "@/registry/components/field";
+
 import { useId } from "react";
+
+import { FieldLegend, FieldSet } from "@/registry/components/field";
+import { Radio, RadioGroup } from "@/registry/components/radio-group";
 
 export default function Example() {
   const id = useId();

@@ -1,30 +1,29 @@
-'use client'
+"use client";
 
 // Copyright (c) 2026 Navdeep Singh. MIT license; see LICENSE.
-
-import * as React from 'react'
+import * as React from "react";
+import { cn } from "cn";
 import {
   motion,
   useMotionValue,
   useReducedMotion,
   useSpring,
   type SpringOptions,
-} from 'motion/react'
+} from "motion/react";
 
-import { Button } from './button'
-import { cn } from 'cn'
+import { Button } from "./button";
 
 type MagneticButtonProps = React.ComponentProps<typeof Button> & {
-  movement?: number
-  wrapperClassName?: string
-  springOptions?: SpringOptions
-}
+  movement?: number;
+  wrapperClassName?: string;
+  springOptions?: SpringOptions;
+};
 
 const defaultSpringOptions: SpringOptions = {
   stiffness: 180,
   damping: 10,
   mass: 0.5,
-}
+};
 
 function MagneticButton({
   children,
@@ -38,58 +37,61 @@ function MagneticButton({
   onPointerCancel,
   ...props
 }: MagneticButtonProps) {
-  const prefersReducedMotion = useReducedMotion()
-  const x = useMotionValue(0)
-  const y = useMotionValue(0)
-  const springX = useSpring(x, springOptions)
-  const springY = useSpring(y, springOptions)
+  const prefersReducedMotion = useReducedMotion();
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const springX = useSpring(x, springOptions);
+  const springY = useSpring(y, springOptions);
 
   function resetPosition() {
-    x.set(0)
-    y.set(0)
+    x.set(0);
+    y.set(0);
   }
 
   function handlePointerMove(event: React.PointerEvent<HTMLButtonElement>) {
-    onPointerMove?.(event)
+    onPointerMove?.(event);
 
     if (
       event.defaultPrevented ||
       disabled ||
       prefersReducedMotion ||
-      event.pointerType !== 'mouse'
+      event.pointerType !== "mouse"
     ) {
-      return
+      return;
     }
 
-    const rect = event.currentTarget.getBoundingClientRect()
-    const centerX = rect.width / 2
-    const centerY = rect.height / 2
-    const pointerX = event.clientX - rect.left
-    const pointerY = event.clientY - rect.top
+    const rect = event.currentTarget.getBoundingClientRect();
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const pointerX = event.clientX - rect.left;
+    const pointerY = event.clientY - rect.top;
 
-    x.set(((pointerX - centerX) / centerX) * movement)
-    y.set(((pointerY - centerY) / centerY) * movement)
+    x.set(((pointerX - centerX) / centerX) * movement);
+    y.set(((pointerY - centerY) / centerY) * movement);
   }
 
   function handlePointerLeave(event: React.PointerEvent<HTMLButtonElement>) {
-    onPointerLeave?.(event)
+    onPointerLeave?.(event);
 
-    if (!event.defaultPrevented) resetPosition()
+    if (!event.defaultPrevented) resetPosition();
   }
 
   function handlePointerCancel(event: React.PointerEvent<HTMLButtonElement>) {
-    onPointerCancel?.(event)
+    onPointerCancel?.(event);
 
-    if (!event.defaultPrevented) resetPosition()
+    if (!event.defaultPrevented) resetPosition();
   }
 
   return (
     <motion.span
       data-slot="magnetic-button-wrapper"
-      style={{ x: disabled || prefersReducedMotion ? 0 : springX, y: disabled || prefersReducedMotion ? 0 : springY }}
+      style={{
+        x: disabled || prefersReducedMotion ? 0 : springX,
+        y: disabled || prefersReducedMotion ? 0 : springY,
+      }}
       whileTap={disabled || prefersReducedMotion ? undefined : { scale: 0.98 }}
       className={cn(
-        'inline-flex will-change-transform motion-reduce:transform-none',
+        "inline-flex will-change-transform motion-reduce:transform-none",
         wrapperClassName,
       )}
     >
@@ -99,16 +101,18 @@ function MagneticButton({
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
         onPointerCancel={handlePointerCancel}
-        className={(state) => cn(
-          'relative isolate overflow-hidden transition-shadow duration-300 ease-out hover:shadow-md motion-reduce:transition-none',
-          typeof className === 'function' ? className(state) : className,
-        )}
+        className={(state) =>
+          cn(
+            "relative isolate overflow-hidden transition-shadow duration-300 ease-out hover:shadow-md motion-reduce:transition-none",
+            typeof className === "function" ? className(state) : className,
+          )
+        }
         {...props}
       >
         {children}
       </Button>
     </motion.span>
-  )
+  );
 }
 
-export { MagneticButton, type MagneticButtonProps }
+export { MagneticButton, type MagneticButtonProps };

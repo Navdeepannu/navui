@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-bento-grid-three",
+  "title": "Bento Grid Three",
+  "description": "A workflow bento with a revision comparison, latency bars, and an activity matrix.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@navui/activity-matrix",
+    "@navui/latency-visualization",
+    "@navui/revision-cycles"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/base/bento-grid/bento-grid-three/bento-grid-three.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"cn\";\n\nimport { ActivityMatrix } from \"@/components/illustrations/activity-matrix\";\nimport { LatencyVisualization } from \"@/components/illustrations/latency-visualization\";\nimport { RevisionCyclesIllustration } from \"@/components/illustrations/revision-cycles\";\n\nexport type ContentSectionFourContent = {\n  eyebrow: string;\n  heading: string;\n  description: string;\n};\nexport type ContentSectionFourMetric = { value: string; label: string };\nexport type ContentSectionFourProps = Omit<\n  ComponentProps<\"section\">,\n  \"children\" | \"content\"\n> & {\n  content?: ContentSectionFourContent;\n  metric?: ContentSectionFourMetric;\n  outputs?: readonly string[];\n};\n\nconst defaultContent = {\n  eyebrow: \"Workflow\",\n  heading: \"Make each iteration count.\",\n  description: \"Keep feedback, activity, and progress in one shared rhythm.\",\n};\n\nexport default function BentoGridThree({\n  className,\n  content = defaultContent,\n  metric,\n  outputs,\n  ...props\n}: ContentSectionFourProps) {\n  return (\n    <section\n      data-slot=\"content-section-four\"\n      className={cn(\n        \"bg-background px-5 py-16 text-foreground sm:px-8 sm:py-24\",\n        className,\n      )}\n      {...props}\n    >\n      <div className=\"mx-auto max-w-6xl\">\n        <header className=\"max-w-xl\">\n          <p className=\"mb-4 text-sm text-muted-foreground\">\n            {content.eyebrow}\n          </p>\n          <h2 className=\"text-4xl font-normal tracking-tight text-balance sm:text-5xl\">\n            {content.heading}\n          </h2>\n          <p className=\"mt-4 text-muted-foreground\">{content.description}</p>\n        </header>\n        <div className=\"mt-10 grid gap-px overflow-hidden rounded-2xl border border-border bg-border lg:grid-cols-[1fr_1.15fr]\">\n          <div className=\"min-w-0 bg-background lg:row-span-2\">\n            <RevisionCyclesIllustration />\n          </div>\n          <article className=\"flex min-w-0 flex-col justify-between gap-6 bg-muted p-6 sm:flex-row sm:items-center sm:p-8\">\n            <div>\n              <h3 className=\"text-xl font-normal tracking-tight\">\n                {metric?.label ?? \"Quicker feedback\"}\n              </h3>\n              {metric ? (\n                <p className=\"mt-2 text-3xl tabular-nums\">{metric.value}</p>\n              ) : (\n                <p className=\"mt-2 text-sm text-muted-foreground\">\n                  See changes as they happen.\n                </p>\n              )}\n            </div>\n            <LatencyVisualization\n              label=\"\"\n              className=\"w-full max-w-60 text-chart-2 sm:w-1/2\"\n            />\n          </article>\n          <article className=\"flex min-w-0 flex-col justify-between gap-6 bg-background p-6 sm:flex-row sm:items-center sm:p-8\">\n            <div>\n              <h3 className=\"text-xl font-normal tracking-tight\">\n                Visible progress\n              </h3>\n              <p className=\"mt-2 text-sm text-muted-foreground\">\n                Follow activity across the work.\n              </p>\n              {outputs && outputs.length > 0 && (\n                <ul className=\"mt-3 grid gap-1 text-sm text-muted-foreground\">\n                  {outputs.map((output) => (\n                    <li key={output}>{output}</li>\n                  ))}\n                </ul>\n              )}\n            </div>\n            <ActivityMatrix\n              label=\"\"\n              className=\"w-full max-w-60 text-chart-2 sm:w-1/2\"\n            />\n          </article>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport { BentoGridThree };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/bento-grid-three.tsx"
+    }
+  ],
+  "type": "registry:block",
+  "meta": {
+    "category": "bento-grid",
+    "series": "three",
+    "seriesNumber": 3,
+    "designSystem": "base",
+    "implementation": "independent",
+    "logicalId": "bento-grid-three"
+  }
+}

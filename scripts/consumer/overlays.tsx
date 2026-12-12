@@ -1,34 +1,35 @@
 "use client";
 
 import { useState } from "react";
+
 import { Button } from "@/registry/components/button";
 import {
-  Popover,
-  PopoverContent,
-  PopoverTitle,
-  PopoverTrigger,
-  PopoverClose,
-  createPopoverController,
-} from "@/registry/components/popover";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-  createTooltipController,
-} from "@/registry/components/tooltip";
-import {
   Menu,
-  MenuTrigger,
+  MenuCheckboxItem,
   MenuContent,
   MenuGroup,
   MenuItem,
-  MenuCheckboxItem,
   MenuRadioGroup,
   MenuRadioItem,
   MenuSub,
-  MenuSubTrigger,
   MenuSubContent,
+  MenuSubTrigger,
+  MenuTrigger,
 } from "@/registry/components/menu";
+import {
+  createPopoverController,
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/registry/components/popover";
+import {
+  createTooltipController,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/registry/components/tooltip";
 
 export default function OverlayConsumer() {
   const [popover] = useState(() =>

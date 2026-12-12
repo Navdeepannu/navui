@@ -1,7 +1,7 @@
-import { defineConfig, globalIgnores } from "eslint/config";
+import { plugin as shadcn } from "@shadcn/lint";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
-import { plugin as shadcn } from "@shadcn/lint";
+import { defineConfig, globalIgnores } from "eslint/config";
 
 const eslintConfig = defineConfig([
   ...nextVitals,

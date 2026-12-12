@@ -1,5 +1,7 @@
 import { register } from "node:module";
+
 import { JSDOM } from "jsdom";
+
 register("./loader.mjs", import.meta.url);
 const dom = new JSDOM(
   '<!doctype html><html lang="en"><head></head><body></body></html>',

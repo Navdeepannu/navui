@@ -2,65 +2,66 @@
 
 import { useState } from "react";
 import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react";
+
 import { Button } from "@/registry/components/button";
-import { Input } from "@/registry/components/input";
-import { Textarea } from "@/registry/components/textarea";
-import {
-  Field,
-  FieldGroup,
-  FieldLabel,
-  FieldDescription,
-  FieldError,
-} from "@/registry/components/field";
-import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-} from "@/registry/components/select";
+import { Checkbox } from "@/registry/components/checkbox";
 import {
   Combobox,
-  ComboboxLabel,
-  ComboboxChips,
   ComboboxChip,
   ComboboxChipRemove,
-  ComboboxInput,
+  ComboboxChips,
   ComboboxContent,
-  ComboboxList,
+  ComboboxEmpty,
+  ComboboxInput,
   ComboboxItem,
   ComboboxItemIndicator,
-  ComboboxEmpty,
+  ComboboxLabel,
+  ComboboxList,
 } from "@/registry/components/combobox";
-import { Checkbox } from "@/registry/components/checkbox";
-import { RadioGroup, Radio } from "@/registry/components/radio-group";
-import { Switch } from "@/registry/components/switch";
-import { Tabs, TabsList, TabsTab, TabsPanel } from "@/registry/components/tabs";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@/registry/components/dialog";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/registry/components/field";
+import { Input } from "@/registry/components/input";
 import {
   Menu,
-  MenuTrigger,
   MenuContent,
   MenuItem,
+  MenuTrigger,
 } from "@/registry/components/menu";
 import {
   Popover,
-  PopoverTrigger,
   PopoverContent,
   PopoverTitle,
+  PopoverTrigger,
 } from "@/registry/components/popover";
+import { Radio, RadioGroup } from "@/registry/components/radio-group";
 import {
-  Dialog,
-  DialogTrigger,
-  DialogContent,
-  DialogTitle,
-  DialogDescription,
-  DialogClose,
-} from "@/registry/components/dialog";
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/components/select";
+import { Switch } from "@/registry/components/switch";
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@/registry/components/tabs";
+import { Textarea } from "@/registry/components/textarea";
 import {
   Tooltip,
-  TooltipTrigger,
   TooltipContent,
+  TooltipTrigger,
 } from "@/registry/components/tooltip";
 
 const labels = ["Design", "Engineering", "Documentation", "Accessibility"];
@@ -193,7 +194,7 @@ export default function FoundationSettings({
                 Send a weekly summary
               </label>
               <fieldset>
-                <legend className="mb-2 text-[13px] font-medium leading-5">
+                <legend className="mb-2 text-[13px] leading-5 font-medium">
                   Density
                 </legend>
                 <RadioGroup

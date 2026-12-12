@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-integration-two",
+  "title": "Integration Two",
+  "description": "An integration map that shows what moves between source, build and incident tools.",
+  "dependencies": [
+    "simple-icons"
+  ],
+  "registryDependencies": [
+    "@navui/connected-nodes"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/base/integrations/integration-two/integration-two.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { siDiscord, siDocker, siGithub } from \"simple-icons\";\n\nimport { ConnectedNodes } from \"@/components/illustrations/connected-nodes\";\n\ntype Integration = {\n  id: string;\n  name: string;\n  logo?: ReactNode;\n  href?: string;\n  role?: string;\n  payload?: string;\n};\n\nfunction BrandIcon({ path, className }: { path: string; className?: string }) {\n  return (\n    <svg\n      viewBox=\"0 0 24 24\"\n      fill=\"currentColor\"\n      aria-hidden=\"true\"\n      className={className}\n    >\n      <path d={path} />\n    </svg>\n  );\n}\n\nconst defaultIntegrations: readonly Integration[] = [\n  {\n    id: \"github\",\n    name: \"GitHub\",\n    logo: <BrandIcon path={siGithub.path} />,\n  },\n  {\n    id: \"docker\",\n    name: \"Docker\",\n    logo: <BrandIcon path={siDocker.path} className=\"text-[#2496ED]\" />,\n  },\n  {\n    id: \"discord\",\n    name: \"Discord\",\n    logo: <BrandIcon path={siDiscord.path} className=\"text-[#5865F2]\" />,\n  },\n];\n\nexport default function IntegrationHandoff({\n  title = \"Your entire stack, connected.\",\n  description = \"Bring your favorite tools together in one seamless workflow. No complicated setup. No switching between platforms.\",\n  integrations = defaultIntegrations,\n  productName = \"Your workspace\",\n  productLogo,\n}: {\n  title?: string;\n  description?: string;\n  integrations?: readonly Integration[];\n  productName?: string;\n  productLogo?: ReactNode;\n} = {}) {\n  return (\n    <section className=\"overflow-hidden bg-background px-5 py-16 text-foreground sm:px-8 sm:py-24\">\n      <div className=\"mx-auto grid max-w-5xl items-center gap-12 lg:grid-cols-2 lg:gap-16\">\n        {/* Marketing content */}\n        <div>\n          <p className=\"mb-4 text-sm font-medium text-muted-foreground\">\n            Built to work together\n          </p>\n\n          <h2 className=\"max-w-[16ch] text-4xl font-semibold tracking-tight text-balance sm:text-5xl\">\n            {title}\n          </h2>\n\n          <p className=\"mt-5 max-w-sm text-base leading-relaxed text-pretty text-muted-foreground\">\n            {description}\n          </p>\n        </div>\n\n        {/* Integration illustration */}\n        <ConnectedNodes\n          integrations={integrations}\n          productName={productName}\n          productLogo={productLogo}\n        />\n      </div>\n    </section>\n  );\n}\n\nexport { IntegrationHandoff as IntegrationTwo };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/integration-two.tsx"
+    }
+  ],
+  "type": "registry:block",
+  "meta": {
+    "category": "integrations",
+    "series": "two",
+    "seriesNumber": 2,
+    "designSystem": "base",
+    "implementation": "shadcn",
+    "logicalId": "integration-two"
+  }
+}

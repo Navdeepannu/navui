@@ -1,6 +1,7 @@
 "use client";
 
 import { SlidersHorizontalIcon } from "lucide-react";
+
 import { Button } from "@/registry/components/button";
 import {
   Field,
@@ -8,7 +9,6 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/registry/components/field";
-import { Switch } from "@/registry/components/switch";
 import {
   Popover,
   PopoverContent,
@@ -16,6 +16,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@/registry/components/popover";
+import { Switch } from "@/registry/components/switch";
 
 export default function DisplayPreferences() {
   return (

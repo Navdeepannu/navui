@@ -4,7 +4,6 @@ Historical implementation record. The current direction and future work policy a
 in [Creative component system](creative-component-system.md). Earlier next-batch
 or workspace plans below are superseded; they do not authorize new work.
 
-
 ## Scope and design decision
 
 One AI Review Workspace, plus generic Resizable and Command primitives. Components

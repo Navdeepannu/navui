@@ -8,7 +8,7 @@ export const blockCategories = [
   {
     id: "hero",
     thumbnail: "hero-section-two",
-    name: "Hero sections",
+    name: "Hero section",
     description: "Clear opening sections for products, services, and launches.",
   },
   {
@@ -25,7 +25,7 @@ export const blockCategories = [
   },
   {
     id: "content",
-    thumbnail: "content-section-one",
+    thumbnail: "release-practice-essay",
     name: "Content",
     description: "Long-form product, company, and editorial sections.",
   },
@@ -100,6 +100,110 @@ export const blockCategories = [
     thumbnail: "footer-section-one",
     name: "Footers",
     description: "Site maps, legal links, and closing calls to action.",
+  },
+  {
+    id: "announcement",
+    thumbnail: "release-notice",
+    name: "Announcement",
+    description:
+      "A compact release notice that pairs an editorial update with an optional destination.",
+  },
+  {
+    id: "secondary-hero",
+    thumbnail: "release-archive-intro",
+    name: "Secondary heroes",
+    description:
+      "An editorial introduction for a release archive with a compact release index.",
+  },
+  {
+    id: "interactive-features",
+    thumbnail: "review-lens",
+    name: "Interactive features",
+    description:
+      "An accessible walkthrough of the evidence, approval and rollout views of a release.",
+  },
+  {
+    id: "bento-grid",
+    thumbnail: "release-controls-grid",
+    name: "Bento grids",
+    description:
+      "An asymmetric capability grid pairing release evidence with approval and recovery policies.",
+  },
+  {
+    id: "product-showcase",
+    thumbnail: "deployment-inspector",
+    name: "Product showcases",
+    description:
+      "A deployment detail view that shows validation, review and rollout in one readable timeline.",
+  },
+  {
+    id: "how-it-works",
+    thumbnail: "release-sequence",
+    name: "How it works",
+    description:
+      "A plain-language sequence that shows how a revision moves from proposal to rollout.",
+  },
+  {
+    id: "integrations",
+    thumbnail: "integration-handoff",
+    name: "Integrations",
+    description:
+      "An integration map that shows what moves between source, build and incident tools.",
+  },
+  {
+    id: "code-demo",
+    thumbnail: "webhook-payload",
+    name: "Code demos",
+    description:
+      "A webhook example that pairs a delivery envelope with a readable sample event.",
+  },
+  {
+    id: "description-list",
+    thumbnail: "release-specification",
+    name: "Description lists",
+    description:
+      "A definition list that gives a release policy the clarity of a technical specification.",
+  },
+  {
+    id: "use-cases",
+    thumbnail: "release-use-cases",
+    name: "Use cases",
+    description:
+      "A role-based guide to release workflows with concrete next actions.",
+  },
+  {
+    id: "comparison",
+    thumbnail: "release-methods-table",
+    name: "Comparisons",
+    description: "A criteria table for comparing manual and managed releases.",
+  },
+  {
+    id: "security",
+    thumbnail: "release-control-evidence",
+    name: "Security and compliance",
+    description:
+      "A security overview that explains what each release control records and why it matters.",
+  },
+  {
+    id: "newsletter",
+    thumbnail: "release-dispatch",
+    name: "Newsletter",
+    description:
+      "An editorial signup with native validation and explicit pending, success and error states.",
+  },
+  {
+    id: "investors",
+    thumbnail: "investor-index",
+    name: "Investors",
+    description:
+      "A name-first roster for presenting investor relationships without relying on logo walls.",
+  },
+  {
+    id: "open-roles",
+    thumbnail: "open-role-index",
+    name: "Open roles",
+    description:
+      "A compact job board that keeps team, location and the application path easy to scan.",
   },
 ] as const;
 

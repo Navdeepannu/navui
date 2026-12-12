@@ -1,8 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
+
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from "@/registry/components/field";
 import { Switch } from "@/registry/components/switch";
-import { Field, FieldDescription, FieldLabel } from "@/registry/components/field";
 
 export default function SaveBackupPreference() {
   const [enabled, setEnabled] = useState(false);
@@ -33,7 +38,9 @@ export default function SaveBackupPreference() {
       <Field className="flex-row items-center justify-between gap-4">
         <div className="grid gap-0.5">
           <FieldLabel>Automatic backups</FieldLabel>
-          <FieldDescription>Back up project settings once a day.</FieldDescription>
+          <FieldDescription>
+            Back up project settings once a day.
+          </FieldDescription>
         </div>
         <Switch
           checked={enabled}

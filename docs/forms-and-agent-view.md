@@ -67,12 +67,12 @@ It preserves selection rather than artificially freezing popup state.
 
 All final commands ran under Node 22.17.0 and exited 0:
 
-| Command | Result |
-| --- | --- |
-| `pnpm run registry:build` | Generated the new payloads and refreshed existing payloads to match current source. 63 published items: 18 components and 45 blocks. |
-| `pnpm run check` | TypeScript; 49 component tests; 8 registry tests; schema and source consistency. Lint has 741 existing warnings and no errors. Targeted lint on new source, examples and tests is clean. |
-| `pnpm run build` | Production build passed. |
-| `pnpm run consumer:verify` | Fresh baseline build, actual shadcn registry installation, installed TypeScript/build and production HTTP checks passed under the same runtime. |
+| Command                    | Result                                                                                                                                                                                   |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm run registry:build`  | Generated the new payloads and refreshed existing payloads to match current source. 63 published items: 18 components and 45 blocks.                                                     |
+| `pnpm run check`           | TypeScript; 49 component tests; 8 registry tests; schema and source consistency. Lint has 741 existing warnings and no errors. Targeted lint on new source, examples and tests is clean. |
+| `pnpm run build`           | Production build passed.                                                                                                                                                                 |
+| `pnpm run consumer:verify` | Fresh baseline build, actual shadcn registry installation, installed TypeScript/build and production HTTP checks passed under the same runtime.                                          |
 
 The independent consumer also passed browser editing, arrow-key radio selection,
 object-valued multiple selection, native FormData submission, Reset and submission of

@@ -1,26 +1,29 @@
 import assert from "node:assert/strict";
-import { test, afterEach } from "node:test";
-import { createElement as h, act, createRef, useState } from "react";
+import { readFile } from "node:fs/promises";
+import { afterEach, test } from "node:test";
+
+import { act, createRef, createElement as h, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { createAgent } from "@ui-sdk/react/agent";
-import { Textarea } from "../../registry/components/textarea.tsx";
-import { RadioGroup, Radio } from "../../registry/components/radio-group.tsx";
+
 import {
   Combobox,
-  ComboboxInput,
-  ComboboxLabel,
   ComboboxContent,
-  ComboboxList,
-  ComboboxItem,
   ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
   ComboboxItemIndicator,
+  ComboboxLabel,
+  ComboboxList,
 } from "../../registry/components/combobox.tsx";
 import {
   Field,
-  FieldLabel,
   FieldError,
+  FieldLabel,
 } from "../../registry/components/field.tsx";
-import { readFile } from "node:fs/promises";
+import { Radio, RadioGroup } from "../../registry/components/radio-group.tsx";
+import { Textarea } from "../../registry/components/textarea.tsx";
+
 let root, host;
 const agent = createAgent();
 async function settle(fn) {

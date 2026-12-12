@@ -1,13 +1,15 @@
 "use client";
+
 import { useId } from "react";
-import { Radio, RadioGroup } from "@/registry/components/radio-group";
+
 import {
   Field,
-  FieldLabel,
   FieldDescription,
+  FieldLabel,
   FieldLegend,
   FieldSet,
 } from "@/registry/components/field";
+import { Radio, RadioGroup } from "@/registry/components/radio-group";
 
 const options = [
   {

@@ -1,7 +1,11 @@
 import type { ComponentType } from "react";
 
 import type { DesignSystemId } from "@/config/design-systems";
+
 import type { BlockCategoryId } from "@/registry/categories";
+import type { BlockPreviewEstimate } from "@/components/blocks/block-preview-height";
+
+import type { BlockSeries } from "./block-series.ts";
 
 export type BlockStatus = "draft" | "published" | "archived";
 
@@ -17,6 +21,7 @@ export type RegistryFile = {
   target: string;
   type: RegistryFileType;
   shared?: boolean;
+  legacyOnly?: boolean;
 };
 
 export type BlockSourceFile = {
@@ -30,6 +35,15 @@ export type BlockImplementation = "shadcn" | "ui-sdk" | "independent";
 
 export type BlockCatalogEntry = {
   concept: string;
+  series: BlockSeries;
+  seriesNumber: number;
+  logicalId: string;
+  previewEstimate?: Partial<BlockPreviewEstimate>;
+  canonicalSlug: string;
+  formerLogicalId?: string;
+  formerCanonicalSlug?: string;
+  canonicalTitle: string;
+  canonicalRegistryName: string;
   collection: BlockCollection;
   implementation: BlockImplementation;
   id: `${DesignSystemId}/${string}`;
@@ -39,6 +53,7 @@ export type BlockCatalogEntry = {
   title: string;
   description: string;
   category: BlockCategoryId;
+  previousCategory?: BlockCategoryId;
   status: BlockStatus;
   registry: {
     type: "registry:block";
@@ -100,4 +115,34 @@ export type ComponentCatalogEntry = {
   };
 };
 
-export type RegistryCatalogEntry = BlockCatalogEntry | ComponentCatalogEntry;
+export type IllustrationCatalogEntry = Pick<
+  ComponentCatalogEntry,
+  | "id"
+  | "registryName"
+  | "slug"
+  | "title"
+  | "description"
+  | "category"
+  | "status"
+  | "registry"
+> & {
+  collection: "illustration";
+  usage: string;
+};
+
+export type RegistryCatalogEntry =
+  | BlockCatalogEntry
+  | ComponentCatalogEntry
+  | IllustrationCatalogEntry
+  | PageCatalogEntry;
+
+export type PageCatalogEntry = Omit<
+  BlockCatalogEntry,
+  "id" | "collection" | "category" | "previousCategory"
+> & {
+  id: `pages/${DesignSystemId}/${string}`;
+  collection: "page";
+  category: import("./page-categories").PageCategoryId;
+  previousCategory?: never;
+  legacyRegistryNames?: readonly string[];
+};

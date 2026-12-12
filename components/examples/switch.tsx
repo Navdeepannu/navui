@@ -1,5 +1,5 @@
-import { Switch } from "@/registry/components/switch";
 import { Field, FieldLabel } from "@/registry/components/field";
+import { Switch } from "@/registry/components/switch";
 
 export default function SwitchDefault() {
   return (

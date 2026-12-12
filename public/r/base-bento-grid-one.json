@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-bento-grid-one",
+  "title": "Bento Grid One",
+  "description": "An asymmetric grid featuring global reach, availability, connectivity, and growth.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@navui/connected-nodes",
+    "@navui/globe",
+    "@navui/growth-sparkline",
+    "@navui/uptime-tracker"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/base/bento-grid/bento-grid-one/bento-grid-one.tsx",
+      "content": "import { ConnectedNodes } from \"@/components/illustrations/connected-nodes\";\nimport { Globe } from \"@/components/illustrations/globe\";\nimport { GrowthSparkline } from \"@/components/illustrations/growth-sparkline\";\nimport { UptimeTracker } from \"@/components/illustrations/uptime-tracker\";\n\ntype Evidence = { id: string; label: string; status: string };\n\nexport default function ReleaseControlsGrid({\n  title = \"Built to go further.\",\n  evidence,\n  approval = \"Connect the tools you already use.\",\n  recovery = \"Keep the experience available as demand changes.\",\n}: {\n  title?: string;\n  evidence?: readonly Evidence[];\n  approval?: string;\n  recovery?: string;\n} = {}) {\n  return (\n    <section className=\"bg-background px-5 py-16 wrap-anywhere text-foreground sm:px-8 sm:py-24\">\n      <div className=\"mx-auto max-w-6xl\">\n        <h2 className=\"max-w-[18ch] text-4xl font-normal tracking-tight text-balance sm:text-5xl\">\n          {title}\n        </h2>\n        <div className=\"mt-9 grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-3\">\n          <article className=\"relative flex min-h-92 flex-col justify-between overflow-hidden bg-muted p-6 sm:p-8 md:col-span-2\">\n            <div className=\"relative z-10 max-w-56\">\n              <h3 className=\"text-2xl font-normal tracking-tight\">\n                Global by design\n              </h3>\n              <p className=\"mt-2 text-sm text-muted-foreground\">\n                Stay close to the people who use your product.\n              </p>\n            </div>\n            <Globe\n              label=\"\"\n              animate={false}\n              className=\"relative mx-auto mt-3 max-w-76 text-chart-2 sm:mt-0 md:-mb-24 md:ml-auto md:max-w-104\"\n            />\n          </article>\n          <article className=\"flex min-w-0 flex-col justify-between gap-8 bg-background p-6 sm:p-8\">\n            <div>\n              <h3 className=\"text-xl font-normal tracking-tight\">\n                Steady availability\n              </h3>\n              <p className=\"mt-2 text-sm text-muted-foreground\">{recovery}</p>\n            </div>\n            <UptimeTracker label=\"\" className=\"mb-3\" />\n          </article>\n          <article className=\"flex min-w-0 flex-col justify-between gap-6 bg-background p-6 sm:p-8 md:col-span-2\">\n            <div>\n              <h3 className=\"text-xl font-normal tracking-tight\">\n                Connected workflows\n              </h3>\n              <p className=\"mt-2 text-sm text-muted-foreground\">{approval}</p>\n            </div>\n            <ConnectedNodes className=\"mx-auto w-full max-w-xs\" />\n            {evidence && evidence.length > 0 && (\n              <dl className=\"grid gap-2 text-sm\">\n                {evidence.map((item) => (\n                  <div\n                    key={item.id}\n                    className=\"flex flex-wrap justify-between gap-x-2\"\n                  >\n                    <dt>{item.label}</dt>\n                    <dd className=\"text-muted-foreground\">{item.status}</dd>\n                  </div>\n                ))}\n              </dl>\n            )}\n          </article>\n          <article className=\"flex min-w-0 flex-col justify-between gap-6 bg-muted p-6 sm:p-8\">\n            <div>\n              <h3 className=\"text-xl font-normal tracking-tight\">\n                Room to grow\n              </h3>\n              <p className=\"mt-2 text-sm text-muted-foreground\">\n                Support progress from the first release onward.\n              </p>\n            </div>\n            <GrowthSparkline\n              label=\"\"\n              className=\"mx-auto w-full max-w-60 text-chart-2\"\n            />\n          </article>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport { ReleaseControlsGrid as BentoGridOne };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/bento-grid-one.tsx"
+    }
+  ],
+  "type": "registry:block",
+  "meta": {
+    "category": "bento-grid",
+    "series": "one",
+    "seriesNumber": 1,
+    "designSystem": "base",
+    "implementation": "independent",
+    "logicalId": "bento-grid-one"
+  }
+}

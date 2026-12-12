@@ -1,6 +1,7 @@
 import type { ComponentCatalogEntry } from "@/registry/types";
-import { getComponentDocumentationPolicy } from "./component-documentation-policy";
+
 import { requiredProps } from "./component-content";
+import { getComponentDocumentationPolicy } from "./component-documentation-policy";
 import { InlineCode } from "./inline-code";
 
 type ApiProp = ComponentCatalogEntry["api"][number];
@@ -129,7 +130,7 @@ export function ApiReference({ item }: { item: ComponentCatalogEntry }) {
       {groups.map((group) => (
         <div key={group.title} className="flex min-w-0 flex-col gap-3">
           {groups.length > 1 && (
-            <h3 className="text-sm font-medium leading-5">{group.title}</h3>
+            <h3 className="text-sm leading-5 font-medium">{group.title}</h3>
           )}
           <PropsTable
             title={group.title}

@@ -1,68 +1,100 @@
 "use client";
 
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 
-import { BLOCK_PREVIEW_HEIGHT_MESSAGE } from "@/components/blocks/block-preview-height";
+import {
+  BLOCK_PREVIEW_HEIGHT_MESSAGE,
+  readBlockPreviewMeasurement,
+} from "@/components/blocks/block-preview-height";
 
-type BlockPreviewResizeReporterProps = {
-  blockId: string;
-};
-
-export function BlockPreviewResizeReporter({
-  blockId,
-}: BlockPreviewResizeReporterProps) {
-  useEffect(() => {
+export function BlockPreviewResizeReporter({ blockId }: { blockId: string }) {
+  useLayoutEffect(() => {
     if (window.self === window.top) return;
 
-    const previewRoot = document.querySelector<HTMLElement>(
+    const root = document.querySelector<HTMLElement>(
       "[data-block-preview-root]",
     );
-
-    let lastHeight = 0;
+    const isComponent = blockId.startsWith("components/");
+    const content = isComponent
+      ? root
+      : root?.querySelector<HTMLElement>("[data-block-preview-content]");
+    if (!root || !content) return;
+    if (!isComponent) root.dataset.blockPreviewEmbedded = "";
+    const instance = window.name;
+    let ready =
+      isComponent || !document.fonts || document.fonts.status === "loaded";
+    let disposed = false;
     let pending = 0;
-    const reportHeight = () => {
+    let previous: ReturnType<typeof readBlockPreviewMeasurement> | undefined;
+
+    function reportHeight() {
       pending = 0;
-      const content = blockId.startsWith("components/")
-        ? previewRoot
-        : previewRoot?.firstElementChild;
-      const navigation = previewRoot?.querySelector("header > nav");
-      const height = Math.ceil(
-        Math.max(
-          content?.scrollHeight ?? document.documentElement.scrollHeight,
-          navigation?.getBoundingClientRect().bottom ?? 0,
-          previewRoot?.dataset.blockCategory === "header" ? 320 : 0,
-        ),
-      );
-
-      if (height <= 0 || height === lastHeight) return;
-      lastHeight = height;
-
+      if (!ready || !content) return;
+      const next = isComponent
+        ? {
+            height: Math.ceil(content.scrollHeight),
+            width: window.innerWidth,
+            failed: false,
+          }
+        : readBlockPreviewMeasurement(content, window.innerWidth);
+      if (next.height <= 0 || next.width <= 0) {
+        previous = undefined;
+        return;
+      }
+      if (
+        next.height === previous?.height &&
+        next.width === previous.width &&
+        next.failed === previous.failed
+      )
+        return;
+      previous = next;
       window.parent.postMessage(
-        { type: BLOCK_PREVIEW_HEIGHT_MESSAGE, blockId, height },
+        { type: BLOCK_PREVIEW_HEIGHT_MESSAGE, blockId, instance, ...next },
         window.location.origin,
       );
-    };
+    }
 
+    function schedule() {
+      if (!disposed && !pending)
+        pending = window.requestAnimationFrame(reportHeight);
+    }
+
+    const observer =
+      typeof ResizeObserver === "undefined"
+        ? undefined
+        : new ResizeObserver(schedule);
+    observer?.observe(content);
+    const headerObserver =
+      root.dataset.blockCategory === "header" &&
+      typeof MutationObserver !== "undefined"
+        ? new MutationObserver(schedule)
+        : undefined;
+    headerObserver?.observe(content, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ["aria-expanded"],
+    });
     reportHeight();
-
-    const schedule = () => {
-      if (!pending) pending = window.requestAnimationFrame(reportHeight);
-    };
-    const resizeObserver = new ResizeObserver(schedule);
-    if (previewRoot) resizeObserver.observe(previewRoot);
-    if (previewRoot?.firstElementChild)
-      resizeObserver.observe(previewRoot.firstElementChild);
-    const navigation = previewRoot?.querySelector("header > nav");
-    if (navigation) resizeObserver.observe(navigation);
-
-    window.addEventListener("load", schedule);
+    if (!ready) {
+      void document.fonts.ready.then(() => {
+        ready = true;
+        schedule();
+      });
+    }
+    document.fonts?.addEventListener("loadingdone", schedule);
+    window.addEventListener("load", schedule, true);
     window.addEventListener("resize", schedule);
 
     return () => {
-      resizeObserver.disconnect();
+      disposed = true;
+      observer?.disconnect();
+      headerObserver?.disconnect();
       window.cancelAnimationFrame(pending);
-      window.removeEventListener("load", schedule);
+      document.fonts?.removeEventListener("loadingdone", schedule);
+      window.removeEventListener("load", schedule, true);
       window.removeEventListener("resize", schedule);
+      delete root.dataset.blockPreviewEmbedded;
     };
   }, [blockId]);
 

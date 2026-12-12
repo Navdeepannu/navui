@@ -1,23 +1,28 @@
 import assert from "node:assert/strict";
-import { test, afterEach } from "node:test";
-import { createElement as h, act } from "react";
-import { createAgent } from "@ui-sdk/react/agent";
+import { afterEach, test } from "node:test";
+
+import { act, createElement as h } from "react";
 import { createRoot } from "react-dom/client";
+import { createAgent } from "@ui-sdk/react/agent";
+
+import {
+  BLOCK_PREVIEW_CHROME_PX,
+  clampBlockPreviewHeight,
+} from "../../components/blocks/block-preview-height.ts";
 import { BlockSourceExplorer } from "../../components/blocks/block-source-explorer.tsx";
+import { ApiReference } from "../../components/documentation/api-reference.tsx";
 import { CodeBlock } from "../../components/documentation/code-block.tsx";
-import { CompactExample } from "../../components/documentation/compact-example.tsx";
 import { CommandBlock } from "../../components/documentation/command-block.tsx";
+import { CompactExample } from "../../components/documentation/compact-example.tsx";
+import { getUsageCode } from "../../components/documentation/component-content.ts";
 import { InstallationTabs } from "../../components/documentation/installation-tabs.tsx";
 import { DocumentationCommand } from "../../components/documentation/package-manager-preference.tsx";
-import { ApiReference } from "../../components/documentation/api-reference.tsx";
-import { componentCatalog } from "../../registry/catalog.ts";
-import { getUsageCode } from "../../components/documentation/component-content.ts";
 import {
   getComponentPreviewSize,
   previewMinimumHeights,
 } from "../../components/documentation/preview-size.ts";
-import { clampBlockPreviewHeight, BLOCK_PREVIEW_CHROME_PX } from "../../components/blocks/block-preview-height.ts";
 import { highlightCode } from "../../lib/highlight-code.ts";
+import { componentCatalog } from "../../registry/catalog.ts";
 
 let root, host;
 async function mount(element) {
@@ -346,7 +351,7 @@ test("API tables expose required props and defaults with an upstream link for in
   );
 });
 
-test("Components and Blocks share the inset code foundation while only Blocks exposes file navigation", async () => {
+test("Block code uses a single frame with keyboard navigation and independent file copying", async () => {
   await mount(h(CodeBlock, { file }));
   const componentFrame = host.querySelector("[data-code-frame]");
   const componentSurface = componentFrame.querySelector("[data-code-surface]");
@@ -362,19 +367,68 @@ test("Components and Blocks share the inset code foundation while only Blocks ex
   assert.ok(
     componentSurface.querySelector("[data-code-content].code-line-numbers"),
   );
+  const primary = { ...file, target: "components/blocks/investor-one.tsx" };
+  const helper = {
+    ...file,
+    target: "components/ui/button.tsx",
+    code: "export const button = true;",
+  };
   await act(() =>
-    root.render(
-      h(BlockSourceExplorer, {
-        files: [file, { ...file, target: "helper.ts" }],
-      }),
+    root.render(h(BlockSourceExplorer, { files: [primary, helper] })),
+  );
+  const explorer = host.querySelector("[data-block-source-explorer]");
+  assert.ok(explorer);
+  assert.equal(explorer.querySelector("[data-code-frame]"), null);
+  assert.ok(
+    explorer.querySelector(
+      '[aria-label="Source code for components/blocks/investor-one.tsx"]',
     ),
   );
-  assert.ok(host.querySelector("[data-code-frame] > [data-code-surface]"));
-  assert.ok(host.querySelector('nav[aria-label="Source files"]'));
+  const nav = explorer.querySelector('nav[aria-label="Source files"]');
+  const row = (name) =>
+    [...nav.querySelectorAll("button")].find(
+      (button) => button.textContent.trim() === name,
+    );
+  row("ui").focus();
   await settle(() =>
-    [...host.querySelectorAll("nav button")]
-      .find((button) => button.textContent.includes("helper.ts"))
-      .click(),
+    document.activeElement.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }),
+    ),
   );
-  assert.ok(host.querySelector('[aria-label="Source code for helper.ts"]'));
+  assert.equal(document.activeElement, row("button.tsx"));
+  await settle(() => row("button.tsx").click());
+  assert.ok(
+    explorer.querySelector(
+      '[aria-label="Source code for components/ui/button.tsx"]',
+    ),
+  );
+  assert.equal(row("button.tsx").getAttribute("aria-current"), "page");
+
+  let copied;
+  Object.defineProperty(navigator, "clipboard", {
+    configurable: true,
+    value: {
+      writeText: async (value) => {
+        copied = value;
+      },
+    },
+  });
+  await settle(() =>
+    explorer.querySelector('[aria-label="Copy selected file"]').click(),
+  );
+  assert.equal(copied, helper.code);
+  await settle(() => row("ui").click());
+  assert.ok(!row("button.tsx"));
+  const select = explorer.querySelector(
+    'select[aria-label="Select source file"]',
+  );
+  await settle(() => {
+    select.value = primary.target;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  assert.ok(
+    explorer.querySelector(
+      '[aria-label="Source code for components/blocks/investor-one.tsx"]',
+    ),
+  );
 });

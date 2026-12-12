@@ -8,11 +8,11 @@ before it can be documented.
 
 ## Ownership audit
 
-| Ownership | Components | Source basis |
-| --- | --- | --- |
-| Foundation | Button, Dialog, Tabs, Field, Input, Select, Checkbox, Switch, Textarea, Radio Group, Combobox, Popover, Tooltip, Menu | Styled wrappers or exports of UI SDK React primitives. |
-| Extended | Magnetic Button | Adds pointer movement and spring behavior to the NavUI Button wrapper. |
-| Custom | Animated Numbers, Contribution Graph, Expandable Card, Keyboard Shortcut, Proximity Nav, Rail Nav | Original NavUI behavior or composition. Expandable Card uses UI SDK Dialog lifecycle. |
+| Ownership  | Components                                                                                                            | Source basis                                                                          |
+| ---------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Foundation | Button, Dialog, Tabs, Field, Input, Select, Checkbox, Switch, Textarea, Radio Group, Combobox, Popover, Tooltip, Menu | Styled wrappers or exports of UI SDK React primitives.                                |
+| Extended   | Magnetic Button                                                                                                       | Adds pointer movement and spring behavior to the NavUI Button wrapper.                |
+| Custom     | Animated Numbers, Contribution Graph, Expandable Card, Keyboard Shortcut, Proximity Nav, Rail Nav                     | Original NavUI behavior or composition. Expandable Card uses UI SDK Dialog lifecycle. |
 
 Ownership is about the component's public purpose and source, not whether it
 uses an SDK primitive internally. Custom compositions may rely on UI SDK

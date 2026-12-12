@@ -1,8 +1,16 @@
 import { XIcon } from "lucide-react";
+
 import { Button } from "@/registry/components/button";
 import {
-  Dialog, DialogBackdrop, DialogClose, DialogContent, DialogDescription,
-  DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
+  Dialog,
+  DialogBackdrop,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
 } from "@/registry/components/dialog";
 
 export default function ProjectDetails() {
@@ -13,9 +21,17 @@ export default function ProjectDetails() {
       <DialogContent className="flex flex-col gap-4">
         <DialogHeader className="relative pe-11">
           <DialogTitle>Launch dashboard</DialogTitle>
-          <DialogDescription>Project details for your workspace.</DialogDescription>
+          <DialogDescription>
+            Project details for your workspace.
+          </DialogDescription>
           <DialogClose
-            render={<Button variant="ghost" size="icon-sm" className="absolute end-0 top-0" />}
+            render={
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                className="absolute end-0 top-0"
+              />
+            }
             aria-label="Close project details"
           >
             <XIcon aria-hidden="true" />

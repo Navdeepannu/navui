@@ -351,7 +351,6 @@ interaction, accessibility, both themes, responsive sizing, and reduced motion
 where relevant. Confirm the registry installs in a separate app. Include
 copyable examples and document the NavUI-specific API. Button is the reference.
 
-
 ## Disclosure and scrolling primitives (beta.17)
 
 Accordion, Collapsible and Scroll Area are independent canonical registry items.
@@ -386,7 +385,6 @@ is opt-in for bounded nested surfaces, rather than imposed globally. Use named
 regions where helpful and the SDK controller for smooth navigation; it already
 respects reduced motion. Layout, dragging, native keyboard scrolling and animation
 feel require manual browser verification, separate from source/DOM tests.
-
 
 ## Numeric controls and feedback (beta.17)
 

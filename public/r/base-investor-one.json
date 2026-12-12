@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-investor-one",
+  "title": "Investor One",
+  "description": "A roster for investor names, logo marks, relationships and optional links.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@navui/block-ui-button",
+    "@navui/block-ui-svgs-accel",
+    "@navui/block-ui-svgs-salesforce",
+    "@navui/block-ui-svgs-y-combinator-mark"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/base/investors/investor-one/investor-one.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { ArrowUpRight } from \"lucide-react\";\n\nimport { Button } from \"@/components/ui/button\";\nimport { AccelLogo } from \"@/components/ui/svgs/accel\";\nimport { SalesforceLogo } from \"@/components/ui/svgs/salesforce\";\nimport { YCombinatorMark } from \"@/components/ui/svgs/y-combinator-mark\";\n\ntype Investor = {\n  id: string;\n  name: string;\n  relationship: string;\n  logo?: ReactNode;\n  href?: string;\n};\n\ntype InvestorIndexProps = {\n  title?: string;\n  description?: string;\n  investors?: readonly Investor[];\n  pressHref?: string;\n};\n\nconst defaultInvestors: readonly Investor[] = [\n  {\n    id: \"accel\",\n    name: \"Accel\",\n    relationship: \"Venture capital\",\n    logo: <AccelLogo className=\"h-8 w-auto\" />,\n    href: \"https://www.accel.com\",\n  },\n  {\n    id: \"salesforce\",\n    name: \"Salesforce Ventures\",\n    relationship: \"Corporate venture capital\",\n    logo: <SalesforceLogo className=\"h-12 w-auto text-[#00a1e0]\" />,\n    href: \"https://salesforceventures.com\",\n  },\n  {\n    id: \"y-combinator\",\n    name: \"Y Combinator\",\n    relationship: \"Startup accelerator\",\n    logo: <YCombinatorMark className=\"size-10\" />,\n    href: \"https://www.ycombinator.com\",\n  },\n];\n\nexport default function InvestorIndex({\n  title = \"Our investors\",\n  description = \"Backed by partners who believe in what we're building.\",\n  investors = defaultInvestors,\n  pressHref,\n}: InvestorIndexProps = {}) {\n  return (\n    <section className=\"bg-background px-5 py-16 text-foreground sm:px-8 sm:py-24\">\n      <div className=\"mx-auto max-w-5xl\">\n        {/* Section header */}\n        <div className=\"flex flex-wrap items-end justify-between gap-5\">\n          <div>\n            <h2 className=\"text-3xl tracking-tight text-balance sm:text-4xl lg:text-5xl\">\n              {title}\n            </h2>\n\n            {description && (\n              <p className=\"mt-3 max-w-lg text-sm leading-relaxed text-pretty text-muted-foreground sm:text-base\">\n                {description}\n              </p>\n            )}\n          </div>\n\n          {pressHref && (\n            <Button\n              variant=\"outline\"\n              size=\"sm\"\n              className=\"group gap-2\"\n              render={\n                <a href={pressHref} target=\"_blank\" rel=\"noopener noreferrer\" />\n              }\n            >\n              View press kit\n              <ArrowUpRight\n                aria-hidden=\"true\"\n                className=\"size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5\"\n              />\n            </Button>\n          )}\n        </div>\n\n        {/* Investor grid */}\n        {investors.length > 0 && (\n          <ul className=\"mt-8 grid border-t border-border md:grid-cols-3\">\n            {investors.map(({ id, name, relationship, logo, href }) => {\n              const content = (\n                <>\n                  {/* Investor logo */}\n                  <div\n                    aria-hidden=\"true\"\n                    className=\"flex h-14 w-24 shrink-0 items-center opacity-60 brightness-75 grayscale group-hover/investor:opacity-100 group-hover/investor:brightness-50 group-focus-visible/investor:opacity-100 group-focus-visible/investor:brightness-50 motion-safe:transition-[filter,opacity] motion-safe:duration-200 dark:brightness-125 dark:group-hover/investor:brightness-150 dark:group-focus-visible/investor:brightness-150 [&_svg]:max-w-full\"\n                  >\n                    {logo}\n                  </div>\n\n                  {/* Investor information */}\n                  <div className=\"min-w-0\">\n                    <h3 className=\"text-base font-medium tracking-tight wrap-anywhere sm:text-lg\">\n                      {name}\n                    </h3>\n\n                    <p className=\"mt-1.5 text-sm leading-relaxed text-muted-foreground\">\n                      {relationship}\n                    </p>\n                  </div>\n                </>\n              );\n\n              const cellClassName =\n                \"flex h-full min-w-0 items-center gap-4 py-6 md:flex-col md:items-start md:gap-5 md:px-6 md:py-7\";\n\n              return (\n                <li\n                  key={id}\n                  className=\"min-w-0 border-b border-border md:border-r md:last:border-r-0 md:[&:nth-child(3n)]:border-r-0\"\n                >\n                  {href ? (\n                    <a\n                      href={href}\n                      target=\"_blank\"\n                      rel=\"noopener noreferrer\"\n                      className={`${cellClassName} group/investor cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-inset`}\n                    >\n                      {content}\n                    </a>\n                  ) : (\n                    <div className={cellClassName}>{content}</div>\n                  )}\n                </li>\n              );\n            })}\n          </ul>\n        )}\n      </div>\n    </section>\n  );\n}\n\nexport { InvestorIndex as InvestorOne };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/investor-one.tsx"
+    }
+  ],
+  "type": "registry:block",
+  "meta": {
+    "category": "investors",
+    "series": "one",
+    "seriesNumber": 1,
+    "designSystem": "base",
+    "implementation": "shadcn",
+    "logicalId": "investor-one"
+  }
+}

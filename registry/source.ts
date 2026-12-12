@@ -2,13 +2,27 @@ import "server-only";
 
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+
 import { cache } from "react";
 import type { BundledLanguage } from "shiki";
-import { highlightCode } from "@/lib/highlight-code";
-export { highlightCode } from "@/lib/highlight-code";
 
-import { componentCatalog } from "@/registry/catalog";
-import type { RegistryCatalogEntry, BlockSourceFile } from "@/registry/types";
+import { highlightCode } from "@/lib/highlight-code";
+
+import {
+  displayInstallTarget,
+  resolveBlockDistribution,
+  resolveIllustrationDistribution,
+} from "@/registry/block-distribution";
+import { registryCatalog } from "@/registry/catalog";
+import type {
+  BlockCatalogEntry,
+  BlockSourceFile,
+  IllustrationCatalogEntry,
+  PageCatalogEntry,
+  RegistryCatalogEntry,
+} from "@/registry/types";
+
+export { highlightCode } from "@/lib/highlight-code";
 
 const languageByExtension = {
   ".css": "css",
@@ -80,22 +94,52 @@ export const readBlockSource = cache(async (sourcePath: string) => {
   );
 });
 
+const readBlockDistribution = cache(resolveBlockDistribution);
+
 export const readBlockSources = cache(
   async (
-    block: Pick<RegistryCatalogEntry, "registry">,
-  ): Promise<BlockSourceFile[]> =>
-    Promise.all(
-      collectSourceFiles(block.registry).map(async (file) => {
-        const target = normalizeSourceTarget(file.target);
-        const code = await readBlockSource(file.source);
-        const highlightedCode = await highlightCode(
-          code,
-          getSourceLanguage(target),
-        );
-
-        return { target, code, highlightedCode };
+    item:
+      | BlockCatalogEntry
+      | PageCatalogEntry
+      | IllustrationCatalogEntry
+      | Pick<RegistryCatalogEntry, "registry">,
+  ): Promise<BlockSourceFile[]> => {
+    const files =
+      "canonicalRegistryName" in item
+        ? readBlockDistribution(item).files
+        : "collection" in item && item.collection === "illustration"
+          ? resolveIllustrationDistribution(item).files
+          : await Promise.all(
+              collectSourceFiles(item.registry).map(async (file) => ({
+                ...file,
+                content: await readBlockSource(file.source),
+              })),
+            );
+    return Promise.all(
+      files.map(async (file) => {
+        const target = normalizeSourceTarget(displayInstallTarget(file.target));
+        return {
+          target,
+          code: file.content,
+          highlightedCode: await highlightCode(
+            file.content,
+            getSourceLanguage(target),
+          ),
+        };
       }),
-    ),
+    );
+  },
+);
+
+export const readBlockPresentation = cache(
+  async (block: BlockCatalogEntry | PageCatalogEntry) => {
+    const distribution = readBlockDistribution(block);
+    return {
+      sourceFiles: await readBlockSources(block),
+      dependencies: distribution.dependencies,
+      registryDependencies: distribution.item.registryDependencies,
+    };
+  },
 );
 
 function collectManifests(registry: RegistryCatalogEntry["registry"]) {
@@ -105,7 +149,7 @@ function collectManifests(registry: RegistryCatalogEntry["registry"]) {
     for (const name of manifest.registryDependencies) {
       if (!name.startsWith("@navui/") || visited.has(name)) continue;
       visited.add(name);
-      const item = componentCatalog.find(
+      const item = registryCatalog.find(
         (entry) => entry.registryName === name.slice(7),
       );
       if (!item) throw new Error(`Unknown NavUI source dependency: ${name}`);

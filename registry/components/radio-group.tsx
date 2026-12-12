@@ -1,7 +1,7 @@
 "use client";
 
-import * as Sdk from "@ui-sdk/react/radio";
 import type { ComponentProps } from "react";
+import * as Sdk from "@ui-sdk/react/radio";
 import { cn } from "cn";
 
 export { createRadioGroupController } from "@ui-sdk/react/radio";
@@ -42,8 +42,8 @@ export function Radio({ className, children, ...props }: RadioProps) {
           "before:absolute before:top-1/2 before:left-1/2 before:size-7 before:-translate-1/2 pointer-coarse:before:size-11",
           "data-checked:border-primary data-unchecked:not-data-disabled:not-data-readonly:hover:bg-accent",
           "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-          "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:bg-muted",
-          "group-data-invalid/radio-group:border-destructive group-aria-invalid/radio-group:border-destructive group-data-invalid/radio-group:focus-visible:ring-destructive group-aria-invalid/radio-group:focus-visible:ring-destructive data-invalid:border-destructive aria-invalid:border-destructive data-invalid:focus-visible:ring-destructive aria-invalid:focus-visible:ring-destructive",
+          "data-readonly:bg-muted data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          "group-aria-invalid/radio-group:border-destructive group-data-invalid/radio-group:border-destructive group-aria-invalid/radio-group:focus-visible:ring-destructive group-data-invalid/radio-group:focus-visible:ring-destructive aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive data-invalid:border-destructive data-invalid:focus-visible:ring-destructive",
           "motion-safe:transition-[color,background-color,border-color,box-shadow] motion-safe:duration-150",
           typeof className === "function" ? className(state) : className,
         )
@@ -63,7 +63,7 @@ export function RadioIndicator({
       {...props}
       className={(state) =>
         cn(
-          "pointer-events-none size-2 rounded-full bg-current data-unchecked:scale-75 data-unchecked:opacity-0 data-starting-style:scale-75 data-starting-style:opacity-0 data-ending-style:scale-75 data-ending-style:opacity-0 motion-safe:transition-[opacity,scale] motion-safe:duration-150",
+          "pointer-events-none size-2 rounded-full bg-current data-ending-style:scale-75 data-ending-style:opacity-0 data-starting-style:scale-75 data-starting-style:opacity-0 motion-safe:transition-[opacity,scale] motion-safe:duration-150 data-unchecked:scale-75 data-unchecked:opacity-0",
           typeof className === "function" ? className(state) : className,
         )
       }

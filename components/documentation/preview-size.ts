@@ -15,7 +15,10 @@ export const mobilePreviewMinimumHeights = {
 } as const satisfies Record<ComponentPreviewSize, number>;
 export const previewMobileBreakpoint = 640;
 
-export function getPreviewMinimumHeight(size: ComponentPreviewSize, width: number) {
+export function getPreviewMinimumHeight(
+  size: ComponentPreviewSize,
+  width: number,
+) {
   return width < previewMobileBreakpoint
     ? mobilePreviewMinimumHeights[size]
     : previewMinimumHeights[size];
@@ -42,7 +45,18 @@ const overlays = new Set([
   "tooltip",
   "menu",
 ]);
-const large = new Set(["ai-review-workspace", "resizable", "command", "rich-text-editor", "search-filter-builder", "reasoning-trail", "segment-spotlight", "expandable-card", "rail-nav", "proximity-nav"]);
+const large = new Set([
+  "ai-review-workspace",
+  "resizable",
+  "command",
+  "rich-text-editor",
+  "search-filter-builder",
+  "reasoning-trail",
+  "segment-spotlight",
+  "expandable-card",
+  "rail-nav",
+  "proximity-nav",
+]);
 export function getComponentPreviewSize(slug: string): ComponentPreviewSize {
   if (overlays.has(slug)) return "overlay";
   if (forms.has(slug)) return "form";

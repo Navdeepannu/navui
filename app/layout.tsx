@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-
-import { getLibraryNavigation } from "@/components/library/library-layout";
-
 import Script from "next/script";
-import { Navbar } from "@/components/site/navbar";
-import { ThemeProvider } from "@/components/theme-provider";
+import { cn } from "cn";
+
 import { siteConfig } from "@/config/site";
 import { fontVariables } from "@/lib/fonts";
-import { cn } from "cn";
+
+import { ThemeProvider } from "@/components/theme-provider";
 
 import "./globals.css";
 
@@ -31,11 +29,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           enableSystem
           disableTransitionOnChange
         >
-          <Navbar
-            componentNavigation={getLibraryNavigation("components")}
-            blockNavigation={getLibraryNavigation("blocks")}
-            proBlockNavigation={getLibraryNavigation("blocks", "pro")}
-          />
           {children}
         </ThemeProvider>
         <Script

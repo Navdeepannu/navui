@@ -1,9 +1,9 @@
-import { blockImplementations } from "@/registry/catalog";
 import { blockComponents } from "@/registry/components";
+import { blockImplementations } from "@/registry/catalog";
 import type { BlockDefinition } from "@/registry/types";
 
-export const blockDefinitions: readonly BlockDefinition[] = blockImplementations.map(
-  (block) => ({
+export const blockDefinitions: readonly BlockDefinition[] =
+  blockImplementations.map((block) => ({
     ...block,
     registry: {
       ...block.registry,
@@ -12,5 +12,4 @@ export const blockDefinitions: readonly BlockDefinition[] = blockImplementations
       files: block.registry.files,
     },
     component: blockComponents[block.id],
-  }),
-);
+  }));

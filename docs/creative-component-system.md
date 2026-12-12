@@ -66,12 +66,12 @@ Agent View retain their existing implementation.
 
 The canonical `registry/catalog.ts` owns the following independent policies:
 
-| Catalog state | Documentation and previews | Browsing and search | Registry |
-| --- | --- | --- | --- |
-| Published original | Existing URLs | Main collection | Listed and installable |
-| Published primitive | Existing URLs | Supporting Primitives group | Listed and installable |
-| Published with `discovery: "reference"` | Existing URLs | Omitted | Listed and installable |
-| Archived with `registry.unlisted: true` | 404, no replacement | Omitted, including related links | Direct payload remains installable; omitted from public index |
+| Catalog state                           | Documentation and previews | Browsing and search              | Registry                                                      |
+| --------------------------------------- | -------------------------- | -------------------------------- | ------------------------------------------------------------- |
+| Published original                      | Existing URLs              | Main collection                  | Listed and installable                                        |
+| Published primitive                     | Existing URLs              | Supporting Primitives group      | Listed and installable                                        |
+| Published with `discovery: "reference"` | Existing URLs              | Omitted                          | Listed and installable                                        |
+| Archived with `registry.unlisted: true` | 404, no replacement        | Omitted, including related links | Direct payload remains installable; omitted from public index |
 
 Resizable, Scroll Area, Progress and Collapsible use reference discovery. They
 remain available for direct documentation links and as actual dependencies.

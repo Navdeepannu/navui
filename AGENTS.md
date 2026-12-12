@@ -46,7 +46,9 @@ NavUI’s Base design system is free and uses a neutral light and dark foundatio
 Pro is a planned paid design system with no published blocks. Block design system,
 implementation family, and collection are independent. Use one catalog to resolve
 published shadcn/ui, UI SDK, and provider-independent variants across Marketing and
-Product. Keep existing `base-*` registry names, source paths, and `/blocks/base` links.
+Product. Keep legacy `base-*` registry names and `/blocks/base` links.
+Use the canonical logical ID for each source folder and primary filename. Use
+`-ui-sdk` for the UI SDK entrypoint in the same folder.
 Base blocks support both families. Share an entry when it is provider-independent.
 Use the stable original item and a separate `-ui-sdk` item when primitives differ.
 Verify both families in clean consumers and keep the same design and behavior.
@@ -93,7 +95,12 @@ registry names; archived documentation follows the retirement policy above.
 Use CSS-first default microinteractions; do not add foundation animation dependencies. Use native composition for shadcn/Base UI and UI SDK block implementations.
 Future premium collections require authored art direction, not palette swaps. Do not
 add commerce, access gates, authentication, or speculative kit adapters.
-Distribution uses the shadcn CLI and NavUI registry, with no separate CLI. No model
+Distribution uses the shadcn CLI and NavUI registry, with no separate CLI.
+Start each block category at `-one`. Block registry names use a canonical category and stable spelled-out series from
+`registry/block-series.ts`. Register both implementations under one logical ID.
+Use `registry/block-distribution.ts` to resolve preview sources, local dependencies,
+flat shadcn alias targets, and viewer content. Retain legacy install IDs and preview
+links as documented in `docs/block-authoring.md`. No model
 connection, generic plugin framework or backend belongs here. Agent integration is
 permitted in tests and the documentation-only preview inspector, including scoped,
 explicitly safe local demonstration actions. Never distribute that inspector or its
@@ -185,7 +192,7 @@ Do not default to generic AI-generated aesthetics such as:
 - Decorative charts or statistics without meaning.
 - Multiple competing accent colors.
 - Excessive animation.
-- Large empty hero sections with weak hierarchy.
+- Large empty hero section with weak hierarchy.
 
 Decoration must support the product concept rather than compensate for weak layout or hierarchy.
 

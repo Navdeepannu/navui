@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "block-ui-ascii-logo",
+  "title": "block-ui-ascii-logo",
+  "description": "Shared source used by NavUI blocks.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/ascii-logo.tsx",
+      "content": "import { cn } from \"cn\";\n\ntype AsciiLogoProps = {\n  src: string;\n  className?: string;\n  logoClassName?: string;\n};\n\nconst characters =\n  \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&*+=:\";\n\nfunction generateAscii(columns = 256, rows = 48) {\n  let seed = 42;\n\n  return Array.from({ length: rows }, () =>\n    Array.from({ length: columns }, () => {\n      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;\n\n      return characters[seed % characters.length];\n    }).join(\"\"),\n  ).join(\"\\n\");\n}\n\nconst ascii = generateAscii();\n\nconst textClassName = `\n  pointer-events-none absolute top-1/2 left-1/2\n  -translate-x-1/2 -translate-y-1/2\n  select-none whitespace-pre font-mono\n  text-[8px] leading-[10px] tracking-[0.12em]\n`;\n\nexport function AsciiLogo({ src, className, logoClassName }: AsciiLogoProps) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      className={cn(\n        \"relative isolate h-56 overflow-hidden rounded-xl border bg-muted/30\",\n        className,\n      )}\n    >\n      {/* Background ASCII field */}\n      <pre className={cn(textClassName, \"text-foreground/[0.12]\")}>{ascii}</pre>\n\n      {/* Logo mask */}\n      <div\n        className={cn(\n          \"absolute top-1/2 left-1/2 h-[70%] w-[40%] max-w-44\",\n          \"-translate-x-1/2 -translate-y-1/2\",\n          logoClassName,\n        )}\n        style={{\n          maskImage: `url(\"${src}\")`,\n          maskSize: \"contain\",\n          maskPosition: \"center\",\n          maskRepeat: \"no-repeat\",\n          maskMode: \"alpha\",\n        }}\n      >\n        {/* Foreground ASCII field */}\n        <pre className={cn(textClassName, \"text-foreground/90\")}>{ascii}</pre>\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/ascii-logo.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -4,8 +4,8 @@ import { useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
-import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const subscribeNoop = () => () => {};
 
@@ -18,7 +18,11 @@ function getStandaloneSnapshot() {
 }
 
 function useIsStandalone() {
-  return useSyncExternalStore(subscribeNoop, getStandaloneSnapshot, () => false);
+  return useSyncExternalStore(
+    subscribeNoop,
+    getStandaloneSnapshot,
+    () => false,
+  );
 }
 
 type BlockPreviewShellProps = {

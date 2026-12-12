@@ -1,16 +1,16 @@
-# Feature Section Two
+# Feature Section One
 
 Capture, Coordinate, and Release keep the existing workflow illustrations and
-responsive composition. The original `base-feature-section-two` item uses Base UI
-Tabs; `base-feature-section-two-ui-sdk` uses UI SDK Tabs. Both install the same
+responsive composition. The canonical `base-feature-section-one` item uses Base UI
+Tabs; `base-feature-section-one-ui-sdk` uses UI SDK Tabs. Both install the same
 shared presentation file. No documentation helpers or agent bridge are distributed.
 
 ## Installation
 
 ```bash
-pnpm dlx shadcn add @navui/base-feature-section-two
+pnpm dlx shadcn add @navui/base-feature-section-one
 # Or choose the UI SDK implementation:
-pnpm dlx shadcn add @navui/base-feature-section-two-ui-sdk
+pnpm dlx shadcn add @navui/base-feature-section-one-ui-sdk
 ```
 
 The original item declares `@base-ui/react`, `cn`, and `motion`. The SDK item
@@ -37,7 +37,7 @@ self-hosted URLs, or omit `backgroundImage` entirely for a semantic muted backdr
 The illustrations, captions, and controls work without loading those images.
 
 ```tsx
-<FeatureSectionTwo
+<FeatureSectionOne
   items={expandableFeatures.map(({ backgroundImage, ...item }) => item)}
 />
 ```

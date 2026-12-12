@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-content-section-six",
+  "title": "Content Section Six",
+  "description": "A readable editorial section with a separate margin note for the practical takeaway.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@navui/block-ui-button"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/base/content/content-section-six/content-section-six.tsx",
+      "content": "import { Button } from \"@/components/ui/button\";\n\nconst defaultParagraphs = [\n  \"A deployment timeline tells you when something shipped. A good release record also tells you what went out, who approved it and which evidence they considered.\",\n  \"Keep that context with the revision from the first review. During an incident, a teammate should be able to find the previous healthy artifact and understand the decision that put the current one in production.\",\n];\nexport default function ReleasePracticeEssay({\n  title = \"A release is a record of decisions.\",\n  paragraphs = defaultParagraphs,\n  takeaway = \"Record the decision next to the artifact and keep it readable after the rollout.\",\n  guideHref,\n}: {\n  title?: string;\n  paragraphs?: readonly string[];\n  takeaway?: string;\n  guideHref?: string;\n} = {}) {\n  return (\n    <section className=\"bg-background px-5 py-16 wrap-anywhere text-foreground sm:px-8 sm:py-24\">\n      <article className=\"mx-auto max-w-5xl\">\n        <header className=\"border-b border-border pb-6\">\n          <h2 className=\"max-w-[17ch] text-4xl font-normal tracking-tight text-balance sm:text-6xl\">\n            {title}\n          </h2>\n        </header>\n        <div className=\"mt-7 grid gap-7 md:grid-cols-[1.4fr_0.6fr] md:gap-14\">\n          <div className=\"min-w-0 space-y-4 [overflow-wrap:anywhere]\">\n            {paragraphs.map((paragraph, index) => (\n              <p\n                key={index}\n                className=\"max-w-[62ch] text-lg leading-relaxed text-muted-foreground\"\n              >\n                {paragraph}\n              </p>\n            ))}\n            {guideHref && (\n              <Button\n                variant=\"link\"\n                className=\"h-auto min-h-9 max-w-full whitespace-normal\"\n                render={<a href={guideHref} />}\n              >\n                Read the guide <span aria-hidden=\"true\">↗</span>\n              </Button>\n            )}\n          </div>\n          {takeaway && (\n            <aside\n              aria-label=\"Takeaway\"\n              className=\"self-start border-s-2 border-chart-2 ps-5 font-serif text-xl leading-snug [overflow-wrap:anywhere] sm:text-2xl\"\n            >\n              {takeaway}\n            </aside>\n          )}\n        </div>\n      </article>\n    </section>\n  );\n}\n\nexport { ReleasePracticeEssay as ContentSectionSix };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/content-section-six.tsx"
+    }
+  ],
+  "type": "registry:block",
+  "meta": {
+    "category": "content",
+    "series": "six",
+    "seriesNumber": 6,
+    "designSystem": "base",
+    "implementation": "shadcn",
+    "logicalId": "content-section-six"
+  }
+}

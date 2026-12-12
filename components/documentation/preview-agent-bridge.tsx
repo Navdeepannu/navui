@@ -1,7 +1,8 @@
 "use client";
 
-import { createAgent } from "@ui-sdk/react/agent";
 import { useEffect } from "react";
+import { createAgent } from "@ui-sdk/react/agent";
+
 import {
   allowedDemoActions,
   belongsToDemo,
@@ -12,8 +13,8 @@ import {
 import {
   isPreviewAgentRequest,
   PREVIEW_AGENT_CHANNEL,
-  type PreviewAgentResponse,
   type PreviewAgentRequest,
+  type PreviewAgentResponse,
 } from "./preview-agent-protocol";
 
 export function createPreviewAgentEnvironment(host: Window = window) {

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "block-sdk-accordion",
+  "title": "block-sdk-accordion",
+  "description": "Shared source used by NavUI blocks.",
+  "dependencies": [
+    "@ui-sdk/react@0.1.0-beta.17",
+    "@ui-sdk/core@0.1.0-beta.17",
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/blocks/base/sdk/accordion.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, ReactNode } from \"react\";\nimport {\n  AccordionHeader,\n  AccordionItem as AccordionItemPart,\n  AccordionPanel,\n  Accordion as AccordionRoot,\n  AccordionTrigger as AccordionTriggerPart,\n} from \"@ui-sdk/react/accordion\";\nimport { cn } from \"cn\";\nimport { ChevronDownIcon, ChevronUpIcon } from \"lucide-react\";\n\nfunction Accordion({\n  className,\n  ...props\n}: Omit<ComponentProps<typeof AccordionRoot>, \"className\"> & {\n  className?: string;\n}) {\n  return (\n    <AccordionRoot\n      data-slot=\"accordion\"\n      className={cn(\"flex w-full flex-col\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction AccordionItem({\n  className,\n  ...props\n}: Omit<ComponentProps<typeof AccordionItemPart>, \"className\"> & {\n  className?: string;\n}) {\n  return (\n    <AccordionItemPart\n      data-slot=\"accordion-item\"\n      className={cn(\"not-last:border-b\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction AccordionTrigger({\n  className,\n  children,\n  ...props\n}: Omit<\n  ComponentProps<typeof AccordionTriggerPart>,\n  \"className\" | \"children\"\n> & { className?: string; children?: ReactNode }) {\n  return (\n    <AccordionHeader className=\"flex\">\n      <AccordionTriggerPart\n        data-slot=\"accordion-trigger\"\n        className={cn(\n          \"group/accordion-trigger relative flex flex-1 items-start justify-between rounded-md border border-transparent py-4 text-left text-sm font-medium transition-all outline-none hover:underline focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:after:border-ring aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground\",\n          className,\n        )}\n        {...props}\n      >\n        {children}\n        <ChevronDownIcon\n          aria-hidden=\"true\"\n          data-slot=\"accordion-trigger-icon\"\n          className=\"pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden\"\n        />\n        <ChevronUpIcon\n          aria-hidden=\"true\"\n          data-slot=\"accordion-trigger-icon\"\n          className=\"pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline\"\n        />\n      </AccordionTriggerPart>\n    </AccordionHeader>\n  );\n}\n\nfunction AccordionContent({\n  className,\n  children,\n  ...props\n}: Omit<ComponentProps<typeof AccordionPanel>, \"className\" | \"children\"> & {\n  className?: string;\n  children?: ReactNode;\n}) {\n  return (\n    <AccordionPanel\n      data-slot=\"accordion-content\"\n      className=\"h-(--accordion-panel-height) overflow-hidden text-sm data-ending-style:h-0 data-starting-style:h-0 motion-safe:transition-[height] motion-safe:duration-200\"\n      {...props}\n    >\n      <div\n        className={cn(\n          \"pt-0 pb-4 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4\",\n          className,\n        )}\n      >\n        {children}\n      </div>\n    </AccordionPanel>\n  );\n}\n\nexport { Accordion, AccordionItem, AccordionTrigger, AccordionContent };\n",
+      "type": "registry:ui",
+      "target": "@components/blocks/sdk/accordion.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -64,7 +64,11 @@ export function CopyButton({
       ) : (
         <Copy aria-hidden="true" data-icon="inline-start" />
       )}
-      {showLabel ? currentLabel : <span className="sr-only">{currentLabel}</span>}
+      {showLabel ? (
+        currentLabel
+      ) : (
+        <span className="sr-only">{currentLabel}</span>
+      )}
     </Button>
   );
 }

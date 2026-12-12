@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-stats-three",
+  "title": "Stats Three",
+  "description": "A globe-led layout with one prominent reach metric and supporting figures.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@navui/dotted-world-map",
+    "@navui/globe"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/base/stats/stats-three/stats-three.tsx",
+      "content": "import type { MapLocation } from \"@/components/illustrations/dotted-world-map\";\nimport { Globe } from \"@/components/illustrations/globe\";\n\nconst exampleMetrics = [\n  { value: \"150+\", label: \"Countries reached\" },\n  { value: \"24k+\", label: \"Active users\" },\n  { value: \"120ms\", label: \"Response time\" },\n];\n\nexport default function StatsThree({\n  metrics = exampleMetrics,\n  heading = \"Reach beyond borders\",\n  markers,\n}: {\n  heading?: string;\n  metrics?: readonly { label: string; value: string }[];\n  markers?: readonly MapLocation[];\n} = {}) {\n  const [primary, ...support] = metrics;\n  return (\n    <section className=\"bg-background px-5 py-16 text-foreground sm:px-8 sm:py-24\">\n      <div className=\"mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16\">\n        <div>\n          {metrics === exampleMetrics && (\n            <p className=\"mb-4 text-sm text-muted-foreground\">\n              Example metrics\n            </p>\n          )}\n          <h2 className=\"text-4xl font-normal tracking-tight text-balance sm:text-5xl\">\n            {heading}\n          </h2>\n          <dl className=\"mt-8 grid gap-6\">\n            {primary && (\n              <div>\n                <dt className=\"text-sm text-muted-foreground\">\n                  {primary.label}\n                </dt>\n                <dd className=\"mt-2 text-6xl font-normal tracking-tighter tabular-nums sm:text-7xl\">\n                  {primary.value}\n                </dd>\n              </div>\n            )}\n            {support.length > 0 && (\n              <div className=\"flex flex-wrap gap-x-12 gap-y-4 border-t border-border pt-5\">\n                {support.map((metric) => (\n                  <div key={metric.label}>\n                    <dt className=\"text-sm text-muted-foreground\">\n                      {metric.label}\n                    </dt>\n                    <dd className=\"mt-1 text-2xl tabular-nums\">\n                      {metric.value}\n                    </dd>\n                  </div>\n                ))}\n              </div>\n            )}\n          </dl>\n        </div>\n        <Globe\n          markers={markers}\n          label=\"\"\n          className=\"mx-auto max-w-md text-chart-2\"\n        />\n      </div>\n    </section>\n  );\n}\n\nexport { StatsThree };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/stats-three.tsx"
+    }
+  ],
+  "type": "registry:block",
+  "meta": {
+    "category": "stats",
+    "series": "three",
+    "seriesNumber": 3,
+    "designSystem": "base",
+    "implementation": "independent",
+    "logicalId": "stats-three"
+  }
+}

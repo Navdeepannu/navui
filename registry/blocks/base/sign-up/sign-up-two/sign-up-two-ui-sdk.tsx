@@ -1,20 +1,20 @@
-'use client'
+"use client";
 
-import Link from 'next/link'
-import { Shader, FilmGrain, Swirl, WaveDistortion } from 'shaders/react'
-import type { SVGProps } from 'react'
+import type { SVGProps } from "react";
+import Link from "next/link";
+import { FilmGrain, Shader, Swirl, WaveDistortion } from "shaders/react";
 
-import { Logo } from './sign-up-two-logo'
-import { Button } from '../../sdk/button'
-import { Input } from '../../sdk/input'
-import { Label } from '../../sdk/label'
+import { Button } from "../../sdk/button";
+import { Input } from "../../sdk/input";
+import { Label } from "../../sdk/label";
+import { Logo } from "./sign-up-two-logo";
 
 function GitHubIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
       <path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.23c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.74-1.56-2.57-.29-5.27-1.28-5.27-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.09 0 4.42-2.71 5.38-5.29 5.67.42.36.79 1.06.79 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z" />
     </svg>
-  )
+  );
 }
 
 export default function SignUpTwo() {
@@ -107,7 +107,9 @@ export default function SignUpTwo() {
 
             <div className="my-6 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
               <hr className="border-dashed" />
-              <span className="text-xs text-muted-foreground">Or continue with</span>
+              <span className="text-xs text-muted-foreground">
+                Or continue with
+              </span>
               <hr className="border-dashed" />
             </div>
 
@@ -189,8 +191,8 @@ export default function SignUpTwo() {
               </h2>
 
               <p className="mt-3 max-w-sm text-sm text-white/80">
-                Join thousands of developers and teams using Hexora to manage projects, collaborate,
-                and ship faster.
+                Join thousands of developers and teams using Hexora to manage
+                projects, collaborate, and ship faster.
               </p>
 
               <div className="mt-6 space-y-2 text-sm text-white/90">
@@ -203,5 +205,5 @@ export default function SignUpTwo() {
         </div>
       </div>
     </section>
-  )
+  );
 }

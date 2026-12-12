@@ -1,8 +1,13 @@
 "use client";
 
 import { useState } from "react";
+
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from "@/registry/components/field";
 import { Switch } from "@/registry/components/switch";
-import { Field, FieldDescription, FieldLabel } from "@/registry/components/field";
 
 export default function ActivityStatus() {
   const [visible, setVisible] = useState(true);
@@ -12,7 +17,9 @@ export default function ActivityStatus() {
       <div className="grid gap-0.5">
         <FieldLabel>Show activity status</FieldLabel>
         <FieldDescription>
-          {visible ? "Teammates can see when you’re active." : "Your activity status is hidden."}
+          {visible
+            ? "Teammates can see when you’re active."
+            : "Your activity status is hidden."}
         </FieldDescription>
       </div>
       <Switch checked={visible} onCheckedChange={setVisible} />

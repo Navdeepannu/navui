@@ -1,21 +1,17 @@
 "use client";
 
-import {
-  CodeContent,
-  CodeFrame,
-  CodeSurface,
-} from "@/components/documentation/code-viewer";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type KeyboardEvent } from "react";
+import { cn } from "cn";
 import { Atom, ChevronRight, Folder, FolderOpen } from "lucide-react";
 
+import type { BlockSourceFile } from "@/registry/types";
 import {
   buildBlockSourceTree,
   getBlockSourceDirectoryPaths,
   type BlockSourceTreeNode,
 } from "@/components/blocks/block-source-tree";
 import { CopyButton } from "@/components/blocks/copy-button";
-import { cn } from "cn";
-import type { BlockSourceFile } from "@/registry/types";
+import { CodeContent } from "@/components/documentation/code-viewer";
 
 type BlockSourceExplorerProps = {
   files: BlockSourceFile[];
@@ -50,7 +46,7 @@ function FileTree({
   return (
     <ul className="flex flex-col">
       {nodes.map((node) => {
-        const paddingInlineStart = 8 + depth * 14;
+        const paddingInlineStart = 6 + depth * 9;
 
         if (node.type === "directory") {
           const isExpanded = expandedDirectories.has(node.path);
@@ -59,7 +55,7 @@ function FileTree({
             <li key={node.path}>
               <button
                 type="button"
-                className="flex h-8 w-full items-center gap-1.5 rounded-md pr-2 text-left text-xs text-muted-foreground outline-none transition-colors hover:bg-background/70 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60 motion-reduce:transition-none"
+                className="flex min-h-8 w-full items-center gap-1.5 rounded-sm py-1.5 pe-2 text-left text-xs text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset motion-reduce:transition-none"
                 style={{ paddingInlineStart }}
                 aria-expanded={isExpanded}
                 onClick={() => onToggleDirectory(node.path)}
@@ -79,7 +75,7 @@ function FileTree({
                 ) : (
                   <Folder aria-hidden="true" className="size-3.5 shrink-0" />
                 )}
-                <span className="truncate">{node.name}</span>
+                <span className="min-w-0 wrap-anywhere">{node.name}</span>
               </button>
 
               {isExpanded ? (
@@ -103,25 +99,18 @@ function FileTree({
             <button
               type="button"
               className={cn(
-                "flex h-8 w-full items-center rounded-md pr-2 text-left font-mono text-xs outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/60 motion-reduce:transition-none",
+                "flex min-h-8 w-full items-center gap-1.5 rounded-sm py-1.5 pe-2 text-left font-mono text-xs transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset motion-reduce:transition-none",
                 isSelected
-                  ? "text-foreground"
-                  : "text-muted-foreground hover:bg-background/70 hover:text-foreground",
+                  ? "bg-muted font-medium text-foreground"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground",
               )}
-              style={{ paddingInlineStart: paddingInlineStart + 10 }}
+              style={{ paddingInlineStart: paddingInlineStart + 14 }}
               aria-current={isSelected ? "page" : undefined}
               title={node.path}
               onClick={() => onSelect(node.path)}
             >
-              <span
-                className={cn(
-                  "flex min-w-0 max-w-full items-center gap-1.5 rounded-md px-2 py-1",
-                  isSelected && "bg-background shadow-xs",
-                )}
-              >
-                <SourceFileIcon />
-                <span className="truncate">{node.name}</span>
-              </span>
+              <SourceFileIcon />
+              <span className="min-w-0 wrap-anywhere">{node.name}</span>
             </button>
           </li>
         );
@@ -169,42 +158,69 @@ export function BlockSourceExplorer({ files }: BlockSourceExplorerProps) {
     });
   }
 
+  function navigateFiles(event: KeyboardEvent<HTMLElement>) {
+    if (
+      !(event.target instanceof HTMLButtonElement) ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      !["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)
+    )
+      return;
+
+    const buttons = [...event.currentTarget.querySelectorAll("button")];
+    const index = buttons.indexOf(event.target);
+    if (index < 0) return;
+    const next =
+      event.key === "Home"
+        ? 0
+        : event.key === "End"
+          ? buttons.length - 1
+          : index + (event.key === "ArrowDown" ? 1 : -1);
+    event.preventDefault();
+    buttons[next]?.focus();
+  }
+
   return (
-    <CodeFrame className="h-[min(88svh,60rem)] min-h-[24rem]">
-      <CodeSurface className="grid h-full grid-cols-[minmax(0,1fr)] md:grid-cols-[14rem_minmax(0,1fr)]">
-        <aside className="hidden min-h-0 min-w-0 flex-col border-r border-border/60 bg-muted/35 md:flex">
-          <div className="flex h-11 shrink-0 items-center border-b border-border/50 px-3 text-[11px] font-medium tracking-[0.12em] text-muted-foreground uppercase">
-            Files
-            <span className="ml-auto rounded-full bg-background/80 px-1.5 py-0.5 font-mono text-[9px] leading-none tracking-normal shadow-xs">
-              {files.length}
-            </span>
-          </div>
-          <nav
-            aria-label="Source files"
-            className="min-h-0 flex-1 overflow-y-auto p-2.5"
-          >
-            <FileTree
-              nodes={tree}
-              selectedPath={selectedFile.target}
-              expandedDirectories={expandedDirectories}
-              onSelect={selectFile}
-              onToggleDirectory={toggleDirectory}
-            />
-          </nav>
-        </aside>
-
-        <section
-          aria-label="Selected source file"
-          className="flex min-h-0 min-w-0 flex-col overflow-hidden"
+    <div
+      data-block-source-explorer=""
+      className="grid h-[clamp(23rem,72svh,49rem)] min-w-0 grid-cols-[minmax(0,1fr)] overflow-hidden rounded-lg border border-border bg-background md:grid-cols-[14rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)]"
+    >
+      <aside className="hidden min-h-0 min-w-0 flex-col border-e border-border bg-muted/25 md:flex">
+        <div className="flex min-h-10 shrink-0 items-center justify-between border-b border-border px-3 text-xs font-medium">
+          Files{" "}
+          <span className="font-mono text-muted-foreground">
+            {files.length}
+          </span>
+        </div>
+        <nav
+          aria-label="Source files"
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-1.5"
+          onKeyDown={navigateFiles}
         >
-          <div className="flex h-11 shrink-0 items-center gap-2 border-b border-border/70 bg-background px-2">
-            <SourceFileIcon className="size-4" />
+          <FileTree
+            nodes={tree}
+            selectedPath={selectedFile.target}
+            expandedDirectories={expandedDirectories}
+            onSelect={selectFile}
+            onToggleDirectory={toggleDirectory}
+          />
+        </nav>
+      </aside>
 
+      <section
+        aria-label="Selected source file"
+        className="flex min-h-0 min-w-0 flex-col overflow-hidden"
+      >
+        <div className="border-b border-border px-3 py-2 md:hidden">
+          <label className="flex items-center gap-2 text-xs font-medium">
+            Files{" "}
+            <span className="text-muted-foreground">({files.length})</span>
             <select
               value={selectedFile.target}
               onChange={(event) => selectFile(event.target.value)}
               aria-label="Select source file"
-              className="h-8 min-w-0 flex-1 truncate rounded-md border border-border/70 bg-background px-2 font-mono text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
+              className="min-h-9 min-w-0 flex-1 rounded-md border border-border bg-background px-2 font-mono text-xs focus-visible:outline-2 focus-visible:outline-ring"
             >
               {files.map((file) => (
                 <option key={file.target} value={file.target}>
@@ -212,31 +228,31 @@ export function BlockSourceExplorer({ files }: BlockSourceExplorerProps) {
                 </option>
               ))}
             </select>
+          </label>
+        </div>
 
-            <code
-              className="hidden min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground md:block"
-              title={selectedFile.target}
-            >
-              {selectedFile.target}
-            </code>
-
-            <CopyButton
-              value={selectedFile.code}
-              label="Copy selected file"
-              copiedLabel="File copied"
-              showLabel={false}
-              className="shrink-0"
-            />
-          </div>
-
-          <CodeContent
+        <div className="flex min-h-10 shrink-0 items-center gap-2 border-b border-border px-3 py-1">
+          <SourceFileIcon />
+          <code className="min-w-0 flex-1 font-mono text-xs wrap-anywhere text-muted-foreground">
+            {selectedFile.target}
+          </code>
+          <CopyButton
             key={selectedFile.target}
-            className="code-unbounded min-h-0 flex-1"
-            html={selectedFile.highlightedCode}
-            label={`Source code for ${selectedFile.target}`}
+            value={selectedFile.code}
+            label="Copy selected file"
+            copiedLabel="File copied"
+            showLabel={false}
+            className="shrink-0"
           />
-        </section>
-      </CodeSurface>
-    </CodeFrame>
+        </div>
+
+        <CodeContent
+          key={selectedFile.target}
+          className="code-unbounded min-h-0 flex-1 overscroll-contain"
+          html={selectedFile.highlightedCode}
+          label={`Source code for ${selectedFile.target}`}
+        />
+      </section>
+    </div>
   );
 }

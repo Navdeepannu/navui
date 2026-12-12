@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-page-legal-one",
+  "title": "Legal One",
+  "description": "A reusable legal document with native anchor navigation and configurable editorial content.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/pages/base/privacy-policy/legal-one.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\nexport type LegalSection = { id: string; title: string; content: ReactNode };\nexport type LegalOneProps = {\n  title?: string;\n  updatedAt?: string;\n  updatedLabel?: string;\n  introduction?: ReactNode;\n  sections?: readonly LegalSection[];\n};\n\nconst exampleSections: readonly LegalSection[] = [\n  {\n    id: \"information\",\n    title: \"Information we collect\",\n    content:\n      \"Describe the information your organization collects, the sources it comes from and the purposes for which it is used.\",\n  },\n  {\n    id: \"use\",\n    title: \"How information is used\",\n    content:\n      \"Explain each purpose for processing information and the choices available to people using your service.\",\n  },\n  {\n    id: \"sharing\",\n    title: \"Sharing and service providers\",\n    content:\n      \"Identify the categories of recipients and service providers involved in delivering your service, including any relevant international transfers.\",\n  },\n  {\n    id: \"retention\",\n    title: \"Retention and deletion\",\n    content:\n      \"Describe your actual retention periods and explain how a person can ask for their information to be deleted.\",\n  },\n  {\n    id: \"rights\",\n    title: \"Your choices and rights\",\n    content:\n      \"Explain the rights that apply to your audience and provide a working process for exercising them.\",\n  },\n  {\n    id: \"contact\",\n    title: \"Questions and contact\",\n    content:\n      \"Provide your organization’s verified contact details and explain how policy updates will be communicated.\",\n  },\n];\n\nexport default function LegalOne({\n  title = \"Privacy policy\",\n  updatedAt = \"2026-12-11\",\n  updatedLabel,\n  introduction = \"Illustrative legal layout and sample content. This is not a legally validated policy. Adapt it to your practices and obtain appropriate review before publishing.\",\n  sections = exampleSections,\n}: LegalOneProps = {}) {\n  return (\n    <main className=\"bg-background px-5 py-16 text-foreground sm:px-8 sm:py-24\">\n      <article className=\"mx-auto max-w-6xl\">\n        <header className=\"grid max-w-2xl gap-5\">\n          <h1 className=\"text-4xl font-medium tracking-tight sm:text-5xl\">\n            {title}\n          </h1>\n          <p className=\"text-sm text-muted-foreground\">\n            Last updated{\" \"}\n            <time dateTime={updatedAt}>{updatedLabel ?? updatedAt}</time>\n          </p>\n          <div className=\"leading-relaxed text-muted-foreground\">\n            {introduction}\n          </div>\n        </header>\n        <div className=\"mt-12 grid gap-10 border-t pt-8 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-20\">\n          <aside>\n            <nav\n              aria-label=\"On this page\"\n              className=\"grid gap-3 lg:sticky lg:top-8\"\n            >\n              <h2 className=\"mb-1 text-sm font-medium\">On this page</h2>\n              {sections.map((section) => (\n                <a\n                  key={section.id}\n                  href={`#${section.id}`}\n                  className=\"w-fit rounded-sm py-1 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-ring\"\n                >\n                  {section.title}\n                </a>\n              ))}\n            </nav>\n          </aside>\n          <div className=\"grid max-w-prose min-w-0 gap-12\">\n            {sections.map((section) => (\n              <section key={section.id} id={section.id} className=\"scroll-mt-8\">\n                <h2 className=\"text-xl font-medium tracking-tight sm:text-2xl\">\n                  {section.title}\n                </h2>\n                <div className=\"mt-4 leading-8 break-words text-muted-foreground [&_a]:underline [&_h3]:mt-6 [&_h3]:font-medium [&_h3]:text-foreground [&_p+p]:mt-4\">\n                  {section.content}\n                </div>\n              </section>\n            ))}\n          </div>\n        </div>\n      </article>\n    </main>\n  );\n}\n\nexport { LegalOne };\n",
+      "type": "registry:component",
+      "target": "@components/pages/legal-one.tsx"
+    }
+  ],
+  "type": "registry:block",
+  "meta": {
+    "category": "privacy-policy",
+    "collection": "page",
+    "series": "one",
+    "seriesNumber": 1,
+    "designSystem": "base",
+    "implementation": "independent",
+    "logicalId": "legal-one"
+  }
+}

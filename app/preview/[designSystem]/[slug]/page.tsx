@@ -1,26 +1,27 @@
-import {
-  getComponentPreviewSize,
-  previewMinimumHeights,
-  mobilePreviewMinimumHeights,
-} from "@/components/documentation/preview-size";
-import { blockHref } from "@/registry/block-selection";
 import type { CSSProperties } from "react";
-import { BLOCK_PREVIEW_CHROME_PX } from "@/components/blocks/block-preview-height";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { BlockPreviewBoundary } from "@/components/blocks/block-preview-boundary";
-import { BlockPreviewResizeReporter } from "@/components/blocks/block-preview-resize-reporter";
-import { HeaderOnePreview } from "@/components/blocks/header-one-preview";
-import { BlockPreviewShell } from "@/components/blocks/block-preview-shell";
-import { DesignSystemRoot } from "@/components/design-system-root";
-import { PreviewAgentBridge } from "@/components/documentation/preview-agent-bridge";
+import { isDesignSystemId } from "@/config/design-systems";
+
+import { getBlockDefinition, publishedBlocks } from "@/registry/blocks";
+import { blockHref } from "@/registry/block-selection";
+import { getBlockSlugs } from "@/registry/block-series";
 import {
   getComponentPreview,
   getComponentPreviewSlugs,
 } from "@/registry/component-previews";
-import { isDesignSystemId } from "@/config/design-systems";
-import { getBlockDefinition, publishedBlocks } from "@/registry/blocks";
+import { BlockPreviewBoundary } from "@/components/blocks/block-preview-boundary";
+import { BLOCK_PREVIEW_CHROME_PX } from "@/components/blocks/block-preview-height";
+import { BlockPreviewResizeReporter } from "@/components/blocks/block-preview-resize-reporter";
+import { BlockPreviewShell } from "@/components/blocks/block-preview-shell";
+import { DesignSystemRoot } from "@/components/design-system-root";
+import { PreviewAgentBridge } from "@/components/documentation/preview-agent-bridge";
+import {
+  getComponentPreviewSize,
+  mobilePreviewMinimumHeights,
+  previewMinimumHeights,
+} from "@/components/documentation/preview-size";
 
 type BlockPreviewPageProps = {
   params: Promise<{
@@ -33,10 +34,12 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   return [
-    ...publishedBlocks.map((block) => ({
-      designSystem: block.designSystem,
-      slug: block.slug,
-    })),
+    ...publishedBlocks.flatMap((block) =>
+      getBlockSlugs(block).map((slug) => ({
+        designSystem: block.designSystem,
+        slug,
+      })),
+    ),
     ...getComponentPreviewSlugs().map((slug) => ({
       designSystem: "components",
       slug,
@@ -65,7 +68,7 @@ export async function generateMetadata({
   if (!block) return {};
 
   return {
-    title: `${block.title} Preview`,
+    title: `${block.canonicalTitle} Preview`,
     description: block.description,
   };
 }
@@ -117,7 +120,7 @@ export default async function BlockPreviewPage({
   if (!block) notFound();
 
   const Block = block.component;
-  const backPath = `${blockHref(`/blocks/${block.designSystem}/${block.category}`, block.slug === block.concept || block.implementation === "independent" ? {} : { implementation: block.implementation })}#${block.concept}`;
+  const backPath = `${blockHref(`/blocks/${block.designSystem}/${block.category}`, block.slug === block.concept || block.implementation === "independent" ? {} : { implementation: block.implementation })}#${block.logicalId}`;
 
   return (
     <DesignSystemRoot
@@ -128,10 +131,18 @@ export default async function BlockPreviewPage({
       className="min-h-0"
     >
       <BlockPreviewResizeReporter blockId={block.id} />
-      <BlockPreviewShell backPath={backPath} title={block.title}>
-        <BlockPreviewBoundary blockId={block.id}>
-          {block.concept === "header-one" ? <HeaderOnePreview Header={Block} /> : <Block />}
-        </BlockPreviewBoundary>
+      <BlockPreviewShell backPath={backPath} title={block.canonicalTitle}>
+        <div
+          data-block-preview-content=""
+          data-preview-menu-space={
+            ["header-three", "header-four"].includes(block.logicalId) ||
+            undefined
+          }
+        >
+          <BlockPreviewBoundary blockId={block.id}>
+            <Block />
+          </BlockPreviewBoundary>
+        </div>
       </BlockPreviewShell>
     </DesignSystemRoot>
   );

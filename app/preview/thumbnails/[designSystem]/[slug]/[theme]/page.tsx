@@ -1,7 +1,10 @@
 import { notFound } from "next/navigation";
-import { getBlockDefinition, publishedBlocks } from "@/registry/blocks";
-import { blockCategories } from "@/registry/categories";
+
 import { isDesignSystemId } from "@/config/design-systems";
+
+import { getBlockDefinition, publishedBlocks } from "@/registry/blocks";
+import { getBlockSlugs } from "@/registry/block-series";
+import { blockCategories } from "@/registry/categories";
 import { DesignSystemRoot } from "@/components/design-system-root";
 
 export const dynamicParams = false;
@@ -12,11 +15,13 @@ export function generateStaticParams() {
       blockCategories.some((category) => category.thumbnail === block.slug),
     )
     .flatMap((block) =>
-      ["light", "dark"].map((theme) => ({
-        designSystem: block.designSystem,
-        slug: block.slug,
-        theme,
-      })),
+      getBlockSlugs(block).flatMap((slug) =>
+        ["light", "dark"].map((theme) => ({
+          designSystem: block.designSystem,
+          slug,
+          theme,
+        })),
+      ),
     );
 }
 
@@ -34,7 +39,7 @@ export default async function ThumbnailPage({
   const block = getBlockDefinition(designSystem, slug);
   if (
     !block ||
-    !blockCategories.some((category) => category.thumbnail === slug)
+    !blockCategories.some((category) => category.thumbnail === block.slug)
   )
     notFound();
   const Block = block.component;
@@ -42,6 +47,7 @@ export default async function ThumbnailPage({
     <DesignSystemRoot
       designSystem={designSystem}
       data-block-thumbnail=""
+      data-natural-size=""
       data-category={block.category}
       className={theme}
     >

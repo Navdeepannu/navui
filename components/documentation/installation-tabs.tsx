@@ -1,7 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Tabs, TabsList, TabsTab, TabsPanel } from "@/registry/components/tabs";
+
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@/registry/components/tabs";
 
 export function InstallationTabs({
   command,

@@ -1,23 +1,25 @@
 "use client";
 
 import { useId, useState, type ReactNode, type RefObject } from "react";
-import { ChevronDownIcon, ScanSearchIcon, RotateCcwIcon } from "lucide-react";
+import type { AgentComponent } from "@ui-sdk/react/agent";
 import {
   Collapsible,
-  CollapsibleTrigger,
   CollapsiblePanel,
+  CollapsibleTrigger,
 } from "@ui-sdk/react/collapsible";
-import type { AgentComponent } from "@ui-sdk/react/agent";
-import { Button } from "@/registry/components/button";
-import { Tabs, TabsList, TabsTab, TabsPanel } from "@/registry/components/tabs";
 import { cn } from "cn";
+import { ChevronDownIcon, RotateCcwIcon, ScanSearchIcon } from "lucide-react";
+
+import { Button } from "@/registry/components/button";
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@/registry/components/tabs";
+import { CopyButton } from "@/components/blocks/copy-button";
+
 import {
   AgentViewActions,
   AgentViewEditor,
   useAgentViewActions,
   type AgentEditor,
 } from "./agent-view-actions";
-import { CopyButton } from "@/components/blocks/copy-button";
 import { AgentViewJson } from "./agent-view-json";
 import { InlineCode } from "./inline-code";
 import { usePreviewAgent } from "./use-preview-agent";
@@ -100,7 +102,7 @@ function StateProperty({
   return (
     <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-1">
       <dt>
-        <code className="font-mono text-[13px] font-normal leading-5 wrap-anywhere">
+        <code className="font-mono text-[13px] leading-5 font-normal wrap-anywhere">
           {name}
         </code>
         <span aria-hidden="true">:</span>
@@ -187,7 +189,7 @@ function ComponentRow({
           className="block min-w-0 px-4 pt-4 pb-2 text-start font-normal @min-[40rem]/agent-inspector:table-cell @min-[40rem]/agent-inspector:py-4"
         >
           <div className="flex min-w-0 flex-col items-start gap-2">
-            <span className="text-sm font-medium leading-5 wrap-anywhere">
+            <span className="text-sm leading-5 font-medium wrap-anywhere">
               {entry.label || "Unnamed component"}
             </span>
             <InlineCode>{entry.component}</InlineCode>
@@ -378,12 +380,12 @@ export function AgentView({
         <CollapsibleTrigger
           aria-label="Agent View"
           aria-describedby={statusId}
-          className="group flex min-h-10 w-full items-center gap-2 rounded-lg px-3 py-2 text-start outline-none hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring pointer-coarse:min-h-11"
+          className="group flex min-h-10 w-full items-center gap-2 rounded-lg px-3 py-2 text-start outline-none hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset pointer-coarse:min-h-11"
         >
           <ScanSearchIcon aria-hidden="true" className="size-4 shrink-0" />
-          <span className="text-sm font-medium leading-5">Agent View</span>
+          <span className="text-sm leading-5 font-medium">Agent View</span>
           {status === "live" && (
-            <span className="text-[13px] font-normal leading-5 text-muted-foreground tabular-nums">
+            <span className="text-[13px] leading-5 font-normal text-muted-foreground tabular-nums">
               {snapshot.length}{" "}
               {snapshot.length === 1 ? "component" : "components"}
             </span>
@@ -391,7 +393,11 @@ export function AgentView({
           <span
             id={statusId}
             role="status"
-            className={status === "live" ? "sr-only" : "ms-auto flex items-center gap-2 text-[13px] font-normal leading-5 text-muted-foreground"}
+            className={
+              status === "live"
+                ? "sr-only"
+                : "ms-auto flex items-center gap-2 text-[13px] leading-5 font-normal text-muted-foreground"
+            }
           >
             <span
               aria-hidden="true"
@@ -415,7 +421,10 @@ export function AgentView({
           </span>
           <ChevronDownIcon
             aria-hidden="true"
-            className={cn("size-4 shrink-0 group-data-open:rotate-180 motion-safe:transition-transform motion-safe:duration-150", status === "live" && "ms-auto")}
+            className={cn(
+              "size-4 shrink-0 group-data-open:rotate-180 motion-safe:transition-transform motion-safe:duration-150",
+              status === "live" && "ms-auto",
+            )}
           />
         </CollapsibleTrigger>
       </h3>

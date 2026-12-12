@@ -6,6 +6,7 @@ import {
   ChevronRightIcon,
   SlidersHorizontalIcon,
 } from "lucide-react";
+
 import { Button } from "@/registry/components/button";
 import {
   Menu,

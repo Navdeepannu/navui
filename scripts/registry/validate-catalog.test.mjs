@@ -14,6 +14,10 @@ function createBlock(overrides = {}) {
     registryName: "base-blog-section-one",
     designSystem: "base",
     slug: "blog-section-one",
+    logicalId: "blog-one",
+    canonicalSlug: "blog-one",
+    seriesNumber: 1,
+    implementation: "independent",
     category: "blog",
     status: "published",
     registry: {
@@ -22,8 +26,7 @@ function createBlock(overrides = {}) {
       registryDependencies: [],
       files: [
         {
-          source:
-            "registry/blocks/base/blog/blog-section-one/blog-section-one.tsx",
+          source: "registry/blocks/base/blog/blog-one/blog-one.tsx",
           target: "components/blocks/base/blog/blog-section-one.tsx",
           type: "registry:component",
         },

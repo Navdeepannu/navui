@@ -1,74 +1,207 @@
-import { readFile, writeFile, readdir, unlink } from "node:fs/promises";
+import { readdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { designSystems } from "../../config/design-systems.ts";
-import { registryCatalog, isRegistryItemAvailable } from "../../registry/catalog.ts";
+import {
+  resolveBlockDistribution,
+  resolveIllustrationDistribution,
+} from "../../registry/block-distribution.ts";
+import {
+  isRegistryItemAvailable,
+  registryCatalog,
+} from "../../registry/catalog.ts";
 import { blockCategories } from "../../registry/categories.ts";
+import { illustrationCatalog } from "../../registry/illustration-catalog.ts";
+import { pageCategories } from "../../registry/page-categories.ts";
 import { validateBlockCatalog } from "./validate-catalog.mjs";
 
-const root = process.cwd();
-const outputPath = path.join(root, "registry.json");
-const publicIndexOnly = process.argv.includes("--public-index");
-const checkOnly = process.argv.includes("--check");
-
 validateBlockCatalog(registryCatalog, {
-  designSystemIds: designSystems.map((designSystem) => designSystem.id),
+  designSystemIds: designSystems.map((system) => system.id),
   categoryIds: blockCategories.map((category) => category.id),
+  pageCategoryIds: pageCategories.map((category) => category.id),
 });
 
 const registry = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "navui",
   homepage: "https://navui.dev",
-  items: registryCatalog
-    .filter(isRegistryItemAvailable)
-    .map((block) => ({
-      name: block.registryName,
-      type: block.registry.type,
-      title: block.title,
-      description: block.description,
-      dependencies: [...block.registry.dependencies],
-      registryDependencies: [...block.registry.registryDependencies],
-      files: block.registry.files.map((file) => ({
-        path: file.source,
-        target: file.target,
-        type: file.type,
-      })),
-    })),
+  items: [],
+};
+const payloads = new Map();
+const listed = new Set();
+const checkOnly = process.argv.includes("--check");
+const sourceOnly = process.argv.includes("--source-only");
+const payloadDir = "public/r";
+
+function addItem(item, isListed) {
+  const {
+    name,
+    type,
+    title,
+    description,
+    dependencies,
+    registryDependencies,
+    meta,
+  } = item;
+  const files = item.files.map(({ source, target, type, content }) => ({
+    path: source,
+    content,
+    type,
+    target,
+  }));
+  const payload = {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name,
+    title,
+    description,
+    dependencies,
+    registryDependencies,
+    files,
+    type,
+    ...(meta && { meta }),
+  };
+  const existing = payloads.get(item.name);
+  if (existing && JSON.stringify(existing) !== JSON.stringify(payload)) {
+    throw new Error(`Conflicting registry definitions for "${item.name}".`);
+  }
+  if (!existing) {
+    payloads.set(item.name, payload);
+    registry.items.push({
+      name,
+      type,
+      title,
+      description,
+      dependencies,
+      registryDependencies,
+      ...(meta && { meta }),
+      files: files.map(({ path, target, type }) => ({ path, target, type })),
+    });
+  }
+  if (isListed) listed.add(item.name);
+}
+
+const illustrationNames = new Set(
+  illustrationCatalog.map((item) => item.registryName),
+);
+const addSharedItem = (item) => {
+  if (!illustrationNames.has(item.name)) addItem(item, false);
 };
 
-const listedNames = new Set(registryCatalog.filter(item => item.status === "published").map(item => item.registryName));
-const publicIndex = { ...registry, items: registry.items.filter(item => listedNames.has(item.name)) };
-const publicIndexPath = path.join(root, "public/r/registry.json");
+for (const block of registryCatalog.filter(isRegistryItemAvailable)) {
+  if (
+    block.registry.type === "registry:block" &&
+    "canonicalRegistryName" in block
+  ) {
+    const canonical = resolveBlockDistribution(block);
+    addItem(canonical.item, block.status === "published");
+    canonical.shared.forEach(addSharedItem);
+    if (block.collection === "page") {
+      for (const name of block.legacyRegistryNames ?? []) {
+        const former = name === "base-customer-story-two";
+        const legacy = name === "base-release-handoff-story";
+        const exportName = legacy
+          ? "ReleaseHandoffStory"
+          : former
+            ? "CustomerStoryTwo"
+            : "CustomerStoryOne";
+        const target = legacy
+          ? "components/blocks/base/customer-story/release-handoff-story.tsx"
+          : `@components/blocks/customer-story-${former ? "two" : "one"}.tsx`;
+        const exports =
+          exportName === "CustomerStoryOne"
+            ? "default, CustomerStoryOne"
+            : `default, CustomerStoryOne as ${exportName}`;
+        addItem(
+          {
+            ...canonical.item,
+            name,
+            dependencies: [],
+            registryDependencies: [`@navui/${canonical.item.name}`],
+            files: [
+              {
+                source: block.registry.files[0].source,
+                target,
+                type: "registry:component",
+                content: `export { ${exports} } from "@/components/pages/customer-story-one";\n`,
+              },
+            ],
+          },
+          false,
+        );
+      }
+    }
 
-const nextContents = `${JSON.stringify(registry, null, 2)}\n`;
+    if (block.formerCanonicalSlug) {
+      const former = resolveBlockDistribution(block, "former");
+      addItem(former.item, false);
+      former.shared.forEach(addSharedItem);
+    }
 
-if (publicIndexOnly) {
-  await writeFile(publicIndexPath, `${JSON.stringify(publicIndex, null, 2)}\n`);
-  console.log("Generated listed public registry index.");
-} else if (checkOnly) {
-  let currentContents = "";
-
-  try {
-    currentContents = await readFile(outputPath, "utf8");
-  } catch {
-    // A missing registry is reported as drift below.
-  }
-
-  const publicContents = await readFile(publicIndexPath, "utf8").catch(() => "");
-  if (currentContents !== nextContents || publicContents !== `${JSON.stringify(publicIndex, null, 2)}\n`) {
-    console.error(
-      "registry.json is out of date. Run `pnpm run registry:build`.",
+    if (
+      block.registryName !== canonical.item.name &&
+      block.slug !== block.formerCanonicalSlug
+    ) {
+      const legacy = resolveBlockDistribution(block, "legacy");
+      addItem(legacy.item, false);
+      legacy.shared.forEach(addSharedItem);
+    }
+  } else if (block.collection === "illustration") {
+    const resolved = resolveIllustrationDistribution(block);
+    addItem(resolved.item, block.status === "published");
+    resolved.shared.forEach(addSharedItem);
+  } else {
+    addItem(
+      {
+        name: block.registryName,
+        type: block.registry.type,
+        title: block.title,
+        description: block.description,
+        dependencies: [...block.registry.dependencies],
+        registryDependencies: [...block.registry.registryDependencies],
+        files: await Promise.all(
+          block.registry.files.map(async (file) => ({
+            ...file,
+            content: await readFile(file.source, "utf8"),
+          })),
+        ),
+      },
+      block.status === "published",
     );
+  }
+}
+
+async function output(file, data, prettyNewline = true) {
+  const contents = JSON.stringify(data, null, 2) + (prettyNewline ? "\n" : "");
+  if (!checkOnly) {
+    await writeFile(file, contents);
+    return;
+  }
+  if ((await readFile(file, "utf8").catch(() => "")) !== contents) {
+    console.error(`${file} is out of date. Run pnpm run registry:build.`);
     process.exitCode = 1;
   }
-} else {
-  const publishedNames = new Set(registry.items.map((item) => `${item.name}.json`));
-  for (const filename of await readdir(path.join(root, "public/r"))) {
-    if (filename.endsWith(".json") && filename !== "registry.json" && !publishedNames.has(filename)) {
-      await unlink(path.join(root, "public/r", filename));
+}
+
+await output("registry.json", registry);
+if (!sourceOnly) {
+  await output(path.join(payloadDir, "registry.json"), {
+    ...registry,
+    items: registry.items.filter((item) => listed.has(item.name)),
+  });
+  for (const [name, item] of payloads)
+    await output(path.join(payloadDir, `${name}.json`), item, false);
+  for (const filename of await readdir(payloadDir)) {
+    if (
+      filename === "registry.json" ||
+      !filename.endsWith(".json") ||
+      payloads.has(filename.slice(0, -5))
+    )
+      continue;
+    if (checkOnly) {
+      console.error(`Stale registry payload: ${filename}`);
+      process.exitCode = 1;
+    } else {
+      await unlink(path.join(payloadDir, filename));
     }
   }
-  await writeFile(outputPath, nextContents);
-  console.log(`Generated ${path.relative(root, outputPath)}.`);
 }

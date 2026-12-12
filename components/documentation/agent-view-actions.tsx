@@ -3,26 +3,28 @@
 import { useEffect, useRef, useState } from "react";
 import type { AgentComponent } from "@ui-sdk/react/agent";
 import { CheckIcon, ChevronDownIcon } from "lucide-react";
+
 import { Button } from "@/registry/components/button";
-import { Input } from "@/registry/components/input";
 import { Checkbox } from "@/registry/components/checkbox";
-import { Field, FieldLabel, FieldGroup } from "@/registry/components/field";
+import { Field, FieldGroup, FieldLabel } from "@/registry/components/field";
+import { Input } from "@/registry/components/input";
 import {
   Select,
-  SelectTrigger,
-  SelectValue,
   SelectContent,
   SelectGroup,
   SelectItem,
   SelectItemIndicator,
+  SelectTrigger,
+  SelectValue,
 } from "@/registry/components/select";
+
+import { InlineCode } from "./inline-code";
 import type {
+  AgentChoice,
   DemoAction,
   DemoCommand,
-  AgentChoice,
 } from "./preview-agent-protocol";
 import type { usePreviewAgent } from "./use-preview-agent";
-import { InlineCode } from "./inline-code";
 
 type AgentConnection = ReturnType<typeof usePreviewAgent>;
 export type AgentEditor = "value" | "choices";
@@ -161,7 +163,7 @@ function ChoiceEditor({
     }
   }
   return (
-    <div className="flex min-w-0 max-w-2xl flex-col gap-3">
+    <div className="flex max-w-2xl min-w-0 flex-col gap-3">
       <Field>
         <FieldLabel>Search choices</FieldLabel>
         <Input
@@ -440,7 +442,7 @@ function ValueEditor({
     );
   return (
     <form
-      className="min-w-0 max-w-2xl"
+      className="max-w-2xl min-w-0"
       onSubmit={(event) => {
         event.preventDefault();
         if (allowed && !busy)

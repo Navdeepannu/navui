@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "floating-logos",
+  "title": "Floating Logos",
+  "description": "Staggered icon tiles on a softly masked dot field.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/illustrations/floating-logos.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { Boxes, Cloud, Code2, GitBranch, Layers3, Zap } from \"lucide-react\";\n\ntype FloatingLogo = {\n  id: string;\n  name: string;\n  group?: string;\n  icon?: ReactNode;\n  wordmark?: ReactNode;\n};\n\nconst exampleLogos = [\n  { id: \"source\", name: \"Source\", icon: <Code2 /> },\n  { id: \"build\", name: \"Build\", icon: <Boxes /> },\n  { id: \"branch\", name: \"Branch\", icon: <GitBranch /> },\n  { id: \"layers\", name: \"Layers\", icon: <Layers3 /> },\n  { id: \"cloud\", name: \"Cloud\", icon: <Cloud /> },\n  { id: \"launch\", name: \"Launch\", icon: <Zap /> },\n];\n\nexport function FloatingLogos({\n  tools = exampleLogos,\n  className,\n  animate = true,\n}: {\n  tools?: readonly FloatingLogo[];\n  className?: string;\n  animate?: boolean;\n}) {\n  if (!tools.length) return null;\n  return (\n    <div className={className}>\n      <div className=\"relative mx-auto max-w-3xl\">\n        {/* Decorative dot field */}\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-0 bg-[radial-gradient(var(--border)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)] [background-size:18px_18px]\"\n        />\n\n        <ul className=\"relative grid grid-cols-3 justify-items-center gap-x-4 gap-y-8 py-12 sm:grid-cols-6 sm:py-16\">\n          {tools.map(({ id, name, icon, wordmark, group }, index) => (\n            <li\n              key={`${group}-${id}`}\n              className=\"sm:odd:-translate-y-4 sm:even:translate-y-4\"\n            >\n              <div\n                style={{\n                  animationDelay: `${(index % 6) * 0.1}s`,\n                }}\n                className={`grid size-20 place-items-center rounded-2xl border border-border bg-card p-4 shadow-md sm:size-24 sm:rounded-3xl${animate ? \"motion-safe:animate-[navui-logo-float_4s_ease-in-out_1]\" : \"\"}`}\n              >\n                <span\n                  aria-hidden=\"true\"\n                  className=\"flex max-w-full items-center justify-center [&_img]:max-h-9 [&_img]:max-w-full [&_svg]:size-9\"\n                >\n                  {wordmark ?? icon ?? name}\n                </span>\n\n                <span className=\"sr-only\">{name}</span>\n              </div>\n            </li>\n          ))}\n        </ul>\n      </div>\n      <style>{`\n        @keyframes navui-logo-float {\n          0%, 100% {\n            transform: translateY(0);\n          }\n          35% {\n            transform: translateY(-7px);\n          }\n          70% {\n            transform: translateY(3px);\n          }\n        }\n      `}</style>\n    </div>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/illustrations/floating-logos.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

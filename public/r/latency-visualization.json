@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "latency-visualization",
+  "title": "Latency Visualization",
+  "description": "Ordered latency samples with an optional reference line.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/illustrations/latency-visualization.tsx",
+      "content": "const sample = [96, 117, 104, 141, 110, 92, 127, 109, 124, 97, 118, 102];\n\nexport function LatencyVisualization({\n  values,\n  threshold,\n  label,\n  className,\n  accent = \"currentColor\",\n  animate = false,\n}: {\n  values?: readonly number[];\n  threshold?: number;\n  label?: string;\n  className?: string;\n  accent?: string;\n  animate?: boolean;\n}) {\n  const data = (values ?? sample).filter(\n    (value) => Number.isFinite(value) && value >= 0,\n  );\n  const reference =\n    threshold !== undefined && Number.isFinite(threshold) && threshold >= 0\n      ? threshold\n      : undefined;\n  const max = data.reduce(\n    (largest, value) => Math.max(value, largest),\n    Math.max(1, reference ?? 0),\n  );\n  const step = 240 / Math.max(data.length, 1);\n  const description =\n    label === \"\"\n      ? undefined\n      : `${label ?? (values ? \"Latency in milliseconds\" : \"Example latency in milliseconds\")}. ${data.length ? `Samples: ${data.join(\", \")}` : \"No data\"}.${reference === undefined ? \"\" : ` Threshold: ${reference} ms.`}`;\n  return (\n    <svg\n      viewBox=\"0 0 240 84\"\n      role={description ? \"img\" : undefined}\n      aria-label={description}\n      aria-hidden={!description}\n      className={className}\n      fill=\"none\"\n    >\n      <path d=\"M0 80H240\" stroke=\"currentColor\" opacity=\".17\" />\n      {data.map((value, index) => (\n        <rect\n          key={index}\n          x={index * step + step * 0.18}\n          y={80 - (value / max) * 72}\n          width={step * 0.64}\n          height={(value / max) * 72}\n          rx={Math.min(step * 0.12, 2)}\n          fill={accent}\n          fillOpacity={\n            reference !== undefined && value >= reference ? 0.9 : 0.45\n          }\n          className={\n            animate ? \"motion-safe:animate-in motion-safe:fade-in\" : undefined\n          }\n          style={\n            animate\n              ? {\n                  animationDelay: `${Math.min(index * 22, 500)}ms`,\n                  animationFillMode: \"both\",\n                }\n              : undefined\n          }\n        />\n      ))}\n      {reference !== undefined && (\n        <path\n          d={`M0 ${80 - (reference / max) * 72}H240`}\n          stroke=\"currentColor\"\n          strokeDasharray=\"3 4\"\n          opacity=\".72\"\n        />\n      )}\n    </svg>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/illustrations/latency-visualization.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

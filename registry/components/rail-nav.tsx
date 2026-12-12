@@ -1,12 +1,10 @@
 "use client";
 
 // Copyright (c) 2026 Navdeep Singh. MIT license; see LICENSE.
-
 import * as React from "react";
 import { useControllableState } from "@radix-ui/react-use-controllable-state";
-import { motion, useReducedMotion } from "motion/react";
-
 import { cn } from "cn";
+import { motion, useReducedMotion } from "motion/react";
 
 export type RailNavItem = {
   label: React.ReactNode;
@@ -293,10 +291,10 @@ export function RailNav({
           className={cn(
             "absolute top-1/2 right-0 z-10 flex max-h-[min(70dvh,calc(100dvh-8rem))] min-w-max -translate-y-1/2 flex-col items-end gap-2 overflow-y-auto overscroll-contain py-2 transition-[opacity,filter] duration-200 ease-out motion-reduce:transition-none",
             expanded
-              ? "opacity-100 blur-0"
+              ? "blur-0 opacity-100"
               : "pointer-events-none opacity-0 blur-[3px]",
             touchToggle && expanded && "pt-12",
-            focusWithin && "duration-0 delay-0 blur-0",
+            focusWithin && "blur-0 delay-0 duration-0",
           )}
         >
           {items.map((item, index) => {
@@ -340,7 +338,7 @@ export function RailNav({
                 className={cn(
                   "rounded-md px-1.5 py-0.5 text-right text-sm leading-5 font-medium tracking-tight text-muted-foreground outline-hidden",
                   "transition-colors duration-150 hover:text-foreground",
-                  "focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                  "focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
                   "aria-[current=location]:text-foreground",
                   isVisible && "text-foreground/80",
                   item.className,

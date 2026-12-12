@@ -1,14 +1,16 @@
 "use client";
+
 import { useState } from "react";
-import { Textarea } from "@/registry/components/textarea";
+
 import { Button } from "@/registry/components/button";
 import {
   Field,
-  FieldLabel,
   FieldDescription,
   FieldError,
   FieldGroup,
+  FieldLabel,
 } from "@/registry/components/field";
+import { Textarea } from "@/registry/components/textarea";
 
 export default function Example() {
   const [value, setValue] = useState("");

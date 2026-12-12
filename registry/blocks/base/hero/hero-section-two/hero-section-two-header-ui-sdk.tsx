@@ -1,17 +1,19 @@
-'use client'
-import Link from 'next/link'
-import { Button } from '../../sdk/button'
-import { useId, useRef, useState } from 'react'
-import { Hexagon, PanelRight, X } from 'lucide-react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import LogoMark from './hero-section-two-logo'
+"use client";
+
+import { useId, useRef, useState } from "react";
+import Link from "next/link";
+import { Hexagon, PanelRight, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+
+import { Button } from "../../sdk/button";
+import LogoMark from "./hero-section-two-logo";
 
 const navLinks = [
-  { name: 'About', href: '#link' },
-  { name: 'Features', href: '#link' },
-  { name: 'Blog', href: '#link' },
-  { name: 'Contact Us', href: '#link' },
-]
+  { name: "About", href: "#link" },
+  { name: "Features", href: "#link" },
+  { name: "Blog", href: "#link" },
+  { name: "Contact Us", href: "#link" },
+];
 
 export default function HeaderTwo() {
   return (
@@ -19,7 +21,7 @@ export default function HeaderTwo() {
       <DesktopNavbar />
       <MobileNavbar />
     </header>
-  )
+  );
 }
 
 function DesktopNavbar() {
@@ -61,30 +63,33 @@ function DesktopNavbar() {
         </div>
       </div>
     </nav>
-  )
+  );
 }
 
 function MobileNavbar() {
-  const [open, setOpen] = useState(false)
-  const mobileMenuId = useId()
-  const menuTrigger = useRef<HTMLButtonElement>(null)
+  const [open, setOpen] = useState(false);
+  const mobileMenuId = useId();
+  const menuTrigger = useRef<HTMLButtonElement>(null);
   const closeMenu = () => {
-    setOpen(false)
-    menuTrigger.current?.focus()
-  }
-  const shouldReduceMotion = useReducedMotion()
+    setOpen(false);
+    menuTrigger.current?.focus();
+  };
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <nav
       className="relative z-50 flex justify-between bg-neutral-900 px-4 py-3 md:hidden"
       onKeyDown={(event) => {
-        if (event.defaultPrevented || event.key !== 'Escape' || !open) return
-        event.preventDefault()
-        closeMenu()
+        if (event.defaultPrevented || event.key !== "Escape" || !open) return;
+        event.preventDefault();
+        closeMenu();
       }}
     >
       <div className="flex items-center gap-2">
-        <Hexagon aria-hidden="true" className="size-6 fill-muted stroke-neutral-300 stroke-2" />
+        <Hexagon
+          aria-hidden="true"
+          className="size-6 fill-muted stroke-neutral-300 stroke-2"
+        />
         <span className="font-semibold text-muted">Nav UI</span>
       </div>
 
@@ -95,10 +100,13 @@ function MobileNavbar() {
         aria-controls={mobileMenuId}
         ref={menuTrigger}
         onClick={() => {
-          setOpen(!open)
+          setOpen(!open);
         }}
       >
-        <PanelRight aria-hidden="true" className="size-5 text-background open:hidden" />
+        <PanelRight
+          aria-hidden="true"
+          className="size-5 text-background open:hidden"
+        />
       </button>
 
       <AnimatePresence>
@@ -106,15 +114,17 @@ function MobileNavbar() {
           <motion.div
             id={mobileMenuId}
             initial={
-              shouldReduceMotion ? { opacity: 0 } : { opacity: 0, backdropFilter: 'blur(0px)' }
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, backdropFilter: "blur(0px)" }
             }
-            animate={{ opacity: 1, backdropFilter: 'blur(15px)' }}
+            animate={{ opacity: 1, backdropFilter: "blur(15px)" }}
             exit={
               shouldReduceMotion
                 ? { opacity: 0 }
                 : {
                     opacity: 0,
-                    backdropFilter: 'blur(0px)',
+                    backdropFilter: "blur(0px)",
                   }
             }
             transition={{
@@ -135,7 +145,10 @@ function MobileNavbar() {
                 aria-label="Close navigation menu"
                 onClick={closeMenu}
               >
-                <X aria-hidden="true" className="absolute top-4 right-4 size-6 text-muted" />
+                <X
+                  aria-hidden="true"
+                  className="absolute top-4 right-4 size-6 text-muted"
+                />
               </button>
             </div>
 
@@ -143,9 +156,14 @@ function MobileNavbar() {
               {navLinks.map((item, index) => (
                 <motion.div
                   key={item.name}
-                  initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: -4 }}
+                  initial={
+                    shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: -4 }
+                  }
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.2, delay: shouldReduceMotion ? 0 : index * 0.06 }}
+                  transition={{
+                    duration: 0.2,
+                    delay: shouldReduceMotion ? 0 : index * 0.06,
+                  }}
                 >
                   <Link
                     href={item.href}
@@ -161,5 +179,5 @@ function MobileNavbar() {
         )}
       </AnimatePresence>
     </nav>
-  )
+  );
 }

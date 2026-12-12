@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-release-archive-intro",
+  "title": "Secondary Hero One",
+  "description": "An editorial introduction for a release archive with a compact release index.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@navui/block-ui-badge"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/base/secondary-hero/secondary-hero-one/secondary-hero-one.tsx",
+      "content": "import { Badge } from \"@/components/ui/badge\";\n\ntype Release = { id: string; version: string; title: string; href?: string };\nconst defaultReleases: readonly Release[] = [\n  { id: \"review\", version: \"2.8\", title: \"Environment review queues\" },\n  { id: \"history\", version: \"2.7\", title: \"Portable change history\" },\n  { id: \"access\", version: \"2.6\", title: \"Scoped reviewer access\" },\n];\nexport default function ReleaseArchiveIntro({\n  title = \"Every change, in context.\",\n  description = \"Follow what shipped, why it changed and what your team should do next.\",\n  releases = defaultReleases,\n}: {\n  title?: string;\n  description?: string;\n  releases?: readonly Release[];\n} = {}) {\n  return (\n    <section className=\"bg-background px-5 py-16 wrap-anywhere text-foreground sm:px-8 sm:py-28\">\n      <div className=\"mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]\">\n        <div>\n          <p className=\"mb-5 flex items-center gap-3 text-sm font-medium text-muted-foreground\">\n            <span className=\"h-px w-8 bg-current\" /> Release archive\n          </p>\n          <h2 className=\"max-w-[12ch] text-5xl leading-[0.98] tracking-tight text-pretty [overflow-wrap:anywhere] sm:text-6xl lg:text-7xl\">\n            {title}\n          </h2>\n          <p className=\"mt-6 max-w-[40ch] text-lg leading-relaxed text-muted-foreground\">\n            {description}\n          </p>\n        </div>\n        {releases.length > 0 && (\n          <div className=\"relative isolate min-w-0 rounded-3xl border border-border bg-muted/60 p-5 sm:p-10\">\n            <div\n              aria-hidden=\"true\"\n              className=\"absolute inset-0 -z-10 rounded-[inherit] bg-[repeating-linear-gradient(135deg,transparent_0_13px,var(--border)_13px_14px)] [mask-image:linear-gradient(to_bottom_right,black,transparent_75%)] opacity-70\"\n            />\n            <div className=\"rounded-xl border border-border bg-card shadow-sm\">\n              <div className=\"flex items-center justify-between gap-4 border-b border-border px-4 py-3 sm:px-5\">\n                <span className=\"text-sm font-medium\">Change log</span>\n                <span className=\"font-mono text-xs text-muted-foreground\">\n                  {releases.length} entries\n                </span>\n              </div>\n              <ul className=\"divide-y divide-border\">\n                {releases.map(({ id, version, title, href }) => (\n                  <li\n                    key={id}\n                    className=\"grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-3 px-4 py-4 sm:px-5\"\n                  >\n                    <Badge\n                      variant=\"outline\"\n                      className=\"max-w-24 [overflow-wrap:anywhere] whitespace-normal\"\n                    >\n                      v{version}\n                    </Badge>\n                    {href ? (\n                      <a\n                        href={href}\n                        className=\"rounded-sm font-medium [overflow-wrap:anywhere] hover:underline focus-visible:outline-2 focus-visible:outline-ring\"\n                      >\n                        {title} <span aria-hidden=\"true\">↗</span>\n                      </a>\n                    ) : (\n                      <span className=\"font-medium [overflow-wrap:anywhere]\">\n                        {title}\n                      </span>\n                    )}\n                  </li>\n                ))}\n              </ul>\n            </div>\n          </div>\n        )}\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/base/secondary-hero/release-archive-intro.tsx"
+    }
+  ],
+  "type": "registry:block",
+  "meta": {
+    "category": "secondary-hero",
+    "series": "one",
+    "seriesNumber": 1,
+    "designSystem": "base",
+    "implementation": "shadcn",
+    "logicalId": "secondary-hero-one"
+  }
+}

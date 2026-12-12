@@ -1,0 +1,30 @@
+export const pageCategories = [
+  { group: "Company", id: "about", name: "About" },
+  { group: "Company", id: "customers", name: "Customers" },
+  { group: "Company", id: "customer-stories", name: "Customer stories" },
+  { group: "Company", id: "careers", name: "Careers" },
+  { group: "Company", id: "investors", name: "Investors" },
+  { group: "Company", id: "contact", name: "Contact" },
+  { group: "Product", id: "landing", name: "Landing pages" },
+  { group: "Product", id: "pricing", name: "Pricing" },
+  { group: "Product", id: "security", name: "Security and compliance" },
+  { group: "Product", id: "integrations", name: "Integrations" },
+  { group: "Resources", id: "blog", name: "Blog" },
+  { group: "Resources", id: "blog-article", name: "Blog article" },
+  { group: "Resources", id: "changelog", name: "Changelog" },
+  { group: "Resources", id: "documentation", name: "Documentation" },
+  { group: "Legal", id: "privacy-policy", name: "Privacy policy" },
+  { group: "Legal", id: "terms", name: "Terms and conditions" },
+  { group: "Legal", id: "cookies", name: "Cookie policy" },
+  { group: "Authentication", id: "sign-in", name: "Sign in" },
+  { group: "Authentication", id: "sign-up", name: "Sign up" },
+  {
+    group: "Authentication",
+    id: "password-recovery",
+    name: "Password recovery",
+  },
+  { group: "System", id: "not-found", name: "404 / Not found" },
+  { group: "System", id: "error", name: "Error pages" },
+] as const;
+
+export type PageCategoryId = (typeof pageCategories)[number]["id"];

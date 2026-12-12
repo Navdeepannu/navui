@@ -2,10 +2,18 @@
 
 import { useRef, useState } from "react";
 import { FileTextIcon, LoaderCircleIcon } from "lucide-react";
+
 import { Button } from "@/registry/components/button";
 import {
-  Dialog, DialogBackdrop, DialogClose, DialogContent, DialogDescription,
-  DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
+  Dialog,
+  DialogBackdrop,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
 } from "@/registry/components/dialog";
 
 export default function GenerateReportDialog() {
@@ -41,17 +49,30 @@ export default function GenerateReportDialog() {
         <DialogContent className="grid gap-4">
           <DialogHeader>
             <DialogTitle>Generate activity report</DialogTitle>
-            <DialogDescription>Include workspace activity from the past 30 days.</DialogDescription>
+            <DialogDescription>
+              Include workspace activity from the past 30 days.
+            </DialogDescription>
           </DialogHeader>
-          {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+          {error && (
+            <p role="alert" className="text-sm text-destructive">
+              {error}
+            </p>
+          )}
           <DialogFooter>
-            <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
+            <DialogClose render={<Button variant="outline" />}>
+              Cancel
+            </DialogClose>
             <DialogClose action={generate} render={<Button />}>
               {({ pending }) => (
                 <>
-                  {pending
-                    ? <LoaderCircleIcon className="motion-safe:animate-spin" aria-hidden="true" />
-                    : <FileTextIcon aria-hidden="true" />}
+                  {pending ? (
+                    <LoaderCircleIcon
+                      className="motion-safe:animate-spin"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <FileTextIcon aria-hidden="true" />
+                  )}
                   Generate report
                 </>
               )}

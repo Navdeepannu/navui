@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-product-showcase-two",
+  "title": "Product Showcase Two",
+  "description": "A deployment detail view that shows validation, review and rollout in one readable timeline.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@navui/block-ui-badge"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/base/product-showcase/product-showcase-one/product-showcase-one.tsx",
+      "content": "import { Badge } from \"@/components/ui/badge\";\n\ntype DeploymentEvent = {\n  id: string;\n  time: string;\n  title: string;\n  detail: string;\n};\nconst defaultEvents: readonly DeploymentEvent[] = [\n  {\n    id: \"validation\",\n    time: \"10:42\",\n    title: \"Artifact validated\",\n    detail: \"Web build and integration checks passed.\",\n  },\n  {\n    id: \"review\",\n    time: \"10:48\",\n    title: \"Change approved\",\n    detail: \"Platform reviewer signed off on this revision.\",\n  },\n  {\n    id: \"rollout\",\n    time: \"10:51\",\n    title: \"Staging healthy\",\n    detail: \"Health checks passed after rollout.\",\n  },\n];\nexport default function DeploymentInspector({\n  title = \"Open a deployment. See the whole story.\",\n  revision = \"f9b32a1\",\n  environment = \"Staging\",\n  events = defaultEvents,\n}: {\n  title?: string;\n  revision?: string;\n  environment?: string;\n  events?: readonly DeploymentEvent[];\n} = {}) {\n  return (\n    <section className=\"bg-muted/45 px-5 py-16 wrap-anywhere text-foreground sm:px-8 sm:py-24\">\n      <div className=\"mx-auto grid max-w-6xl items-start gap-9 lg:grid-cols-[0.75fr_1.25fr]\">\n        <div className=\"lg:pt-9\">\n          <h2 className=\"max-w-[14ch] text-4xl tracking-tight text-balance sm:text-6xl\">\n            {title}\n          </h2>\n          <p className=\"mt-5 max-w-[34ch] leading-relaxed text-muted-foreground\">\n            See what ran, who approved it and when it reached the target\n            environment.\n          </p>\n        </div>\n        <div className=\"min-w-0 rounded-2xl border border-border bg-card shadow-md\">\n          <div className=\"flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/55 px-5 py-3 sm:px-7\">\n            <span className=\"flex items-center gap-2 text-sm font-medium\">\n              <svg\n                aria-hidden=\"true\"\n                viewBox=\"0 0 20 20\"\n                fill=\"none\"\n                stroke=\"currentColor\"\n                className=\"size-4\"\n              >\n                <rect x=\"2\" y=\"3\" width=\"16\" height=\"14\" rx=\"2\" />\n                <path d=\"M2 7h16M6 11l2 2-2 2m4 0h4\" />\n              </svg>{\" \"}\n              Deployment inspector\n            </span>\n            <Badge\n              variant=\"outline\"\n              className=\"h-auto max-w-full [overflow-wrap:anywhere] whitespace-normal\"\n            >\n              {environment}\n            </Badge>\n          </div>\n          <div className=\"px-5 py-6 sm:px-7\">\n            <div className=\"flex flex-wrap items-baseline gap-x-3 border-b border-border pb-4\">\n              <h3 className=\"font-medium\">Revision</h3>\n              <code className=\"min-w-0 font-mono text-sm [overflow-wrap:anywhere] text-muted-foreground\">\n                {revision}\n              </code>\n            </div>\n            {events.length ? (\n              <ol className=\"mt-5\">\n                {events.map((event) => (\n                  <li\n                    key={event.id}\n                    className=\"relative grid gap-x-4 gap-y-1 border-s border-border ps-4 pb-5 last:border-transparent last:pb-0 sm:grid-cols-[4.5rem_1fr]\"\n                  >\n                    <span\n                      aria-hidden=\"true\"\n                      className=\"absolute start-0 top-1.5 size-2 -translate-x-1/2 rounded-full bg-chart-2 ring-4 ring-card rtl:translate-x-1/2\"\n                    />\n                    <span className=\"font-mono text-xs leading-6 [overflow-wrap:anywhere] text-muted-foreground\">\n                      {event.time}\n                    </span>\n                    <div className=\"min-w-0 [overflow-wrap:anywhere]\">\n                      <p className=\"text-sm leading-6 font-medium\">\n                        {event.title}\n                      </p>\n                      <p className=\"text-sm leading-relaxed text-muted-foreground\">\n                        {event.detail}\n                      </p>\n                    </div>\n                  </li>\n                ))}\n              </ol>\n            ) : (\n              <p className=\"mt-5 text-sm text-muted-foreground\">\n                No deployment events recorded.\n              </p>\n            )}\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport { DeploymentInspector as ProductShowcaseTwo };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/product-showcase-two.tsx"
+    }
+  ],
+  "type": "registry:block",
+  "meta": {
+    "category": "product-showcase",
+    "series": "two",
+    "seriesNumber": 2,
+    "designSystem": "base",
+    "implementation": "shadcn",
+    "logicalId": "product-showcase-two"
+  }
+}

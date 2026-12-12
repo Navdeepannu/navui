@@ -12,24 +12,22 @@ import {
 import { createPortal } from "react-dom";
 import {
   BoldIcon,
-  ItalicIcon,
-  StrikethroughIcon,
-  UnderlineIcon,
-  LinkIcon,
   CheckIcon,
+  ItalicIcon,
+  LinkIcon,
+  StrikethroughIcon,
   Trash2Icon,
+  UnderlineIcon,
   XIcon,
 } from "lucide-react";
+
 import { Button } from "./button";
 import { Input } from "./input";
-import { Toolbar, ToolbarButton, ToolbarSeparator } from "./toolbar";
-import { Toggle, ToggleGroup } from "./toggle";
-import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
 import {
-  MARKS,
   activeLink,
   activeMarks,
   linkSelection,
+  MARKS,
   normalizeRuns,
   readEditor,
   readSelection,
@@ -46,6 +44,9 @@ import {
   type TextRun,
   type TextSelection,
 } from "./rich-text-editor-engine";
+import { Toggle, ToggleGroup } from "./toggle";
+import { Toolbar, ToolbarButton, ToolbarSeparator } from "./toolbar";
+import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
 
 export type { Mark, RichTextValue, TextRun } from "./rich-text-editor-engine";
 
@@ -167,13 +168,17 @@ export function RichTextEditor({
         range.setEnd(end.node, end.offset);
         const rect = range.getBoundingClientRect();
         const runs = model.runs;
-        setBubble(previous => previous ? {
-          ...previous,
-          rect,
-          marks: activeMarks(runs, saved),
-          href: activeLink(runs, saved),
-          hasLink: selectedRuns(runs, saved).some(run => !!run.href),
-        } : previous);
+        setBubble((previous) =>
+          previous
+            ? {
+                ...previous,
+                rect,
+                marks: activeMarks(runs, saved),
+                href: activeLink(runs, saved),
+                hasLink: selectedRuns(runs, saved).some((run) => !!run.href),
+              }
+            : previous,
+        );
       }
       return;
     }
@@ -190,7 +195,8 @@ export function RichTextEditor({
       hide();
       return;
     }
-    if (!mayShowToolbar.current || sameSelection(dismissed.current, offsets)) return;
+    if (!mayShowToolbar.current || sameSelection(dismissed.current, offsets))
+      return;
     dismissed.current = null;
     const range = selection.getRangeAt(0);
     const rect = range.getBoundingClientRect();
@@ -273,8 +279,7 @@ export function RichTextEditor({
         target instanceof Node &&
         !editor?.contains(target) &&
         !menuRef.current?.contains(target)
-      )
-      {
+      ) {
         mayShowToolbar.current = false;
         hide();
       }
@@ -324,10 +329,7 @@ export function RichTextEditor({
       const bottom = top + (viewport?.height ?? view.innerHeight);
       const x = Math.max(
         left + gap,
-        Math.min(
-          rect.left + rect.width / 2 - width / 2,
-          right - width - gap,
-        ),
+        Math.min(rect.left + rect.width / 2 - width / 2, right - width - gap),
       );
       const above = rect.top - height - gap;
       const y = Math.max(
@@ -369,7 +371,12 @@ export function RichTextEditor({
   );
 
   const commit = useCallback(
-    (runs: TextRun[], before: TextSelection, after: TextSelection, keepToolbarFocus = false) => {
+    (
+      runs: TextRun[],
+      before: TextSelection,
+      after: TextSelection,
+      keepToolbarFocus = false,
+    ) => {
       const editor = editorRef.current;
       if (!editor || !editable) return;
       record(readEditor(editor).runs, before);
@@ -479,7 +486,9 @@ export function RichTextEditor({
         changes[mark] = next.includes(mark);
     }
     if (!Object.keys(changes).length) return;
-    const keepFocus = menuRef.current?.contains(editor.ownerDocument.activeElement);
+    const keepFocus = menuRef.current?.contains(
+      editor.ownerDocument.activeElement,
+    );
     commit(setMarks(runs, selection, changes), selection, selection, keepFocus);
   }
 
@@ -615,7 +624,7 @@ export function RichTextEditor({
           aria-disabled={disabled || undefined}
           tabIndex={disabled ? -1 : 0}
           data-placeholder={placeholder}
-          className="relative min-h-32 whitespace-pre-wrap break-words data-[empty=true]:before:pointer-events-none data-[empty=true]:before:absolute data-[empty=true]:before:text-muted-foreground data-[empty=true]:before:content-[attr(data-placeholder)] px-3 py-2 text-base leading-5 outline-none sm:pointer-fine:text-[13px] [&_a]:text-primary [&_a]:underline [&_strong]:font-semibold"
+          className="relative min-h-32 px-3 py-2 text-base leading-5 break-words whitespace-pre-wrap outline-none data-[empty=true]:before:pointer-events-none data-[empty=true]:before:absolute data-[empty=true]:before:text-muted-foreground data-[empty=true]:before:content-[attr(data-placeholder)] sm:pointer-fine:text-[13px] [&_a]:text-primary [&_a]:underline [&_strong]:font-semibold"
           onInput={handleInput}
           onKeyDown={handleKeyDown}
           onCompositionStart={() => {

@@ -1,14 +1,17 @@
 import assert from "node:assert/strict";
-import { test, afterEach } from "node:test";
-import { createElement as h, act, createRef } from "react";
+import { afterEach, test } from "node:test";
+
+import { act, createRef, createElement as h } from "react";
 import { createRoot } from "react-dom/client";
-import { AgentViewJson } from "../../components/documentation/agent-view-json.tsx";
+
 import {
   AgentViewEditor,
   useAgentViewActions,
 } from "../../components/documentation/agent-view-actions.tsx";
+import { AgentViewJson } from "../../components/documentation/agent-view-json.tsx";
 import { AgentView } from "../../components/documentation/agent-view.tsx";
 import { PREVIEW_AGENT_CHANNEL } from "../../components/documentation/preview-agent-protocol.ts";
+
 let root, host;
 async function settle(fn, ms = 30) {
   await act(async () => {
@@ -80,9 +83,8 @@ test("live JSON keeps one scroll/focus surface, coalesces rapid changes, rejects
   assert.equal(surface.querySelectorAll(".line > span").length, 0);
   await eventually(() => !!surface.querySelector('[style*="--shiki-dark"]'));
   assert.equal(surface.textContent, next);
-  const { highlightAgentJson } = await import(
-    "../../components/documentation/highlight-agent-json.ts"
-  );
+  const { highlightAgentJson } =
+    await import("../../components/documentation/highlight-agent-json.ts");
   assert.equal(await highlightAgentJson(source, () => false), null);
 });
 

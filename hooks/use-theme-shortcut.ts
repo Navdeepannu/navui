@@ -23,14 +23,16 @@ export function useThemeShortcut() {
       }
 
       // Include ancestors and shadow DOM editors, not just the event target.
-      const isEditing = event.composedPath().some(
-        (target) =>
-          target instanceof HTMLElement &&
-          (target.isContentEditable ||
-            target.matches(
-              'input, textarea, select, [role="textbox"], [role="searchbox"], [role="combobox"]',
-            )),
-      );
+      const isEditing = event
+        .composedPath()
+        .some(
+          (target) =>
+            target instanceof HTMLElement &&
+            (target.isContentEditable ||
+              target.matches(
+                'input, textarea, select, [role="textbox"], [role="searchbox"], [role="combobox"]',
+              )),
+        );
 
       if (isEditing) return;
 

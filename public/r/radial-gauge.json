@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radial-gauge",
+  "title": "Radial Gauge",
+  "description": "A segmented gauge for percentages and completion.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/illustrations/radial-gauge.tsx",
+      "content": "export function RadialGauge({\n  value,\n  label,\n  className,\n  accent = \"currentColor\",\n  showValue = true,\n  animate = false,\n}: {\n  value?: number;\n  label?: string;\n  className?: string;\n  accent?: string;\n  showValue?: boolean;\n  animate?: boolean;\n}) {\n  const percent = Number.isFinite(value ?? 82)\n    ? Math.max(0, Math.min(100, value ?? 82))\n    : 0;\n  const count = 36;\n  const active = Math.round((percent / 100) * count);\n  const description =\n    label === \"\"\n      ? undefined\n      : `${label ?? (value === undefined ? \"Example completion\" : \"Completion\")}, ${percent}%`;\n  return (\n    <svg\n      role={description ? \"img\" : undefined}\n      aria-label={description}\n      aria-hidden={!description}\n      viewBox=\"0 0 120 120\"\n      className={className}\n    >\n      {Array.from({ length: count }, (_, index) => (\n        <line\n          key={index}\n          x1=\"60\"\n          x2=\"60\"\n          y1=\"8\"\n          y2=\"19\"\n          transform={`rotate(${(index * 360) / count} 60 60)`}\n          stroke={index < active ? accent : \"currentColor\"}\n          strokeOpacity={index < active ? 1 : 0.17}\n          strokeWidth=\"3\"\n          strokeLinecap=\"round\"\n          className={\n            animate && index < active\n              ? \"motion-safe:animate-in motion-safe:fade-in\"\n              : undefined\n          }\n          style={\n            animate && index < active\n              ? { animationDelay: `${index * 15}ms`, animationFillMode: \"both\" }\n              : undefined\n          }\n        />\n      ))}\n      {showValue && (\n        <text\n          x=\"60\"\n          y=\"61\"\n          textAnchor=\"middle\"\n          dominantBaseline=\"central\"\n          fill=\"currentColor\"\n          className=\"text-xl tabular-nums\"\n        >\n          {percent}%\n        </text>\n      )}\n    </svg>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/illustrations/radial-gauge.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

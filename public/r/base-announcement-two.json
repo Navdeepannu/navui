@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-announcement-two",
+  "title": "Announcement Two",
+  "description": "A compact release notice that pairs an editorial update with an optional destination.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@navui/block-ui-button"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/base/announcement/announcement-one/announcement-one.tsx",
+      "content": "import { Button } from \"@/components/ui/button\";\n\nexport default function ReleaseNotice({\n  title = \"A clearer way to review releases\",\n  detail = \"Group changes by environment before inviting reviewers.\",\n  link,\n}: {\n  title?: string;\n  detail?: string;\n  link?: { href: string; label: string };\n} = {}) {\n  return (\n    <aside\n      aria-label=\"Product announcement\"\n      className=\"border-y border-border bg-muted/55 text-foreground\"\n    >\n      <div className=\"mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-3 px-5 py-4 sm:px-8\">\n        <span\n          aria-hidden=\"true\"\n          className=\"grid size-10 shrink-0 place-items-center rounded-full border border-border bg-background shadow-xs\"\n        >\n          <svg\n            viewBox=\"0 0 24 24\"\n            fill=\"none\"\n            stroke=\"currentColor\"\n            strokeWidth=\"1.5\"\n            className=\"size-4\"\n          >\n            <path d=\"m13 2-9 12h7l-1 8 10-12h-7l1-8Z\" />\n          </svg>\n        </span>\n        <p className=\"min-w-0 flex-1 basis-56 text-sm leading-relaxed [overflow-wrap:anywhere]\">\n          <strong className=\"font-semibold\">{title}</strong>{\" \"}\n          <span className=\"text-muted-foreground\">{detail}</span>\n        </p>\n        {link && (\n          <Button\n            variant=\"outline\"\n            className=\"h-auto min-h-10 max-w-full text-left whitespace-normal\"\n            render={<a href={link.href} />}\n          >\n            {link.label}\n            <span aria-hidden=\"true\">↗</span>\n          </Button>\n        )}\n      </div>\n    </aside>\n  );\n}\n\nexport { ReleaseNotice as AnnouncementTwo };\n",
+      "type": "registry:component",
+      "target": "@components/blocks/announcement-two.tsx"
+    }
+  ],
+  "type": "registry:block",
+  "meta": {
+    "category": "announcement",
+    "series": "two",
+    "seriesNumber": 2,
+    "designSystem": "base",
+    "implementation": "shadcn",
+    "logicalId": "announcement-two"
+  }
+}

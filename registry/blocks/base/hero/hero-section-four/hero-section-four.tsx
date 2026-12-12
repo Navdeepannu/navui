@@ -1,46 +1,51 @@
-'use client'
+"use client";
 
-import { useEffect, useRef, useState } from 'react'
-import { animate, motion, useMotionValue, useReducedMotion } from 'motion/react'
+import { useEffect, useRef, useState } from "react";
+import { cn } from "cn";
+import {
+  animate,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+} from "motion/react";
 
-import { Button } from '@/components/ui/button'
-import { cn } from 'cn'
-import { Label } from '@/components/ui/label'
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { SpendWorkflowIllustration } from "@/registry/illustrations/spend-workflow";
 
-import HeaderThree from './hero-section-four-header'
-import { SpendWorkflowIllustration } from './hero-section-four-illustration'
-import LogoCloudFive from './hero-section-four-logo-cloud'
+import HeaderThree from "./hero-section-four-header";
+import LogoCloudFive from "./hero-section-four-logo-cloud";
 
 const stats = [
   {
-    label: 'TOTAL AI ACTIONS',
-    value: '2,109,875',
+    label: "TOTAL AI ACTIONS",
+    value: "2,109,875",
   },
   {
-    label: 'RECEIPTS MATCHED',
-    value: '1,326,672',
+    label: "RECEIPTS MATCHED",
+    value: "1,326,672",
   },
   {
-    label: 'FIELDS CODED',
-    value: '805,266',
+    label: "FIELDS CODED",
+    value: "805,266",
   },
   {
-    label: 'APPROVALS ROUTED',
-    value: '58,419',
+    label: "APPROVALS ROUTED",
+    value: "58,419",
   },
   {
-    label: 'EXPENSES REVIEWED',
-    value: '137,486',
+    label: "EXPENSES REVIEWED",
+    value: "137,486",
   },
   {
-    label: 'SPEND ALLOCATED',
-    value: '$18.6M',
+    label: "SPEND ALLOCATED",
+    value: "$18.6M",
   },
   {
-    label: 'POLICIES CHECKED',
-    value: '294,706',
+    label: "POLICIES CHECKED",
+    value: "294,706",
   },
-]
+];
 
 function StatItem({ item }: { item: { label: string; value: string } }) {
   return (
@@ -53,56 +58,58 @@ function StatItem({ item }: { item: { label: string; value: string } }) {
         {item.value}
       </span>
     </div>
-  )
+  );
 }
 
 function MarqueeTrack() {
-  const x = useMotionValue(0)
-  const shouldReduceMotion = useReducedMotion()
+  const x = useMotionValue(0);
+  const shouldReduceMotion = useReducedMotion();
 
-  const firstGroupRef = useRef<HTMLDivElement>(null)
-  const controlsRef = useRef<ReturnType<typeof animate> | null>(null)
+  const firstGroupRef = useRef<HTMLDivElement>(null);
+  const controlsRef = useRef<ReturnType<typeof animate> | null>(null);
 
-  const [groupWidth, setGroupWidth] = useState(0)
+  const [groupWidth, setGroupWidth] = useState(0);
 
   useEffect(() => {
-    const group = firstGroupRef.current
-    if (!group) return
+    const group = firstGroupRef.current;
+    if (!group) return;
 
     const updateWidth = () => {
-      setGroupWidth(group.scrollWidth)
-    }
+      setGroupWidth(group.scrollWidth);
+    };
 
-    updateWidth()
+    updateWidth();
 
-    const observer = new ResizeObserver(updateWidth)
-    observer.observe(group)
+    const observer = new ResizeObserver(updateWidth);
+    observer.observe(group);
 
-    return () => observer.disconnect()
-  }, [])
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
-    if (!groupWidth || shouldReduceMotion) return
+    if (!groupWidth || shouldReduceMotion) return;
 
-    controlsRef.current?.stop()
-    x.set(0)
+    controlsRef.current?.stop();
+    x.set(0);
 
     controlsRef.current = animate(x, -groupWidth, {
       duration: 32,
-      ease: 'linear',
+      ease: "linear",
       repeat: Infinity,
-      repeatType: 'loop',
-    })
+      repeatType: "loop",
+    });
 
-    return () => controlsRef.current?.stop()
-  }, [groupWidth, shouldReduceMotion, x])
+    return () => controlsRef.current?.stop();
+  }, [groupWidth, shouldReduceMotion, x]);
 
   return (
     <div
       className="relative min-w-0 flex-1 overflow-hidden"
       style={{
-        maskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
-        WebkitMaskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
+        maskImage:
+          "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+        WebkitMaskImage:
+          "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
       }}
       onMouseEnter={() => controlsRef.current?.pause()}
       onMouseLeave={() => controlsRef.current?.play()}
@@ -127,80 +134,81 @@ function MarqueeTrack() {
         </div>
       </motion.div>
     </div>
-  )
+  );
 }
 
 function StatsDock() {
-  const slotRef = useRef<HTMLDivElement>(null)
-  const barRef = useRef<HTMLDivElement>(null)
+  const slotRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
 
-  const [isDocked, setIsDocked] = useState(true)
-  const [barHeight, setBarHeight] = useState(48)
+  const [isDocked, setIsDocked] = useState(true);
+  const [barHeight, setBarHeight] = useState(48);
 
   useEffect(() => {
     const updateHeight = () => {
-      if (!barRef.current) return
-      setBarHeight(barRef.current.offsetHeight)
-    }
+      if (!barRef.current) return;
+      setBarHeight(barRef.current.offsetHeight);
+    };
 
-    updateHeight()
+    updateHeight();
 
-    const observer = new ResizeObserver(updateHeight)
+    const observer = new ResizeObserver(updateHeight);
 
     if (barRef.current) {
-      observer.observe(barRef.current)
+      observer.observe(barRef.current);
     }
 
-    window.addEventListener('resize', updateHeight)
+    window.addEventListener("resize", updateHeight);
 
     return () => {
-      observer.disconnect()
-      window.removeEventListener('resize', updateHeight)
-    }
-  }, [])
+      observer.disconnect();
+      window.removeEventListener("resize", updateHeight);
+    };
+  }, []);
 
   useEffect(() => {
-    let previousY = window.scrollY
-    let ticking = false
+    let previousY = window.scrollY;
+    let ticking = false;
 
     const updateDockState = () => {
-      const slot = slotRef.current
-      if (!slot) return
+      const slot = slotRef.current;
+      if (!slot) return;
 
-      const rect = slot.getBoundingClientRect()
-      const currentY = window.scrollY
-      const scrollingUp = currentY < previousY
+      const rect = slot.getBoundingClientRect();
+      const currentY = window.scrollY;
+      const scrollingUp = currentY < previousY;
 
-      const bottomDockPoint = window.innerHeight - barHeight
+      const bottomDockPoint = window.innerHeight - barHeight;
 
-      const slotIsBelowViewport = rect.top > bottomDockPoint
-      const slotIsAboveViewport = rect.bottom < 0
+      const slotIsBelowViewport = rect.top > bottomDockPoint;
+      const slotIsAboveViewport = rect.bottom < 0;
 
-      const shouldDock = slotIsBelowViewport || (scrollingUp && slotIsAboveViewport)
+      const shouldDock =
+        slotIsBelowViewport || (scrollingUp && slotIsAboveViewport);
 
-      setIsDocked(shouldDock)
+      setIsDocked(shouldDock);
 
-      previousY = currentY
-      ticking = false
-    }
+      previousY = currentY;
+      ticking = false;
+    };
 
     const onScroll = () => {
-      if (ticking) return
+      if (ticking) return;
 
-      ticking = true
-      window.requestAnimationFrame(updateDockState)
-    }
+      ticking = true;
+      window.requestAnimationFrame(updateDockState);
+    };
 
-    updateDockState()
+    updateDockState();
 
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', updateDockState)
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", updateDockState);
 
     return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', updateDockState)
-    }
-  }, [barHeight])
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", updateDockState);
+    };
+  }, [barHeight]);
 
   return (
     <div
@@ -213,10 +221,10 @@ function StatsDock() {
       <div
         ref={barRef}
         className={cn(
-          'z-50 border-y border-border/70 bg-background/95 backdrop-blur-md',
+          "z-50 border-y border-border/70 bg-background/95 backdrop-blur-md",
           isDocked
-            ? 'fixed right-0 bottom-0 left-0 shadow-[0_-8px_30px_rgba(0,0,0,0.05)]'
-            : 'relative w-full',
+            ? "fixed right-0 bottom-0 left-0 shadow-[0_-8px_30px_rgba(0,0,0,0.05)]"
+            : "relative w-full",
         )}
       >
         <div className="mx-auto flex max-w-360 items-center px-6 sm:px-8 lg:px-12">
@@ -233,7 +241,7 @@ function StatsDock() {
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 export default function HeroSectionFour() {
@@ -245,14 +253,14 @@ export default function HeroSectionFour() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 pt-32 sm:px-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(460px,1fr)] lg:gap-4 lg:px-12 lg:pt-48">
           <div>
             <div className="max-w-4xl">
-              <h1 className="max-w-2xl font-geist text-4xl font-semibold tracking-tight text-foreground sm:text-5xl md:text-6xl">
+              <h1 className="font-geist max-w-2xl text-4xl font-semibold tracking-tight text-foreground sm:text-5xl md:text-6xl">
                 Spend smarter. <br />
                 <span className="text-muted-foreground">Close faster.</span>
               </h1>
 
               <p className="font-inter mt-4 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
-                Automate receipts, approvals, cards, and bill payments in one clean workflow built
-                for teams that move fast.
+                Automate receipts, approvals, cards, and bill payments in one
+                clean workflow built for teams that move fast.
               </p>
 
               <form className="mt-8 flex max-w-lg flex-col gap-3 sm:flex-row">
@@ -291,5 +299,5 @@ export default function HeroSectionFour() {
         <LogoCloudFive />
       </div>
     </section>
-  )
+  );
 }

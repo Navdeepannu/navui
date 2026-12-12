@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-release-metrics-ledger",
+  "title": "Stats Two",
+  "description": "Three metrics paired with a segmented tracker, dotted map, and growth sparkline.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@navui/dotted-world-map",
+    "@navui/growth-sparkline",
+    "@navui/uptime-tracker"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/base/stats/stats-two/stats-two.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\nimport { DottedWorldMap } from \"@/components/illustrations/dotted-world-map\";\nimport { GrowthSparkline } from \"@/components/illustrations/growth-sparkline\";\nimport { UptimeTracker } from \"@/components/illustrations/uptime-tracker\";\n\ntype Metric = {\n  id: string;\n  label: string;\n  value: string;\n  detail?: string;\n  illustration?: ReactNode;\n};\n\ntype StatsTwoProps = {\n  title?: string;\n  description?: string;\n  metrics?: readonly Metric[];\n};\n\nconst defaultMetrics: readonly Metric[] = [\n  {\n    id: \"uptime\",\n    label: \"Uptime\",\n    value: \"99.9%\",\n    illustration: <UptimeTracker label=\"\" className=\"w-full max-w-60\" />,\n  },\n  {\n    id: \"reach\",\n    label: \"Countries reached\",\n    value: \"150+\",\n    illustration: (\n      <DottedWorldMap\n        color=\"#a1a1aa\"\n        markerColor=\"#10b981\"\n        markers={[\n          {\n            latitude: 43.65,\n            longitude: -79.38,\n            label: \"Toronto\",\n          },\n          {\n            latitude: 51.5,\n            longitude: -0.12,\n            label: \"London\",\n          },\n          {\n            latitude: 1.35,\n            longitude: 103.8,\n            label: \"Singapore\",\n          },\n        ]}\n        connections={[\n          [0, 1],\n          [1, 2],\n        ]}\n        pulse\n        className=\"w-full\"\n      />\n    ),\n  },\n  {\n    id: \"growth\",\n    label: \"Active users\",\n    value: \"24k+\",\n    illustration: (\n      <GrowthSparkline label=\"\" className=\"w-full max-w-60 text-chart-2\" />\n    ),\n  },\n];\n\nexport default function StatsTwo({\n  title = \"By the numbers\",\n  description,\n  metrics = defaultMetrics,\n}: StatsTwoProps = {}) {\n  return (\n    <section className=\"bg-background px-5 py-16 text-foreground sm:px-8 sm:py-24\">\n      <div className=\"mx-auto max-w-6xl\">\n        {(title || description) && (\n          <div className=\"mb-10 flex flex-wrap items-end justify-between gap-5 sm:mb-12\">\n            {title && (\n              <h2 className=\"text-4xl font-normal tracking-tight text-balance sm:text-5xl\">\n                {title}\n              </h2>\n            )}\n\n            {(description || metrics === defaultMetrics) && (\n              <p className=\"max-w-sm leading-relaxed text-muted-foreground\">\n                {description || \"Example metrics\"}\n              </p>\n            )}\n          </div>\n        )}\n\n        {metrics.length > 0 && (\n          <dl className=\"grid gap-px border-y border-border bg-border md:grid-cols-[repeat(auto-fit,minmax(12rem,1fr))]\">\n            {metrics.map((metric) => (\n              <div\n                key={metric.id}\n                className=\"flex min-w-0 flex-col bg-background p-6 sm:p-8\"\n              >\n                <dt className=\"text-sm font-medium text-muted-foreground\">\n                  {metric.label}\n                </dt>\n\n                <dd className=\"wrap-break-words mt-4 text-5xl leading-none font-normal tracking-tighter tabular-nums sm:text-6xl\">\n                  {metric.value}\n                </dd>\n\n                {metric.detail && (\n                  <dd className=\"mt-3 text-sm leading-relaxed text-muted-foreground\">\n                    {metric.detail}\n                  </dd>\n                )}\n\n                {metric.illustration && (\n                  <dd className=\"mt-auto pt-10\">\n                    <div className=\"flex h-28 items-center justify-center\">\n                      {metric.illustration}\n                    </div>\n                  </dd>\n                )}\n              </div>\n            ))}\n          </dl>\n        )}\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/base/stats/release-metrics-ledger.tsx"
+    }
+  ],
+  "type": "registry:block",
+  "meta": {
+    "category": "stats",
+    "series": "two",
+    "seriesNumber": 2,
+    "designSystem": "base",
+    "implementation": "independent",
+    "logicalId": "stats-two"
+  }
+}

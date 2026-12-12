@@ -1,19 +1,21 @@
 "use client";
+
+import { CheckIcon } from "lucide-react";
+
 import {
   Combobox,
-  ComboboxInput,
   ComboboxContent,
   ComboboxEmpty,
-  ComboboxList,
+  ComboboxInput,
   ComboboxItem,
   ComboboxItemIndicator,
+  ComboboxList,
 } from "@/registry/components/combobox";
-import { CheckIcon } from "lucide-react";
 import {
   Field,
-  FieldLabel,
   FieldError,
   FieldGroup,
+  FieldLabel,
 } from "@/registry/components/field";
 
 const options = [

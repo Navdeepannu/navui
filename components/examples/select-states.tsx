@@ -1,21 +1,24 @@
 "use client";
+
+import { CheckIcon, ChevronDownIcon } from "lucide-react";
+
+import { Button } from "@/registry/components/button";
+import {
+  Field,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+} from "@/registry/components/field";
 import {
   Select,
-  SelectTrigger,
-  SelectValue,
   SelectContent,
   SelectGroup,
   SelectItem,
   SelectItemIndicator,
+  SelectTrigger,
+  SelectValue,
 } from "@/registry/components/select";
-import {
-  Field,
-  FieldGroup,
-  FieldLabel,
-  FieldDescription,
-} from "@/registry/components/field";
-import { CheckIcon, ChevronDownIcon } from "lucide-react";
-import { Button } from "@/registry/components/button";
+
 const options = [
   {
     value: "team",
@@ -61,7 +64,9 @@ export default function Example() {
               </SelectGroup>
             </SelectContent>
           </Select>
-          <FieldDescription>Managed workspaces are unavailable for export.</FieldDescription>
+          <FieldDescription>
+            Managed workspaces are unavailable for export.
+          </FieldDescription>
         </Field>
         <Field name="formats">
           <FieldLabel>Report formats</FieldLabel>
@@ -83,7 +88,9 @@ export default function Example() {
               </SelectGroup>
             </SelectContent>
           </Select>
-          <FieldDescription>Choose one or more formats for your export.</FieldDescription>
+          <FieldDescription>
+            Choose one or more formats for your export.
+          </FieldDescription>
         </Field>
         <Button type="reset" variant="outline" className="self-start">
           Reset selections

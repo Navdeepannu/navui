@@ -1,5 +1,6 @@
-import { ArrowRight } from 'lucide-react'
-import { MagneticButton } from '@/registry/components/magnetic-button'
+import { ArrowRight } from "lucide-react";
+
+import { MagneticButton } from "@/registry/components/magnetic-button";
 
 export default function MagneticButtonShowcase() {
   return (
@@ -11,7 +12,11 @@ export default function MagneticButtonShowcase() {
       <div className="flex flex-wrap items-center justify-center gap-4">
         <MagneticButton>Hover me</MagneticButton>
 
-        <MagneticButton variant="outline" movement={10} render={<button type="button" />}>
+        <MagneticButton
+          variant="outline"
+          movement={10}
+          render={<button type="button" />}
+        >
           Press me
         </MagneticButton>
 
@@ -21,5 +26,5 @@ export default function MagneticButtonShowcase() {
         </MagneticButton>
       </div>
     </div>
-  )
+  );
 }

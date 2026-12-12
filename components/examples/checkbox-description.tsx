@@ -1,5 +1,9 @@
 import { Checkbox } from "@/registry/components/checkbox";
-import { Field, FieldDescription, FieldLabel } from "@/registry/components/field";
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from "@/registry/components/field";
 
 export default function CheckboxDescription() {
   return (
@@ -7,7 +11,9 @@ export default function CheckboxDescription() {
       <Checkbox className="mt-0.5" defaultChecked />
       <div className="grid gap-0.5">
         <FieldLabel>Include deployment history</FieldLabel>
-        <FieldDescription>Add recent deployments to each activity report.</FieldDescription>
+        <FieldDescription>
+          Add recent deployments to each activity report.
+        </FieldDescription>
       </div>
     </Field>
   );

@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+.next/
+out/
+build/
+dist/
+coverage/
+
+# Generated registry artifacts
+public/r/
+registry.json
+
+# Generated TypeScript files
+next-env.d.ts
+*.tsbuildinfo
+
+# Lockfiles
+pnpm-lock.yaml
+
+# Environment files
+.env*

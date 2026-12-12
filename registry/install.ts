@@ -1,5 +1,6 @@
 import { siteConfig } from "@/config/site";
-type InstallableItem = { registryName: string };
+
+type InstallableItem = { registryName: string; canonicalRegistryName?: string };
 
 export const packageManagerIds = ["npm", "pnpm", "yarn", "bun"] as const;
 
@@ -15,7 +16,10 @@ const shadcnExecutors: BlockInstallCommands = {
 };
 
 export function getBlockRegistryUrl(block: InstallableItem) {
-  return new URL(`/r/${block.registryName}.json`, siteConfig.url).toString();
+  return new URL(
+    `/r/${block.canonicalRegistryName ?? block.registryName}.json`,
+    siteConfig.url,
+  ).toString();
 }
 
 export function getBlockInstallCommand(block: InstallableItem) {
@@ -25,7 +29,7 @@ export function getBlockInstallCommand(block: InstallableItem) {
 export function getBlockInstallCommands(
   block: InstallableItem,
 ): BlockInstallCommands {
-  const registryUrl = `@navui/${block.registryName}`;
+  const registryUrl = `@navui/${block.canonicalRegistryName ?? block.registryName}`;
 
   return {
     npm: `${shadcnExecutors.npm} ${registryUrl}`,

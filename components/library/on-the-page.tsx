@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+
 import { RailNav, type RailNavItem } from "@/registry/components/rail-nav";
 
 type Heading = {
@@ -18,8 +19,9 @@ function getScrollRoot(content: HTMLElement): HTMLElement | null {
   ) {
     const { overflowY } = getComputedStyle(parent);
     if (
-      (overflowY === "auto" || overflowY === "scroll") &&
-      parent.scrollHeight > parent.clientHeight
+      parent.hasAttribute("data-application-scroll") ||
+      ((overflowY === "auto" || overflowY === "scroll") &&
+        parent.scrollHeight > parent.clientHeight)
     ) {
       return parent;
     }

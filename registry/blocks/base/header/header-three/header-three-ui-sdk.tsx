@@ -1,16 +1,24 @@
-'use client'
+"use client";
 
-import Link from 'next/link'
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { cn } from "cn";
 import {
   ArrowRight,
+  BarChart3,
+  Building2,
   ChevronDown,
+  LayoutDashboard,
   Menu,
-  NfcIcon,
+  PlugZap,
+  ShieldCheck,
+  Users,
   X,
-} from 'lucide-react'
-import React from 'react'
+  type LucideIcon,
+} from "lucide-react";
 
-import { Button } from '../../sdk/button'
+import { LogoMark } from "@/components/blocks/logo";
+
+import { Button } from "../../sdk/button";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -18,101 +26,172 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from '../../sdk/navigation-menu'
-import { cn } from 'cn'
+} from "../../sdk/navigation-menu";
 
-import { menuItems } from './header-three-content'
+type HeaderLink = { label: string; href: string };
 
-export default function HeaderThree() {
-  const [menuState, setMenuState] = React.useState(false)
-  const mobileMenuId = React.useId()
-  const menuTrigger = React.useRef<HTMLButtonElement>(null)
-  const [isScrolled, setIsScrolled] = React.useState(false)
-  const [openDropdown, setOpenDropdown] = React.useState<string | null>(null)
-  const [mobileDropdown, setMobileDropdown] = React.useState<string | null>(null)
+export type HeaderThreeNavigationItem = {
+  name: string;
+  href: string;
+  children?: readonly {
+    name: string;
+    description: string;
+    href: string;
+    icon?: LucideIcon;
+  }[];
+};
 
-  React.useEffect(() => {
+export type HeaderThreeProps = {
+  brand?: HeaderLink;
+  links?: readonly HeaderThreeNavigationItem[];
+  action?: HeaderLink;
+  logo?: ReactNode;
+};
+
+const defaultLinks: readonly HeaderThreeNavigationItem[] = [
+  {
+    name: "Features",
+    href: "#features",
+    children: [
+      {
+        name: "Dashboard",
+        description: "Track payments and revenue",
+        href: "#dashboard",
+        icon: LayoutDashboard,
+      },
+      {
+        name: "Integrations",
+        description: "Connect your payment stack",
+        href: "#integrations",
+        icon: PlugZap,
+      },
+      {
+        name: "Security",
+        description: "Built-in fraud protection",
+        href: "#security",
+        icon: ShieldCheck,
+      },
+    ],
+  },
+  {
+    name: "Solutions",
+    href: "#solutions",
+    children: [
+      {
+        name: "Startups",
+        description: "Launch payments faster",
+        href: "#startups",
+        icon: Building2,
+      },
+      {
+        name: "Teams",
+        description: "Manage payment operations",
+        href: "#teams",
+        icon: Users,
+      },
+      {
+        name: "Analytics",
+        description: "Understand your growth",
+        href: "#analytics",
+        icon: BarChart3,
+      },
+    ],
+  },
+  { name: "Pricing", href: "#pricing" },
+  { name: "Docs", href: "#docs" },
+];
+
+export default function HeaderThree({
+  brand = { label: "NavUI", href: "/" },
+  links = defaultLinks,
+  action = { label: "Get Started", href: "#get-started" },
+  logo = <LogoMark aria-hidden="true" className="h-auto w-6 shrink-0" />,
+}: HeaderThreeProps = {}) {
+  const [menuState, setMenuState] = useState(false);
+  const mobileMenuId = useId();
+  const menuTrigger = useRef<HTMLButtonElement>(null);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileDropdown, setMobileDropdown] = useState<string | null>(null);
+
+  useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 24)
-    }
+      setIsScrolled(window.scrollY > 24);
+    };
 
-    handleScroll()
+    handleScroll();
 
-    window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
-  const toggleMobileDropdown = (name: string) => {
-    setMobileDropdown((current) => (current === name ? null : name))
-  }
+  useEffect(() => {
+    if (!menuState) return;
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setMenuState(false);
+        setMobileDropdown(null);
+      }
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, [menuState]);
 
-  const toggleMobileMenu = () => {
-    const nextMenuState = !menuState
-
-    setMenuState(nextMenuState)
-
-    if (!nextMenuState) {
-      setMobileDropdown(null)
-    }
-  }
-
-  const closeMobileMenu = () => {
-    setMenuState(false)
-    setMobileDropdown(null)
+  function closeMobileMenu() {
+    setMenuState(false);
+    setMobileDropdown(null);
+    menuTrigger.current?.focus();
   }
 
   return (
-    <header onKeyDown={(event) => {
-      if (event.defaultPrevented || event.key !== 'Escape' || !menuState) return
-      event.preventDefault()
-      closeMobileMenu()
-      menuTrigger.current?.focus()
-    }}>
-      <nav
-        data-state={menuState && 'active'}
-        className="fixed inset-x-0 top-0 z-50 w-full px-4 sm:px-6 lg:px-8"
+    <header
+      onKeyDown={(event) => {
+        if (event.defaultPrevented || event.key !== "Escape" || !menuState)
+          return;
+        event.preventDefault();
+        closeMobileMenu();
+      }}
+    >
+      <div
+        data-header-sticky-shell
+        data-state={menuState && "active"}
+        className="fixed inset-x-0 top-0 z-50 w-full px-2 sm:px-4 lg:px-6"
       >
         <div
           className={cn(
-            'mx-auto mt-3 w-full max-w-7xl rounded-xl border border-transparent bg-transparent px-0 transition-[max-width,padding,background-color,border-color,box-shadow,backdrop-filter] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none',
+            "mx-auto mt-3 w-full max-w-6xl rounded-xl border border-transparent px-5 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none sm:px-8",
             isScrolled &&
-              'max-w-6xl border-border/60 bg-background/70 px-3 shadow-sm shadow-black/5 backdrop-blur-xl dark:bg-background/55 dark:shadow-none',
+              "border-border/60 bg-background/95 shadow-xs backdrop-blur-sm",
           )}
         >
           <div
             className={cn(
-              'relative flex flex-wrap items-center justify-between gap-6 transition-[padding] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none lg:gap-0',
-              isScrolled ? 'py-2 lg:py-2.5' : 'py-4 lg:py-5',
+              "grid min-h-16 items-center gap-x-4 transition-[min-height] duration-250 motion-reduce:transition-none lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)]",
+              isScrolled && "lg:min-h-14",
             )}
           >
-            <div className="flex w-full items-center justify-between lg:w-auto">
-              <Link href="#" aria-label="home" className="flex items-center gap-2">
-                <NfcIcon
-                  aria-hidden="true"
-                  className={cn(
-                    'transition-[width,height] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none',
-                    isScrolled ? 'size-5' : 'size-6',
-                  )}
-                />
-                <span
-                  className={cn(
-                    'duration-250e-[cubic-bezier(0.23,1,0.32,1)] font-medium transition-[font-size] motion-reduce:transition-none',
-                    isScrolled ? 'text-sm' : 'text-base',
-                  )}
-                >
-                  Payflow
-                </span>
-              </Link>
+            <div className="flex min-h-16 min-w-0 items-center justify-between gap-3 lg:min-h-0">
+              <a
+                href={brand.href}
+                className="flex min-w-0 items-center gap-2 rounded-sm font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              >
+                {logo}
+                <span className="truncate">{brand.label}</span>
+              </a>
 
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="icon-lg"
                 ref={menuTrigger}
-                onClick={toggleMobileMenu}
-                aria-label={menuState ? 'Close Menu' : 'Open Menu'}
+                onClick={() =>
+                  menuState ? closeMobileMenu() : setMenuState(true)
+                }
+                aria-label={menuState ? "Close navigation" : "Open navigation"}
                 aria-expanded={menuState}
                 aria-controls={mobileMenuId}
-                className="relative z-20 -m-2.5 -mr-2 block cursor-pointer p-2.5 lg:hidden"
+                className="relative size-11 lg:hidden"
               >
                 <Menu
                   aria-hidden="true"
@@ -122,164 +201,169 @@ export default function HeaderThree() {
                   aria-hidden="true"
                   className="absolute inset-0 m-auto size-6 scale-0 -rotate-180 opacity-0 transition-[transform,opacity] duration-200 in-data-[state=active]:scale-100 in-data-[state=active]:rotate-0 in-data-[state=active]:opacity-100 motion-reduce:transition-none"
                 />
-              </button>
+              </Button>
             </div>
 
-            {/* Desktop center nav */}
-            <div className="absolute inset-0 m-auto hidden size-fit lg:block">
-              <NavigationMenu
-                value={openDropdown}
-                onValueChange={setOpenDropdown}
-                className={cn(
-                  'text-sm transition-transform duration-250 ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none',
-                  isScrolled && 'scale-[0.98]',
-                )}
-              >
-                <NavigationMenuList className="gap-2">
-                  {menuItems.map((item) => (
-                    <NavigationMenuItem key={item.name} value={item.name}>
-                      {item.children ? (
-                        <>
-                          <NavigationMenuTrigger className="h-auto gap-1 rounded-lg bg-transparent px-3 py-2 text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground focus:bg-muted data-open:bg-muted data-open:text-foreground [&>svg:last-child]:hidden">
-                            {item.name}
-                            <ChevronDown
-                              aria-hidden="true"
-                              className={cn(
-                                'size-3.5 transition-transform duration-200 motion-reduce:transition-none',
-                                openDropdown === item.name && 'rotate-180',
-                              )}
-                            />
-                          </NavigationMenuTrigger>
-
-                          <NavigationMenuContent className="w-72 p-2 md:w-72">
-                            {item.children.map((child) => {
-                              const Icon = child.icon
-
-                              return (
-                                <NavigationMenuLink
-                                  key={child.name}
-                                  render={<Link href={child.href} />}
-                                  className="flex cursor-pointer items-start gap-3 rounded-lg p-3 transition-colors outline-none hover:bg-accent focus:bg-accent focus-visible:ring-2 focus-visible:ring-ring/50"
-                                >
-                                  <span className="mt-0.5 rounded-md border bg-background p-1.5">
-                                    <Icon aria-hidden="true" className="size-4" />
-                                  </span>
-
-                                  <span className="space-y-1">
-                                    <span className="block text-sm font-medium">{child.name}</span>
-                                    <span className="block text-xs leading-5 text-muted-foreground">
-                                      {child.description}
-                                    </span>
-                                  </span>
-                                </NavigationMenuLink>
-                              )
-                            })}
-                          </NavigationMenuContent>
-                        </>
-                      ) : (
-                        <NavigationMenuLink
-                          render={<Link href={item.href} />}
-                          className="block rounded-lg px-3 py-2 text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
-                        >
-                          {item.name}
-                        </NavigationMenuLink>
-                      )}
-                    </NavigationMenuItem>
-                  ))}
-                </NavigationMenuList>
-              </NavigationMenu>
-            </div>
-
-            {/* Mobile menu + CTA */}
-            <div
-              id={mobileMenuId}
-              className="mx-auto mb-6 hidden w-full max-w-md flex-wrap items-center justify-center space-y-6 rounded-3xl border bg-background p-6 shadow-2xl shadow-zinc-300/20 in-data-[state=active]:block md:flex-nowrap lg:m-0 lg:flex lg:w-fit lg:max-w-none lg:justify-end lg:gap-6 lg:space-y-0 lg:border-transparent lg:bg-transparent lg:p-0 lg:shadow-none lg:in-data-[state=active]:flex dark:shadow-none dark:lg:bg-transparent"
+            <NavigationMenu
+              aria-label="Primary navigation"
+              className="hidden min-w-0 justify-self-center lg:flex"
             >
-              <div className="w-full lg:hidden">
-                <ul className="space-y-2 text-base">
-                  {menuItems.map((item) => (
-                    <li key={item.name}>
-                      {item.children ? (
-                        <div>
-                          <button
-                            type="button"
-                            onClick={() => toggleMobileDropdown(item.name)}
-                            aria-expanded={mobileDropdown === item.name}
-                            aria-controls={`${mobileMenuId}-${item.name.toLowerCase()}`}
-                            className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-left font-medium text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
-                          >
-                            <span>{item.name}</span>
+              <NavigationMenuList className="flex-wrap gap-1">
+                {links.map((item) => (
+                  <NavigationMenuItem key={item.name} value={item.name}>
+                    {item.children ? (
+                      <>
+                        <NavigationMenuTrigger className="max-w-44 px-3 text-left whitespace-normal text-muted-foreground hover:text-foreground motion-reduce:transition-none data-open:text-foreground">
+                          {item.name}
+                        </NavigationMenuTrigger>
 
-                            <ChevronDown
-                              aria-hidden="true"
-                              className={cn(
-                                'size-4 transition-transform duration-200 motion-reduce:transition-none',
-                                mobileDropdown === item.name && 'rotate-180',
-                              )}
-                            />
-                          </button>
+                        <NavigationMenuContent className="grid max-h-56 w-76 gap-1 overflow-y-auto p-2 motion-reduce:animate-none motion-reduce:transition-none">
+                          {item.children.map((child) => {
+                            const Icon = child.icon;
 
-                          <div
-                            id={`${mobileMenuId}-${item.name.toLowerCase()}`}
+                            return (
+                              <NavigationMenuLink
+                                key={child.name}
+                                href={child.href}
+                                className="flex items-start gap-3 rounded-md px-3 py-2.5 transition-colors hover:bg-muted focus:bg-muted focus-visible:bg-muted"
+                              >
+                                {Icon && (
+                                  <span className="mt-0.5 shrink-0 rounded-md border border-border bg-background p-1.5">
+                                    <Icon
+                                      aria-hidden="true"
+                                      className="size-4"
+                                    />
+                                  </span>
+                                )}
+
+                                <span className="grid min-w-0 gap-0.5 wrap-break-word">
+                                  <span className="block text-sm font-medium">
+                                    {child.name}
+                                  </span>
+                                  <span className="block text-xs leading-5 text-muted-foreground">
+                                    {child.description}
+                                  </span>
+                                </span>
+                              </NavigationMenuLink>
+                            );
+                          })}
+                        </NavigationMenuContent>
+                      </>
+                    ) : (
+                      <NavigationMenuLink
+                        href={item.href}
+                        className="block max-w-44 rounded-md px-3 py-2 font-medium wrap-anywhere text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
+                      >
+                        {item.name}
+                      </NavigationMenuLink>
+                    )}
+                  </NavigationMenuItem>
+                ))}
+              </NavigationMenuList>
+            </NavigationMenu>
+
+            <Button
+              render={<a href={action.href} />}
+              className="hidden max-w-full justify-self-end rounded-full wrap-anywhere whitespace-normal lg:inline-flex"
+            >
+              {action.label}
+              <ArrowRight aria-hidden="true" data-icon="inline-end" />
+            </Button>
+
+            <nav
+              id={mobileMenuId}
+              aria-label="Mobile navigation"
+              hidden={!menuState}
+              className="mx-auto mb-4 max-h-[calc(100dvh-4rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-border bg-background p-4 shadow-xs lg:hidden"
+            >
+              <ul className="flex flex-col gap-1">
+                {links.map((item, index) => (
+                  <li key={item.name}>
+                    {item.children ? (
+                      <div>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setMobileDropdown((current) =>
+                              current === item.name ? null : item.name,
+                            )
+                          }
+                          aria-expanded={mobileDropdown === item.name}
+                          aria-controls={`${mobileMenuId}-${index}`}
+                          className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-left font-medium text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
+                        >
+                          <span>{item.name}</span>
+
+                          <ChevronDown
+                            aria-hidden="true"
                             className={cn(
-                              'grid overflow-hidden transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none',
-                              mobileDropdown === item.name
-                                ? 'grid-rows-[1fr] opacity-100'
-                                : 'grid-rows-[0fr] opacity-0',
+                              "size-4 transition-transform duration-200 motion-reduce:transition-none",
+                              mobileDropdown === item.name && "rotate-180",
                             )}
-                          >
-                            <div className="min-h-0">
-                              <div className="space-y-1 px-3 pt-1 pb-2">
-                                {item.children.map((child) => {
-                                  const Icon = child.icon
+                          />
+                        </button>
 
-                                  return (
-                                    <Link
-                                      key={child.name}
-                                      href={child.href}
-                                      onClick={closeMobileMenu}
-                                      className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
-                                    >
-                                      <Icon aria-hidden="true" className="size-4" />
-                                      <span>{child.name}</span>
-                                    </Link>
-                                  )
-                                })}
-                              </div>
+                        <div
+                          id={`${mobileMenuId}-${index}`}
+                          inert={mobileDropdown !== item.name}
+                          className={cn(
+                            "grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none",
+                            mobileDropdown === item.name
+                              ? "grid-rows-[1fr] opacity-100"
+                              : "grid-rows-[0fr] opacity-0",
+                          )}
+                        >
+                          <div className="min-h-0 overflow-hidden">
+                            <div className="flex flex-col gap-1 px-3 pt-1 pb-2">
+                              {item.children.map((child) => {
+                                const Icon = child.icon;
+
+                                return (
+                                  <a
+                                    key={child.name}
+                                    href={child.href}
+                                    onClick={closeMobileMenu}
+                                    className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
+                                  >
+                                    {Icon && (
+                                      <Icon
+                                        aria-hidden="true"
+                                        className="size-4 shrink-0"
+                                      />
+                                    )}
+                                    <span className="min-w-0 wrap-break-word">
+                                      {child.name}
+                                    </span>
+                                  </a>
+                                );
+                              })}
                             </div>
                           </div>
                         </div>
-                      ) : (
-                        <Link
-                          href={item.href}
-                          onClick={closeMobileMenu}
-                          className="block rounded-xl px-3 py-3 font-medium text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
-                        >
-                          {item.name}
-                        </Link>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="flex w-full flex-col sm:w-auto">
-                <Button
-                  render={<Link href="#get-started" onClick={closeMobileMenu} />}
-                  size="sm"
-                  className={cn(
-                    'h-9 rounded-full px-4 transition-[height,padding,font-size] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none sm:w-auto',
-                    isScrolled && 'lg:h-8 lg:px-3 lg:text-xs',
-                  )}
-                >
-                  <span>Get Started</span>
-                  <ArrowRight aria-hidden="true" className="size-3.5 ml-1" />
-                </Button>
-              </div>
-            </div>
+                      </div>
+                    ) : (
+                      <a
+                        href={item.href}
+                        onClick={closeMobileMenu}
+                        className="block rounded-xl px-3 py-3 font-medium wrap-anywhere text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
+                      >
+                        {item.name}
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <Button
+                render={<a href={action.href} onClick={closeMobileMenu} />}
+                className="mt-3 w-full rounded-full wrap-anywhere whitespace-normal"
+              >
+                {action.label}
+                <ArrowRight aria-hidden="true" data-icon="inline-end" />
+              </Button>
+            </nav>
           </div>
         </div>
-      </nav>
+      </div>
     </header>
-  )
+  );
 }

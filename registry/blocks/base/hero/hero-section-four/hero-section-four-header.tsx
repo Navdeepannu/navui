@@ -1,16 +1,11 @@
-'use client'
+"use client";
 
-import Link from 'next/link'
-import {
-  ArrowRight,
-  ChevronDown,
-  Menu,
-  NfcIcon,
-  X,
-} from 'lucide-react'
-import React from 'react'
+import React from "react";
+import Link from "next/link";
+import { cn } from "cn";
+import { ArrowRight, ChevronDown, Menu, NfcIcon, X } from "lucide-react";
 
-import { Button } from '@/components/ui/button'
+import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -18,87 +13,95 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from '@/components/ui/navigation-menu'
-import { cn } from 'cn'
+} from "@/components/ui/navigation-menu";
 
-import { menuItems } from './hero-section-four-header-content'
+import { menuItems } from "./hero-section-four-header-content";
 
 export default function HeaderThree() {
-  const [menuState, setMenuState] = React.useState(false)
-  const mobileMenuId = React.useId()
-  const menuTrigger = React.useRef<HTMLButtonElement>(null)
-  const [isScrolled, setIsScrolled] = React.useState(false)
-  const [openDropdown, setOpenDropdown] = React.useState('')
-  const [mobileDropdown, setMobileDropdown] = React.useState<string | null>(null)
+  const [menuState, setMenuState] = React.useState(false);
+  const mobileMenuId = React.useId();
+  const menuTrigger = React.useRef<HTMLButtonElement>(null);
+  const [isScrolled, setIsScrolled] = React.useState(false);
+  const [openDropdown, setOpenDropdown] = React.useState("");
+  const [mobileDropdown, setMobileDropdown] = React.useState<string | null>(
+    null,
+  );
 
   React.useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 24)
-    }
+      setIsScrolled(window.scrollY > 24);
+    };
 
-    handleScroll()
+    handleScroll();
 
-    window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const toggleMobileDropdown = (name: string) => {
-    setMobileDropdown((current) => (current === name ? null : name))
-  }
+    setMobileDropdown((current) => (current === name ? null : name));
+  };
 
   const toggleMobileMenu = () => {
-    const nextMenuState = !menuState
+    const nextMenuState = !menuState;
 
-    setMenuState(nextMenuState)
+    setMenuState(nextMenuState);
 
     if (!nextMenuState) {
-      setMobileDropdown(null)
+      setMobileDropdown(null);
     }
-  }
+  };
 
   const closeMobileMenu = () => {
-    setMenuState(false)
-    setMobileDropdown(null)
-  }
+    setMenuState(false);
+    setMobileDropdown(null);
+  };
 
   return (
-    <header onKeyDown={(event) => {
-      if (event.defaultPrevented || event.key !== 'Escape' || !menuState) return
-      event.preventDefault()
-      closeMobileMenu()
-      menuTrigger.current?.focus()
-    }}>
+    <header
+      onKeyDown={(event) => {
+        if (event.defaultPrevented || event.key !== "Escape" || !menuState)
+          return;
+        event.preventDefault();
+        closeMobileMenu();
+        menuTrigger.current?.focus();
+      }}
+    >
       <nav
-        data-state={menuState && 'active'}
+        data-state={menuState && "active"}
         className="fixed inset-x-0 top-0 z-50 w-full px-4 sm:px-6 lg:px-8"
       >
         <div
           className={cn(
-            'mx-auto mt-3 w-full max-w-7xl rounded-xl border border-transparent bg-transparent px-0 transition-[max-width,padding,background-color,border-color,box-shadow,backdrop-filter] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none',
+            "mx-auto mt-3 w-full max-w-7xl rounded-xl border border-transparent bg-transparent px-0 transition-[max-width,padding,background-color,border-color,box-shadow,backdrop-filter] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
             isScrolled &&
-              'max-w-6xl border-border/60 bg-background/70 px-3 shadow-sm shadow-black/5 backdrop-blur-xl dark:bg-background/55 dark:shadow-none',
+              "max-w-6xl border-border/60 bg-background/70 px-3 shadow-sm shadow-black/5 backdrop-blur-xl dark:bg-background/55 dark:shadow-none",
           )}
         >
           <div
             className={cn(
-              'relative flex flex-wrap items-center justify-between gap-6 transition-[padding] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none lg:gap-0',
-              isScrolled ? 'py-2 lg:py-2.5' : 'py-4 lg:py-5',
+              "relative flex flex-wrap items-center justify-between gap-6 transition-[padding] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none lg:gap-0",
+              isScrolled ? "py-2 lg:py-2.5" : "py-4 lg:py-5",
             )}
           >
             <div className="flex w-full items-center justify-between lg:w-auto">
-              <Link href="#" aria-label="home" className="flex items-center gap-2">
+              <Link
+                href="#"
+                aria-label="home"
+                className="flex items-center gap-2"
+              >
                 <NfcIcon
                   aria-hidden="true"
                   className={cn(
-                    'transition-[width,height] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none',
-                    isScrolled ? 'size-5' : 'size-6',
+                    "transition-[width,height] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
+                    isScrolled ? "size-5" : "size-6",
                   )}
                 />
                 <span
                   className={cn(
-                    'duration-250e-[cubic-bezier(0.23,1,0.32,1)] font-medium transition-[font-size] motion-reduce:transition-none',
-                    isScrolled ? 'text-sm' : 'text-base',
+                    "duration-250e-[cubic-bezier(0.23,1,0.32,1)] font-medium transition-[font-size] motion-reduce:transition-none",
+                    isScrolled ? "text-sm" : "text-base",
                   )}
                 >
                   Payflow
@@ -109,7 +112,7 @@ export default function HeaderThree() {
                 type="button"
                 ref={menuTrigger}
                 onClick={toggleMobileMenu}
-                aria-label={menuState ? 'Close Menu' : 'Open Menu'}
+                aria-label={menuState ? "Close Menu" : "Open Menu"}
                 aria-expanded={menuState}
                 aria-controls={mobileMenuId}
                 className="relative z-20 -m-2.5 -mr-2 block cursor-pointer p-2.5 lg:hidden"
@@ -131,8 +134,8 @@ export default function HeaderThree() {
                 value={openDropdown}
                 onValueChange={setOpenDropdown}
                 className={cn(
-                  'text-sm transition-transform duration-250 ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none',
-                  isScrolled && 'scale-[0.98]',
+                  "text-sm transition-transform duration-250 ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none",
+                  isScrolled && "scale-[0.98]",
                 )}
               >
                 <NavigationMenuList className="gap-2">
@@ -145,15 +148,15 @@ export default function HeaderThree() {
                             <ChevronDown
                               aria-hidden="true"
                               className={cn(
-                                'size-3.5 transition-transform duration-200 motion-reduce:transition-none',
-                                openDropdown === item.name && 'rotate-180',
+                                "size-3.5 transition-transform duration-200 motion-reduce:transition-none",
+                                openDropdown === item.name && "rotate-180",
                               )}
                             />
                           </NavigationMenuTrigger>
 
                           <NavigationMenuContent className="w-72 p-2 md:w-72">
                             {item.children.map((child) => {
-                              const Icon = child.icon
+                              const Icon = child.icon;
 
                               return (
                                 <NavigationMenuLink
@@ -162,17 +165,22 @@ export default function HeaderThree() {
                                   className="flex cursor-pointer items-start gap-3 rounded-lg p-3 transition-colors outline-none hover:bg-accent focus:bg-accent focus-visible:ring-2 focus-visible:ring-ring/50"
                                 >
                                   <span className="mt-0.5 rounded-md border bg-background p-1.5">
-                                    <Icon aria-hidden="true" className="size-4" />
+                                    <Icon
+                                      aria-hidden="true"
+                                      className="size-4"
+                                    />
                                   </span>
 
                                   <span className="space-y-1">
-                                    <span className="block text-sm font-medium">{child.name}</span>
+                                    <span className="block text-sm font-medium">
+                                      {child.name}
+                                    </span>
                                     <span className="block text-xs leading-5 text-muted-foreground">
                                       {child.description}
                                     </span>
                                   </span>
                                 </NavigationMenuLink>
-                              )
+                              );
                             })}
                           </NavigationMenuContent>
                         </>
@@ -213,8 +221,8 @@ export default function HeaderThree() {
                             <ChevronDown
                               aria-hidden="true"
                               className={cn(
-                                'size-4 transition-transform duration-200 motion-reduce:transition-none',
-                                mobileDropdown === item.name && 'rotate-180',
+                                "size-4 transition-transform duration-200 motion-reduce:transition-none",
+                                mobileDropdown === item.name && "rotate-180",
                               )}
                             />
                           </button>
@@ -222,16 +230,16 @@ export default function HeaderThree() {
                           <div
                             id={`${mobileMenuId}-${item.name.toLowerCase()}`}
                             className={cn(
-                              'grid overflow-hidden transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none',
+                              "grid overflow-hidden transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none",
                               mobileDropdown === item.name
-                                ? 'grid-rows-[1fr] opacity-100'
-                                : 'grid-rows-[0fr] opacity-0',
+                                ? "grid-rows-[1fr] opacity-100"
+                                : "grid-rows-[0fr] opacity-0",
                             )}
                           >
                             <div className="min-h-0">
                               <div className="space-y-1 px-3 pt-1 pb-2">
                                 {item.children.map((child) => {
-                                  const Icon = child.icon
+                                  const Icon = child.icon;
 
                                   return (
                                     <Link
@@ -240,10 +248,13 @@ export default function HeaderThree() {
                                       onClick={closeMobileMenu}
                                       className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
                                     >
-                                      <Icon aria-hidden="true" className="size-4" />
+                                      <Icon
+                                        aria-hidden="true"
+                                        className="size-4"
+                                      />
                                       <span>{child.name}</span>
                                     </Link>
-                                  )
+                                  );
                                 })}
                               </div>
                             </div>
@@ -265,16 +276,18 @@ export default function HeaderThree() {
 
               <div className="flex w-full flex-col sm:w-auto">
                 <Button
-                  render={<Link href="#get-started" onClick={closeMobileMenu} />}
+                  render={
+                    <Link href="#get-started" onClick={closeMobileMenu} />
+                  }
                   nativeButton={false}
                   size="sm"
                   className={cn(
-                    'h-9 rounded-full px-4 transition-[height,padding,font-size] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none sm:w-auto',
-                    isScrolled && 'lg:h-8 lg:px-3 lg:text-xs',
+                    "h-9 rounded-full px-4 transition-[height,padding,font-size] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none sm:w-auto",
+                    isScrolled && "lg:h-8 lg:px-3 lg:text-xs",
                   )}
                 >
                   <span>Get Started</span>
-                  <ArrowRight aria-hidden="true" className="size-3.5 ml-1" />
+                  <ArrowRight aria-hidden="true" className="ml-1 size-3.5" />
                 </Button>
               </div>
             </div>
@@ -282,5 +295,5 @@ export default function HeaderThree() {
         </div>
       </nav>
     </header>
-  )
+  );
 }

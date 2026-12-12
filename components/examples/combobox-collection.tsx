@@ -1,16 +1,18 @@
 "use client";
+
+import { CheckIcon, ChevronDownIcon } from "lucide-react";
+
 import {
   Combobox,
-  ComboboxLabel,
-  ComboboxInput,
-  ComboboxTrigger,
   ComboboxContent,
   ComboboxEmpty,
-  ComboboxList,
+  ComboboxInput,
   ComboboxItem,
   ComboboxItemIndicator,
+  ComboboxLabel,
+  ComboboxList,
+  ComboboxTrigger,
 } from "@/registry/components/combobox";
-import { CheckIcon, ChevronDownIcon } from "lucide-react";
 
 const regions = [
   "Africa/Cairo",

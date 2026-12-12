@@ -9,7 +9,16 @@ export const siteConfig = {
   },
 } as const;
 
+export const homeNavigation = { title: "Overview", href: "/" } as const;
+
 export const primaryNavigation = [
   { title: "Components", href: "/components" },
   { title: "Blocks", href: "/blocks" },
+  { title: "Illustrations", href: "/illustrations" },
+  { title: "Pages", href: "/pages" },
+] as const;
+
+export const resourceNavigation = [
+  { title: "Design System", href: "/design-system" },
+  { title: "Brand", href: "/brand" },
 ] as const;

@@ -1,8 +1,9 @@
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Mail } from 'lucide-react'
-import Link from 'next/link'
+import Link from "next/link";
+import { Mail } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 export default function ForgotPasswordThree() {
   return (
@@ -24,7 +25,10 @@ export default function ForgotPasswordThree() {
 
           <div className="mt-7 space-y-5">
             <div className="space-y-2">
-              <Label htmlFor="email" className="block text-left text-sm font-medium">
+              <Label
+                htmlFor="email"
+                className="block text-left text-sm font-medium"
+              >
                 Email address
               </Label>
               <Input
@@ -53,7 +57,8 @@ export default function ForgotPasswordThree() {
               href="/work/forgot-password/one"
               className="group inline-flex items-center gap-1 text-muted-foreground transition-colors hover:text-foreground"
             >
-              ← Back to <span className="font-medium group-hover:underline">Sign in</span>
+              ← Back to{" "}
+              <span className="font-medium group-hover:underline">Sign in</span>
             </Link>
           </p>
         </div>
@@ -66,5 +71,5 @@ export default function ForgotPasswordThree() {
         </div>
       </form>
     </section>
-  )
+  );
 }

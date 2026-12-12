@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { SearchIcon, LinkIcon, BellIcon } from "lucide-react";
+import { BellIcon, LinkIcon, SearchIcon } from "lucide-react";
+
 import { Button } from "@/registry/components/button";
 import {
   Tooltip,

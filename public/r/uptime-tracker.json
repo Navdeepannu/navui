@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "uptime-tracker",
+  "title": "Uptime Tracker",
+  "description": "Availability intervals with healthy, degraded, unavailable, and unknown states.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/illustrations/uptime-tracker.tsx",
+      "content": "import type { CSSProperties } from \"react\";\n\nexport type Availability = \"healthy\" | \"degraded\" | \"unavailable\" | \"neutral\";\nconst colors: Record<Availability, string> = {\n  healthy: \"bg-chart-2\",\n  degraded: \"bg-chart-3\",\n  unavailable: \"bg-destructive\",\n  neutral: \"bg-muted-foreground/20\",\n};\nconst sample = Array.from({ length: 32 }, (_, index): Availability =>\n  index === 8\n    ? \"degraded\"\n    : index === 20\n      ? \"unavailable\"\n      : index > 27\n        ? \"neutral\"\n        : \"healthy\",\n);\n\nexport function UptimeTracker({\n  states,\n  label,\n  className,\n  animate = false,\n}: {\n  states?: readonly Availability[];\n  label?: string;\n  className?: string;\n  animate?: boolean;\n}) {\n  const segments = states ?? sample;\n  const summary = Object.keys(colors)\n    .map(\n      (state) =>\n        `${segments.filter((segment) => segment === state).length} ${state}`,\n    )\n    .join(\", \");\n  const description =\n    label === \"\"\n      ? undefined\n      : `${label ?? (states ? \"Availability intervals\" : \"Example availability intervals\")}. ${segments.length ? summary : \"No data\"}.`;\n  return (\n    <div\n      role={description ? \"img\" : undefined}\n      aria-label={description}\n      aria-hidden={!description}\n      className={className}\n    >\n      <div className=\"flex h-9 w-full gap-0.5 sm:gap-1\">\n        {segments.map((state, index) => (\n          <span\n            key={index}\n            data-state={state}\n            className={`min-w-0 flex-1 rounded-xs ${colors[state] ?? colors.neutral}${animate ? \"motion-safe:animate-in motion-safe:fade-in\" : \"\"}`}\n            style={\n              animate\n                ? ({\n                    animationDelay: `${Math.min(index * 18, 540)}ms`,\n                    animationFillMode: \"both\",\n                  } as CSSProperties)\n                : undefined\n            }\n          />\n        ))}\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/illustrations/uptime-tracker.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

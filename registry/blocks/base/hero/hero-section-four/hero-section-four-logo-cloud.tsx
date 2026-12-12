@@ -1,17 +1,17 @@
-'use client'
+"use client";
 
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 type Company = {
-  name: string
-  icon: ReactNode
-}
+  name: string;
+  icon: ReactNode;
+};
 
 // logos
 const companies: Company[] = [
   {
-    name: 'Cursor',
+    name: "Cursor",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -48,7 +48,7 @@ const companies: Company[] = [
     ),
   },
   {
-    name: 'Better Auth',
+    name: "Better Auth",
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 51.657">
         <path
@@ -59,7 +59,7 @@ const companies: Company[] = [
     ),
   },
   {
-    name: 'Framer',
+    name: "Framer",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -77,7 +77,7 @@ const companies: Company[] = [
     ),
   },
   {
-    name: 'Vercel',
+    name: "Vercel",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -96,7 +96,7 @@ const companies: Company[] = [
     ),
   },
   {
-    name: 'OpenAI',
+    name: "OpenAI",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -126,18 +126,26 @@ const companies: Company[] = [
             d="M1156.12 242.628L1062.1 475.184H1108.28L1128.21 424.354H1235.19L1255.12 475.184H1301.96L1208.61 242.628H1156.12ZM1143.16 385.816L1181.7 288.475L1219.9 385.816H1143.16Z"
             fill="black"
           />
-          <path d="M1363.42 242.628H1319.57V475.184H1363.42V242.628Z" fill="black" />
+          <path
+            d="M1363.42 242.628H1319.57V475.184H1363.42V242.628Z"
+            fill="black"
+          />
         </g>
         <defs>
           <clipPath id="clip0_1637_2932">
-            <rect width="1603.2" height="717.6" fill="white" transform="translate(0 0.0999756)" />
+            <rect
+              width="1603.2"
+              height="717.6"
+              fill="white"
+              transform="translate(0 0.0999756)"
+            />
           </clipPath>
         </defs>
       </svg>
     ),
   },
   {
-    name: 'GitHub',
+    name: "GitHub",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -175,7 +183,7 @@ const companies: Company[] = [
     ),
   },
   {
-    name: 'Shopify',
+    name: "Shopify",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -207,7 +215,10 @@ const companies: Company[] = [
               id="dot_5_"
               d="M351.5,26.7c-4.8,0-8.7,3.8-8.7,8.8c0,4.5,2.8,7.6,7.1,7.6h0.2c4.7,0,8.8-3.2,8.9-8.8    C359.1,29.8,356.1,26.7,351.5,26.7z"
             />
-            <polygon id="i_5_" points="330.3,103.2 345.5,103.2 355.8,49.6 340.5,49.6   " />
+            <polygon
+              id="i_5_"
+              points="330.3,103.2 345.5,103.2 355.8,49.6 340.5,49.6   "
+            />
             <path
               id="f_5_"
               d="M394.2,49.5h-10.5l0.5-2.5c0.9-5.2,3.9-9.8,9-9.8c2.7,0,4.8,0.8,4.8,0.8l3-11.8c0,0-2.6-1.3-8.2-1.3    c-5.4,0-10.7,1.5-14.8,5c-5.2,4.4-7.6,10.7-8.8,17.1l-0.4,2.5h-7l-2.2,11.4h7l-8,42.3h15.1l8-42.3h10.4L394.2,49.5z"
@@ -226,7 +237,7 @@ const companies: Company[] = [
     ),
   },
   {
-    name: 'Linear',
+    name: "Linear",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -243,26 +254,26 @@ const companies: Company[] = [
       </svg>
     ),
   },
-]
+];
 
-const FLIP_INTERVAL = 3000
+const FLIP_INTERVAL = 3000;
 
 export default function LogoCloudFive() {
-  const [showSecondSet, setShowSecondSet] = useState(false)
-  const shouldReduceMotion = useReducedMotion()
+  const [showSecondSet, setShowSecondSet] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
-  const firstSet = companies.slice(0, 4)
-  const secondSet = companies.slice(4, 8)
+  const firstSet = companies.slice(0, 4);
+  const secondSet = companies.slice(4, 8);
 
   useEffect(() => {
-    if (shouldReduceMotion) return
+    if (shouldReduceMotion) return;
 
     const interval = window.setInterval(() => {
-      setShowSecondSet((current) => !current)
-    }, FLIP_INTERVAL)
+      setShowSecondSet((current) => !current);
+    }, FLIP_INTERVAL);
 
-    return () => window.clearInterval(interval)
-  }, [shouldReduceMotion])
+    return () => window.clearInterval(interval);
+  }, [shouldReduceMotion]);
 
   return (
     <section className="bg-background py-24">
@@ -273,17 +284,19 @@ export default function LogoCloudFive() {
           </h2>
 
           <p className="mt-3 text-sm leading-6 text-balance text-zinc-600 sm:text-base dark:text-zinc-400">
-            Display your ecosystem of tools, partners, and integrations in a polished animated logo
-            section.
+            Display your ecosystem of tools, partners, and integrations in a
+            polished animated logo section.
           </p>
         </div>
 
         <div className="mx-auto max-w-5xl">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             {firstSet.map((_, index) => {
-              const company = showSecondSet ? secondSet[index] : firstSet[index]
+              const company = showSecondSet
+                ? secondSet[index]
+                : firstSet[index];
 
-              if (!company) return null
+              if (!company) return null;
 
               return (
                 <div
@@ -294,7 +307,7 @@ export default function LogoCloudFive() {
                 >
                   <AnimatePresence initial={false}>
                     <motion.div
-                      key={`${showSecondSet ? 'second' : 'first'}-${index}`}
+                      key={`${showSecondSet ? "second" : "first"}-${index}`}
                       initial={
                         shouldReduceMotion
                           ? false
@@ -302,20 +315,20 @@ export default function LogoCloudFive() {
                               opacity: 0.35,
                               scale: 0.96,
                               y: 10,
-                              filter: 'blur(10px)',
+                              filter: "blur(10px)",
                             }
                       }
                       animate={{
                         opacity: 1,
                         scale: 1,
                         y: 0,
-                        filter: 'blur(0px)',
+                        filter: "blur(0px)",
                       }}
                       exit={{
                         opacity: 0,
                         scale: 0.96,
                         y: -10,
-                        filter: 'blur(10px)',
+                        filter: "blur(10px)",
                       }}
                       transition={{
                         duration: shouldReduceMotion ? 0 : 0.65,
@@ -328,11 +341,11 @@ export default function LogoCloudFive() {
                     </motion.div>
                   </AnimatePresence>
                 </div>
-              )
+              );
             })}
           </div>
         </div>
       </div>
     </section>
-  )
+  );
 }

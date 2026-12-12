@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "block-sdk-navigation-menu",
+  "title": "block-sdk-navigation-menu",
+  "description": "Shared source used by NavUI blocks.",
+  "dependencies": [
+    "@ui-sdk/react@0.1.0-beta.17",
+    "@ui-sdk/core@0.1.0-beta.17",
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/blocks/base/sdk/navigation-menu.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, ReactNode } from \"react\";\nimport {\n  NavigationMenu as Menu,\n  NavigationMenuContent as MenuContent,\n  NavigationMenuItem as MenuItem,\n  NavigationMenuLink as MenuLink,\n  NavigationMenuList as MenuList,\n  NavigationMenuTrigger as MenuTrigger,\n  NavigationMenuViewport,\n} from \"@ui-sdk/react/navigation-menu\";\nimport { cn } from \"cn\";\nimport { ChevronDownIcon } from \"lucide-react\";\n\ntype StyledProps<T extends React.ElementType> = Omit<\n  ComponentProps<T>,\n  \"className\" | \"children\"\n> & { className?: string; children?: ReactNode };\n\nexport function NavigationMenu({\n  className,\n  children,\n  ...props\n}: StyledProps<typeof Menu>) {\n  return (\n    <Menu\n      aria-label=\"Primary navigation\"\n      openOnHover\n      closeOnSelect\n      className={cn(\n        \"relative flex max-w-max flex-1 items-center justify-center\",\n        className,\n      )}\n      {...props}\n    >\n      {children}\n      <NavigationMenuViewport\n        align=\"start\"\n        sideOffset={8}\n        className=\"z-50 overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-safe:transition-[opacity,scale] motion-safe:duration-200\"\n      />\n    </Menu>\n  );\n}\n\nexport function NavigationMenuList({\n  className,\n  ...props\n}: StyledProps<typeof MenuList>) {\n  return (\n    <MenuList\n      className={cn(\n        \"flex flex-1 list-none items-center justify-center gap-0\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function NavigationMenuItem({\n  className,\n  ...props\n}: StyledProps<typeof MenuItem>) {\n  return <MenuItem className={cn(\"relative\", className)} {...props} />;\n}\n\nexport function NavigationMenuTrigger({\n  className,\n  children,\n  ...props\n}: StyledProps<typeof MenuTrigger>) {\n  return (\n    <MenuTrigger\n      className={cn(\n        \"group inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 motion-safe:transition-colors data-open:bg-muted/50\",\n        className,\n      )}\n      {...props}\n    >\n      {children}{\" \"}\n      <ChevronDownIcon\n        aria-hidden=\"true\"\n        className=\"relative top-px ml-1 size-3 group-data-open:rotate-180 motion-safe:transition-transform motion-safe:duration-300\"\n      />\n    </MenuTrigger>\n  );\n}\n\nexport function NavigationMenuContent({\n  className,\n  ...props\n}: StyledProps<typeof MenuContent>) {\n  return (\n    <MenuContent\n      className={cn(\"h-full w-auto p-2 pr-2.5\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function NavigationMenuLink({\n  className,\n  ...props\n}: StyledProps<typeof MenuLink>) {\n  return (\n    <MenuLink\n      className={cn(\n        \"flex items-center gap-1.5 rounded-md p-2 text-sm outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 motion-safe:transition-colors\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/blocks/sdk/navigation-menu.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

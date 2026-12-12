@@ -8,7 +8,9 @@ export default function RequiredField() {
     <Field name="workspace" className="w-full max-w-sm">
       <FieldLabel>
         Workspace name
-        <span aria-hidden="true" className="ms-1 text-muted-foreground">(required)</span>
+        <span aria-hidden="true" className="ms-1 text-muted-foreground">
+          (required)
+        </span>
       </FieldLabel>
       <Input required placeholder="e.g. Northstar Studio" />
     </Field>

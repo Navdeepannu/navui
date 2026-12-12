@@ -1,17 +1,20 @@
 import assert from "node:assert/strict";
-import { test, afterEach } from "node:test";
 import { readFile } from "node:fs/promises";
-import { createElement as h, act } from "react";
+import { afterEach, test } from "node:test";
+
+import { act, createElement as h } from "react";
 import { createRoot } from "react-dom/client";
 import { createAgent } from "@ui-sdk/react/agent";
-import Settings from "../testing/fixtures/foundation-settings.tsx";
-import { themeTokens, contrast } from "../testing/foundation-contrast.mjs";
+
+import {
+  getComponentPreviewSize,
+  previewMinimumHeights,
+} from "../../components/documentation/preview-size.ts";
 import { Button } from "../../registry/components/button.tsx";
 import { Input } from "../../registry/components/input.tsx";
-import {
-  previewMinimumHeights,
-  getComponentPreviewSize,
-} from "../../components/documentation/preview-size.ts";
+import Settings from "../testing/fixtures/foundation-settings.tsx";
+import { contrast, themeTokens } from "../testing/foundation-contrast.mjs";
+
 let root, host;
 async function settle(fn, ms = 25) {
   await act(async () => {

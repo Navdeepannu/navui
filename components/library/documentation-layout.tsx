@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
+
 import { OnThisPage } from "./on-the-page";
+
 export function DocumentationLayout({
   children,
   contentId,

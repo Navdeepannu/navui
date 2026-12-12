@@ -1,8 +1,14 @@
 "use client";
 
+import { Suspense, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+
+import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+} from "@/registry/components/collapsible";
 import {
   blockHref,
   readBlockSelection,
@@ -11,16 +17,11 @@ import {
   type BlockSelection,
 } from "@/registry/block-selection";
 import type { BlockCategoryId } from "@/registry/categories";
-import {
-  Collapsible,
-  CollapsibleTrigger,
-  CollapsiblePanel,
-} from "@/registry/components/collapsible";
-import { ProximityNav } from "@/registry/components/proximity-nav";
 
 export type LibraryNavigationItem = {
   title: string;
   href: string;
+  aliases?: readonly string[];
   count?: number;
   category?: BlockCategoryId;
 };
@@ -107,71 +108,53 @@ function LibraryNavigationList({
   pathname,
   onNavigate,
 }: NavigationProps) {
-  const renderNav = (title: string, items: LibraryNavigationItem[]) => (
-    <ProximityNav
-      label={`${title} navigation`}
-      items={items.map((item) => ({
-        href: item.href,
-        title:
-          item.count === undefined
-            ? item.title
-            : `${item.title} (${item.count})`,
-      }))}
-      activeHref={pathname}
-      onActiveHrefChange={onNavigate}
-      className="library-proximity"
-    />
+  const hash = useSyncExternalStore(
+    subscribeToHash,
+    () => window.location.hash,
+    () => "",
   );
-  if (navigation.blocks)
-    return (
-      <nav
-        aria-label={`${navigation.title} navigation`}
-        className="block-category-nav"
-      >
-        <ul className="flex flex-col gap-0.5">
-          {navigation.items.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                onClick={onNavigate}
-                aria-current={
-                  item.href.split("?")[0] === pathname ? "page" : undefined
-                }
-                className="group flex min-h-8 items-center gap-3 rounded-md px-2 text-[13px] text-muted-foreground outline-none motion-safe:transition-colors hover:bg-muted/50 hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring aria-[current=page]:bg-muted/70 aria-[current=page]:font-medium aria-[current=page]:text-foreground pointer-coarse:min-h-11"
-              >
-                <span
-                  aria-hidden="true"
-                  className="h-px w-3 shrink-0 bg-current opacity-30 motion-safe:transition-[width,opacity] group-hover:w-4 group-aria-[current=page]:w-4 group-aria-[current=page]:opacity-70"
-                />
-                <span className="min-w-0 flex-1">{item.title}</span>
-                {item.count !== undefined && (
-                  <span className="text-xs font-normal tabular-nums text-muted-foreground">
-                    {item.count}
-                  </span>
-                )}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    );
+  const renderNav = (title: string, items: LibraryNavigationItem[]) => (
+    <nav aria-label={`${title} navigation`} className="grid">
+      {items.map((item) => {
+        const current = item.href.includes("#")
+          ? item.href === `${pathname}${hash}`
+          : item.href.split("?")[0] === pathname;
+        const props = {
+          onClick: () => onNavigate?.(),
+          "aria-current": current ? ("page" as const) : undefined,
+          className: "app-navigation-item app-category-link",
+        };
+        return item.href.includes("#") &&
+          item.href.split("#")[0] === pathname ? (
+          <a key={item.href} href={item.href} {...props}>
+            {item.title}
+          </a>
+        ) : (
+          <Link key={item.href} href={item.href} {...props}>
+            {item.title}
+          </Link>
+        );
+      })}
+    </nav>
+  );
   if (!navigation.groups) return renderNav(navigation.title, navigation.items);
   return (
     <div>
       {navigation.items.length > 0 && (
-        <div className="mb-5">
+        <div className="mb-3">
           {renderNav(navigation.title, navigation.items)}
         </div>
       )}
       {navigation.groups.map((group) => {
-        const active = (
-          group.activePaths ?? group.items.map((item) => item.href)
-        ).includes(pathname);
+        const active =
+          (group.activePaths ?? group.items.map((item) => item.href)).includes(
+            pathname,
+          ) || group.items.some((item) => item.href === `${pathname}${hash}`);
         return (
           <Collapsible
             key={`${group.title}-${active}`}
             defaultOpen={active}
-            className="mb-5"
+            className="mb-3"
           >
             <h2>
               <CollapsibleTrigger className="w-full">
@@ -186,4 +169,13 @@ function LibraryNavigationList({
       })}
     </div>
   );
+}
+
+function subscribeToHash(update: () => void) {
+  window.addEventListener("hashchange", update);
+  window.addEventListener("popstate", update);
+  return () => {
+    window.removeEventListener("hashchange", update);
+    window.removeEventListener("popstate", update);
+  };
 }

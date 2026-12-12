@@ -1,15 +1,20 @@
-import { readFile, access } from "node:fs/promises";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { access, readFile } from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
 import ts from "typescript";
+
 const root = process.cwd();
 export async function resolve(specifier, context, next) {
-  if (specifier === "next/navigation") return next("next/navigation.js", context);
+  if (specifier === "next/navigation")
+    return next("next/navigation.js", context);
   if (specifier === "next/link") return next("next/link.js", context);
-  if (specifier === "next/image") return {
-    url: pathToFileURL(path.join(root, "scripts/testing/next-image.mjs")).href,
-    shortCircuit: true,
-  };
+  if (specifier === "next/image")
+    return {
+      url: pathToFileURL(path.join(root, "scripts/testing/next-image.mjs"))
+        .href,
+      shortCircuit: true,
+    };
   let candidate;
   if (specifier.startsWith("@/"))
     candidate = path.join(root, specifier.slice(2));
@@ -19,7 +24,7 @@ export async function resolve(specifier, context, next) {
       specifier,
     );
   if (candidate && !path.extname(candidate)) {
-    for (const extension of [".tsx", ".ts"]) {
+    for (const extension of [".tsx", ".ts", "/index.tsx", "/index.ts"]) {
       try {
         await access(candidate + extension);
         return {

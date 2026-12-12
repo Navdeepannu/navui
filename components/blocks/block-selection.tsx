@@ -1,11 +1,14 @@
-import Link from "next/link";
+import { Blocks, CodeXml, Layers } from "lucide-react";
+
 import { designSystems, type DesignSystemId } from "@/config/design-systems";
+
 import {
   blockHref,
   collectionLabels,
   implementationLabels,
   type BlockSelection,
 } from "@/registry/block-selection";
+import { SelectionMenu } from "@/components/library/selection-menu";
 
 export function BlockSelectionControls({
   system,
@@ -16,82 +19,68 @@ export function BlockSelectionControls({
   path: string;
   selection: BlockSelection;
 }) {
-  const linkClass =
-    "inline-flex min-h-9 pointer-coarse:min-h-11 items-center rounded-md px-2.5 text-[13px] text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=true]:bg-background aria-[current=true]:shadow-xs aria-[current=true]:font-medium aria-[current=true]:text-foreground";
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <nav
-        aria-label="Design system"
-        className="flex max-w-full flex-wrap items-center gap-0.5 rounded-lg bg-muted/60 p-0.5"
-      >
-        {designSystems.map((item) => (
-          <Link
-            key={item.id}
-            href={blockHref(
-              path.replace(`/blocks/${system}`, `/blocks/${item.id}`),
-              selection,
-            )}
-            className={linkClass}
-            aria-current={system === item.id ? "true" : undefined}
-          >
-            {item.name}
-          </Link>
-        ))}
-      </nav>
-      <nav
-        aria-label="Block collection"
-        className="flex max-w-full flex-wrap items-center gap-0.5 rounded-lg bg-muted/60 p-0.5"
-      >
-        <Link
-          href={blockHref(path, { ...selection, collection: undefined })}
-          className={linkClass}
-          aria-current={!selection.collection ? "true" : undefined}
-        >
-          All
-        </Link>
-        {(
-          Object.keys(collectionLabels) as (keyof typeof collectionLabels)[]
-        ).map((collection) => (
-          <Link
-            key={collection}
-            href={blockHref(path, { ...selection, collection })}
-            className={linkClass}
-            aria-current={
-              selection.collection === collection ? "true" : undefined
-            }
-          >
-            {collectionLabels[collection]}
-          </Link>
-        ))}
-      </nav>
-      <nav
-        aria-label="Block implementation"
-        className="flex max-w-full flex-wrap items-center gap-0.5 rounded-lg bg-muted/60 p-0.5"
-      >
-        <Link
-          href={blockHref(path, { ...selection, implementation: undefined })}
-          className={linkClass}
-          aria-current={!selection.implementation ? "true" : undefined}
-        >
-          All
-        </Link>
-        {(
-          Object.keys(
-            implementationLabels,
-          ) as (keyof typeof implementationLabels)[]
-        ).map((implementation) => (
-          <Link
-            key={implementation}
-            href={blockHref(path, { ...selection, implementation })}
-            className={linkClass}
-            aria-current={
-              selection.implementation === implementation ? "true" : undefined
-            }
-          >
-            {implementationLabels[implementation]}
-          </Link>
-        ))}
-      </nav>
+    <div className="flex items-center gap-1">
+      <SelectionMenu
+        label="Design"
+        value={system}
+        icon={Layers}
+        options={designSystems.map((item) => ({
+          value: item.id,
+          label: item.name,
+          hint: item.id === "pro" ? "Planned" : undefined,
+          href: blockHref(
+            path.replace(`/blocks/${system}`, `/blocks/${item.id}`),
+            selection,
+          ),
+        }))}
+      />
+      <SelectionMenu
+        label="Blocks"
+        value={selection.collection ?? "all"}
+        icon={Blocks}
+        options={[
+          {
+            value: "all",
+            label: "All",
+            href: blockHref(path, { ...selection, collection: undefined }),
+          },
+          ...(
+            Object.keys(collectionLabels) as (keyof typeof collectionLabels)[]
+          ).map((value) => ({
+            value,
+            label: collectionLabels[value],
+            href: blockHref(path, {
+              ...selection,
+              collection: value,
+            }),
+          })),
+        ]}
+      />
+      <SelectionMenu
+        label="Library"
+        value={selection.implementation ?? "all"}
+        icon={CodeXml}
+        options={[
+          {
+            value: "all",
+            label: "All",
+            href: blockHref(path, { ...selection, implementation: undefined }),
+          },
+          ...(
+            Object.keys(
+              implementationLabels,
+            ) as (keyof typeof implementationLabels)[]
+          ).map((value) => ({
+            value,
+            label: implementationLabels[value],
+            href: blockHref(path, {
+              ...selection,
+              implementation: value,
+            }),
+          })),
+        ]}
+      />
     </div>
   );
 }

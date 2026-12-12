@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base-release-control-evidence",
+  "title": "Security One",
+  "description": "A security overview that explains what each release control records and why it matters.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@navui/block-ui-button"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/base/security/security-one/security-one.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport {\n  ArrowUpRight,\n  Fingerprint,\n  History,\n  LockKeyhole,\n  ShieldCheck,\n} from \"lucide-react\";\n\nimport { Button } from \"@/components/ui/button\";\n\ntype Control = {\n  id: string;\n  name: string;\n  detail: string;\n  icon?: ReactNode;\n};\n\ntype SecurityOneProps = {\n  title?: string;\n  description?: string;\n  controls?: readonly Control[];\n  policyHref?: string;\n};\n\nconst defaultControls: readonly Control[] = [\n  {\n    id: \"encryption\",\n    name: \"Data encryption\",\n    detail: \"Protect sensitive information at rest and in transit.\",\n    icon: <LockKeyhole />,\n  },\n  {\n    id: \"access\",\n    name: \"Access management\",\n    detail: \"Control who can access your workspace with granular permissions.\",\n    icon: <Fingerprint />,\n  },\n  {\n    id: \"history\",\n    name: \"Audit history\",\n    detail:\n      \"Maintain visibility into important account and workspace activities.\",\n    icon: <History />,\n  },\n  {\n    id: \"infrastructure\",\n    name: \"Secure infrastructure\",\n    detail:\n      \"Safeguard your operations with monitoring and infrastructure controls.\",\n    icon: <ShieldCheck />,\n  },\n];\n\nexport default function SecurityOne({\n  title = \"Built to keep your data safe\",\n  description = \"Security is built into every layer, giving your team the confidence to work without compromise.\",\n  controls = defaultControls,\n  policyHref,\n}: SecurityOneProps = {}) {\n  return (\n    <section className=\"bg-background px-5 py-16 text-foreground sm:px-8 sm:py-24\">\n      <div className=\"mx-auto max-w-6xl\">\n        {/* Section header */}\n        <div className=\"grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-16\">\n          <div>\n            <div className=\"mb-5 flex items-center gap-2 text-sm font-medium text-muted-foreground\">\n              Security & privacy\n            </div>\n\n            <h2 className=\"max-w-[18ch] text-3xl tracking-tight text-balance sm:text-4xl lg:text-5xl\">\n              {title}\n            </h2>\n          </div>\n\n          <div>\n            {description && (\n              <p className=\"max-w-lg text-sm leading-relaxed text-pretty text-muted-foreground sm:text-base\">\n                {description}\n              </p>\n            )}\n\n            {policyHref && (\n              <Button\n                variant=\"outline\"\n                size=\"sm\"\n                nativeButton={false}\n                className=\"group mt-5 gap-2\"\n                render={\n                  <a\n                    href={policyHref}\n                    target=\"_blank\"\n                    rel=\"noopener noreferrer\"\n                  />\n                }\n              >\n                Explore our security\n                <ArrowUpRight\n                  aria-hidden=\"true\"\n                  className=\"size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5\"\n                />\n              </Button>\n            )}\n          </div>\n        </div>\n\n        {/* Security capabilities */}\n        {controls.length > 0 && (\n          <ul className=\"mt-10 grid border-t border-border sm:grid-cols-2 lg:mt-12 lg:grid-cols-4\">\n            {controls.map(({ id, name, detail, icon }) => (\n              <li\n                key={id}\n                className=\"min-w-0 border-b border-border py-6 sm:border-r sm:px-6 sm:py-8 sm:last:border-r-0 lg:last:border-r-0 sm:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(4n)]:border-r-0\"\n              >\n                {/* Security icon */}\n                <div\n                  aria-hidden=\"true\"\n                  className=\"mb-6 text-foreground [&_svg]:size-6 [&_svg]:stroke-[1.5]\"\n                >\n                  {icon ?? <ShieldCheck />}\n                </div>\n\n                {/* Control information */}\n                <h3 className=\"text-base font-medium tracking-tight\">{name}</h3>\n\n                <p className=\"mt-2 text-sm leading-relaxed text-pretty text-muted-foreground\">\n                  {detail}\n                </p>\n              </li>\n            ))}\n          </ul>\n        )}\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/base/security/release-control-evidence.tsx"
+    }
+  ],
+  "type": "registry:block",
+  "meta": {
+    "category": "security",
+    "series": "one",
+    "seriesNumber": 1,
+    "designSystem": "base",
+    "implementation": "shadcn",
+    "logicalId": "security-one"
+  }
+}

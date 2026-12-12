@@ -25,7 +25,7 @@ function findDuplicates(values) {
 
 export function validateBlockCatalog(
   blocks,
-  { designSystemIds, categoryIds },
+  { designSystemIds, categoryIds, pageCategoryIds = [] },
 ) {
   const errors = [];
   const knownDesignSystems = new Set(designSystemIds);
@@ -36,18 +36,41 @@ export function validateBlockCatalog(
   const implementations = new Map();
   const concepts = new Map();
   const installTargets = new Map();
+  const seriesSlots = new Map();
+  const canonicalRoutes = new Map();
 
   for (const block of blocks) {
-    const owner = block.id || block.registryName || block.slug || "Unknown block";
+    const owner =
+      block.id || block.registryName || block.slug || "Unknown block";
     const isComponent = block.registry.type === "registry:ui";
-    const expectedId = isComponent ? `components/${block.slug}` : `${block.designSystem}/${block.slug}`;
-    const expectedRegistryName = isComponent ? block.slug : `${block.designSystem}-${block.slug}`;
-    const expectedSource = isComponent ? `registry/components/${block.slug}.tsx` :
-      `registry/blocks/${block.designSystem}/${block.category}/` +
-      `${block.concept ?? block.slug}/${block.slug}.tsx`;
-    const expectedTarget = isComponent ? `components/navui/${block.slug}.tsx` :
-      `components/blocks/${block.designSystem}/${block.category}/` +
-      `${block.slug}.tsx`;
+    const isPage = block.collection === "page";
+    const expectedId = isPage
+      ? `pages/${block.designSystem}/${block.slug}`
+      : isComponent
+        ? `components/${block.slug}`
+        : `${block.designSystem}/${block.slug}`;
+    const expectedRegistryName = isPage
+      ? `${block.designSystem}-page-${block.slug}`
+      : isComponent
+        ? block.slug
+        : `${block.designSystem}-${block.slug}`;
+    const isIllustration = block.collection === "illustration";
+    const expectedSource = isPage
+      ? `registry/pages/${block.designSystem}/${block.category}/${block.slug}.tsx`
+      : isIllustration
+        ? `registry/illustrations/${block.slug}.tsx`
+        : isComponent
+          ? `registry/components/${block.slug}.tsx`
+          : `registry/blocks/${block.designSystem}/${block.category}/` +
+            `${block.logicalId}/${block.canonicalSlug}.tsx`;
+    const expectedTarget = isPage
+      ? `@components/pages/${block.slug}.tsx`
+      : isIllustration
+        ? `@components/illustrations/${block.slug}.tsx`
+        : isComponent
+          ? `components/navui/${block.slug}.tsx`
+          : `components/blocks/${block.designSystem}/${block.category}/` +
+            `${block.slug}.tsx`;
     const routeKey = expectedId;
     const primaryFile = block.registry.files[0];
 
@@ -61,22 +84,49 @@ export function validateBlockCatalog(
     );
     addDuplicateError(errors, routes, "preview route", routeKey, owner);
 
+    if (!isComponent && block.canonicalSlug) {
+      addDuplicateError(
+        errors,
+        canonicalRoutes,
+        "canonical preview route",
+        `${isPage ? "pages/" : ""}${block.designSystem}/${block.canonicalSlug}`,
+        owner,
+      );
+      addDuplicateError(
+        errors,
+        seriesSlots,
+        "series slot",
+        `${isPage ? "pages/" : ""}${block.designSystem}/${block.category}/${block.seriesNumber}/${block.implementation}`,
+        owner,
+      );
+    }
+
     if (!isComponent && block.concept) {
-      const classification = `${block.collection}/${block.category}`;
+      const classification = `${block.collection}/${block.category}/${block.series ?? ""}`;
       const existing = concepts.get(block.concept);
       if (existing && existing !== classification) {
-        errors.push(`${owner}: all versions of ${block.concept} must share a collection and category.`);
+        errors.push(
+          `${owner}: all versions of ${block.concept} must share a collection, category, and series.`,
+        );
       }
       concepts.set(block.concept, classification);
-      addDuplicateError(errors, implementations, "concept implementation",
-        `${block.designSystem}/${block.concept}/${block.implementation}`, owner);
+      addDuplicateError(
+        errors,
+        implementations,
+        "concept implementation",
+        `${block.designSystem}/${block.concept}/${block.implementation}`,
+        owner,
+      );
     }
 
     if (!isComponent && !knownDesignSystems.has(block.designSystem)) {
       errors.push(`${owner}: unknown design system "${block.designSystem}".`);
     }
 
-    if (!isComponent && !knownCategories.has(block.category)) {
+    if (
+      !isComponent &&
+      !(isPage ? new Set(pageCategoryIds) : knownCategories).has(block.category)
+    ) {
       errors.push(`${owner}: unknown block category "${block.category}".`);
     }
 
@@ -107,8 +157,12 @@ export function validateBlockCatalog(
       errors.push(`${owner}: primary target must be "${expectedTarget}".`);
     }
 
-    if (primaryFile.type !== (isComponent ? "registry:ui" : "registry:component")) {
-      errors.push(`${owner}: primary file type must be "${isComponent ? "registry:ui" : "registry:component"}".`);
+    if (
+      primaryFile.type !== (isComponent ? "registry:ui" : "registry:component")
+    ) {
+      errors.push(
+        `${owner}: primary file type must be "${isComponent ? "registry:ui" : "registry:component"}".`,
+      );
     }
 
     const duplicateSources = findDuplicates(
@@ -128,16 +182,30 @@ export function validateBlockCatalog(
 
     for (const file of block.registry.files) {
       const previous = installTargets.get(file.target);
-      if (previous && file.shared && previous.shared && previous.source === file.source) continue;
+      if (
+        previous &&
+        file.shared &&
+        previous.shared &&
+        previous.source === file.source
+      )
+        continue;
       if (!previous) {
-        installTargets.set(file.target, { source: file.source, shared: file.shared, owner });
+        installTargets.set(file.target, {
+          source: file.source,
+          shared: file.shared,
+          owner,
+        });
         continue;
       }
-      errors.push(`${owner}: duplicate install target "${file.target}" already belongs to ${previous.owner}. Shared files must have the same source and target.`);
+      errors.push(
+        `${owner}: duplicate install target "${file.target}" already belongs to ${previous.owner}. Shared files must have the same source and target.`,
+      );
     }
 
     for (const dependency of findDuplicates(block.registry.dependencies)) {
-      errors.push(`${owner}: dependency "${dependency}" is declared more than once.`);
+      errors.push(
+        `${owner}: dependency "${dependency}" is declared more than once.`,
+      );
     }
 
     for (const dependency of findDuplicates(
@@ -147,6 +215,14 @@ export function validateBlockCatalog(
         `${owner}: registry dependency "${dependency}" is declared more than once.`,
       );
     }
+  }
+
+  for (const [route, owner] of canonicalRoutes) {
+    const oldOwner = routes.get(route);
+    if (oldOwner && oldOwner !== owner)
+      errors.push(
+        `${owner}: canonical route "${route}" conflicts with a legacy route for ${oldOwner}.`,
+      );
   }
 
   if (errors.length > 0) {

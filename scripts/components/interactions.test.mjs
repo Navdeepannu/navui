@@ -1,35 +1,43 @@
 import assert from "node:assert/strict";
-import { test, afterEach } from "node:test";
-import { createElement as h, act, createRef } from "react";
+import { afterEach, test } from "node:test";
+
+import { act, createRef, createElement as h } from "react";
 import { createRoot } from "react-dom/client";
+import { createAgent } from "@ui-sdk/react/agent";
+
 import { Button } from "../../registry/components/button.tsx";
-import {
-  Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger,
-} from "../../registry/components/dialog.tsx";
-import {
-  Tabs,
-  TabsList,
-  TabsTab,
-  TabsPanel,
-} from "../../registry/components/tabs.tsx";
-import {
-  ExpandableCard,
-  ExpandableCardTrigger,
-  ExpandableCardContent,
-  ExpandableCardTitle,
-  ExpandableCardDescription,
-} from "../../registry/components/expandable-card.tsx";
-import { PackageManagerCommand } from "../../registry/components/package-manager-command.tsx";
-import { KeyboardShortcut } from "../../registry/components/keyboard-shortcut.tsx";
 import { createContributionGraphData } from "../../registry/components/contribution-graph.tsx";
 import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "../../registry/components/dialog.tsx";
+import {
+  ExpandableCard,
+  ExpandableCardContent,
+  ExpandableCardDescription,
+  ExpandableCardTitle,
+  ExpandableCardTrigger,
+} from "../../registry/components/expandable-card.tsx";
+import { KeyboardShortcut } from "../../registry/components/keyboard-shortcut.tsx";
+import { PackageManagerCommand } from "../../registry/components/package-manager-command.tsx";
+import {
   SegmentSpotlight,
+  SegmentSpotlightSegment,
   SegmentSpotlightToolbar,
   SegmentSpotlightTrigger,
   SegmentSpotlightViewport,
-  SegmentSpotlightSegment,
 } from "../../registry/components/segment-spotlight.tsx";
-import { createAgent } from "@ui-sdk/react/agent";
+import {
+  Tabs,
+  TabsList,
+  TabsPanel,
+  TabsTab,
+} from "../../registry/components/tabs.tsx";
+
 let root, host;
 const agent = createAgent();
 async function mount(element) {
@@ -159,20 +167,31 @@ test("Tabs own automatic/manual navigation, cancellation and inactive panel focu
 });
 test("Dialog keeps its action open through pending and failure, then closes on success", async () => {
   let resolveAction, rejectAction;
-  await mount(h(Dialog, null,
-    h(DialogTrigger, null, "Open report"),
-    h(DialogContent, null,
-      h(DialogTitle, null, "Generate activity report"),
-      h(DialogDescription, null, "Include the last 30 days."),
-      h(DialogClose, {
-        render: h(Button),
-        action: () => new Promise((resolve, reject) => {
-          resolveAction = resolve;
-          rejectAction = reject;
-        }),
-      }, ({ error }) => error ? "Retry" : "Generate"),
+  await mount(
+    h(
+      Dialog,
+      null,
+      h(DialogTrigger, null, "Open report"),
+      h(
+        DialogContent,
+        null,
+        h(DialogTitle, null, "Generate activity report"),
+        h(DialogDescription, null, "Include the last 30 days."),
+        h(
+          DialogClose,
+          {
+            render: h(Button),
+            action: () =>
+              new Promise((resolve, reject) => {
+                resolveAction = resolve;
+                rejectAction = reject;
+              }),
+          },
+          ({ error }) => (error ? "Retry" : "Generate"),
+        ),
+      ),
     ),
-  ));
+  );
   const trigger = host.querySelector("[data-slot=dialog-trigger]");
   await settle(() => trigger.click());
   const content = document.querySelector("[role=dialog]");
@@ -325,13 +344,30 @@ test("Spotlight is a toolbar: arrows move focus and click selection stays distin
   assert.equal(buttons[1].getAttribute("aria-pressed"), "true");
 });
 
-test('controlled Tabs wait for their consumer value', async () => {
+test("controlled Tabs wait for their consumer value", async () => {
   let requested;
-  const view = (value) => h(Tabs, {value, onValueChange: next => { requested = next; }}, h(TabsList, {'aria-label':'Controlled'}, h(TabsTab,{value:'one'},'One'),h(TabsTab,{value:'two'},'Two')),h(TabsPanel,{value:'one'},'First'),h(TabsPanel,{value:'two'},'Second'));
-  await mount(view('one'));
-  await settle(() => host.querySelectorAll('[role=tab]')[1].click());
-  assert.equal(requested, 'two');
-  assert.equal(host.querySelector('[aria-selected=true]').textContent,'One');
+  const view = (value) =>
+    h(
+      Tabs,
+      {
+        value,
+        onValueChange: (next) => {
+          requested = next;
+        },
+      },
+      h(
+        TabsList,
+        { "aria-label": "Controlled" },
+        h(TabsTab, { value: "one" }, "One"),
+        h(TabsTab, { value: "two" }, "Two"),
+      ),
+      h(TabsPanel, { value: "one" }, "First"),
+      h(TabsPanel, { value: "two" }, "Second"),
+    );
+  await mount(view("one"));
+  await settle(() => host.querySelectorAll("[role=tab]")[1].click());
+  assert.equal(requested, "two");
+  assert.equal(host.querySelector("[aria-selected=true]").textContent, "One");
   await settle(() => root.render(view(requested)));
-  assert.equal(host.querySelector('[aria-selected=true]').textContent,'Two');
+  assert.equal(host.querySelector("[aria-selected=true]").textContent, "Two");
 });

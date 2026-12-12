@@ -1,6 +1,7 @@
 "use client";
 
 import { CheckboxGroup } from "@ui-sdk/react/checkbox";
+
 import { Checkbox } from "@/registry/components/checkbox";
 import { FieldLegend, FieldSet } from "@/registry/components/field";
 
@@ -26,7 +27,10 @@ export default function SelectReportSections() {
         </label>
         <div className="mt-1 grid border-s ps-4">
           {sections.map(({ value, label }) => (
-            <label key={value} className="flex min-h-8 cursor-pointer items-center gap-3 text-[13px] pointer-coarse:min-h-11">
+            <label
+              key={value}
+              className="flex min-h-8 cursor-pointer items-center gap-3 text-[13px] pointer-coarse:min-h-11"
+            >
               <Checkbox value={value} />
               {label}
             </label>

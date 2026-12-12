@@ -1,11 +1,13 @@
 "use client";
 
 import { Terminal } from "lucide-react";
-import { CopyButton } from "@/components/blocks/copy-button";
+
 import { Tabs, TabsList, TabsTab } from "@/registry/components/tabs";
+import type { BlockInstallCommands } from "@/registry/install";
+import { CopyButton } from "@/components/blocks/copy-button";
+
 import { CodeContent, CodeFrame, CodeSurface } from "./code-viewer";
 import { usePackageManagerPreference } from "./package-manager-preference";
-import type { BlockInstallCommands } from "@/registry/install";
 
 const managers = ["pnpm", "npm", "yarn", "bun"] as const;
 
@@ -38,7 +40,7 @@ export function CommandBlock({
               <TabsTab
                 key={value}
                 value={value}
-                className="min-h-8 rounded-lg border border-transparent px-2 py-1 font-mono font-normal data-selected:border-border data-selected:bg-background data-selected:text-foreground data-selected:shadow-none sm:px-3"
+                className="min-h-8 rounded-lg border border-transparent px-2 py-1 font-mono font-normal sm:px-3 data-selected:border-border data-selected:bg-background data-selected:text-foreground data-selected:shadow-none"
               >
                 {value}
               </TabsTab>

@@ -2,17 +2,18 @@
 
 // Copyright (c) 2026 Navdeep Singh. MIT license; see LICENSE.
 import * as React from "react";
-import { LayoutGroup, motion, useReducedMotion } from "motion/react";
-import { XIcon } from "lucide-react";
 import { cn } from "cn";
+import { XIcon } from "lucide-react";
+import { LayoutGroup, motion, useReducedMotion } from "motion/react";
+
 import {
   Dialog,
-  DialogTrigger,
   DialogBackdrop,
-  DialogContent,
-  DialogTitle,
-  DialogDescription,
   DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
 } from "./dialog";
 
 const CardContext = React.createContext<string | null>(null);

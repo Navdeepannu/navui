@@ -1,8 +1,9 @@
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Fingerprint } from 'lucide-react'
-import Link from 'next/link'
+import Link from "next/link";
+import { Fingerprint } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 export default function ForgotPasswordOne() {
   return (
@@ -11,10 +12,15 @@ export default function ForgotPasswordOne() {
         <div className="-m-px rounded-[calc(var(--radius)+.125rem)] border bg-card p-8 pb-6">
           <div className="flex items-start gap-4">
             <div className="flex size-11 shrink-0 items-center justify-center">
-              <Fingerprint aria-hidden="true" className="size-10 text-red-400" />
+              <Fingerprint
+                aria-hidden="true"
+                className="size-10 text-red-400"
+              />
             </div>
             <div>
-              <h1 className="text-xl font-semibold tracking-tight">Forgot your password?</h1>
+              <h1 className="text-xl font-semibold tracking-tight">
+                Forgot your password?
+              </h1>
               <p className="mt-1.5 text-sm text-muted-foreground">
                 Don&apos;t worry we will send you reset instructions
               </p>
@@ -52,11 +58,12 @@ export default function ForgotPasswordOne() {
               href="/work/forgot-password/one"
               className="group text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
-              ← Back to <span className="font-medium group-hover:underline">Sign In</span>
+              ← Back to{" "}
+              <span className="font-medium group-hover:underline">Sign In</span>
             </Link>
           </p>
         </div>
       </form>
     </section>
-  )
+  );
 }

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "comparison-bars",
+  "title": "Comparison Bars",
+  "description": "Proportional bars for comparing values in the same unit.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/illustrations/comparison-bars.tsx",
+      "content": "const example = [\n  { label: \"Baseline\", value: 40 },\n  { label: \"Optimized\", value: 75 },\n];\n\nexport function ComparisonBars({\n  items,\n  label,\n  className,\n  accent = \"currentColor\",\n  animate = false,\n}: {\n  items?: readonly { label: string; value: number }[];\n  label?: string;\n  className?: string;\n  accent?: string;\n  animate?: boolean;\n}) {\n  const data = (items ?? example).filter(\n    (item) => Number.isFinite(item.value) && item.value >= 0,\n  );\n  const max = data.reduce((largest, item) => Math.max(largest, item.value), 0);\n  return (\n    <div\n      className={className}\n      aria-hidden={label === \"\"}\n      aria-label={label || undefined}\n    >\n      {!items && label !== \"\" && (\n        <span className=\"sr-only\">Example comparison values.</span>\n      )}\n      {data.length ? (\n        <ul className=\"grid gap-3\">\n          {data.map((item, index) => (\n            <li key={`${item.label}-${index}`} className=\"grid gap-1.5\">\n              <span className=\"flex flex-wrap justify-between gap-x-3 text-xs tabular-nums\">\n                <span>{item.label}</span>\n                <span>{item.value}</span>\n              </span>\n              <div\n                aria-hidden=\"true\"\n                className=\"h-1.5 overflow-hidden rounded-full bg-muted\"\n              >\n                <div\n                  className={`h-full rounded-full${animate ? \"motion-safe:animate-in motion-safe:fade-in\" : \"\"}`}\n                  style={{\n                    width: `${max > 0 ? (item.value / max) * 100 : 0}%`,\n                    backgroundColor: accent,\n                    opacity: 0.45 + ((index + 1) / data.length) * 0.55,\n                  }}\n                />\n              </div>\n            </li>\n          ))}\n        </ul>\n      ) : (\n        <span className=\"sr-only\">No comparison data.</span>\n      )}\n    </div>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/illustrations/comparison-bars.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

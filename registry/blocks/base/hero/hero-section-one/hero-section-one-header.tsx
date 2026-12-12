@@ -1,18 +1,20 @@
-'use client'
-import Link from 'next/link'
-import { Button } from '@/components/ui/button'
-import { Hexagon, PanelRight, X } from 'lucide-react'
+"use client";
 
-import { useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import LogoMark from './hero-section-one-logo'
+import { useState } from "react";
+import Link from "next/link";
+import { Hexagon, PanelRight, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+
+import { Button } from "@/components/ui/button";
+
+import LogoMark from "./hero-section-one-logo";
 
 const navLinks = [
-  { name: 'About', href: '#link' },
-  { name: 'Features', href: '#link' },
-  { name: 'Blog', href: '#link' },
-  { name: 'Contact Us', href: '#link' },
-]
+  { name: "About", href: "#link" },
+  { name: "Features", href: "#link" },
+  { name: "Blog", href: "#link" },
+  { name: "Contact Us", href: "#link" },
+];
 
 export default function HeaderOne() {
   return (
@@ -20,7 +22,7 @@ export default function HeaderOne() {
       <DesktopNavbar />
       <MobileNavbar />
     </header>
-  )
+  );
 }
 
 function DesktopNavbar() {
@@ -53,23 +55,30 @@ function DesktopNavbar() {
           >
             Login
           </Button>
-          <Button render={<Link href="#sign-up" />} nativeButton={false} variant="outline">
+          <Button
+            render={<Link href="#sign-up" />}
+            nativeButton={false}
+            variant="outline"
+          >
             Sign Up
           </Button>
         </div>
       </div>
     </nav>
-  )
+  );
 }
 
 function MobileNavbar() {
-  const [open, setOpen] = useState(false)
-  const shouldReduceMotion = useReducedMotion()
+  const [open, setOpen] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <nav className="relative flex justify-between px-4 py-3 md:hidden">
       <div className="flex items-center gap-2">
-        <Hexagon aria-hidden="true" className="size-8 stroke-neutral-200 stroke-2" />
+        <Hexagon
+          aria-hidden="true"
+          className="size-8 stroke-neutral-200 stroke-2"
+        />
         <span className="font-semibold">Nav UI</span>
       </div>
 
@@ -79,7 +88,7 @@ function MobileNavbar() {
         aria-expanded={open}
         aria-controls="header-one-mobile-menu"
         onClick={() => {
-          setOpen(!open)
+          setOpen(!open);
         }}
       >
         <PanelRight aria-hidden="true" className="size-5 open:hidden" />
@@ -90,15 +99,17 @@ function MobileNavbar() {
           <motion.div
             id="header-one-mobile-menu"
             initial={
-              shouldReduceMotion ? { opacity: 0 } : { opacity: 0, backdropFilter: 'blur(0px)' }
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, backdropFilter: "blur(0px)" }
             }
-            animate={{ opacity: 1, backdropFilter: 'blur(15px)' }}
+            animate={{ opacity: 1, backdropFilter: "blur(15px)" }}
             exit={
               shouldReduceMotion
                 ? { opacity: 0 }
                 : {
                     opacity: 0,
-                    backdropFilter: 'blur(0px)',
+                    backdropFilter: "blur(0px)",
                   }
             }
             transition={{
@@ -116,7 +127,10 @@ function MobileNavbar() {
                 aria-label="Close navigation menu"
                 onClick={() => setOpen(false)}
               >
-                <X aria-hidden="true" className="absolute top-4 right-4 size-6" />
+                <X
+                  aria-hidden="true"
+                  className="absolute top-4 right-4 size-6"
+                />
               </button>
             </div>
 
@@ -124,9 +138,14 @@ function MobileNavbar() {
               {navLinks.map((item, index) => (
                 <motion.div
                   key={item.name}
-                  initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: -4 }}
+                  initial={
+                    shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: -4 }
+                  }
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.2, delay: shouldReduceMotion ? 0 : index * 0.06 }}
+                  transition={{
+                    duration: 0.2,
+                    delay: shouldReduceMotion ? 0 : index * 0.06,
+                  }}
                 >
                   <Link
                     href={item.href}
@@ -142,5 +161,5 @@ function MobileNavbar() {
         )}
       </AnimatePresence>
     </nav>
-  )
+  );
 }

@@ -67,6 +67,21 @@ Smoke-test installation in a disposable configured shadcn consumer. Compile the
 installed files without imports from the NavUI website. Never edit `registry.json`
 or `public/r/*.json` by hand; `registry:build` regenerates and prunes stale items.
 
+## Scoped registry regeneration
+
+For a focused removal or rebuild, pass registry item names to the existing build
+script, including any compatibility aliases:
+
+```bash
+pnpm run registry:build --only=item-name,legacy-item-name
+```
+
+The generator rebuilds or prunes those payloads and their entries in both indexes.
+All other payloads and index entries stay unchanged, including existing local
+registry drift. Existing indexes are required. Use the same `--only` argument
+with `node --experimental-strip-types scripts/registry/generate.mjs --check` to
+check that scope; `registry:check` still checks the complete registry.
+
 ## Embedded block previews
 
 The preview shell reserves a responsive estimate from
@@ -85,7 +100,7 @@ and return visits. The loading shell offers a retry if measurement fails.
 Measure the in-flow preview content wrapper. Reserve space for images and
 illustrations with dimensions or an aspect ratio so assets can load later.
 For a new viewport-relative height utility, add an embed-only rule in
-`app/globals.css` using `--embedded-block-viewport` so the iframe's height
+`app/preview/infrastructure.css` using `--embedded-block-viewport` so the iframe's height
 cannot feed back into its content height. Headers Three and Four use a
 preview-only desktop area for dropdowns. Embedded fixed headers participate in
 measurement, and expanding a header menu can increase its reported height.

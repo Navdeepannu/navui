@@ -85,9 +85,7 @@ test("the block family controls preview, install and copied source across tabs",
     );
 
     const tab = (label) =>
-      [...host.querySelectorAll('[role="tab"]')].find(
-        (element) => element.textContent === label,
-      );
+      host.querySelector(`[aria-label="Show ${label.toLowerCase()}"]`);
     await act(async () => tab("Code").click());
     assert.match(host.textContent, /SDK source/);
     await act(async () =>
@@ -177,10 +175,14 @@ test("per-block implementation changes update all contextual actions, dependenci
     }),
     async (host) => {
       const toolbar = host.querySelector("[data-block-toolbar]");
-      assert.ok(toolbar.contains(host.querySelector(".showcase-command")));
+      assert.ok(
+        toolbar.contains(
+          host.querySelector('button[aria-label$="install command"]'),
+        ),
+      );
       assert.ok(
         host
-          .querySelector(".showcase-command")
+          .querySelector('button[aria-label$="install command"]')
           .compareDocumentPosition(
             host.querySelector("[data-preview-controls]"),
           ) & Node.DOCUMENT_POSITION_FOLLOWING,
@@ -199,18 +201,19 @@ test("per-block implementation changes update all contextual actions, dependenci
       );
       assert.equal(
         host
-          .querySelector('a[aria-label="Open Header One preview in a new tab"]')
+          .querySelector('a[aria-label^="Enter Full Screen Header One"]')
           .getAttribute("href"),
         sdk.previewPath,
       );
       assert.ok(
         host
-          .querySelector(".showcase-command")
-          .textContent.includes(sdk.commands.pnpm),
+          .querySelector('button[aria-label$="install command"]')
+          .getAttribute("title")
+          .includes(sdk.commands.pnpm),
       );
       const controls = toolbar.querySelector("[data-preview-controls]");
       const fullSize = controls.querySelector(
-        'a[aria-label="Open Header One preview in a new tab"]',
+        'a[aria-label^="Enter Full Screen Header One"]',
       );
       const reload = controls.querySelector(
         'button[aria-label="Reload Header One preview"]',
@@ -229,9 +232,7 @@ test("per-block implementation changes update all contextual actions, dependenci
         sdk.previewPath,
       );
       await settle(() =>
-        [...host.querySelectorAll('[role="tab"]')]
-          .find((tab) => tab.textContent === "Code")
-          .click(),
+        host.querySelector('[aria-label="Show code"]').click(),
       );
       assert.doesNotMatch(host.textContent, /Installation dependencies/);
       assert.match(host.textContent, /SDK source/);
@@ -287,8 +288,9 @@ test("two previews keep independent family selections and shared blocks retain o
         second.querySelector("iframe").getAttribute("src"),
         sdk.previewPath,
       );
-      const sharedCommand =
-        sharedHost.querySelector(".showcase-command").textContent;
+      const sharedCommand = sharedHost
+        .querySelector('button[aria-label$="install command"]')
+        .getAttribute("title");
       await settle(() =>
         sharedHost
           .querySelector('[aria-label="Shared implementation"] button')
@@ -299,7 +301,9 @@ test("two previews keep independent family selections and shared blocks retain o
         shared.previewPath,
       );
       assert.equal(
-        sharedHost.querySelector(".showcase-command").textContent,
+        sharedHost
+          .querySelector('button[aria-label$="install command"]')
+          .getAttribute("title"),
         sharedCommand,
       );
       assert.ok(sharedCommand.includes(shared.commands.pnpm));
@@ -322,7 +326,7 @@ test("Copy block and the streamlined handoff menu follow the selected implementa
     }),
     async (host, clipboard) => {
       const copyBlock = host.querySelector(
-        '[aria-label="Copy block bundle: Header One"]',
+        '[aria-label="Copy prompt: Header One"]',
       );
       assert.ok(copyBlock);
       assert.ok(copyBlock.querySelector(".lucide-copy"));

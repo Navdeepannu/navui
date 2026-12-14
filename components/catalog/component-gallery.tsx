@@ -46,14 +46,14 @@ function GalleryCard({ item }: { item: GalleryEntry }) {
   return (
     <article
       aria-labelledby={titleId}
-      className="showcase-gallery-card group/gallery"
+      className="group/gallery flex h-full min-w-0 flex-col rounded-2xl bg-muted/70 shadow-sm ring-1 ring-foreground/10 focus-within:ring-ring/60 hover:bg-muted hover:ring-foreground/20 hover:focus-within:ring-foreground/20 motion-safe:transition-[box-shadow,background-color] motion-safe:duration-150 dark:bg-accent dark:hover:bg-accent"
     >
       <div
         ref={host}
         data-gallery-preview={item.slug}
         data-offscreen={!nearby || undefined}
         className={cn(
-          "showcase-gallery-preview flex flex-1 p-5 text-foreground [&_dl]:max-w-full [&_nav]:max-w-full [&[data-offscreen]_*]:[animation-play-state:paused]",
+          "relative flex min-w-0 flex-1 rounded-2xl p-5 text-foreground [&_dl]:max-w-full [&_nav]:max-w-full [&[data-offscreen]_*]:[animation-play-state:paused]",
           size === "tall"
             ? "min-h-112"
             : size === "standard"
@@ -93,7 +93,7 @@ function GalleryCard({ item }: { item: GalleryEntry }) {
         <Link
           data-gallery-documentation
           href={`/components/${item.slug}`}
-          className="showcase-gallery-footer justify-between outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+          className="flex min-h-12 items-center justify-between gap-3 rounded-b-2xl px-4 py-3 text-sm font-medium tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
         >
           {item.title}
           <ArrowUpRightIcon

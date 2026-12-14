@@ -285,7 +285,7 @@ test("OnThisPage discovers sections streamed after its initial mount", async () 
   assert.equal(host.querySelector("[data-toc]"), null);
 });
 
-test("library navigation uses plain text with route-driven active links and category counts", async () => {
+test("library navigation uses plain text with route-driven active links without visible counts", async () => {
   const { LibraryNavigation } =
     await import("../../components/library/library-navigation.tsx");
   let navigated = 0;
@@ -308,7 +308,7 @@ test("library navigation uses plain text with route-driven active links and cate
   );
   assert.equal(
     host.querySelector('[aria-current="page"]').textContent,
-    "Headers (4)",
+    "Headers",
   );
   assert.equal(host.querySelector("nav svg"), null);
   assert.ok(host.querySelector("a.app-category-link"));
@@ -324,7 +324,7 @@ test("library navigation uses plain text with route-driven active links and cate
   assert.equal(navigated, 1);
   assert.equal(
     host.querySelector('[aria-current="page"]').textContent,
-    "Headers (4)",
+    "Headers",
   );
 });
 
@@ -410,7 +410,7 @@ test("Blocks navigation counts compatible concepts and preserves filters on cate
     "/blocks/base/hero",
     filters,
   );
-  assert.equal(items.find((item) => item.category === "header").count, 3);
+  assert.equal(items.find((item) => item.category === "header").count, 4);
   const hero = items.find((item) => item.category === "hero");
   assert.equal(hero.count, 3);
   assert.equal(

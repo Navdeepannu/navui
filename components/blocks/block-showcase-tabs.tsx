@@ -189,7 +189,7 @@ export function BlockShowcaseTabs({
         data-foundation-toolbar={isComponent || undefined}
         data-block-toolbar={!isComponent || undefined}
         className={cn(
-          "relative mb-3 flex min-w-0 flex-wrap items-center gap-2 py-1",
+          "relative mb-3 flex min-w-0 flex-wrap items-center gap-2 py-1 [&_svg]:size-4",
           isComponent && "mb-2 gap-y-1 py-0 sm:mb-3 sm:gap-y-2 sm:py-1",
         )}
       >
@@ -227,7 +227,7 @@ export function BlockShowcaseTabs({
         </Button>
 
         <ToggleGroup
-          className="rounded-full!"
+          className="inline-flex h-auto w-fit max-w-full flex-none flex-wrap items-center gap-0.5 rounded-full! bg-muted p-0.75"
           aria-label="Preview width"
           deselectable={false}
           value={[String(previewWidth)]}
@@ -246,7 +246,7 @@ export function BlockShowcaseTabs({
               <TooltipTrigger
                 render={
                   <Toggle
-                    className="rounded-full!"
+                    className="relative m-0 inline-flex h-8 min-h-8 items-center justify-center gap-1.5 rounded-full! border-0 bg-transparent text-[13px] leading-5 font-medium whitespace-nowrap text-muted-foreground shadow-none not-data-disabled:hover:bg-transparent not-data-disabled:hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid motion-safe:transition-[color,background-color,box-shadow]! motion-safe:duration-150 motion-safe:ease-[ease] pointer-coarse:m-0 pointer-coarse:h-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:before:hidden [&:is([data-active],[data-pressed],[aria-current=true])]:bg-card [&:is([data-active],[data-pressed],[aria-current=true])]:text-foreground [&:is([data-active],[data-pressed],[aria-current=true])]:[box-shadow:var(--shadow-xs),inset_0_1px_0_color-mix(in_oklch,var(--background)_80%,transparent)] dark:[&:is([data-active],[data-pressed],[aria-current=true])]:bg-accent dark:[&:is([data-active],[data-pressed],[aria-current=true])]:[box-shadow:var(--shadow-xs),inset_0_1px_0_color-mix(in_oklch,var(--foreground)_10%,transparent)] [&:is([data-active],[data-pressed],[aria-current=true]):hover]:bg-card dark:[&:is([data-active],[data-pressed],[aria-current=true]):hover]:bg-accent [&:not([data-disabled],:disabled):hover]:text-foreground"
                     size="icon"
                     value={String(value)}
                     aria-label={`${label} preview`}
@@ -263,7 +263,7 @@ export function BlockShowcaseTabs({
 
         {presentations && availableFamilies.length > 0 && (
           <ToggleGroup
-            className="rounded-full!"
+            className="inline-flex h-auto w-fit max-w-full flex-none flex-wrap items-center gap-0.5 rounded-full! bg-muted p-0.75"
             aria-label={`${title} implementation`}
             deselectable={false}
             value={[family]}
@@ -282,7 +282,7 @@ export function BlockShowcaseTabs({
           >
             {implementationFamilies.map((value) => (
               <Toggle
-                className="rounded-full!"
+                className="relative m-0 inline-flex h-8 min-h-8 items-center justify-center gap-1.5 rounded-full! border-0 bg-transparent text-[13px] leading-5 font-medium whitespace-nowrap text-muted-foreground shadow-none not-data-disabled:hover:bg-transparent not-data-disabled:hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid motion-safe:transition-[color,background-color,box-shadow]! motion-safe:duration-150 motion-safe:ease-[ease] pointer-coarse:m-0 pointer-coarse:h-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:before:hidden [&:is([data-active],[data-pressed],[aria-current=true])]:bg-card [&:is([data-active],[data-pressed],[aria-current=true])]:text-foreground [&:is([data-active],[data-pressed],[aria-current=true])]:[box-shadow:var(--shadow-xs),inset_0_1px_0_color-mix(in_oklch,var(--background)_80%,transparent)] dark:[&:is([data-active],[data-pressed],[aria-current=true])]:bg-accent dark:[&:is([data-active],[data-pressed],[aria-current=true])]:[box-shadow:var(--shadow-xs),inset_0_1px_0_color-mix(in_oklch,var(--foreground)_10%,transparent)] [&:is([data-active],[data-pressed],[aria-current=true]):hover]:bg-card dark:[&:is([data-active],[data-pressed],[aria-current=true]):hover]:bg-accent [&:not([data-disabled],:disabled):hover]:text-foreground"
                 key={value}
                 value={value}
                 disabled={!findPresentation(value)}
@@ -304,7 +304,7 @@ export function BlockShowcaseTabs({
           <div
             data-preview-controls=""
             className={cn(
-              "flex shrink-0 items-center gap-0.5",
+              "flex shrink-0 items-center gap-0.5 pointer-coarse:gap-3 pointer-coarse:p-1.5",
               !isComponent &&
                 "rounded-full bg-neutral-100 p-0.75 dark:bg-neutral-800",
             )}

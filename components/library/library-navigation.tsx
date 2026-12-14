@@ -118,11 +118,13 @@ function LibraryNavigationList({
       {items.map((item) => {
         const current = item.href.includes("#")
           ? item.href === `${pathname}${hash}`
-          : item.href.split("?")[0] === pathname;
+          : item.href.split("?")[0] === pathname ||
+            !!item.aliases?.includes(pathname);
         const props = {
           onClick: () => onNavigate?.(),
           "aria-current": current ? ("page" as const) : undefined,
-          className: "app-navigation-item app-category-link",
+          className:
+            "app-category-link flex min-h-7 items-center gap-2.5 rounded-[0.5rem] px-2 py-1 text-[13px] leading-5 wrap-anywhere text-muted-foreground [&:hover]:text-sidebar-accent-foreground aria-[current=page]:font-medium aria-[current=page]:text-sidebar-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:min-h-11",
         };
         return item.href.includes("#") &&
           item.href.split("#")[0] === pathname ? (

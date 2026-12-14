@@ -1,0 +1,129 @@
+/* Every rule is anchored to a preview marker: Next.js retains CSS after navigation. */
+/* Static gallery documents never run block scripts or entrance animations. */
+[data-block-thumbnail] {
+  min-height: 100svh;
+  overflow: hidden;
+}
+[data-block-thumbnail] *,
+[data-block-thumbnail] *::before,
+[data-block-thumbnail] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+[data-block-thumbnail] [style*="opacity:0"] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+[data-block-thumbnail]:is(
+  [data-category="header"],
+  [data-category="footer"],
+  [data-category="logo-cloud"],
+  [data-category="stats"],
+  [data-category="cta"]
+) {
+  display: flex;
+  align-items: center;
+}
+[data-block-thumbnail] > * {
+  width: 100%;
+}
+/* Natural thumbnails must measure the block, never a viewport-sized wrapper. */
+[data-block-thumbnail][data-natural-size] {
+  display: flow-root;
+  min-height: 0;
+}
+html:has([data-block-thumbnail][data-natural-size]) {
+  overflow: hidden;
+}
+[data-block-thumbnail][data-natural-size][data-category="header"]
+  [data-header-sticky-shell] {
+  position: relative;
+}
+
+body:has([data-block-preview-root], [data-block-thumbnail]) nextjs-portal {
+  display: none;
+}
+[data-block-thumbnail] [style*="filter:blur"] {
+  filter: none !important;
+}
+[data-block-thumbnail][data-category="header"] > header > nav {
+  position: relative;
+  inset: auto;
+}
+[data-block-thumbnail] .tabular-nums:has(> .sr-only) > [aria-hidden] {
+  display: none;
+}
+[data-block-thumbnail] .tabular-nums > .sr-only {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  white-space: normal;
+}
+
+html:has([data-block-preview-embedded]) {
+  overflow: hidden;
+}
+:is([data-block-preview-embedded], [data-block-thumbnail][data-natural-size]) {
+  --embedded-block-viewport: 700px;
+}
+@media (width >= 40rem) {
+  :is(
+    [data-block-preview-embedded],
+    [data-block-thumbnail][data-natural-size]
+  ) {
+    --embedded-block-viewport: 720px;
+  }
+}
+@media (width >= 64rem) {
+  :is(
+    [data-block-preview-embedded],
+    [data-block-thumbnail][data-natural-size]
+  ) {
+    --embedded-block-viewport: 760px;
+  }
+  [data-block-preview-embedded] [data-preview-menu-space] {
+    min-height: 320px;
+  }
+}
+[data-block-preview-embedded] [data-block-preview-content] {
+  display: flow-root;
+}
+@media (width < 64rem) {
+  html:has(
+      [data-header-sheet]:is(
+        [data-open],
+        [data-starting-style],
+        [data-ending-style]
+      )
+    )
+    [data-block-preview-embedded]
+    [data-block-preview-content] {
+    min-height: 24rem;
+  }
+}
+[data-block-preview-embedded][data-block-category="header"]
+  [data-header-sticky-shell] {
+  position: relative;
+}
+/* A stable reference prevents viewport-height blocks sizing their own iframe. */
+:is([data-block-preview-embedded], [data-block-thumbnail][data-natural-size])
+  :is(.min-h-screen, .min-h-svh) {
+  min-height: var(--embedded-block-viewport);
+}
+[data-block-preview-embedded] .min-h-\[calc\(100svh-2rem\)\] {
+  min-height: calc(var(--embedded-block-viewport) - 2rem);
+}
+[data-block-preview-embedded] .min-h-\[calc\(100vh-5rem\)\] {
+  min-height: calc(var(--embedded-block-viewport) - 5rem);
+}
+[data-block-preview-embedded] .max-h-\[calc\(100dvh-4rem\)\] {
+  max-height: calc(var(--embedded-block-viewport) - 4rem);
+}
+@media (width >= 64rem) {
+  [data-block-preview-embedded] .lg\:h-\[calc\(100svh-3rem\)\] {
+    height: calc(var(--embedded-block-viewport) - 3rem);
+  }
+}

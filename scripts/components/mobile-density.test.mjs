@@ -312,32 +312,24 @@ test("block frames reserve estimates, lazy-mount once and reveal only matching m
 });
 
 test("responsive stage, toolbar and disclosure styles stay documentation-scoped", async () => {
-  const css = await readFile("app/globals.css", "utf8");
+  const toolbar = await readFile(
+    "components/blocks/block-showcase-tabs.tsx",
+    "utf8",
+  );
   const route = await readFile(
     "app/preview/[designSystem]/[slug]/page.tsx",
     "utf8",
   );
-  assert.match(
-    css,
-    /\.component-preview-stage\s*\{\s*min-height: var\(--preview-min-mobile\)/,
-  );
-  assert.match(
-    css,
-    /@media \(width >= 40rem\)[\s\S]*?min-height: var\(--preview-min-desktop\)/,
-  );
+  assert.ok(route.includes("min-h-(--preview-min-mobile)"));
+  assert.ok(route.includes("sm:min-h-(--preview-min-desktop)"));
   assert.ok(
     route.includes(
       "mobilePreviewMinimumHeights[getComponentPreviewSize(item.slug)] - BLOCK_PREVIEW_CHROME_PX",
     ),
   );
-  assert.match(
-    css,
-    /\[data-foundation-toolbar\] \[role="tab"\]::before[\s\S]*?inset: -0.375rem 0/,
-  );
-  assert.match(
-    css,
-    /\[data-foundation-toolbar\] \[data-preview-controls\][\s\S]*?gap: 0.75rem/,
-  );
+  assert.ok(toolbar.includes("pointer-coarse:before:hidden"));
+  assert.ok(toolbar.includes("pointer-coarse:min-h-11"));
+  assert.ok(toolbar.includes("pointer-coarse:gap-3 pointer-coarse:p-1.5"));
   const agent = await readFile(
     "components/documentation/agent-view.tsx",
     "utf8",

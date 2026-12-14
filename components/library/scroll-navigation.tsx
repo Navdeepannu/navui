@@ -12,7 +12,7 @@ export function ScrollNavigation({
     <div
       data-library-scroll=""
       className={cn(
-        "library-scroll min-h-0 overflow-y-auto overscroll-contain px-5 py-12",
+        "min-h-0 [scroll-padding-block:1rem] overflow-y-auto overscroll-contain px-5 py-12",
         className,
       )}
     >

@@ -93,7 +93,7 @@ export function BlockCategoryGrid({ children }: { children: ReactNode }) {
     <div
       ref={grid}
       data-block-category-grid=""
-      className="grid items-start gap-2 @min-[32rem]:grid-cols-2 @min-[58rem]:grid-cols-3"
+      className="grid items-start gap-2 data-packed:gap-y-0 @min-[32rem]:grid-cols-2 @min-[58rem]:grid-cols-3"
     >
       {children}
     </div>

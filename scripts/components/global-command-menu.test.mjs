@@ -134,7 +134,9 @@ test("metadata index covers public content, foundations, assets and documentatio
   );
   assert.ok(entries.some((item) => item.category.startsWith("Product block")));
   assert.ok(entries.some((item) => item.href === "/design-system#typography"));
-  assert.ok(entries.some((item) => item.href === "/brand#brand-wordmark"));
+  for (const anchor of ["brand-logo", "brand-mark"])
+    assert.ok(entries.some((item) => item.href === `/brand#${anchor}`));
+  assert.ok(!entries.some((item) => item.href === "/brand#brand-wordmark"));
   assert.ok(rankCommands(entries, "documentation").length > 20);
   assert.equal(new Set(entries.map((item) => item.href)).size, entries.length);
   assert.ok(
@@ -504,15 +506,16 @@ test("mobile quick action opens the accessible drawer and reduced motion remains
   } finally {
     window.matchMedia = original;
   }
-  const css = readFileSync("app/globals.css", "utf8");
-  assert.match(
-    css,
-    /\[data-command-motion="keyboard"\][\s\S]*?transition: none !important/,
+  const source = readFileSync(
+    "components/library/global-command-menu.tsx",
+    "utf8",
   );
-  assert.match(
-    css,
-    /prefers-reduced-motion: reduce[\s\S]*?\[data-global-command-menu\][\s\S]*?transition: none !important/,
+  assert.equal(
+    source.match(/data-\[command-motion=keyboard\]:transition-none!/g)?.length,
+    2,
   );
+  assert.equal(source.match(/motion-reduce:transition-none!/g)?.length, 2);
+  assert.equal(source.match(/motion-reduce:animate-none!/g)?.length, 2);
 });
 
 test("storage denial falls back to session recents without breaking commands", async () => {

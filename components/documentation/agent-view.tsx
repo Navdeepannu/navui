@@ -374,7 +374,7 @@ export function AgentView({
   return (
     <Collapsible
       data-agent-view=""
-      className="@container/agent-inspector min-w-0 overflow-hidden rounded-lg border border-border bg-showcase-surface font-sans text-[13px] leading-5"
+      className="@container/agent-inspector min-w-0 overflow-hidden rounded-lg border border-border bg-showcase-surface font-sans text-[13px] leading-5 [&_button]:max-w-full [&_button]:leading-5"
     >
       <h3>
         <CollapsibleTrigger

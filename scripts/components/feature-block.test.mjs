@@ -140,14 +140,12 @@ for (const [family, Feature] of [
     );
     assert.equal(timers.size, 0);
     await act(() =>
-      host
-        .querySelector("section")
-        .dispatchEvent(
-          new MouseEvent("mouseout", {
-            bubbles: true,
-            relatedTarget: document.body,
-          }),
-        ),
+      host.querySelector("section").dispatchEvent(
+        new MouseEvent("mouseout", {
+          bubbles: true,
+          relatedTarget: document.body,
+        }),
+      ),
     );
     assert.equal(timers.size, 1);
     await act(() => tab("Coordinate").focus());

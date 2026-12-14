@@ -249,7 +249,7 @@ run(process.execPath, [
 ]);
 const page = (
   await readFile(
-    path.join(root, "app/playground/project-settings/page.tsx"),
+    path.join(root, "scripts/testing/fixtures/project-settings.tsx"),
     "utf8",
   )
 ).replaceAll("@/registry/components/", "@/components/navui/");

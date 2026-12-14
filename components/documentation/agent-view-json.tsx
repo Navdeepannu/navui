@@ -10,6 +10,8 @@ import {
 } from "react";
 import type { ThemedToken } from "shiki/core";
 
+import "./code-highlighting.css";
+
 type TokenStyle = CSSProperties & { "--shiki-dark"?: string };
 function tokenStyle(token: ThemedToken): TokenStyle {
   return {
@@ -60,7 +62,7 @@ export function AgentViewJson({ source }: { source: string }) {
       tabIndex={0}
       aria-label="SDK snapshot JSON"
       data-code-content=""
-      className="code-content agent-view-json min-w-0 bg-background"
+      className="code-content max-h-112 min-w-0 overflow-auto bg-background outline-none focus-visible:[box-shadow:inset_0_0_0_2px_var(--ring)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-transparent focus-visible:outline-solid"
       onScroll={(event) => {
         position.current = {
           top: event.currentTarget.scrollTop,
@@ -68,11 +70,11 @@ export function AgentViewJson({ source }: { source: string }) {
         };
       }}
     >
-      <pre className="shiki">
+      <pre className="shiki text-[13px] leading-5">
         <code>
           {lines.map((line, index) => (
             <Fragment key={index}>
-              <span className="line">
+              <span className="line min-h-5">
                 {tokens
                   ? tokens[index]?.map((token) => (
                       <span key={token.offset} style={tokenStyle(token)}>

@@ -1,1 +1,1 @@
-export { Logo, LogoMark, LogoWordmark } from "@/components/blocks/logo";
+export { Logo, LogoMark } from "@/components/blocks/logo";

@@ -726,16 +726,8 @@ test("opening and closing the inspector, Code, and reload preserve state until e
   assert.equal(field.value, "Keep this draft");
   await settle(() => button().click());
   assert.equal(field.value, "Keep this draft");
-  await settle(() =>
-    [...host.querySelectorAll('[role="tab"]')]
-      .find((tab) => tab.textContent === "Code")
-      .click(),
-  );
-  await settle(() =>
-    [...host.querySelectorAll('[role="tab"]')]
-      .find((tab) => tab.textContent === "Preview")
-      .click(),
-  );
+  await settle(() => host.querySelector('[aria-label="Show code"]').click());
+  await settle(() => host.querySelector('[aria-label="Show preview"]').click());
   assert.equal(host.querySelector("iframe"), frame);
   await settle(() =>
     host.querySelector('[aria-label="Reload Fixture preview"]').click(),

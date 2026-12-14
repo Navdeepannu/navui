@@ -1,5 +1,4 @@
-import type { SVGProps } from "react";
-import { useId } from "react";
+import { useId, type SVGProps } from "react";
 
 export function OpenAILogo(props: SVGProps<SVGSVGElement>) {
   const id = useId();

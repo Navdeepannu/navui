@@ -227,12 +227,10 @@ test("preview minima distinguish controls, forms and overlays while TOC constrai
   assert.equal(previewMinimumHeights[getComponentPreviewSize("input")], 280);
   assert.equal(previewMinimumHeights[getComponentPreviewSize("tabs")], 320);
   assert.equal(previewMinimumHeights[getComponentPreviewSize("popover")], 480);
-  const css = await readFile("app/globals.css", "utf8");
-  assert.match(
-    css,
-    /\[data-toc\] nav > div\[id\][\s\S]*?min-width: 0;[\s\S]*?max-width: 100%/,
-  );
-  assert.match(css, /\[data-toc\] a[\s\S]*?overflow-wrap: anywhere/);
+  const outline = await readFile("components/library/on-the-page.tsx", "utf8");
+  assert.ok(outline.includes("[&_nav>div[id]]:min-w-0"));
+  assert.ok(outline.includes("[&_nav>div[id]]:max-w-full"));
+  assert.ok(outline.includes("[&_a]:wrap-anywhere"));
   const rail = await readFile("registry/components/rail-nav.tsx", "utf8");
   assert.ok(!rail.includes("[data-toc]"));
   for (const name of ["menu", "tooltip"])

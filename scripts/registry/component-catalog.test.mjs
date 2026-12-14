@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -31,7 +32,7 @@ import { pageCategories } from "../../registry/page-categories.ts";
 import { validateBlockCatalog } from "./validate-catalog.mjs";
 
 test("keeps the published inventory and existing Base names", () => {
-  assert.ok(blockCatalog.length >= 66);
+  assert.ok(blockCatalog.length >= 64);
   assert.ok(
     blockCatalog.every((item) => item.registryName === `base-${item.slug}`),
   );
@@ -448,9 +449,7 @@ const shadcnOnlyMarketing = {
   "product-showcase": "deployment-inspector",
   "how-it-works": "release-sequence",
   integrations: "integration-handoff",
-  "code-demo": "webhook-payload",
-  "description-list": "release-specification",
-  "use-cases": "release-use-cases",
+  "code-demo": "code-demo-one",
   comparison: "release-methods-table",
   security: "release-control-evidence",
   newsletter: "release-dispatch",
@@ -459,6 +458,46 @@ const shadcnOnlyMarketing = {
   investors: "investor-index",
   "open-roles": "open-role-index",
 };
+
+test("code demos have distinct canonical sources and portable install payloads", () => {
+  const demos = blockCatalog.filter((item) => item.category === "code-demo");
+  assert.deepEqual(
+    demos.map((item) => item.slug),
+    ["code-demo-one", "code-demo-two"],
+  );
+  assert.ok(!blockCatalog.some((item) => item.slug === "webhook-payload"));
+  assert.equal(existsSync("public/r/base-webhook-payload.json"), false);
+  for (const demo of demos) {
+    assert.equal(demo.id, `base/${demo.slug}`);
+    assert.equal(demo.canonicalSlug, demo.slug);
+    assert.equal(demo.formerCanonicalSlug, undefined);
+    const { item, dependencies } = resolveBlockDistribution(demo);
+    assert.equal(item.name, `base-${demo.slug}`);
+    assert.equal(
+      item.files[0].source,
+      `registry/blocks/base/code-demo/${demo.slug}/${demo.slug}.tsx`,
+    );
+    assert.ok(dependencies.includes("shiki"));
+    assert.deepEqual(item.registryDependencies.sort(), [
+      "@navui/block-ui-button",
+      "@navui/block-ui-tabs",
+    ]);
+    const payload = JSON.parse(
+      readFileSync(`public/r/${item.name}.json`, "utf8"),
+    );
+    assert.deepEqual(
+      payload.files.map((file) => [file.path, file.target, file.content]),
+      item.files.map((file) => [file.source, file.target, file.content]),
+    );
+  }
+  const two = resolveBlockDistribution(demos[1]).item;
+  assert.equal(two.files[1].source, "components/code-block.tsx");
+  assert.equal(two.files[1].target, "@components/blocks/code-block.tsx");
+  assert.match(
+    two.files[0].content,
+    /from "@\/components\/blocks\/code-block"/,
+  );
+});
 
 test("the new Base marketing blocks fill each requested shadcn gap once", async () => {
   const { blockImplementations } = await import("../../registry/catalog.ts");
@@ -500,7 +539,7 @@ test("existing Base concepts resolve both implementations with portable source a
     (item) => item.implementation === "independent",
   ).length;
   assert.equal(sharedCount, 23);
-  assert.ok(blockImplementations.length >= 91);
+  assert.ok(blockImplementations.length >= 89);
 
   for (const concept of blockCatalog.filter(
     (item) => item.status === "published",
@@ -513,7 +552,7 @@ test("existing Base concepts resolve both implementations with portable source a
     assert.equal(shadcn, concept);
     if (
       shadcnOnlyMarketing[concept.category] === concept.slug ||
-      concept.slug === "integration-one"
+      ["integration-one", "code-demo-two"].includes(concept.slug)
     ) {
       assert.equal(sdk, undefined);
       continue;
@@ -637,7 +676,13 @@ test("every canonical block resolves exact, deduplicated install files and decla
     resolveBlockDistribution(investor)
       .files.map((file) => file.target)
       .sort(),
-    ["@components/blocks/investor-one.tsx", "@ui/avatar.tsx", "@ui/button.tsx"],
+    [
+      "@components/blocks/investor-one.tsx",
+      "@ui/button.tsx",
+      "@ui/svgs/accel.tsx",
+      "@ui/svgs/salesforce.tsx",
+      "@ui/svgs/y-combinator-mark.tsx",
+    ],
   );
 });
 

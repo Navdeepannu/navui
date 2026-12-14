@@ -152,24 +152,10 @@ export const blockCategories = [
   },
   {
     id: "code-demo",
-    thumbnail: "webhook-payload",
+    thumbnail: "code-demo-one",
     name: "Code demos",
     description:
-      "A webhook example that pairs a delivery envelope with a readable sample event.",
-  },
-  {
-    id: "description-list",
-    thumbnail: "release-specification",
-    name: "Description lists",
-    description:
-      "A definition list that gives a release policy the clarity of a technical specification.",
-  },
-  {
-    id: "use-cases",
-    thumbnail: "release-use-cases",
-    name: "Use cases",
-    description:
-      "A role-based guide to release workflows with concrete next actions.",
+      "Tabbed code examples with syntax highlighting, line numbers and copy controls.",
   },
   {
     id: "comparison",

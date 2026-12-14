@@ -1,71 +1,71 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { cn } from "cn";
 import { ArrowUpRight } from "lucide-react";
 
-import { illustrationCatalog } from "@/registry/illustration-catalog";
+import {
+  getCategoryIllustrations,
+  illustrationCategories,
+} from "@/registry/illustration-categories";
 import { IllustrationGalleryPreview } from "@/components/illustration-library/illustration-gallery-preview";
 import { LibraryHeading } from "@/components/library/library-heading";
 
 export const metadata: Metadata = {
   title: "Illustrations · NavUI",
   description:
-    "Installable graphics for product stories, metrics, and interfaces.",
+    "Explore installable illustrations by category, from product workflows to data and geography.",
 };
 
 export default function IllustrationsPage() {
-  const categories = new Map<string, (typeof illustrationCatalog)[number][]>();
-  for (const item of illustrationCatalog) {
-    const category = categories.get(item.category);
-    if (category) category.push(item);
-    else categories.set(item.category, [item]);
-  }
   return (
     <main className="w-full min-w-0 pb-6">
       <LibraryHeading title="Illustrations">
-        Reusable graphics for product features, data, and interfaces. Full
-        compositions, ready to customize and install.
+        Graphics for product stories, data and interfaces. Choose a category to
+        explore the collection.
       </LibraryHeading>
-      <div className="grid gap-12">
-        {[...categories].map(([category, items]) => (
-          <section
-            key={category}
-            id={category.toLowerCase().replaceAll(" ", "-")}
-            className="scroll-mt-24"
-          >
-            <h2 className="mb-4 text-lg font-medium tracking-tight">
-              {category}
-            </h2>
-            <div className="grid items-start gap-2 @min-[42rem]:grid-cols-2 @min-[90rem]:grid-cols-3">
-              {items.map((item) => (
-                <article
-                  key={item.slug}
-                  className="showcase-gallery-card self-start"
-                >
-                  <div className="showcase-gallery-preview flex min-h-72 items-center justify-center bg-background p-4 sm:p-8">
-                    <IllustrationGalleryPreview slug={item.slug} />
-                  </div>
-                  <div className="border-t border-border p-4">
-                    <h3>
-                      <Link
-                        href={`/illustrations/${item.slug}`}
-                        className="flex items-center justify-between gap-3 rounded-sm text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-                      >
-                        {item.title}
-                        <ArrowUpRight
-                          aria-hidden="true"
-                          className="size-4 shrink-0 text-muted-foreground"
-                        />
-                      </Link>
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                      {item.description}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-        ))}
+      <div
+        aria-label="Illustration categories"
+        className="mt-6 grid grid-cols-1 gap-2 @min-[36rem]:grid-cols-2 @min-[64rem]:grid-cols-4"
+      >
+        {illustrationCategories.map((category) => {
+          const items = getCategoryIllustrations(category);
+          if (!items.length) return null;
+          return (
+            <Link
+              key={category.id}
+              id={category.id}
+              href={`/illustrations/${category.id}`}
+              className={cn(
+                "group/category flex min-w-0 scroll-mt-6 flex-col rounded-2xl bg-muted/70 p-1.5 ring-1 ring-foreground/10 outline-none hover:ring-foreground/20 focus-visible:ring-2 focus-visible:ring-ring dark:bg-accent",
+                category.id === "interface-illustrations" &&
+                  "@min-[64rem]:col-span-2 @min-[64rem]:row-span-2",
+              )}
+            >
+              <div
+                aria-hidden="true"
+                inert
+                className="flex min-h-64 flex-1 items-center justify-center overflow-hidden rounded-xl bg-background p-3"
+              >
+                <IllustrationGalleryPreview slug={category.preview} />
+              </div>
+              <div className="flex items-end justify-between gap-4 px-3 py-3">
+                <div className="min-w-0">
+                  <h2 className="text-sm font-medium tracking-tight">
+                    {category.name}
+                  </h2>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {items.length}{" "}
+                    {items.length === 1 ? "illustration" : "illustrations"}
+                  </p>
+                </div>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="size-4 shrink-0 text-muted-foreground group-hover/category:text-foreground"
+                />
+              </div>
+            </Link>
+          );
+        })}
       </div>
     </main>
   );

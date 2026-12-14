@@ -41,7 +41,7 @@ for (const [family, Header] of [
         "#documentation",
       );
       const logo = host.querySelector("header a svg");
-      assert.equal(logo.getAttribute("viewBox"), "0 0 24 17");
+      assert.equal(logo.getAttribute("viewBox"), "0 0 32 24");
       const trigger = host.querySelector(
         'button[aria-label="Open navigation"]',
       );
@@ -108,7 +108,7 @@ for (const [number, family, Header] of [
     try {
       await renderStep(() => root.render(createElement(Header)));
       const logo = host.querySelector("header a svg");
-      assert.equal(logo?.getAttribute("viewBox"), "0 0 24 17");
+      assert.equal(logo?.getAttribute("viewBox"), "0 0 32 24");
       const trigger = host.querySelector(
         'button[aria-label^="Open navigation"]',
       );

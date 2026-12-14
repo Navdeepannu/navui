@@ -389,7 +389,7 @@ function MarketingPreviewInstance({
       data-marketing-preview=""
       aria-busy={state === "loading" || undefined}
       className={cn(
-        "relative overflow-hidden bg-background",
+        "relative overflow-hidden bg-background [--preview-estimated-height:var(--preview-mobile-height)] @min-[40rem]:[--preview-estimated-height:var(--preview-tablet-height)] @min-[64rem]:[--preview-estimated-height:var(--preview-desktop-height)] [&_[data-slot=skeleton]]:animate-none [&_[data-slot=skeleton]]:opacity-60",
         !embedded && "rounded-lg border border-border",
       )}
       style={

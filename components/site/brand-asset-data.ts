@@ -11,10 +11,4 @@ export const brandAssets = {
     id: "brand-mark",
     filename: "navui-mark",
   },
-  wordmark: {
-    variant: "wordmark",
-    title: "Wordmark",
-    id: "brand-wordmark",
-    filename: "navui-wordmark",
-  },
 } as const;

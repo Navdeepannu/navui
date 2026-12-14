@@ -6,7 +6,7 @@ import { ChevronRight, Download } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { CopyButton } from "@/components/blocks/copy-button";
-import { Logo, LogoMark, LogoWordmark } from "@/components/site/logo";
+import { Logo, LogoMark } from "@/components/site/logo";
 
 import { brandAssets } from "./brand-asset-data";
 
@@ -18,10 +18,6 @@ const assets = {
   mark: {
     component: LogoMark,
     className: "h-auto w-16 sm:w-20",
-  },
-  wordmark: {
-    component: LogoWordmark,
-    className: "h-auto w-32 sm:w-40",
   },
 } as const;
 

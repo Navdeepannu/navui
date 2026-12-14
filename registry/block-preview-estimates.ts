@@ -31,8 +31,6 @@ const byCategory = {
   "how-it-works": medium,
   integrations: medium,
   "code-demo": medium,
-  "description-list": medium,
-  "use-cases": medium,
   comparison: medium,
   security: medium,
   newsletter: medium,

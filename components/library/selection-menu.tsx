@@ -34,6 +34,7 @@ export function SelectionMenu({
         aria-label={`${label}: ${selectedLabel}`}
         title={label}
         data-toolbar-filter-trigger
+        className="rounded-full [&:is([data-open],:focus-visible)_.text-muted-foreground]:text-foreground [@media(hover:hover)_and_(pointer:fine)]:[&:hover_.text-muted-foreground]:text-foreground"
       >
         {Icon && (
           <Icon
@@ -52,6 +53,7 @@ export function SelectionMenu({
       </MenuTrigger>
       <MenuContent
         data-toolbar-menu
+        className="[&_[role=menuitemradio]]:justify-start [&_[role=menuitemradio]]:text-start [&_[role=menuitemradio]]:text-muted-foreground [&_[role=menuitemradio]:is([data-checked],[data-highlighted])]:bg-accent [&_[role=menuitemradio]:is([data-checked],[data-highlighted])]:text-foreground [@media(hover:hover)_and_(pointer:fine)]:[&_[role=menuitemradio]:hover]:bg-accent [@media(hover:hover)_and_(pointer:fine)]:[&_[role=menuitemradio]:hover]:text-foreground"
         side="bottom"
         align="start"
         aria-label={label}

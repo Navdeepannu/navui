@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
-import { resolveBlockDistribution } from "./registry/block-distribution";
+import {
+  resolveBlockDistribution,
+  resolveIllustrationDistribution,
+} from "./registry/block-distribution";
 import { blockImplementations, retiredComponents } from "./registry/catalog";
+import { illustrationCatalog } from "./registry/illustration-catalog";
 import { pageCatalog } from "./registry/page-catalog";
 
 const blockSourceFiles = [
@@ -14,8 +18,20 @@ const blockSourceFiles = [
   ),
 ];
 
+const illustrationSourceFiles = [
+  ...new Set(
+    illustrationCatalog
+      .filter((item) => item.status === "published")
+      .flatMap((item) =>
+        resolveIllustrationDistribution(item).files.map((file) => file.source),
+      ),
+  ),
+];
+
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
+    "/illustrations/*": illustrationSourceFiles,
+    "/illustrations/*/source": illustrationSourceFiles,
     "/pages/*/*": pageCatalog.flatMap((page) =>
       resolveBlockDistribution(page).files.map((file) => file.source),
     ),

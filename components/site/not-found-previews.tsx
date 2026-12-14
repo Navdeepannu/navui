@@ -1,12 +1,16 @@
-import Link from "next/link";
-
-import { cn } from "cn";
 import Image from "next/image";
+import Link from "next/link";
+import { cn } from "cn";
 
 function ComponentsPreview() {
   return (
     <div className="space-y-2.5 p-3">
-    <Image src="/assets/components.png" alt="component preview image" width="1000" height="1000"/>
+      <Image
+        src="/assets/components.png"
+        alt="component preview image"
+        width="1000"
+        height="1000"
+      />
     </div>
   );
 }
@@ -14,7 +18,12 @@ function ComponentsPreview() {
 function BlocksPreview() {
   return (
     <div className="p-3">
-    <Image src="/assets/hero-light.png" alt="block preview image" width="1000" height="1000" />
+      <Image
+        src="/assets/hero-light.png"
+        alt="block preview image"
+        width="1000"
+        height="1000"
+      />
     </div>
   );
 }
@@ -51,10 +60,7 @@ export function NotFoundPreviews() {
             href={destination.href}
             className="group flex min-w-0 flex-col items-center rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
           >
-            <div
-              aria-hidden="true"
-              className="relative mb-4 w-full"
-            >
+            <div aria-hidden="true" className="relative mb-4 w-full">
               {/* Stacked layers */}
               <div className="absolute inset-x-3 -bottom-2 h-full rounded-xl border bg-card" />
 
@@ -70,13 +76,11 @@ export function NotFoundPreviews() {
                   destination.height,
                 )}
               >
-                <Preview/>
+                <Preview />
               </div>
             </div>
 
-            <span className="text-sm font-medium">
-              {destination.title}
-            </span>
+            <span className="text-sm font-medium">{destination.title}</span>
 
             <span className="mt-1 text-xs text-muted-foreground">
               {destination.description}

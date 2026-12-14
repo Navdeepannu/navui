@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
 
+import "./infrastructure.css";
+
 export const metadata: Metadata = {
   robots: {
     index: false,

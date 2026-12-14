@@ -133,6 +133,13 @@ const sharedBlockLogo = {
   shared: true,
 } satisfies RegistryFile;
 
+const sharedBlockCodeViewer = {
+  source: "components/code-block.tsx",
+  target: "@components/blocks/code-block.tsx",
+  type: "registry:component",
+  shared: true,
+} satisfies RegistryFile;
+
 function legacyContentIllustrations(
   block: string,
   illustrations: readonly string[],
@@ -666,34 +673,26 @@ export const blockCatalog = [
     registryDependencies: ["button"],
   }),
   defineBaseBlock({
-    slug: "webhook-payload",
-    title: "Webhook Payload",
+    slug: "code-demo-one",
+    title: "Code Demo One",
     description:
-      "A syntax-highlighted JSON event with line numbers and a copy control.",
+      "A tabbed code example with syntax highlighting, line numbers and a copy control.",
     category: "code-demo",
     collection: "marketing",
     implementation: "shadcn",
-    registryDependencies: ["button"],
+    registryDependencies: ["button", "tabs"],
+    assets: [sharedBlockCodeViewer],
   }),
   defineBaseBlock({
-    slug: "release-specification",
-    title: "Release Specification",
+    slug: "code-demo-two",
+    title: "Code Demo Two",
     description:
-      "A definition list that gives a release policy the clarity of a technical specification.",
-    category: "description-list",
+      "A tabbed code example in a window-style viewer with syntax highlighting and a copy control.",
+    category: "code-demo",
     collection: "marketing",
     implementation: "shadcn",
-    registryDependencies: ["badge"],
-  }),
-  defineBaseBlock({
-    slug: "release-use-cases",
-    title: "Release Use Cases",
-    description:
-      "A role-based guide to release workflows with concrete next actions.",
-    category: "use-cases",
-    collection: "marketing",
-    implementation: "shadcn",
-    registryDependencies: ["button"],
+    registryDependencies: ["button", "tabs"],
+    assets: [sharedBlockCodeViewer],
   }),
   defineBaseBlock({
     slug: "release-metrics-ledger",

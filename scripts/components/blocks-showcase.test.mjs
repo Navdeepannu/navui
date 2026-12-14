@@ -246,7 +246,10 @@ test("implementation choices stay visible with unavailable families disabled and
       .getAttribute("aria-pressed"),
     "true",
   );
-  assert.match(host.querySelector("iframe").parentElement.style.width, /392px/);
+  assert.match(
+    host.querySelector("iframe").parentElement.parentElement.style.width,
+    /392px/,
+  );
 });
 
 test("category card actions preserve URL filters, avoid nested controls and copy only a category link", async () => {

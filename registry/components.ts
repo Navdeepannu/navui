@@ -5,7 +5,8 @@ import ReleaseControlsGrid from "@/registry/blocks/base/bento-grid/bento-grid-on
 import BentoGridThree from "@/registry/blocks/base/bento-grid/bento-grid-three/bento-grid-three";
 import BlogSectionOne from "@/registry/blocks/base/blog/blog-one/blog-one";
 import EngineeringFieldNotes from "@/registry/blocks/base/blog/blog-two/blog-two";
-import WebhookPayload from "@/registry/blocks/base/code-demo/code-demo-one/code-demo-one";
+import CodeDemoOne from "@/registry/blocks/base/code-demo/code-demo-one/code-demo-one";
+import CodeDemoTwo from "@/registry/blocks/base/code-demo/code-demo-two/code-demo-two";
 import ReleaseMethodsTable from "@/registry/blocks/base/comparison/comparison-one/comparison-one";
 import ContactSectionFour from "@/registry/blocks/base/contact/contact-four/contact-four";
 import ContactSectionFourSdk from "@/registry/blocks/base/contact/contact-four/contact-four-ui-sdk";
@@ -19,7 +20,6 @@ import CtaSectionThree from "@/registry/blocks/base/cta/call-to-action-three/cal
 import CtaSectionThreeSdk from "@/registry/blocks/base/cta/call-to-action-three/call-to-action-three-ui-sdk";
 import CtaSectionTwo from "@/registry/blocks/base/cta/call-to-action-two/call-to-action-two";
 import CtaSectionTwoSdk from "@/registry/blocks/base/cta/call-to-action-two/call-to-action-two-ui-sdk";
-import ReleaseSpecification from "@/registry/blocks/base/description-list/description-list-one/description-list-one";
 import FaqSectionOne from "@/registry/blocks/base/faqs/faq-one/faq-one";
 import FaqSectionOneSdk from "@/registry/blocks/base/faqs/faq-one/faq-one-ui-sdk";
 import FaqSectionThree from "@/registry/blocks/base/faqs/faq-three/faq-three";
@@ -89,7 +89,6 @@ import TeamsSectionThree from "@/registry/blocks/base/teams/team-three/team-thre
 import TeamsSectionTwo from "@/registry/blocks/base/teams/team-two/team-two";
 import TestimonialSectionOne from "@/registry/blocks/base/testimonials/testimonial-one/testimonial-one";
 import TestimonialSectionOneSdk from "@/registry/blocks/base/testimonials/testimonial-one/testimonial-one-ui-sdk";
-import ReleaseUseCases from "@/registry/blocks/base/use-cases/use-case-one/use-case-one";
 import type { BlockId } from "@/registry/catalog";
 
 import IntegrationOne from "./blocks/base/integrations/integration-one/integration-one";
@@ -104,9 +103,8 @@ export const blockComponents = {
   "base/release-sequence": ReleaseSequence,
   "base/integration-handoff": IntegrationHandoff,
   "base/integration-one": IntegrationOne,
-  "base/webhook-payload": WebhookPayload,
-  "base/release-specification": ReleaseSpecification,
-  "base/release-use-cases": ReleaseUseCases,
+  "base/code-demo-one": CodeDemoOne,
+  "base/code-demo-two": CodeDemoTwo,
   "base/release-metrics-ledger": ReleaseMetricsLedger,
   "base/release-methods-table": ReleaseMethodsTable,
   "base/release-control-evidence": ReleaseControlEvidence,

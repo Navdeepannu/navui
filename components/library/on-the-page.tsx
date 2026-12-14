@@ -335,7 +335,7 @@ export function OnThisPage({ contentId }: { contentId: string }) {
       trackActive={false}
       label="On this page"
       touchToggle
-      className="sticky top-[40%] hidden max-h-[calc(100dvh-8rem)] min-w-0 self-start overflow-visible pb-4 md:block"
+      className="sticky top-[40%] hidden max-h-[calc(100dvh-8rem)] min-w-0 self-start overflow-visible pb-4 md:block [&_a]:max-w-full [&_a]:min-w-0 [&_a]:shrink-0 [&_a]:text-[13px] [&_a]:leading-5 [&_a]:font-normal [&_a]:wrap-anywhere [&_a]:whitespace-normal [&_nav]:w-full [&_nav]:min-w-0 [&_nav>div[id]]:w-full [&_nav>div[id]]:max-w-full [&_nav>div[id]]:min-w-0 [&_nav>div[id]]:items-stretch [&_nav>div[id]]:overflow-x-hidden [&_nav>div[id]]:px-0.5"
     />
   );
 }

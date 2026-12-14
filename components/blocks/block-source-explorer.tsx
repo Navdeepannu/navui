@@ -248,7 +248,7 @@ export function BlockSourceExplorer({ files }: BlockSourceExplorerProps) {
 
         <CodeContent
           key={selectedFile.target}
-          className="code-unbounded min-h-0 flex-1 overscroll-contain"
+          className="max-h-none min-h-0 flex-1 overscroll-contain [&_.line]:min-h-6 [&_.line::before]:me-4 [&_.line::before]:opacity-100 [&_.shiki]:px-4 [&_.shiki]:py-3 [&_.shiki]:text-[0.8125rem] [&_.shiki]:leading-6"
           html={selectedFile.highlightedCode}
           label={`Source code for ${selectedFile.target}`}
         />

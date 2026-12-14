@@ -94,26 +94,27 @@ test("compact header, social links and section switcher accompany contextual nav
   assert.equal(host.querySelector('aside nav[aria-label="Resources"]'), null);
   assert.ok(host.querySelector("aside [data-library-scroll]"));
   const theme = host.querySelector(
-    '[data-library-toolbar] button[aria-label="Choose color theme"]',
+    'aside footer button[aria-label="Choose color theme"]',
   );
   assert.ok(theme);
   assert.equal(theme.textContent, "");
-  assert.equal(host.querySelectorAll("aside footer button").length, 0);
+  assert.equal(host.querySelectorAll("aside footer button").length, 1);
   assert.equal(
     host.querySelectorAll(
-      '[data-library-toolbar] button[aria-label="Choose color theme"]',
+      'aside footer button[aria-label="Choose color theme"]',
     ).length,
     1,
   );
-  const actions = host.querySelector("[data-toolbar-actions]");
-  assert.ok(actions.contains(theme));
-  const github = actions.querySelector('a[aria-label="NavUI on GitHub"]');
+  const footer = host.querySelector("aside footer");
+  assert.ok(footer.contains(theme));
+  assert.equal(host.querySelector("[data-toolbar-actions]"), null);
+  const github = footer.querySelector('a[aria-label="NavUI on GitHub"]');
   assert.equal(
     github.getAttribute("href"),
     "https://github.com/Navdeepannu/navui",
   );
   assert.ok(github.querySelector('svg[aria-hidden="true"]'));
-  const byline = actions.querySelector('a[aria-label="Built by Nav"]');
+  const byline = footer.querySelector('a[aria-label="Built by Navdeep"]');
   assert.equal(byline.textContent, "Built by Navdeep");
   assert.equal(byline.getAttribute("href"), "https://x.com/navdeepannu0");
   for (const link of [github, byline]) {
@@ -171,7 +172,7 @@ test("direct paths and history navigation select the correct contextual section"
   await mount("/illustrations/connection-knot");
   assert.ok(
     host.querySelector(
-      'aside a[href="/illustrations/connection-knot"][aria-current="page"]',
+      'aside a[href="/illustrations/connectivity"][aria-current="page"]',
     ),
   );
   await navigate("/pages/customer-stories/customer-story-one");
@@ -272,7 +273,7 @@ test("one theme icon exposes System, Light and Dark through the accessible menu"
   await mount();
   for (const mode of ["Dark", "Light", "System"]) {
     const trigger = host.querySelector(
-      '[data-library-toolbar] button[aria-label="Choose color theme"]',
+      'aside footer button[aria-label="Choose color theme"]',
     );
     await settle(() => trigger.click());
     const choice = document.querySelector(
@@ -432,7 +433,7 @@ test("only category links occupy the sidebar scroll region; fixed destinations s
     "/",
   );
   for (const nav of sidebar.querySelectorAll("nav"))
-    assert.ok(!nav.querySelector("svg"));
+    if (!nav.closest("footer")) assert.ok(!nav.querySelector("svg"));
   scroller.scrollTop = 120;
   await settle(() => scroller.dispatchEvent(new Event("scroll")));
   assert.equal(
@@ -547,11 +548,13 @@ test("one persistent compact toolbar owns design-system, collection and implemen
     'header[aria-label="Library controls"]',
   );
   const main = toolbar.querySelector("#application-content");
-  assert.equal(actions.parentElement, toolbar);
+  assert.equal(actions, null);
   assert.equal(filters.parentElement, toolbar);
   assert.equal(main.parentElement, toolbar);
-  assert.ok(!filters.contains(actions));
-  assert.equal(actions.querySelector(".app-toolbar-cutout"), null);
+  assert.equal(
+    toolbar.querySelector('button[aria-label="Choose color theme"]'),
+    null,
+  );
   assert.equal(main.tabIndex, -1);
   assert.equal(main.querySelector("input"), input);
   assert.equal(host.querySelector('aside button[aria-label^="Design:"]'), null);
@@ -610,7 +613,9 @@ test("one persistent compact toolbar owns design-system, collection and implemen
   assert.equal(toolbar.closest("[data-application-scroll]"), content);
   assert.equal(content.querySelector("input"), input);
   assert.equal(input.value, "Retained");
-  assert.ok(toolbar.querySelector('button[aria-label="Choose color theme"]'));
+  assert.ok(
+    host.querySelector('aside footer button[aria-label="Choose color theme"]'),
+  );
   await navigate("/blocks/base?collection=product&implementation=shadcn");
   assert.ok(toolbar.querySelector('button[aria-label="Blocks: Product"]'));
   assert.ok(toolbar.querySelector('button[aria-label="Library: shadcn/ui"]'));

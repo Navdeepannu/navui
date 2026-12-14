@@ -104,7 +104,7 @@ export default async function BlockPreviewPage({
                   "--preview-min-mobile": `${mobilePreviewMinimumHeights[getComponentPreviewSize(item.slug)] - BLOCK_PREVIEW_CHROME_PX}px`,
                 } as CSSProperties
               }
-              className="component-preview-stage flex w-full items-center justify-center px-3 py-6 sm:px-6 sm:py-8"
+              className="flex min-h-(--preview-min-mobile) w-full items-center justify-center px-3 py-6 sm:min-h-(--preview-min-desktop) sm:px-6 sm:py-8"
             >
               <Preview />
             </div>

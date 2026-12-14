@@ -31,6 +31,18 @@ const payloads = new Map();
 const listed = new Set();
 const checkOnly = process.argv.includes("--check");
 const sourceOnly = process.argv.includes("--source-only");
+if (process.argv.includes("--only"))
+  throw new Error("Use --only=item-name,legacy-item-name.");
+const scopeArgument = process.argv.find((argument) =>
+  argument.startsWith("--only="),
+);
+const scope = scopeArgument
+  ? new Set(scopeArgument.slice("--only=".length).split(","))
+  : null;
+if (scope && [...scope].some((name) => !/^[a-z0-9][a-z0-9-]*$/.test(name))) {
+  throw new Error("--only requires comma-separated registry item names.");
+}
+
 const payloadDir = "public/r";
 
 function addItem(item, isListed) {
@@ -171,6 +183,29 @@ for (const block of registryCatalog.filter(isRegistryItemAvailable)) {
 }
 
 async function output(file, data, prettyNewline = true) {
+  if (scope && Array.isArray(data.items)) {
+    // Scoped rebuilds preserve unrelated generated entries, including local drift.
+    const previous = JSON.parse(await readFile(file, "utf8"));
+    const items = previous.items.filter((item) => !scope.has(item.name));
+    // Insert regenerated items beside their catalog neighbors without moving
+    // existing unrelated entries (a former alias may now be a real block).
+    for (const [index, item] of data.items.entries()) {
+      if (!scope.has(item.name)) continue;
+      const next = data.items
+        .slice(index + 1)
+        .find((candidate) =>
+          items.some((entry) => entry.name === candidate.name),
+        );
+      const position = next
+        ? items.findIndex((entry) => entry.name === next.name)
+        : items.length;
+      items.splice(position, 0, item);
+    }
+    data = {
+      ...previous,
+      items,
+    };
+  }
   const contents = JSON.stringify(data, null, 2) + (prettyNewline ? "\n" : "");
   if (!checkOnly) {
     await writeFile(file, contents);
@@ -189,12 +224,14 @@ if (!sourceOnly) {
     items: registry.items.filter((item) => listed.has(item.name)),
   });
   for (const [name, item] of payloads)
-    await output(path.join(payloadDir, `${name}.json`), item, false);
+    if (!scope || scope.has(name))
+      await output(path.join(payloadDir, `${name}.json`), item, false);
   for (const filename of await readdir(payloadDir)) {
     if (
       filename === "registry.json" ||
       !filename.endsWith(".json") ||
-      payloads.has(filename.slice(0, -5))
+      payloads.has(filename.slice(0, -5)) ||
+      (scope && !scope.has(filename.slice(0, -5)))
     )
       continue;
     if (checkOnly) {

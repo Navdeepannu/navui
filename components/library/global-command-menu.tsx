@@ -131,7 +131,12 @@ export function GlobalSearchTrigger({
 
 function ResultIcon({ entry }: { entry: CommandEntry }) {
   if ("action" in entry && entry.action === "open-github")
-    return <GitHubIcon aria-hidden="true" className="command-result-icon" />;
+    return (
+      <GitHubIcon
+        aria-hidden="true"
+        className="size-4 shrink-0 text-muted-foreground"
+      />
+    );
   const Icon =
     entry.href === "/"
       ? House
@@ -143,7 +148,12 @@ function ResultIcon({ entry }: { entry: CommandEntry }) {
             ? Monitor
             : (entry.href && navigationIcons[entry.href]) ||
               resultIcons[entry.kind];
-  return <Icon aria-hidden="true" className="command-result-icon" />;
+  return (
+    <Icon
+      aria-hidden="true"
+      className="size-4 shrink-0 text-muted-foreground"
+    />
+  );
 }
 
 function CommandPanel({
@@ -209,6 +219,7 @@ function CommandPanel({
   );
   return (
     <Command
+      className="min-h-0"
       query={query}
       onQueryChange={(next, details) => {
         if (details.reason === "escape-key") {
@@ -224,12 +235,13 @@ function CommandPanel({
         if (match) choose(match.entry, details.event);
       }}
     >
-      <div className="command-search-header">
+      <div className="flex min-w-0 shrink-0 items-center gap-3 border-b border-border py-2 pr-3 pl-4">
         <Search
           aria-hidden="true"
           className="size-4 shrink-0 text-muted-foreground"
         />
         <CommandInput
+          className="h-11 flex-1 rounded-none border-0 bg-transparent p-0 text-base leading-5 shadow-none outline-none focus-visible:[box-shadow:none] sm:pointer-fine:text-base sm:pointer-fine:leading-5"
           ref={inputRef}
           aria-label="Search the library"
           placeholder="Search or jump to…"
@@ -244,37 +256,45 @@ function CommandPanel({
         </DialogClose>
       </div>
       <CommandEmpty>
-        <div className="command-empty">
+        <div className="px-4 py-10 text-center text-[13px]">
           <p>No results for “{query.trim()}”</p>
           <p className="mt-1 text-xs text-muted-foreground">
             Try an item name, category, or action.
           </p>
         </div>
       </CommandEmpty>
-      <CommandList aria-label="NavUI search results">
+      <CommandList
+        className="m-0 max-h-[min(24rem,calc(var(--visual-viewport-height,100dvh)-8rem))] min-h-0 flex-auto scroll-p-2 scroll-auto p-2"
+        aria-label="NavUI search results"
+      >
         {sections
           .filter((section) => section.items.length)
           .map((section) => (
             <CommandGroup key={section.title}>
-              <CommandGroupLabel>{section.title}</CommandGroupLabel>
+              <CommandGroupLabel className="px-2.5 pt-2.5 pb-1.5 text-[11px] leading-(--text-xs--line-height) font-medium text-muted-foreground">
+                {section.title}
+              </CommandGroupLabel>
               {section.items.map((entry) => (
                 <CommandItem
+                  className="min-h-11 gap-3 rounded-[0.5rem] p-2.5 [transition:none]!"
                   key={`${section.title}:${commandId(entry)}`}
                   value={`${section.title}:${commandId(entry)}`}
                   label={entry.title}
                 >
                   <ResultIcon entry={entry} />
                   <div className="min-w-0 flex-1">
-                    <span className="command-result-title">{entry.title}</span>
+                    <span className="command-result-title block text-[13px] leading-5 wrap-anywhere">
+                      {entry.title}
+                    </span>
                     {entry.description &&
                       searching &&
                       scoreCommand(entry, query) < 400 && (
-                        <p className="command-result-description">
+                        <p className="mt-1 text-xs leading-5 text-muted-foreground">
                           {entry.description}
                         </p>
                       )}
                   </div>
-                  <span className="command-result-category">
+                  <span className="command-result-category max-w-40 shrink-0 text-end text-[11px] leading-4 text-muted-foreground [@media(max-width:480px)]:max-w-24">
                     {entry.category}
                   </span>
                 </CommandItem>
@@ -282,7 +302,7 @@ function CommandPanel({
             </CommandGroup>
           ))}
       </CommandList>
-      <footer className="command-footer">
+      <footer className="command-footer flex shrink-0 flex-wrap items-center gap-4 border-t border-border px-4 py-2.5 text-[11px] text-muted-foreground [&_kbd]:inline-grid [&_kbd]:h-5 [&_kbd]:min-w-5 [&_kbd]:place-items-center [&_kbd]:rounded-[0.25rem] [&_kbd]:bg-muted [&_kbd]:px-1 [&_kbd]:[font-family:inherit] [&_kbd]:text-[10px] [&>span]:inline-flex [&>span]:items-center [&>span]:gap-1.5">
         <span>
           <kbd>↑</kbd>
           <kbd>↓</kbd> Navigate
@@ -389,10 +409,12 @@ export function GlobalCommandMenu({
       {children}
       <DialogBackdrop
         data-command-backdrop
+        className="bg-[color-mix(in_srgb,var(--foreground)_16%,transparent)] backdrop-filter-none transition-opacity! duration-120! ease-[ease-out]! data-[command-motion=keyboard]:transition-none! motion-reduce:animate-none! motion-reduce:transition-none! dark:bg-[color-mix(in_srgb,var(--background)_70%,transparent)]"
         data-command-motion={session.motion}
       />
       <DialogContent
         data-global-command-menu
+        className="flex max-h-[min(42rem,calc(var(--visual-viewport-height,100dvh)-2rem))] w-[min(36.5rem,calc(100vw-2rem))] max-w-[36.5rem] scale-100! flex-col overflow-hidden rounded-[1rem] p-0 [box-shadow:var(--design-shadow-xl)] outline-1 outline-offset-0 outline-[color-mix(in_srgb,var(--foreground)_5%,transparent)] transition-opacity! duration-120! ease-[ease-out]! outline-solid has-[[data-slot=command-input]:focus-visible]:outline-ring data-ending-style:opacity-0 data-starting-style:opacity-0 data-[command-motion=keyboard]:transition-none! motion-reduce:animate-none! motion-reduce:transition-none!"
         data-command-motion={session.motion}
         initialFocus={() => input.current}
         finalFocus={() =>

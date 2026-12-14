@@ -8,7 +8,10 @@ import {
   isDiscoverableComponent,
 } from "@/registry/catalog";
 import { blockCategories } from "@/registry/categories";
-import { illustrationCatalog } from "@/registry/illustration-catalog";
+import {
+  getCategoryIllustrations,
+  illustrationCategories,
+} from "@/registry/illustration-categories";
 import { pageCatalog } from "@/registry/page-catalog";
 import { pageCategories } from "@/registry/page-categories";
 
@@ -69,30 +72,18 @@ export function getLibraryNavigation(
   if (section === "illustrations") {
     return {
       title: "Illustrations",
-      items: [{ title: "All illustrations", href: "/illustrations" }],
-      groups: [
-        ...new Set(illustrationCatalog.map((item) => item.category)),
-      ].map((category) => ({
-        title: category,
-        activePaths: illustrationCatalog
-          .filter((item) => item.category === category)
-          .map((item) => `/illustrations/${item.slug}`),
-        items: [
-          {
-            title: `All ${category.toLowerCase()}`,
-            href: `/illustrations#${category.toLowerCase().replaceAll(" ", "-")}`,
-          },
-          ...illustrationCatalog
-            .filter(
-              (item) =>
-                item.category === category && item.status === "published",
-            )
-            .map((item) => ({
-              title: item.title,
-              href: `/illustrations/${item.slug}`,
-            })),
-        ],
-      })),
+      items: [
+        { title: "All categories", href: "/illustrations" },
+        ...illustrationCategories
+          .filter((category) => getCategoryIllustrations(category).length > 0)
+          .map((category) => ({
+            title: category.name,
+            href: `/illustrations/${category.id}`,
+            aliases: getCategoryIllustrations(category).map(
+              (item) => `/illustrations/${item.slug}`,
+            ),
+          })),
+      ],
     };
   }
   if (section === "components") {

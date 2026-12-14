@@ -4,7 +4,6 @@ import { afterEach, test } from "node:test";
 import { act, createRef, createElement as h } from "react";
 import { createRoot } from "react-dom/client";
 
-import Settings from "../../app/(site)/playground/project-settings/page.tsx";
 import SelectReportSections from "../../components/examples/checkbox-indeterminate.tsx";
 import { Checkbox } from "../../registry/components/checkbox.tsx";
 import {
@@ -24,6 +23,7 @@ import {
   SelectValue,
 } from "../../registry/components/select.tsx";
 import { Switch } from "../../registry/components/switch.tsx";
+import Settings from "../testing/fixtures/project-settings.tsx";
 
 let root, host;
 async function settle(action) {

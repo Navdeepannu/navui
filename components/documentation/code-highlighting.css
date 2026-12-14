@@ -1,0 +1,41 @@
+/* Shiki emits this markup as HTML; utilities on owners supply container styles. */
+@layer components {
+  .code-content .shiki,
+  .code-teaser .shiki {
+    width: max-content;
+    min-width: 100%;
+    margin: 0;
+    padding: 1rem;
+    background: transparent !important;
+    font-family: var(--font-mono), monospace;
+    font-size: 12px;
+    line-height: 1.75rem;
+    tab-size: 2;
+  }
+  .code-content code {
+    display: grid;
+    min-width: 100%;
+    counter-reset: code-line;
+  }
+  .code-content .line {
+    min-height: 1.75rem;
+  }
+  .code-line-numbers .line::before {
+    counter-increment: code-line;
+    content: counter(code-line);
+    display: inline-block;
+    width: 1.5rem;
+    margin-inline-end: 1.5rem;
+    text-align: end;
+    color: var(--muted-foreground);
+    opacity: 0.6;
+    user-select: none;
+  }
+  .dark :is(.code-content, .code-teaser) .shiki,
+  .dark :is(.code-content, .code-teaser) .shiki span {
+    color: var(--shiki-dark) !important;
+  }
+  .code-content[data-compact] .shiki {
+    padding-block: 0.5rem;
+  }
+}

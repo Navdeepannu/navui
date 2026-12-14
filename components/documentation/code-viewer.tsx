@@ -1,6 +1,8 @@
 import type { ComponentProps } from "react";
 import { cn } from "cn";
 
+import "./code-highlighting.css";
+
 export function CodeFrame({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
@@ -47,7 +49,7 @@ export function CodeContent({
       data-code-content=""
       data-compact={compact || undefined}
       className={cn(
-        "code-content rounded-lg",
+        "code-content max-h-112 min-w-0 overflow-auto rounded-lg outline-none focus-visible:[box-shadow:inset_0_0_0_2px_var(--ring)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-transparent focus-visible:outline-solid",
         lineNumbers && "code-line-numbers",
         className,
       )}

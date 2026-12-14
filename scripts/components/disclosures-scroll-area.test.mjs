@@ -628,7 +628,7 @@ test("latest foundation colors, centered overlays, shared preview/code surfaces 
     "components/documentation/agent-view.tsx",
     "utf8",
   );
-  assert.ok(inspector.includes('status === "live" ? "sr-only"'));
+  assert.match(inspector, /status === "live"\s*\? "sr-only"/);
   assert.ok(inspector.includes("min-h-10 w-full"));
 });
 

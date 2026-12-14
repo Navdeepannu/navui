@@ -56,7 +56,8 @@ test("renamed blocks serve the same exact installation bundle at the new and leg
   assert.equal(legacy.status, 200);
   const markdown = await canonical.text();
   assert.equal(await legacy.text(), markdown);
-  assert.match(markdown, /components\/ui\/avatar\.tsx/);
+  for (const name of ["accel", "salesforce", "y-combinator-mark"])
+    assert.ok(markdown.includes(`components/ui/svgs/${name}.tsx`));
   assert.match(markdown, /components\/ui\/button\.tsx/);
   assert.match(markdown, /base-investor-one/);
 });

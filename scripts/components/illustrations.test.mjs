@@ -6,7 +6,6 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import { ActivityMatrix } from "../../registry/illustrations/activity-matrix.tsx";
-import { ComparisonBars } from "../../registry/illustrations/comparison-bars.tsx";
 import {
   DottedWorldMap,
   landLocations,
@@ -38,14 +37,6 @@ test("charts handle empty, constant and invalid measurements", () => {
     markup(LatencyVisualization, { values: [20, -10], threshold: 50 }),
     /Samples: 20\. Threshold: 50 ms/,
   );
-  const comparison = markup(ComparisonBars, {
-    items: [
-      { label: "A", value: 25 },
-      { label: "B", value: 50 },
-    ],
-  });
-  assert.match(comparison, /width:50%/);
-  assert.match(comparison, /width:100%/);
 });
 
 test("status labels identify example values and supplied data without color alone", () => {

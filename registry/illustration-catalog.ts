@@ -2,6 +2,63 @@ import type { IllustrationCatalogEntry } from "./types.ts";
 
 const entries = [
   [
+    "ai-context-window",
+    "AI Context Window",
+    "AI",
+    "PDF, Markdown and knowledge sources assemble into a token-budgeted context window.",
+    "Hover to explore, or press to hold and release the illustrated state. Use className to size the figure; set --illustration-surface to its surrounding surface.",
+  ],
+  [
+    "ai-semantic-search",
+    "AI Semantic Search",
+    "AI",
+    "A query and embedding vector retrieve ranked documents with illustrative relevance scores.",
+    "Hover to explore, or press to hold and release the illustrated state. Use className to size the figure; set --illustration-surface to its surrounding surface.",
+  ],
+  [
+    "ai-model-routing",
+    "AI Model Routing",
+    "AI",
+    "A task-aware router selects a model profile for a document summarization request.",
+    "Hover to explore, or press to hold and release the illustrated state. Use className to size the figure; set --illustration-surface to its surrounding surface.",
+  ],
+  [
+    "ai-document-processing",
+    "AI Document Processing",
+    "AI",
+    "An invoice scan resolves into validated, structured fields with processing states.",
+    "Hover to explore, or press to hold and release the illustrated state. Use className to size the figure; set --illustration-surface to its surrounding surface.",
+  ],
+  [
+    "ai-token-stream",
+    "AI Token Stream",
+    "AI",
+    "A grounded response reveals text, a source citation and illustrative token usage.",
+    "Hover to explore, or press to hold and release the illustrated state. Use className to size the figure; set --illustration-surface to its surrounding surface.",
+  ],
+  [
+    "ai-agent-handoff",
+    "AI Agent Handoff",
+    "AI",
+    "A planner hands work to a coding agent with file, patch and verification tool states.",
+    "Hover to explore, or press to hold and release the illustrated state. Use className to size the figure; set --illustration-surface to its surrounding surface.",
+  ],
+
+  [
+    "layer-stack",
+    "Layer Stack",
+    "Abstract",
+    "Rounded isometric sheets separate to reveal their construction.",
+    "Move across the figure to separate its layers. Press to hold or release the open pose; intensity controls the separation.",
+  ],
+  [
+    "contour-stack",
+    "Contour Stack",
+    "Abstract",
+    "An off-centre contour model opens into floating terraces.",
+    "Move across the figure to open its terraces. Press to hold or release the open pose; intensity controls the separation.",
+  ],
+  [
     "connection-knot",
     "Connection Knot",
     "Connectivity",
@@ -24,10 +81,10 @@ const entries = [
   ],
   [
     "growth-sparkline",
-    "Growth Sparkline",
+    "Analytics Graph",
     "Data visualizations",
-    "A compact trend line with an optional area fill.",
-    "Pass ordered values. Use area or animate to show the fill or draw the line.",
+    "A smooth analytics curve with a spring-driven inspection line.",
+    "Pass ordered values. Hover or focus the inspection control to explore the curve. Use area for its subtle fill.",
   ],
   [
     "radial-gauge",
@@ -44,17 +101,10 @@ const entries = [
     "Pass levels from 0 to 4 and set columns to control the shape.",
   ],
   [
-    "comparison-bars",
-    "Comparison Bars",
-    "Data visualizations",
-    "Proportional bars for comparing values in the same unit.",
-    "Pass items with a label and a nonnegative value for each bar.",
-  ],
-  [
     "latency-visualization",
     "Latency Visualization",
     "Data visualizations",
-    "Ordered latency samples with an optional reference line.",
+    "A precise latency trace with sample stems, endpoints and a reference limit.",
     "Pass values and an optional threshold in milliseconds.",
   ],
   [
@@ -139,16 +189,23 @@ const entries = [
 const packages: Partial<
   Record<(typeof entries)[number][0], readonly string[]>
 > = {
+  "ai-context-window": ["motion", "lucide-react"],
+  "ai-semantic-search": ["motion", "lucide-react"],
+  "ai-model-routing": ["motion", "lucide-react"],
+  "ai-document-processing": ["motion", "lucide-react"],
+  "ai-token-stream": ["motion", "lucide-react"],
+  "ai-agent-handoff": ["motion", "lucide-react"],
+  "growth-sparkline": ["motion"],
+  "layer-stack": ["motion"],
+  "contour-stack": ["motion"],
   "connection-knot": ["cn"],
   "brand-connection": ["cn"],
   "floating-logos": ["lucide-react"],
-  "designed-for-focus": ["motion"],
-  "fast-by-default": ["motion"],
   "flexible-at-scale": ["motion"],
   "release-workflow": ["motion", "lucide-react", "cn"],
   "revision-cycles": ["motion", "cn"],
   "spend-workflow": ["lucide-react", "motion", "cn"],
-  "integration-workflow": ["luicde-react", "cn"],
+  "integration-workflow": ["lucide-react", "cn"],
 };
 
 export const illustrationCatalog = entries.map(

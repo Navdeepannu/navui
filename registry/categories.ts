@@ -130,13 +130,6 @@ export const blockCategories = [
       "An asymmetric capability grid pairing release evidence with approval and recovery policies.",
   },
   {
-    id: "product-showcase",
-    thumbnail: "deployment-inspector",
-    name: "Product showcases",
-    description:
-      "A deployment detail view that shows validation, review and rollout in one readable timeline.",
-  },
-  {
     id: "how-it-works",
     thumbnail: "release-sequence",
     name: "How it works",

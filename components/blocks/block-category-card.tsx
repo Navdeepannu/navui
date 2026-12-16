@@ -45,7 +45,7 @@ export function BlockCategoryCard({
     <article
       hidden={hidden}
       data-block-category-card=""
-      className="group relative flex h-auto min-w-0 flex-col rounded-2xl bg-muted/70 shadow-sm ring-1 ring-foreground/10 focus-within:ring-ring/60 hover:bg-muted hover:ring-foreground/20 hover:focus-within:ring-foreground/20 motion-safe:transition-[box-shadow,background-color] motion-safe:duration-150 dark:bg-accent dark:hover:bg-accent"
+      className="group relative flex h-auto min-w-0 flex-col rounded-2xl bg-muted/70 shadow-sm ring-1 ring-foreground/10 focus-within:ring-ring/60 hover:bg-muted hover:shadow-sm hover:focus-within:ring-foreground/20 motion-safe:transition-[box-shadow,background-color] motion-safe:duration-150 dark:bg-accent dark:hover:bg-accent"
     >
       <Link
         href={href}
@@ -65,42 +65,13 @@ export function BlockCategoryCard({
             />
           )}
         </div>
-        <div className="flex min-h-12 flex-1 items-center gap-3 rounded-b-2xl px-4 py-3 pe-12 text-sm font-medium tracking-tight">
+        <div className="flex min-h-12 flex-1 items-center gap-3 rounded-b-2xl px-4 py-3 text-sm font-medium tracking-tight">
           <h2 className="min-w-0 flex-1 text-sm font-medium">{categoryName}</h2>
           <span className="shrink-0 text-xs whitespace-nowrap text-muted-foreground tabular-nums">
             {blockCount} {blockCount === 1 ? "block" : "blocks"}
           </span>
         </div>
       </Link>
-      <div className="absolute end-2 bottom-2 text-muted-foreground group-focus-within:opacity-100 group-hover:opacity-100 has-[[aria-expanded=true]]:opacity-100 motion-safe:transition-opacity [@media(hover:hover)_and_(pointer:fine)]:opacity-60">
-        <Menu>
-          <MenuTrigger
-            aria-label={`${categoryName} category actions`}
-            render={<Button variant="ghost" size="icon" />}
-          >
-            <MoreHorizontal aria-hidden="true" />
-          </MenuTrigger>
-          <MenuContent
-            align="end"
-            aria-label={`${categoryName} category actions`}
-          >
-            <MenuItem value="open" render={<Link href={href} />}>
-              <Eye aria-hidden="true" /> Open category
-            </MenuItem>
-            <MenuItem
-              value="new-tab"
-              render={
-                <a href={href} target="_blank" rel="noopener noreferrer" />
-              }
-            >
-              <ArrowUpRight aria-hidden="true" /> Open category in a new tab
-            </MenuItem>
-            <MenuItem value="copy-link" onSelect={copyLink}>
-              <Link2 aria-hidden="true" /> Copy category link
-            </MenuItem>
-          </MenuContent>
-        </Menu>
-      </div>
       <span className="sr-only" role="status">
         {copyStatus}
       </span>

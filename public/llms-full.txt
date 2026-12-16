@@ -1,0 +1,5947 @@
+# Install NavUI
+
+NavUI provides original React components, blocks, illustrations and pages by Navdeep Singh. Use React, TypeScript, Tailwind CSS v4 and the shadcn registry. Initialize shadcn in the consumer project, then add this to components.json:
+
+```json
+{"registries":{"@navui":"https://navui.dev/r/{name}.json"}}
+```
+
+Install a catalog item using pnpm dlx shadcn@latest add @navui/ITEM_NAME. Inspect its dependencies and implementation before installing. The registry is https://navui.dev/r/registry.json. Existing base-* install aliases remain supported.
+
+---
+
+# Theming and customization
+
+Use semantic shadcn CSS variables: background, foreground, card, muted, primary, secondary, border, input and ring. Preserve light/dark behavior and prefers-reduced-motion support. Install source files into the targets declared by the registry, then customize the exported props and composition. Component API details are generated from the same catalog as the website.
+
+---
+
+# Connect a coding agent
+
+Start with https://navui.dev/llms.txt and https://navui.dev/api/catalog. Search by q, category, collection, designSystem, implementation, tag or access. Retrieve /api/catalog/NAME for metadata, then the linked Markdown documentation and registry JSON. Do not infer missing APIs. Base is free; Pro is planned and has no published blocks. Marketing and Product are collections; shadcn, ui-sdk and independent are implementation families. Independent means shared. Pick one family for a block.
+
+Configure the @navui namespace in the consumer project's components.json as described in /docs/installation. Use the official shadcn MCP server with Codex, Claude Code or Cursor; follow https://ui.shadcn.com/docs/mcp for the current client configuration. A client that supports stdio can run pnpm dlx shadcn@latest mcp. Ask it to list/search @navui, inspect the item, then install. This is the existing shadcn MCP server, not a NavUI MCP server. Never treat copied commands or registry fetches as successful installation.
+
+Use registry files for source; llms-full.txt intentionally omits source bundles. Public metadata must not be interpreted as permission to redistribute: no repository-wide license is currently declared. Confirm licensing with the author. No private or Pro source is supplied by these discovery endpoints.
+
+---
+
+# Blog One
+
+A semantic blog archive grouped by year, with aligned dates, useful metadata, and accessible row links.
+
+Documentation: https://navui.dev/blocks/base/blog#blog-one
+
+Registry: https://navui.dev/r/base-blog-one.json
+
+Preview: https://navui.dev/preview/base/blog-section-one
+
+Implementation: independent; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-blog-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, lucide-react
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Contact One
+
+A contact directory that routes visitors to sales, support, community, documentation, and developer resources.
+
+Documentation: https://navui.dev/blocks/base/contact#contact-one
+
+Registry: https://navui.dev/r/base-contact-one.json
+
+Preview: https://navui.dev/preview/base/contact-section-one
+
+Implementation: independent; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-contact-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Contact Two
+
+A split contact section with a consultation summary and detailed project inquiry form.
+
+Documentation: https://navui.dev/blocks/base/contact#contact-two
+
+Registry: https://navui.dev/r/base-contact-two.json
+
+Preview: https://navui.dev/preview/base/contact-section-two
+
+Implementation: independent; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-contact-two
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+None
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Contact Three
+
+A compact project contact form paired with a concise service introduction.
+
+Documentation: https://navui.dev/blocks/base/contact#contact-three
+
+Registry: https://navui.dev/r/base-contact-three.json
+
+Preview: https://navui.dev/preview/base/contact-section-three
+
+Implementation: independent; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-contact-three
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+None
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Contact Four
+
+A focused project-inquiry form with contact details and a large editorial heading.
+
+Documentation: https://navui.dev/blocks/base/contact?implementation=shadcn#contact-four
+
+Registry: https://navui.dev/r/base-contact-four.json
+
+Preview: https://navui.dev/preview/base/contact-section-four
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-contact-four
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+@base-ui/react, class-variance-authority, cn, @navui/block-ui-button, @navui/block-ui-input, @navui/block-ui-label, @navui/block-ui-textarea
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Feature Section Three
+
+A restrained principles section with a clear introduction and a responsive set of supporting ideas.
+
+Documentation: https://navui.dev/blocks/base/features#feature-section-three
+
+Registry: https://navui.dev/r/base-feature-section-three.json
+
+Preview: https://navui.dev/preview/base/content-section-one
+
+Implementation: independent; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-feature-section-three
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+motion, @navui/designed-for-focus, @navui/fast-by-default, @navui/flexible-at-scale
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Interactive Feature Three
+
+A structured feature grid with one dominant narrative and two focused supporting ideas.
+
+Documentation: https://navui.dev/blocks/base/interactive-features#interactive-feature-three
+
+Registry: https://navui.dev/r/base-interactive-feature-three.json
+
+Preview: https://navui.dev/preview/base/content-section-three
+
+Implementation: independent; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-interactive-feature-three
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, lucide-react, motion, @navui/release-workflow
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Bento Grid Three
+
+A workflow bento with a revision comparison, latency bars, and an activity matrix.
+
+Documentation: https://navui.dev/blocks/base/bento-grid#bento-grid-three
+
+Registry: https://navui.dev/r/base-bento-grid-three.json
+
+Preview: https://navui.dev/preview/base/content-section-four
+
+Implementation: independent; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-bento-grid-three
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, motion, @navui/activity-matrix, @navui/latency-visualization, @navui/revision-cycles
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Call To Action One
+
+A polished call to action with primary and secondary links for clear next steps.
+
+Documentation: https://navui.dev/blocks/base/cta?implementation=shadcn#call-to-action-one
+
+Registry: https://navui.dev/r/base-call-to-action-one.json
+
+Preview: https://navui.dev/preview/base/cta-section-one
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-call-to-action-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, lucide-react, @base-ui/react, class-variance-authority, @navui/block-ui-button
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Call To Action Two
+
+A split call to action with primary and secondary actions over a signal-line field.
+
+Documentation: https://navui.dev/blocks/base/cta?implementation=shadcn#call-to-action-two
+
+Registry: https://navui.dev/r/base-call-to-action-two.json
+
+Preview: https://navui.dev/preview/base/cta-section-two
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-call-to-action-two
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, @base-ui/react, class-variance-authority, @navui/block-ui-button
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Call To Action Three
+
+A centered product call to action over a restrained fading dot field.
+
+Documentation: https://navui.dev/blocks/base/cta?implementation=shadcn#call-to-action-three
+
+Registry: https://navui.dev/r/base-call-to-action-three.json
+
+Preview: https://navui.dev/preview/base/cta-section-three
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-call-to-action-three
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, @base-ui/react, class-variance-authority, @navui/block-ui-button
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Faq One
+
+A two-column FAQ layout with accessible accordion answers and a support prompt.
+
+Documentation: https://navui.dev/blocks/base/faqs?implementation=shadcn#faq-one
+
+Registry: https://navui.dev/r/base-faq-one.json
+
+Preview: https://navui.dev/preview/base/faq-section-one
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-faq-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+@base-ui/react, cn, lucide-react, @navui/block-ui-accordion
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Faq Two
+
+A centered FAQ section with accessible accordions and a follow-up contact link.
+
+Documentation: https://navui.dev/blocks/base/faqs?implementation=shadcn#faq-two
+
+Registry: https://navui.dev/r/base-faq-two.json
+
+Preview: https://navui.dev/preview/base/faqs-section-two
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-faq-two
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+@base-ui/react, cn, lucide-react, @navui/block-ui-accordion
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Faq Three
+
+An editorial FAQ section with a large introduction and accessible accordion rows.
+
+Documentation: https://navui.dev/blocks/base/faqs?implementation=shadcn#faq-three
+
+Registry: https://navui.dev/r/base-faq-three.json
+
+Preview: https://navui.dev/preview/base/faq-section-three
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-faq-three
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+@base-ui/react, cn, lucide-react, @navui/block-ui-accordion
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Feature Section One
+
+A keyboard-accessible workflow feature section with optional cycling and three interactive illustrations.
+
+Documentation: https://navui.dev/blocks/base/features?implementation=shadcn#feature-section-one
+
+Registry: https://navui.dev/r/base-feature-section-one.json
+
+Preview: https://navui.dev/preview/base/feature-section-two
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-feature-section-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+@base-ui/react, cn, motion
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Footer One
+
+A multi-column product footer with social links and an email newsletter form.
+
+Documentation: https://navui.dev/blocks/base/footer?implementation=shadcn#footer-one
+
+Registry: https://navui.dev/r/base-footer-one.json
+
+Preview: https://navui.dev/preview/base/footer-section-one
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-footer-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, @base-ui/react, class-variance-authority, cn, @navui/block-ui-button
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Footer Two
+
+A compact navigation footer with product links, social actions, and legal copy.
+
+Documentation: https://navui.dev/blocks/base/footer#footer-two
+
+Registry: https://navui.dev/r/base-footer-two.json
+
+Preview: https://navui.dev/preview/base/footer-section-two
+
+Implementation: independent; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-footer-two
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Forgot Password One
+
+A compact password-recovery card with email input, submit action, and return link.
+
+Documentation: https://navui.dev/blocks/base/forgot-password?implementation=shadcn#forgot-password-one
+
+Registry: https://navui.dev/r/base-forgot-password-one.json
+
+Preview: https://navui.dev/preview/base/forgot-password-one
+
+Implementation: shadcn; collection: product; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-forgot-password-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, @base-ui/react, class-variance-authority, cn, @navui/block-ui-button, @navui/block-ui-input, @navui/block-ui-label
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Forgot Password Two
+
+A centered password-recovery form with a prominent heading and return action.
+
+Documentation: https://navui.dev/blocks/base/forgot-password?implementation=shadcn#forgot-password-two
+
+Registry: https://navui.dev/r/base-forgot-password-two.json
+
+Preview: https://navui.dev/preview/base/forgot-password-two
+
+Implementation: shadcn; collection: product; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-forgot-password-two
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, @base-ui/react, class-variance-authority, cn, @navui/block-ui-button, @navui/block-ui-input, @navui/block-ui-label
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Forgot Password Three
+
+A left-aligned password-recovery form with concise guidance and navigation back.
+
+Documentation: https://navui.dev/blocks/base/forgot-password?implementation=shadcn#forgot-password-three
+
+Registry: https://navui.dev/r/base-forgot-password-three.json
+
+Preview: https://navui.dev/preview/base/forgot-password-three
+
+Implementation: shadcn; collection: product; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-forgot-password-three
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, @base-ui/react, class-variance-authority, cn, @navui/block-ui-button, @navui/block-ui-input, @navui/block-ui-label
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Header One
+
+A responsive marketing header with account actions and an accessible mobile navigation dialog.
+
+Documentation: https://navui.dev/blocks/base/header?implementation=shadcn#header-one
+
+Registry: https://navui.dev/r/base-header-one.json
+
+Preview: https://navui.dev/preview/base/header-one
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-header-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, @base-ui/react, class-variance-authority, cn, @navui/block-ui-button, @navui/block-ui-sheet
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Header Two
+
+A responsive marketing header with a bordered shell and animated mobile menu.
+
+Documentation: https://navui.dev/blocks/base/header?implementation=shadcn#header-two
+
+Registry: https://navui.dev/r/base-header-two.json
+
+Preview: https://navui.dev/preview/base/header-two
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-header-two
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, motion, @base-ui/react, class-variance-authority, cn, @navui/block-ui-button
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Header Three
+
+A payment-product header with grouped navigation menus and a responsive mobile drawer.
+
+Documentation: https://navui.dev/blocks/base/header?implementation=shadcn#header-three
+
+Registry: https://navui.dev/r/base-header-three.json
+
+Preview: https://navui.dev/preview/base/header-three
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-header-three
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, lucide-react, @base-ui/react, class-variance-authority, @navui/block-ui-button, @navui/block-ui-navigation-menu
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Header Four
+
+A responsive header with animated multi-level desktop and mobile navigation menus.
+
+Documentation: https://navui.dev/blocks/base/header?implementation=shadcn#header-four
+
+Registry: https://navui.dev/r/base-header-four.json
+
+Preview: https://navui.dev/preview/base/header-four
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-header-four
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, motion, @base-ui/react, class-variance-authority, cn, @navui/block-ui-button, @navui/block-ui-navigation-menu
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Hero Section One
+
+A centered integration hero with responsive navigation, directional gradient borders, radial masking, and staggered blur-and-scale entrance animations.
+
+Documentation: https://navui.dev/blocks/base/hero?implementation=shadcn#hero-section-one
+
+Registry: https://navui.dev/r/base-hero-section-one.json
+
+Preview: https://navui.dev/preview/base/hero-section-one
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-hero-section-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, motion, cn, @base-ui/react, class-variance-authority, @navui/block-shared-lib-utils, @navui/block-ui-button, @navui/block-ui-svgs-figma, @navui/block-ui-svgs-github, @navui/block-ui-svgs-linear, @navui/block-ui-svgs-navui, @navui/block-ui-svgs-slack, @navui/block-ui-svgs-vercel
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Hero Section Two
+
+A complete expense-workflow hero with responsive header, lead form, logo cloud, and supporting illustrations.
+
+Documentation: https://navui.dev/blocks/base/hero?implementation=shadcn#hero-section-two
+
+Registry: https://navui.dev/r/base-hero-section-two.json
+
+Preview: https://navui.dev/preview/base/hero-section-two
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-hero-section-two
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, motion, lucide-react, @base-ui/react, class-variance-authority, @navui/block-ui-button, @navui/block-ui-label, @navui/spend-workflow, @navui/block-ui-navigation-menu
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Hero Section Three
+
+A motion-led hero with animated copy, grouped reveals, and its matching header.
+
+Documentation: https://navui.dev/blocks/base/hero?implementation=shadcn#hero-section-three
+
+Registry: https://navui.dev/r/base-hero-section-three.json
+
+Preview: https://navui.dev/preview/base/hero-section-three
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-hero-section-three
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+motion, lucide-react, @base-ui/react, class-variance-authority, cn, @navui/block-ui-button
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Logo Cloud One
+
+A compact monochrome logo strip for customer or partner proof.
+
+Documentation: https://navui.dev/blocks/base/logo-cloud#logo-cloud-one
+
+Registry: https://navui.dev/r/base-logo-cloud-one.json
+
+Preview: https://navui.dev/preview/base/logo-cloud-one
+
+Implementation: independent; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-logo-cloud-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+None
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Logo Cloud Two
+
+A compact partner logo strip using a mixed icon and wordmark collection.
+
+Documentation: https://navui.dev/blocks/base/logo-cloud#logo-cloud-two
+
+Registry: https://navui.dev/r/base-logo-cloud-two.json
+
+Preview: https://navui.dev/preview/base/logo-cloud-two
+
+Implementation: independent; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-logo-cloud-two
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Logo Cloud Three
+
+A horizontally framed customer logo strip with restrained typography.
+
+Documentation: https://navui.dev/blocks/base/logo-cloud#logo-cloud-three
+
+Registry: https://navui.dev/r/base-logo-cloud-three.json
+
+Preview: https://navui.dev/preview/base/logo-cloud-three
+
+Implementation: independent; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-logo-cloud-three
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+None
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Logo Cloud Four
+
+A large animated company grid with a prominent trust statement.
+
+Documentation: https://navui.dev/blocks/base/logo-cloud#logo-cloud-four
+
+Registry: https://navui.dev/r/base-logo-cloud-four.json
+
+Preview: https://navui.dev/preview/base/logo-cloud-four
+
+Implementation: independent; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-logo-cloud-four
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, motion
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Logo Cloud Five
+
+A headline-led animated logo cloud with responsive brand cards.
+
+Documentation: https://navui.dev/blocks/base/logo-cloud#logo-cloud-five
+
+Registry: https://navui.dev/r/base-logo-cloud-five.json
+
+Preview: https://navui.dev/preview/base/logo-cloud-five
+
+Implementation: independent; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-logo-cloud-five
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+motion
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Pricing One
+
+A responsive three-tier pricing section with a monthly and yearly billing switcher.
+
+Documentation: https://navui.dev/blocks/base/pricing?implementation=shadcn#pricing-one
+
+Registry: https://navui.dev/r/base-pricing-one.json
+
+Preview: https://navui.dev/preview/base/pricing-section-one
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-pricing-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, lucide-react, motion, @base-ui/react, class-variance-authority, @navui/block-ui-badge, @navui/block-ui-button, @navui/block-ui-card
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Sign Up One
+
+A detailed account creation form with identity, password, consent, and sign-in actions.
+
+Documentation: https://navui.dev/blocks/base/sign-up?implementation=shadcn#sign-up-one
+
+Registry: https://navui.dev/r/base-sign-up-one.json
+
+Preview: https://navui.dev/preview/base/sign-up-one
+
+Implementation: shadcn; collection: product; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-sign-up-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, lucide-react, @base-ui/react, class-variance-authority, @navui/block-ui-button, @navui/block-ui-input, @navui/block-ui-label
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Sign Up Two
+
+A split-screen account creation flow with social sign-in, product benefits, and an animated visual.
+
+Documentation: https://navui.dev/blocks/base/sign-up?implementation=shadcn#sign-up-two
+
+Registry: https://navui.dev/r/base-sign-up-two.json
+
+Preview: https://navui.dev/preview/base/sign-up-two
+
+Implementation: shadcn; collection: product; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-sign-up-two
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+shaders, cn, lucide-react, @base-ui/react, class-variance-authority, @navui/block-ui-button, @navui/block-ui-input, @navui/block-ui-label
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Stats One
+
+An editorial row of adaptable example metrics with large animated numbers.
+
+Documentation: https://navui.dev/blocks/base/stats#stats-one
+
+Registry: https://navui.dev/r/base-stats-one.json
+
+Preview: https://navui.dev/preview/base/stats-section-one
+
+Implementation: independent; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-stats-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, motion
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Team One
+
+A grouped leadership and team directory with social links and empty-state handling.
+
+Documentation: https://navui.dev/blocks/base/teams#team-one
+
+Registry: https://navui.dev/r/base-team-one.json
+
+Preview: https://navui.dev/preview/base/teams-section-one
+
+Implementation: independent; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-team-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+None
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Team Two
+
+A simple responsive team grid with names, roles, and portrait imagery.
+
+Documentation: https://navui.dev/blocks/base/teams#team-two
+
+Registry: https://navui.dev/r/base-team-two.json
+
+Preview: https://navui.dev/preview/base/teams-section-two
+
+Implementation: independent; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-team-two
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+None
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Team Three
+
+A centered team directory with portrait cards, roles, and profile links.
+
+Documentation: https://navui.dev/blocks/base/teams#team-three
+
+Registry: https://navui.dev/r/base-team-three.json
+
+Preview: https://navui.dev/preview/base/teams-section-three
+
+Implementation: independent; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-team-three
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+None
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Team Four
+
+A global-team recruiting section with portrait cards and role badges.
+
+Documentation: https://navui.dev/blocks/base/teams?implementation=shadcn#team-four
+
+Registry: https://navui.dev/r/base-team-four.json
+
+Preview: https://navui.dev/preview/base/teams-section-four
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-team-four
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+@base-ui/react, class-variance-authority, cn, @navui/block-ui-badge
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Team Five
+
+A dark editorial team grid with role badges and portrait-led member cards.
+
+Documentation: https://navui.dev/blocks/base/teams?implementation=shadcn#team-five
+
+Registry: https://navui.dev/r/base-team-five.json
+
+Preview: https://navui.dev/preview/base/teams-section-five
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-team-five
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+@base-ui/react, class-variance-authority, cn, @navui/block-ui-badge
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Testimonial One
+
+A customer-story hero with proof badges, a featured quote, and success-story action.
+
+Documentation: https://navui.dev/blocks/base/testimonials?implementation=shadcn#testimonial-one
+
+Registry: https://navui.dev/r/base-testimonial-one.json
+
+Preview: https://navui.dev/preview/base/testimonial-section-one
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-testimonial-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, @base-ui/react, class-variance-authority, cn, @navui/block-ui-badge, @navui/block-ui-button
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Announcement One
+
+A compact release notice that pairs an editorial update with an optional destination.
+
+Documentation: https://navui.dev/blocks/base/announcement?implementation=shadcn#announcement-one
+
+Registry: https://navui.dev/r/base-announcement-one.json
+
+Preview: https://navui.dev/preview/base/release-notice
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-announcement-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+@base-ui/react, class-variance-authority, cn, @navui/block-ui-button
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Secondary Hero One
+
+An editorial introduction for a release archive with a compact release index.
+
+Documentation: https://navui.dev/blocks/base/secondary-hero?implementation=shadcn#secondary-hero-one
+
+Registry: https://navui.dev/r/base-secondary-hero-one.json
+
+Preview: https://navui.dev/preview/base/release-archive-intro
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-secondary-hero-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+@base-ui/react, class-variance-authority, cn, @navui/block-ui-badge
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Logo Cloud Six
+
+A wordmark index that groups compatible tools by their place in a release.
+
+Documentation: https://navui.dev/blocks/base/logo-cloud?implementation=shadcn#logo-cloud-six
+
+Registry: https://navui.dev/r/base-logo-cloud-six.json
+
+Preview: https://navui.dev/preview/base/toolchain-index
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-logo-cloud-six
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+simple-icons
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Interactive Feature One
+
+An accessible walkthrough of the evidence, approval and rollout views of a release.
+
+Documentation: https://navui.dev/blocks/base/interactive-features?implementation=shadcn#interactive-feature-one
+
+Registry: https://navui.dev/r/base-interactive-feature-one.json
+
+Preview: https://navui.dev/preview/base/review-lens
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-interactive-feature-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+@base-ui/react, class-variance-authority, cn, @navui/block-ui-tabs
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Bento Grid One
+
+An asymmetric grid featuring global reach, availability, connectivity, and growth.
+
+Documentation: https://navui.dev/blocks/base/bento-grid#bento-grid-one
+
+Registry: https://navui.dev/r/base-bento-grid-one.json
+
+Preview: https://navui.dev/preview/base/release-controls-grid
+
+Implementation: independent; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-bento-grid-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, motion, @navui/connected-nodes, @navui/globe, @navui/growth-sparkline, @navui/uptime-tracker
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# How It Works One
+
+A plain-language sequence that shows how a revision moves from proposal to rollout.
+
+Documentation: https://navui.dev/blocks/base/how-it-works?implementation=shadcn#how-it-works-one
+
+Registry: https://navui.dev/r/base-how-it-works-one.json
+
+Preview: https://navui.dev/preview/base/release-sequence
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-how-it-works-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+@base-ui/react, class-variance-authority, cn, @navui/block-ui-badge
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Integration Two
+
+An integration map that shows what moves between source, build and incident tools.
+
+Documentation: https://navui.dev/blocks/base/integrations?implementation=shadcn#integration-two
+
+Registry: https://navui.dev/r/base-integration-two.json
+
+Preview: https://navui.dev/preview/base/integration-two
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-integration-two
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, @navui/block-ui-svgs-index, @navui/block-ui-svgs-github, @navui/block-ui-svgs-notion
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Integration One
+
+An integration map that shows what moves between source, build and incident tools.
+
+Documentation: https://navui.dev/blocks/base/integrations?implementation=shadcn#integration-one
+
+Registry: https://navui.dev/r/base-integration-one.json
+
+Preview: https://navui.dev/preview/base/integration-one
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-integration-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+simple-icons, lucide-react, @navui/floating-logos
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Integration Three
+
+A centered workspace preview with animated orbiting integration logos and a three-column feature layout.
+
+Documentation: https://navui.dev/blocks/base/integrations?implementation=shadcn#integration-three
+
+Registry: https://navui.dev/r/base-integration-three.json
+
+Preview: https://navui.dev/preview/base/integration-three
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-integration-three
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, lucide-react, motion, @navui/block-ui-svgs-index
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Code Demo One
+
+A tabbed code example with syntax highlighting, line numbers and a copy control.
+
+Documentation: https://navui.dev/blocks/base/code-demo?implementation=shadcn#code-demo-one
+
+Registry: https://navui.dev/r/base-code-demo-one.json
+
+Preview: https://navui.dev/preview/base/code-demo-one
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-code-demo-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, cn, shiki, @base-ui/react, class-variance-authority, @navui/block-ui-button, @navui/block-ui-tabs
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Code Demo Two
+
+A tabbed code example in a window-style viewer with syntax highlighting and a copy control.
+
+Documentation: https://navui.dev/blocks/base/code-demo?implementation=shadcn#code-demo-two
+
+Registry: https://navui.dev/r/base-code-demo-two.json
+
+Preview: https://navui.dev/preview/base/code-demo-two
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-code-demo-two
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, cn, shiki, @base-ui/react, class-variance-authority, @navui/block-ui-button, @navui/block-ui-tabs
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Stats Two
+
+Three metrics paired with a segmented tracker, dotted map, and growth sparkline.
+
+Documentation: https://navui.dev/blocks/base/stats#stats-two
+
+Registry: https://navui.dev/r/base-stats-two.json
+
+Preview: https://navui.dev/preview/base/release-metrics-ledger
+
+Implementation: independent; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-stats-two
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, motion, @navui/dotted-world-map, @navui/growth-sparkline, @navui/uptime-tracker
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Stats Three
+
+A globe-led layout with one prominent reach metric and supporting figures.
+
+Documentation: https://navui.dev/blocks/base/stats#stats-three
+
+Registry: https://navui.dev/r/base-stats-three.json
+
+Preview: https://navui.dev/preview/base/stats-three
+
+Implementation: independent; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-stats-three
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, @navui/dotted-world-map, @navui/globe
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Comparison One
+
+A criteria table for comparing manual and managed releases.
+
+Documentation: https://navui.dev/blocks/base/comparison?implementation=shadcn#comparison-one
+
+Registry: https://navui.dev/r/base-comparison-one.json
+
+Preview: https://navui.dev/preview/base/release-methods-table
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-comparison-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, @base-ui/react, class-variance-authority, cn, @navui/block-ui-badge, @navui/block-ui-table
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Security One
+
+A security overview that explains what each release control records and why it matters.
+
+Documentation: https://navui.dev/blocks/base/security?implementation=shadcn#security-one
+
+Registry: https://navui.dev/r/base-security-one.json
+
+Preview: https://navui.dev/preview/base/release-control-evidence
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-security-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, @base-ui/react, class-variance-authority, cn, @navui/block-ui-button
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Newsletter One
+
+An editorial signup with native validation and explicit pending, success and error states.
+
+Documentation: https://navui.dev/blocks/base/newsletter?implementation=shadcn#newsletter-one
+
+Registry: https://navui.dev/r/base-newsletter-one.json
+
+Preview: https://navui.dev/preview/base/release-dispatch
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-newsletter-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+@base-ui/react, class-variance-authority, cn, @navui/block-ui-button, @navui/block-ui-input, @navui/block-ui-label
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Content Section Six
+
+A readable editorial section with a separate margin note for the practical takeaway.
+
+Documentation: https://navui.dev/blocks/base/content?implementation=shadcn#content-section-six
+
+Registry: https://navui.dev/r/base-content-section-six.json
+
+Preview: https://navui.dev/preview/base/release-practice-essay
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-content-section-six
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+@base-ui/react, class-variance-authority, cn, @navui/block-ui-button
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Blog Two
+
+An editorial article index with a featured story and a compact reading list.
+
+Documentation: https://navui.dev/blocks/base/blog?implementation=shadcn#blog-two
+
+Registry: https://navui.dev/r/base-blog-two.json
+
+Preview: https://navui.dev/preview/base/engineering-field-notes
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-blog-two
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+@base-ui/react, class-variance-authority, cn, @navui/block-ui-badge
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Investor One
+
+A roster for investor names, logo marks, relationships and optional links.
+
+Documentation: https://navui.dev/blocks/base/investors?implementation=shadcn#investor-one
+
+Registry: https://navui.dev/r/base-investor-one.json
+
+Preview: https://navui.dev/preview/base/investor-index
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-investor-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, @base-ui/react, class-variance-authority, cn, @navui/block-ui-button, @navui/block-ui-svgs-accel, @navui/block-ui-svgs-salesforce, @navui/block-ui-svgs-y-combinator-mark
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Open Role One
+
+A compact job board that keeps team, location and the application path easy to scan.
+
+Documentation: https://navui.dev/blocks/base/open-roles?implementation=shadcn#open-role-one
+
+Registry: https://navui.dev/r/base-open-role-one.json
+
+Preview: https://navui.dev/preview/base/open-role-index
+
+Implementation: shadcn; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-open-role-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, @base-ui/react, class-variance-authority, cn, @navui/block-ui-badge, @navui/block-ui-empty, @navui/block-ui-item
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Header One
+
+A responsive marketing header with account actions and an accessible mobile navigation dialog.
+
+Documentation: https://navui.dev/blocks/base/header?implementation=ui-sdk#header-one
+
+Registry: https://navui.dev/r/base-header-one-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/header-one-ui-sdk
+
+Implementation: ui-sdk; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-header-one-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+@ui-sdk/react@0.1.0-beta.17, @ui-sdk/core@0.1.0-beta.17, lucide-react, class-variance-authority, cn, @navui/block-sdk-button
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Feature Section One
+
+A keyboard-accessible workflow feature section with optional cycling and three interactive illustrations.
+
+Documentation: https://navui.dev/blocks/base/features?implementation=ui-sdk#feature-section-one
+
+Registry: https://navui.dev/r/base-feature-section-one-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/feature-section-two-ui-sdk
+
+Implementation: ui-sdk; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-feature-section-one-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+@ui-sdk/react@0.1.0-beta.17, @ui-sdk/core@0.1.0-beta.17, cn, motion
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Contact Four
+
+A focused project-inquiry form with contact details and a large editorial heading.
+
+Documentation: https://navui.dev/blocks/base/contact?implementation=ui-sdk#contact-four
+
+Registry: https://navui.dev/r/base-contact-four-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/contact-section-four-ui-sdk
+
+Implementation: ui-sdk; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-contact-four-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+@ui-sdk/react@0.1.0-beta.17, @ui-sdk/core@0.1.0-beta.17, class-variance-authority, cn, @navui/block-sdk-button, @navui/block-sdk-input, @navui/block-sdk-label, @navui/block-sdk-textarea
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Call To Action One
+
+A polished call to action with primary and secondary links for clear next steps.
+
+Documentation: https://navui.dev/blocks/base/cta?implementation=ui-sdk#call-to-action-one
+
+Registry: https://navui.dev/r/base-call-to-action-one-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/cta-section-one-ui-sdk
+
+Implementation: ui-sdk; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-call-to-action-one-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, lucide-react, @ui-sdk/react@0.1.0-beta.17, @ui-sdk/core@0.1.0-beta.17, class-variance-authority, @navui/block-sdk-button
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Call To Action Two
+
+A split call to action with primary and secondary actions over a signal-line field.
+
+Documentation: https://navui.dev/blocks/base/cta?implementation=ui-sdk#call-to-action-two
+
+Registry: https://navui.dev/r/base-call-to-action-two-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/cta-section-two-ui-sdk
+
+Implementation: ui-sdk; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-call-to-action-two-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, @ui-sdk/react@0.1.0-beta.17, @ui-sdk/core@0.1.0-beta.17, class-variance-authority, @navui/block-sdk-button
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Call To Action Three
+
+A centered product call to action over a restrained fading dot field.
+
+Documentation: https://navui.dev/blocks/base/cta?implementation=ui-sdk#call-to-action-three
+
+Registry: https://navui.dev/r/base-call-to-action-three-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/cta-section-three-ui-sdk
+
+Implementation: ui-sdk; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-call-to-action-three-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, @ui-sdk/react@0.1.0-beta.17, @ui-sdk/core@0.1.0-beta.17, class-variance-authority, @navui/block-sdk-button
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Faq One
+
+A two-column FAQ layout with accessible accordion answers and a support prompt.
+
+Documentation: https://navui.dev/blocks/base/faqs?implementation=ui-sdk#faq-one
+
+Registry: https://navui.dev/r/base-faq-one-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/faq-section-one-ui-sdk
+
+Implementation: ui-sdk; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-faq-one-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+@ui-sdk/react@0.1.0-beta.17, @ui-sdk/core@0.1.0-beta.17, cn, lucide-react, @navui/block-sdk-accordion
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Faq Two
+
+A centered FAQ section with accessible accordions and a follow-up contact link.
+
+Documentation: https://navui.dev/blocks/base/faqs?implementation=ui-sdk#faq-two
+
+Registry: https://navui.dev/r/base-faq-two-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/faqs-section-two-ui-sdk
+
+Implementation: ui-sdk; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-faq-two-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+@ui-sdk/react@0.1.0-beta.17, @ui-sdk/core@0.1.0-beta.17, cn, lucide-react, @navui/block-sdk-accordion
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Faq Three
+
+An editorial FAQ section with a large introduction and accessible accordion rows.
+
+Documentation: https://navui.dev/blocks/base/faqs?implementation=ui-sdk#faq-three
+
+Registry: https://navui.dev/r/base-faq-three-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/faq-section-three-ui-sdk
+
+Implementation: ui-sdk; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-faq-three-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+@ui-sdk/react@0.1.0-beta.17, @ui-sdk/core@0.1.0-beta.17, cn, lucide-react, @navui/block-sdk-accordion
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Footer One
+
+A multi-column product footer with social links and an email newsletter form.
+
+Documentation: https://navui.dev/blocks/base/footer?implementation=ui-sdk#footer-one
+
+Registry: https://navui.dev/r/base-footer-one-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/footer-section-one-ui-sdk
+
+Implementation: ui-sdk; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-footer-one-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, @ui-sdk/react@0.1.0-beta.17, @ui-sdk/core@0.1.0-beta.17, class-variance-authority, cn, @navui/block-sdk-button
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Forgot Password One
+
+A compact password-recovery card with email input, submit action, and return link.
+
+Documentation: https://navui.dev/blocks/base/forgot-password?implementation=ui-sdk#forgot-password-one
+
+Registry: https://navui.dev/r/base-forgot-password-one-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/forgot-password-one-ui-sdk
+
+Implementation: ui-sdk; collection: product; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-forgot-password-one-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, @ui-sdk/react@0.1.0-beta.17, @ui-sdk/core@0.1.0-beta.17, class-variance-authority, cn, @navui/block-sdk-button, @navui/block-sdk-input, @navui/block-sdk-label
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Forgot Password Two
+
+A centered password-recovery form with a prominent heading and return action.
+
+Documentation: https://navui.dev/blocks/base/forgot-password?implementation=ui-sdk#forgot-password-two
+
+Registry: https://navui.dev/r/base-forgot-password-two-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/forgot-password-two-ui-sdk
+
+Implementation: ui-sdk; collection: product; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-forgot-password-two-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, @ui-sdk/react@0.1.0-beta.17, @ui-sdk/core@0.1.0-beta.17, class-variance-authority, cn, @navui/block-sdk-button, @navui/block-sdk-input, @navui/block-sdk-label
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Forgot Password Three
+
+A left-aligned password-recovery form with concise guidance and navigation back.
+
+Documentation: https://navui.dev/blocks/base/forgot-password?implementation=ui-sdk#forgot-password-three
+
+Registry: https://navui.dev/r/base-forgot-password-three-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/forgot-password-three-ui-sdk
+
+Implementation: ui-sdk; collection: product; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-forgot-password-three-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, @ui-sdk/react@0.1.0-beta.17, @ui-sdk/core@0.1.0-beta.17, class-variance-authority, cn, @navui/block-sdk-button, @navui/block-sdk-input, @navui/block-sdk-label
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Header Two
+
+A responsive marketing header with a bordered shell and animated mobile menu.
+
+Documentation: https://navui.dev/blocks/base/header?implementation=ui-sdk#header-two
+
+Registry: https://navui.dev/r/base-header-two-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/header-two-ui-sdk
+
+Implementation: ui-sdk; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-header-two-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, motion, @ui-sdk/react@0.1.0-beta.17, @ui-sdk/core@0.1.0-beta.17, class-variance-authority, cn, @navui/block-sdk-button
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Header Three
+
+A payment-product header with grouped navigation menus and a responsive mobile drawer.
+
+Documentation: https://navui.dev/blocks/base/header?implementation=ui-sdk#header-three
+
+Registry: https://navui.dev/r/base-header-three-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/header-three-ui-sdk
+
+Implementation: ui-sdk; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-header-three-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, lucide-react, @ui-sdk/react@0.1.0-beta.17, @ui-sdk/core@0.1.0-beta.17, class-variance-authority, @navui/block-sdk-button, @navui/block-sdk-navigation-menu
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Header Four
+
+A responsive header with animated multi-level desktop and mobile navigation menus.
+
+Documentation: https://navui.dev/blocks/base/header?implementation=ui-sdk#header-four
+
+Registry: https://navui.dev/r/base-header-four-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/header-four-ui-sdk
+
+Implementation: ui-sdk; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-header-four-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, motion, @ui-sdk/react@0.1.0-beta.17, @ui-sdk/core@0.1.0-beta.17, class-variance-authority, cn, @navui/block-sdk-button, @navui/block-sdk-navigation-menu
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Hero Section Two
+
+A complete expense-workflow hero with responsive header, lead form, logo cloud, and supporting illustrations.
+
+Documentation: https://navui.dev/blocks/base/hero?implementation=ui-sdk#hero-section-two
+
+Registry: https://navui.dev/r/base-hero-section-two-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/hero-section-two-ui-sdk
+
+Implementation: ui-sdk; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-hero-section-two-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, motion, lucide-react, @ui-sdk/react@0.1.0-beta.17, @ui-sdk/core@0.1.0-beta.17, class-variance-authority, @navui/spend-workflow, @navui/block-sdk-button, @navui/block-sdk-label, @navui/block-sdk-navigation-menu
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Hero Section Three
+
+A motion-led hero with animated copy, grouped reveals, and its matching header.
+
+Documentation: https://navui.dev/blocks/base/hero?implementation=ui-sdk#hero-section-three
+
+Registry: https://navui.dev/r/base-hero-section-three-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/hero-section-three-ui-sdk
+
+Implementation: ui-sdk; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-hero-section-three-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+motion, lucide-react, @ui-sdk/react@0.1.0-beta.17, @ui-sdk/core@0.1.0-beta.17, class-variance-authority, cn, @navui/block-sdk-button
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Pricing One
+
+A responsive three-tier pricing section with a monthly and yearly billing switcher.
+
+Documentation: https://navui.dev/blocks/base/pricing?implementation=ui-sdk#pricing-one
+
+Registry: https://navui.dev/r/base-pricing-one-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/pricing-section-one-ui-sdk
+
+Implementation: ui-sdk; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-pricing-one-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, lucide-react, motion, class-variance-authority, @ui-sdk/react@0.1.0-beta.17, @ui-sdk/core@0.1.0-beta.17, @navui/block-sdk-badge, @navui/block-sdk-button, @navui/block-sdk-pricing-card
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Sign Up One
+
+A detailed account creation form with identity, password, consent, and sign-in actions.
+
+Documentation: https://navui.dev/blocks/base/sign-up?implementation=ui-sdk#sign-up-one
+
+Registry: https://navui.dev/r/base-sign-up-one-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/sign-up-one-ui-sdk
+
+Implementation: ui-sdk; collection: product; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-sign-up-one-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+cn, lucide-react, @ui-sdk/react@0.1.0-beta.17, @ui-sdk/core@0.1.0-beta.17, class-variance-authority, @navui/block-sdk-button, @navui/block-sdk-input, @navui/block-sdk-label
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Sign Up Two
+
+A split-screen account creation flow with social sign-in, product benefits, and an animated visual.
+
+Documentation: https://navui.dev/blocks/base/sign-up?implementation=ui-sdk#sign-up-two
+
+Registry: https://navui.dev/r/base-sign-up-two-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/sign-up-two-ui-sdk
+
+Implementation: ui-sdk; collection: product; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-sign-up-two-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+shaders, cn, lucide-react, @ui-sdk/react@0.1.0-beta.17, @ui-sdk/core@0.1.0-beta.17, class-variance-authority, @navui/block-sdk-button, @navui/block-sdk-input, @navui/block-sdk-label
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Team Four
+
+A global-team recruiting section with portrait cards and role badges.
+
+Documentation: https://navui.dev/blocks/base/teams?implementation=ui-sdk#team-four
+
+Registry: https://navui.dev/r/base-team-four-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/teams-section-four-ui-sdk
+
+Implementation: ui-sdk; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-team-four-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+class-variance-authority, cn, @navui/block-sdk-badge
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Team Five
+
+A dark editorial team grid with role badges and portrait-led member cards.
+
+Documentation: https://navui.dev/blocks/base/teams?implementation=ui-sdk#team-five
+
+Registry: https://navui.dev/r/base-team-five-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/teams-section-five-ui-sdk
+
+Implementation: ui-sdk; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-team-five-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+class-variance-authority, cn, @navui/block-sdk-badge
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Testimonial One
+
+A customer-story hero with proof badges, a featured quote, and success-story action.
+
+Documentation: https://navui.dev/blocks/base/testimonials?implementation=ui-sdk#testimonial-one
+
+Registry: https://navui.dev/r/base-testimonial-one-ui-sdk.json
+
+Preview: https://navui.dev/preview/base/testimonial-section-one-ui-sdk
+
+Implementation: ui-sdk; collection: marketing; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-testimonial-one-ui-sdk
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, class-variance-authority, cn, @ui-sdk/react@0.1.0-beta.17, @ui-sdk/core@0.1.0-beta.17, @navui/block-sdk-badge, @navui/block-sdk-button
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Animated Numbers
+
+An accessible number counter that animates into view with locale-aware formatting, prefixes, suffixes, decimals, delays, and reduced-motion support.
+
+Documentation: https://navui.dev/components/animated-numbers
+
+Registry: https://navui.dev/r/animated-numbers.json
+
+Preview: https://navui.dev/preview/components/animated-numbers
+
+Implementation: independent; collection: custom; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/animated-numbers
+
+```
+
+## Usage
+
+import { AnimatedNumber } from '@/components/navui/animated-numbers'
+
+export function Example() {
+  return (
+    <div className="flex gap-8 text-4xl font-semibold">
+      <AnimatedNumber value={38} suffix="%" />
+      <AnimatedNumber value={3.2} suffix="×" decimalPlaces={1} />
+      <AnimatedNumber value={125000} prefix="$" duration={1.4} />
+    </div>
+  )
+}
+
+## Dependencies
+
+cn, motion
+
+## API
+
+- value (number; default -): The final numeric value displayed when the animation completes.
+
+- from (number; default 0): The starting value used before the component enters the viewport.
+
+- prefix / suffix (string / string; default "" / ""): Text rendered immediately before or after the formatted number.
+
+- decimalPlaces (number; default 0): The fixed minimum and maximum number of fraction digits.
+
+- duration / delay (number / number; default 1 / 0): Animation duration and start delay in seconds.
+
+- locale (string; default "en-US"): Locale passed to Intl.NumberFormat for separators and decimal formatting.
+
+- ...props (React.ComponentPropsWithoutRef<"span">; default -): Native span attributes and className. Children are omitted because the formatted value is managed by the component.
+
+The final formatted value is exposed to screen readers; intermediate animation frames are decorative. Respects reduced motion.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Button
+
+A neutral UI SDK action with native form behavior, pending feedback, and composable rendering.
+
+Documentation: https://navui.dev/components/button
+
+Registry: https://navui.dev/r/button.json
+
+Preview: https://navui.dev/preview/components/button
+
+Implementation: ui-sdk; collection: primitive; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/button
+
+```
+
+## Usage
+
+import { Button } from '@/components/navui/button'
+
+export function Example() {
+  return <Button>Save changes</Button>
+}
+
+## Dependencies
+
+@ui-sdk/core@0.1.0-beta.17, @ui-sdk/react@0.1.0-beta.17, cn
+
+## API
+
+- variant ("default" | "secondary" | "outline" | "ghost" | "destructive" | "link"; default "default"): Semantic appearance.
+
+- size ("xs" | "sm" | "default" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon" | "icon-lg"; default "default"): Text buttons and square icon buttons use 24, 28, 32, or 40 pixels. The minimum target is 44 pixels on touch-first devices.
+
+UI SDK owns press, native form, pending, disabled, and render behavior. Icon-only controls require an accessible name.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Contribution Graph
+
+A clean, accessible contribution calendar with built-in data normalization, keyboard navigation, day tooltips, and responsive latest-day visibility.
+
+Documentation: https://navui.dev/components/contribution-graph
+
+Registry: https://navui.dev/r/contribution-graph.json
+
+Preview: https://navui.dev/preview/components/contribution-graph
+
+Implementation: independent; collection: custom; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/contribution-graph
+
+```
+
+## Usage
+
+import { ContributionGraph } from '@/components/navui/contribution-graph'
+
+export function Example() {
+  return (
+    <ContributionGraph
+      aria-label="Project activity"
+      data={{ days: [{ date: '2026-11-01', count: 3 }, { date: '2026-11-03', count: 7 }] }}
+    />
+  )
+}
+
+## Dependencies
+
+cn
+
+## API
+
+- data (ContributionGraphData; default -): Daily { date, count } values. Intensity, total, and date range are calculated when omitted.
+
+- emptyMessage (string; default Contextual fallback message): Message rendered when the daily data array is empty.
+
+- title / description (string / string; default Contribution activity / -): Visible heading with optional supporting context.
+
+- showHeader (boolean; default true): Hides the visible heading and total for compact embeds while preserving an accessible summary.
+
+- className / figure props (string / ComponentPropsWithoutRef<"figure">; default -): Classes and native figure attributes, including aria-label, forwarded to the root.
+
+Pass { date, count }; missing days and intensity are filled automatically.
+
+Use arrow keys, Home, and End to review individual days. Counts are named in text as well as shown by intensity. Empty data renders a fallback.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Dialog
+
+A focused modal for reviewing details, editing information, and confirming actions.
+
+Documentation: https://navui.dev/components/dialog
+
+Registry: https://navui.dev/r/dialog.json
+
+Preview: https://navui.dev/preview/components/dialog
+
+Implementation: ui-sdk; collection: primitive; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/dialog
+
+```
+
+## Usage
+
+import { Button } from "@/components/navui/button";
+import {
+  Dialog, DialogBackdrop, DialogClose, DialogContent, DialogDescription,
+  DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
+} from "@/components/navui/dialog";
+
+export function ProjectDetails() {
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button />}>View project</DialogTrigger>
+      <DialogBackdrop />
+      <DialogContent className="grid gap-4">
+        <DialogHeader>
+          <DialogTitle>Launch dashboard</DialogTitle>
+          <DialogDescription>The project is ready for release review.</DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <DialogClose render={<Button variant="outline" />}>Done</DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+## Dependencies
+
+@ui-sdk/core@0.1.0-beta.17, @ui-sdk/react@0.1.0-beta.17, cn
+
+## API
+
+- DialogHeader / DialogFooter (Native div props; default —): Lay out the title and description together, and group footer actions with consistent spacing.
+
+Give the dialog a clear title and include a visible close action. Icon-only close buttons need an accessible name.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Magnetic Button
+
+A shadcn-compatible button that subtly follows the cursor using spring-based motion.
+
+Documentation: https://navui.dev/components/magnetic-button
+
+Registry: https://navui.dev/r/magnetic-button.json
+
+Preview: https://navui.dev/preview/components/magnetic-button
+
+Implementation: ui-sdk; collection: custom; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/magnetic-button
+
+```
+
+## Usage
+
+import { MagneticButton } from '@/components/navui/magnetic-button'
+
+export function Example() {
+  return <MagneticButton movement={8} variant="outline" render={<a href="/docs" />}>Documentation</MagneticButton>
+}
+
+## Dependencies
+
+cn, motion, @ui-sdk/core@0.1.0-beta.17, @ui-sdk/react@0.1.0-beta.17, @navui/button
+
+## API
+
+- movement (number; default 6): How far (in px) the button drifts toward the cursor on hover.
+
+- wrapperClassName (string; default -): Classes applied to the animated wrapper without changing button styles.
+
+- springOptions (SpringOptions; default { stiffness: 180, damping: 10, mass: 0.5 }): Custom Motion spring configuration for cursor movement and settling.
+
+- ...props (React.ComponentProps<typeof Button>; default -): The complete shadcn Button API, including variant, size, render, refs, event handlers, disabled, and native button props.
+
+Pointer enhancement over canonical NavUI Button. Disabled and reduced-motion states return the wrapper to its origin.
+
+Breaking change: use render instead of asChild. Button callbacks, refs, form props, pending, and disabled semantics use the installed SDK.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Proximity Nav
+
+A route-aware sidebar navigation whose guide lines stretch toward the pointer, with controlled active state and a navigation-free preview mode.
+
+Documentation: https://navui.dev/components/proximity-nav
+
+Registry: https://navui.dev/r/proximity-nav.json
+
+Preview: https://navui.dev/preview/components/proximity-nav
+
+Implementation: independent; collection: custom; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/proximity-nav
+
+```
+
+## Usage
+
+import { ProximityNav } from '@/components/navui/proximity-nav'
+
+const items = [
+  { title: 'Introduction', href: '/docs/introduction' },
+  { title: 'Installation', href: '/docs/installation' },
+  { title: 'Components', href: '/docs/components' },
+]
+
+export function DocsSidebar() {
+  return <ProximityNav items={items} label="Documentation" />
+}
+
+## Dependencies
+
+cn, motion
+
+## API
+
+- items (readonly ProximityNavItem[]; default -): Navigation entries containing a title and destination href.
+
+- activeHref (string; default defaultActiveHref / first item): Controlled active destination. When omitted, selection starts at defaultActiveHref or the first item.
+
+- defaultActiveHref (string; default First item href): Initial active destination for the navigation-free, uncontrolled preview mode.
+
+- preventNavigation (boolean; default false): Prevents route changes and prefetching so clicks can demonstrate active state in an embedded preview.
+
+- onActiveHrefChange ((href: string) => void; default -): Called when an item is selected, for controlled state, analytics, or custom navigation behavior.
+
+- label (string; default "Navigation"): Accessible label for the nav landmark.
+
+- className (string; default -): Classes merged onto the navigation container.
+
+Framework-independent native links. Pass activeHref from your router for route tracking. preventNavigation demonstrates local selection. Pointer and focus effects respect reduced motion.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Rail Nav
+
+A compact motion rail that preserves its line-to-link reveal while supporting anchors, application routes, custom observer targets, and controlled state.
+
+Documentation: https://navui.dev/components/rail-nav
+
+Registry: https://navui.dev/r/rail-nav.json
+
+Preview: https://navui.dev/preview/components/rail-nav
+
+Implementation: independent; collection: custom; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/rail-nav
+
+```
+
+## Usage
+
+import { RailNav } from '@/components/navui/rail-nav'
+
+const items = [
+  { label: 'Introduction', href: '#introduction' },
+  { label: 'Installation', href: '#installation' },
+  { label: 'Usage', href: '#usage' },
+]
+
+export function Example() {
+  return (
+    <RailNav
+      items={items}
+      label="On this page"
+      className="fixed top-28 right-8"
+    />
+  )
+}
+
+## Dependencies
+
+@radix-ui/react-use-controllable-state, cn, motion
+
+## API
+
+- RailNav (React.ComponentProps<"aside"> & RailNavProps; default trackActive: true; defaultExpanded: false): Responsive rail with native aside props, the original reveal motion, and controlled active/expanded state.
+
+- items (readonly RailNavItem[]; default -): Navigation entries with React labels, any link href, optional heading depth, tracking targets, classes, and click handlers.
+
+- value / defaultValue / onValueChange (string / string / (value: string) => void; default First item href): Controlled or uncontrolled active navigation value for anchors and application routes.
+
+- expanded / defaultExpanded / onExpandedChange (boolean / boolean / (expanded: boolean) => void; default false): Controlled or uncontrolled expansion without changing the original hover and focus animation.
+
+- trackActive / observerOptions (boolean / IntersectionObserverInit; default true / tuned viewport margins): Optional section tracking with configurable IntersectionObserver behavior and per-item selectors.
+
+- preventNavigation (boolean; default false): Keeps selection local for embedded previews while preserving controlled active state.
+
+- touchToggle (boolean; default false): Adds a compact explicit disclosure control for touch-first layouts.
+
+Hover or keyboard focus expands the rail. Native anchors, controlled selection, optional scroll tracking, and reduced motion are preserved. Items without depth keep the original indicator lengths. Responsive visibility is left to the consumer.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Tabs
+
+Switch between related views with filled or underline tabs in either orientation.
+
+Documentation: https://navui.dev/components/tabs
+
+Registry: https://navui.dev/r/tabs.json
+
+Preview: https://navui.dev/preview/components/tabs
+
+Implementation: ui-sdk; collection: primitive; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/tabs
+
+```
+
+## Usage
+
+import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@/components/navui/tabs";
+
+export function ProjectTabs() {
+  return (
+    <Tabs defaultValue="overview">
+      <TabsList variant="underline" aria-label="Project">
+        <TabsTab value="overview">Overview</TabsTab>
+        <TabsTab value="activity">Activity</TabsTab>
+        <TabsIndicator />
+      </TabsList>
+      <TabsPanel value="overview">The dashboard is ready for review.</TabsPanel>
+      <TabsPanel value="activity">The staging build passed its checks.</TabsPanel>
+    </Tabs>
+  );
+}
+
+## Dependencies
+
+@ui-sdk/core@0.1.0-beta.17, @ui-sdk/react@0.1.0-beta.17, cn
+
+## API
+
+- TabsList variant ("filled" | "underline"; default "filled"): Sets the tab list’s visual treatment. An optional TabsIndicator follows the selected tab in either orientation.
+
+Give the list an accessible name and mark decorative tab icons aria-hidden.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Field
+
+Connect form controls to labels, supporting text, and validation feedback.
+
+Documentation: https://navui.dev/components/field
+
+Registry: https://navui.dev/r/field.json
+
+Preview: https://navui.dev/preview/components/field
+
+Implementation: ui-sdk; collection: primitive; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/field
+
+```
+
+## Usage
+
+import { Field, FieldDescription, FieldLabel } from "@/components/navui/field";
+import { Input } from "@/components/navui/input";
+
+export function ReportEmail() {
+  return (
+    <Field name="email">
+      <FieldLabel>Report email</FieldLabel>
+      <Input type="email" autoComplete="email" />
+      <FieldDescription>Weekly activity reports go to this address.</FieldDescription>
+    </Field>
+  );
+}
+
+## Dependencies
+
+@ui-sdk/core@0.1.0-beta.17, @ui-sdk/react@0.1.0-beta.17, cn
+
+Use one control per Field so the label, description, and errors describe the same input.
+
+Group related controls with FieldSet and a FieldLegend that names the group.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Input
+
+A native input that pairs with Field and matches Button’s four control sizes.
+
+Documentation: https://navui.dev/components/input
+
+Registry: https://navui.dev/r/input.json
+
+Preview: https://navui.dev/preview/components/input
+
+Implementation: ui-sdk; collection: primitive; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/input
+
+```
+
+## Usage
+
+import { Input } from "@/components/navui/input";
+
+export function WorkEmail() {
+  return (
+    <Input
+      name="email"
+      aria-label="Work email"
+      type="email"
+      autoComplete="email"
+      placeholder="you@example.com"
+    />
+  );
+}
+
+## Dependencies
+
+@ui-sdk/core@0.1.0-beta.17, @ui-sdk/react@0.1.0-beta.17, cn
+
+## API
+
+- controlSize ("xs" | "sm" | "default" | "lg" | "icon"; default "default"): Sets the input height to 24, 28, 32, or 40 pixels. Match Button and SelectTrigger’s size prop to align them. The native numeric size attribute remains available.
+
+Give each input a visible label where possible. A placeholder is only a hint.
+
+Use readOnly for values people may need to focus, copy, or submit. Use disabled to exclude a control from keyboard navigation and form submission.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Select
+
+Composable typed single and multiple selection with SDK keyboard and form behavior.
+
+Documentation: https://navui.dev/components/select
+
+Registry: https://navui.dev/r/select.json
+
+Preview: https://navui.dev/preview/components/select
+
+Implementation: ui-sdk; collection: primitive; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/select
+
+```
+
+## Usage
+
+"use client";
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectItemIndicator,
+} from "@/components/navui/select";
+import {
+  Field,
+  FieldLabel,
+} from "@/components/navui/field";
+import { CheckIcon, ChevronDownIcon } from "lucide-react";
+const regions = ["Canada", "Europe", "United States"];
+export default function Example() {
+  return (
+    <Field className="w-full max-w-sm p-6">
+      <FieldLabel>Region</FieldLabel>
+      <Select items={regions} defaultValue="Canada">
+        <SelectTrigger>
+          <SelectValue />
+          <ChevronDownIcon aria-hidden="true" />
+        </SelectTrigger>
+        <SelectContent sideOffset={6}>
+          <SelectGroup>
+            {regions.map((value) => (
+              <SelectItem key={value} value={value}>
+                {value}
+                <SelectItemIndicator>
+                  <CheckIcon aria-hidden="true" />
+                </SelectItemIndicator>
+              </SelectItem>
+            ))}
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    </Field>
+  );
+}
+
+
+## Dependencies
+
+@ui-sdk/core@0.1.0-beta.17, @ui-sdk/react@0.1.0-beta.17, cn
+
+## API
+
+- size ("xs" | "sm" | "default" | "lg" | "icon"; default "default"): Set on SelectTrigger to match Button and Input at 24, 28, 32, or 40 pixels.
+
+Use a visible associated label. Field wires labels, descriptions and visible errors without manual IDs.
+
+Validation policy belongs to the consuming form. Reset is native; controlled controls reset their state in the consuming form.
+
+Styles use neutral semantic tokens. Motion is CSS only and gated by prefers-reduced-motion.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Checkbox
+
+A styled checkbox with checked, mixed, required and native form states.
+
+Documentation: https://navui.dev/components/checkbox
+
+Registry: https://navui.dev/r/checkbox.json
+
+Preview: https://navui.dev/preview/components/checkbox
+
+Implementation: ui-sdk; collection: primitive; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/checkbox
+
+```
+
+## Usage
+
+import { Checkbox } from "@/components/navui/checkbox";
+import { Field, FieldLabel } from "@/components/navui/field";
+
+export function DeploymentNotifications() {
+  return (
+    <Field name="deployments" className="min-h-8 flex-row items-center gap-3 pointer-coarse:min-h-11">
+      <Checkbox value="enabled" />
+      <FieldLabel>Deployment notifications</FieldLabel>
+    </Field>
+  );
+}
+
+## Dependencies
+
+@ui-sdk/core@0.1.0-beta.17, @ui-sdk/react@0.1.0-beta.17, cn, lucide-react
+
+Use a visible label and place supporting text in FieldDescription.
+
+Use UI SDK’s parent checkbox to expose mixed state and select the group with one action.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Switch
+
+A compact on/off setting with labelled, disabled and native form behavior.
+
+Documentation: https://navui.dev/components/switch
+
+Registry: https://navui.dev/r/switch.json
+
+Preview: https://navui.dev/preview/components/switch
+
+Implementation: ui-sdk; collection: primitive; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/switch
+
+```
+
+## Usage
+
+import { Switch } from "@/components/navui/switch";
+import { Field, FieldLabel } from "@/components/navui/field";
+
+export function EmailNotifications() {
+  return (
+    <Field name="notifications" className="min-h-8 flex-row items-center gap-3 pointer-coarse:min-h-11">
+      <FieldLabel>Email notifications</FieldLabel>
+      <Switch value="enabled" />
+    </Field>
+  );
+}
+
+## Dependencies
+
+@ui-sdk/core@0.1.0-beta.17, @ui-sdk/react@0.1.0-beta.17, cn
+
+Use a visible label that describes the setting in both states.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Textarea
+
+A native multiline control for messages, notes, and descriptions.
+
+Documentation: https://navui.dev/components/textarea
+
+Registry: https://navui.dev/r/textarea.json
+
+Preview: https://navui.dev/preview/components/textarea
+
+Implementation: ui-sdk; collection: primitive; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/textarea
+
+```
+
+## Usage
+
+import { Textarea } from "@/components/navui/textarea";
+
+export default function Example() {
+  return (
+    <Textarea
+      aria-label="Message"
+      placeholder="Write a message…"
+      className="w-full max-w-sm"
+    />
+  );
+}
+
+
+## Dependencies
+
+@ui-sdk/core@0.1.0-beta.17, @ui-sdk/react@0.1.0-beta.17, cn
+
+Name the textarea with FieldLabel or aria-label. Install NavUI Field and Button for the composed examples.
+
+Native rows, maxLength, required, autoResize, render, and change cancellation use the inherited SDK API.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Radio Group
+
+Visible single-choice options with keyboard navigation and native form participation.
+
+Documentation: https://navui.dev/components/radio-group
+
+Registry: https://navui.dev/r/radio-group.json
+
+Preview: https://navui.dev/preview/components/radio-group
+
+Implementation: ui-sdk; collection: primitive; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/radio-group
+
+```
+
+## Usage
+
+"use client";
+import { Radio, RadioGroup } from "@/components/navui/radio-group";
+import { FieldSet, FieldLegend } from "@/components/navui/field";
+import { useId } from "react";
+
+export default function Example() {
+  const id = useId();
+  return (
+    <FieldSet className="w-full max-w-sm">
+      <FieldLegend id={id}>Notification frequency</FieldLegend>
+      <RadioGroup name="frequency" aria-labelledby={id} defaultValue="Daily">
+        {["Instant", "Daily", "Weekly"].map((value) => (
+          <label
+            key={value}
+            className="flex min-h-11 w-fit items-center gap-3 text-[13px]"
+          >
+            <Radio value={value} />
+            {value}
+          </label>
+        ))}
+      </RadioGroup>
+    </FieldSet>
+  );
+}
+
+
+## Dependencies
+
+@ui-sdk/core@0.1.0-beta.17, @ui-sdk/react@0.1.0-beta.17, cn
+
+Use FieldSet and FieldLegend to name related choices. Each radio needs its own accessible label. Install NavUI Field for these examples.
+
+Arrow keys select enabled options. Read-only groups keep their value submitted; disabled groups submit nothing.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Combobox
+
+Search an option collection and select one or several values.
+
+Documentation: https://navui.dev/components/combobox
+
+Registry: https://navui.dev/r/combobox.json
+
+Preview: https://navui.dev/preview/components/combobox
+
+Implementation: ui-sdk; collection: primitive; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/combobox
+
+```
+
+## Usage
+
+"use client";
+import {
+  Combobox,
+  ComboboxLabel,
+  ComboboxInput,
+  ComboboxTrigger,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxList,
+  ComboboxItem,
+  ComboboxItemIndicator,
+} from "@/components/navui/combobox";
+import { CheckIcon, ChevronDownIcon } from "lucide-react";
+
+const frameworks = [
+  "Next.js",
+  "Astro",
+  "SvelteKit",
+  "Nuxt",
+  "React Router",
+  "SolidStart",
+];
+export default function Example() {
+  return (
+    <div className="flex w-full max-w-sm flex-col gap-1.5">
+      <Combobox items={frameworks} name="framework">
+        <ComboboxLabel>Framework</ComboboxLabel>
+        <div className="flex gap-2">
+          <ComboboxInput placeholder="Search frameworks…" />
+          <ComboboxTrigger aria-label="Show frameworks">
+            <ChevronDownIcon aria-hidden="true" />
+          </ComboboxTrigger>
+        </div>
+        <ComboboxContent sideOffset={6}>
+          <ComboboxEmpty>No frameworks found.</ComboboxEmpty>
+          <ComboboxList>
+            {(state) =>
+              state.items
+                .filter((entry) => typeof entry === "string")
+                .map((value) => (
+                  <ComboboxItem key={value} value={value}>
+                    {value}
+                    <ComboboxItemIndicator keepMounted>
+                      <CheckIcon aria-hidden="true" />
+                    </ComboboxItemIndicator>
+                  </ComboboxItem>
+                ))
+            }
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>
+    </div>
+  );
+}
+
+
+## Dependencies
+
+@ui-sdk/core@0.1.0-beta.17, @ui-sdk/react@0.1.0-beta.17, cn
+
+Name the input with ComboboxLabel or FieldLabel. Install NavUI Field and Lucide icons for the composed examples.
+
+Pass items to the root for server-rendered labels, then render styled ComboboxItem parts from the list’s filtered state.items. Items, filtering, focus, selection, and popup presence belong to UI SDK.
+
+Arrow keys move through enabled options; Enter selects and Escape closes. Multiple selection supports chips and keyboard removal.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Popover
+
+A compact floating surface for focused settings and contextual editing.
+
+Documentation: https://navui.dev/components/popover
+
+Registry: https://navui.dev/r/popover.json
+
+Preview: https://navui.dev/preview/components/popover
+
+Implementation: ui-sdk; collection: primitive; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/popover
+
+```
+
+## Usage
+
+import { Button } from "@/components/navui/button";
+import { Popover, PopoverTrigger, PopoverContent, PopoverTitle, PopoverDescription } from "@/components/navui/popover";
+
+export function Preferences() {
+  return <Popover>
+    <PopoverTrigger render={<Button variant="outline" />}>Preferences</PopoverTrigger>
+    <PopoverContent><PopoverTitle>Preferences</PopoverTitle><PopoverDescription>Choose how your workspace looks.</PopoverDescription></PopoverContent>
+  </Popover>;
+}
+
+## Dependencies
+
+@ui-sdk/core@0.1.0-beta.17, @ui-sdk/react@0.1.0-beta.17, cn
+
+Name interactive content with PopoverTitle and keep its description concise. SDK owns focus entry, Escape, positioning and focus return.
+
+Compose triggers and close controls with Button using render. All examples use NavUI Button; preferences also use Field and Switch.
+
+Content defaults to a 6px gap and start alignment. Its origin-aware transition follows SDK presence and is disabled under reduced motion.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Tooltip
+
+A concise hint for pointer and keyboard users, with subtle directional feedback.
+
+Documentation: https://navui.dev/components/tooltip
+
+Registry: https://navui.dev/r/tooltip.json
+
+Preview: https://navui.dev/preview/components/tooltip
+
+Implementation: ui-sdk; collection: primitive; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/tooltip
+
+```
+
+## Usage
+
+import { Button } from "@/components/navui/button";
+import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/navui/tooltip";
+
+export function Hint() {
+  return <Tooltip>
+    <TooltipTrigger render={<Button variant="outline" />}>Export</TooltipTrigger>
+    <TooltipContent>Download the current view</TooltipContent>
+  </Tooltip>;
+}
+
+## Dependencies
+
+@ui-sdk/core@0.1.0-beta.17, @ui-sdk/react@0.1.0-beta.17, cn
+
+Keep tooltip text brief and non-interactive. Use a Popover for links, forms or longer content.
+
+Name icon-only triggers explicitly. For disabled-action explanations, compose a focusableWhenDisabled Button; native disabled buttons cannot receive keyboard focus.
+
+Tooltip shortcuts are hints; the consuming application binds the action. The shortcut example does both.
+
+Content fades and moves four pixels toward its positioned side; reduced motion removes the transition.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Menu
+
+Action menus with grouped commands, selectable settings and nested navigation.
+
+Documentation: https://navui.dev/components/menu
+
+Registry: https://navui.dev/r/menu.json
+
+Preview: https://navui.dev/preview/components/menu
+
+Implementation: ui-sdk; collection: primitive; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/menu
+
+```
+
+## Usage
+
+"use client";
+import { Button } from "@/components/navui/button";
+import { Menu, MenuTrigger, MenuContent, MenuGroup, MenuItem } from "@/components/navui/menu";
+
+export function Actions() {
+  return <Menu onAction={value => console.log(value)}>
+    <MenuTrigger render={<Button variant="outline" />}>Actions</MenuTrigger>
+    <MenuContent><MenuGroup><MenuItem value="rename">Rename</MenuItem><MenuItem value="duplicate">Duplicate</MenuItem></MenuGroup></MenuContent>
+  </Menu>;
+}
+
+## Dependencies
+
+@ui-sdk/core@0.1.0-beta.17, @ui-sdk/react@0.1.0-beta.17, cn
+
+Use MenuItem for actions, MenuCheckboxItem for independent settings, and MenuRadioGroup for one choice. Disabled items remain focusable for discovery but cannot run. SDK owns keyboard movement, typeahead, selection and focus return.
+
+Compose triggers with NavUI Button through render. Icons in the examples use Lucide.
+
+Return a Promise from onAction or onSelect for SDK pending/error behavior. Keep destructive confirmation in the consuming application.
+
+Use the styled parts for NavUI appearance. A data-only SDK menu renders bare parts. Presence transitions and item highlighting respect reduced motion.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Accordion
+
+Expandable sections for product questions, setup guides and grouped settings.
+
+Documentation: https://navui.dev/components/accordion
+
+Registry: https://navui.dev/r/accordion.json
+
+Preview: https://navui.dev/preview/components/accordion
+
+Implementation: ui-sdk; collection: primitive; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/accordion
+
+```
+
+## Usage
+
+import { Accordion, AccordionItem, AccordionHeader, AccordionTrigger, AccordionPanel } from "@/components/navui/accordion";
+
+export function Questions() {
+  return <Accordion defaultValue={["project"]}>
+    <AccordionItem value="project">
+      <AccordionHeader><AccordionTrigger>What belongs in a project?</AccordionTrigger></AccordionHeader>
+      <AccordionPanel>Keep related work and handoff notes together.</AccordionPanel>
+    </AccordionItem>
+  </Accordion>;
+}
+
+## Dependencies
+
+@ui-sdk/core@0.1.0-beta.17, @ui-sdk/react@0.1.0-beta.17, cn, lucide-react
+
+The SDK value is always an array, including single expansion. Use multiple for independent panels, and collapsible=false when one panel must remain open.
+
+AccordionHeader renders h3; use render to choose a heading level appropriate to your document. Triggers support Tab, Enter and Space. The installed SDK deliberately does not implement Arrow/Home/End navigation for Accordion.
+
+Root, item and trigger disabled states remain focusable for discovery. onValueChange and item onOpenChange supply details.cancel(); controlled state stays in the consuming application.
+
+Panel height uses --accordion-panel-height with SDK starting/ending presence attributes. keepMounted preserves fields while closed; reduced motion removes transitions. The chevron is decorative.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Slider
+
+Adjust a number or range with accessible thumbs, keyboard controls and native form values.
+
+Documentation: https://navui.dev/components/slider
+
+Registry: https://navui.dev/r/slider.json
+
+Preview: https://navui.dev/preview/components/slider
+
+Implementation: ui-sdk; collection: primitive; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/slider
+
+```
+
+## Usage
+
+import { Slider, SliderControl, SliderTrack, SliderIndicator, SliderThumb, SliderValue } from "@/components/navui/slider";
+
+export function Volume() {
+  return <Slider defaultValue={60} aria-label="Volume">
+    <SliderValue />
+    <SliderControl><SliderTrack>
+      <SliderIndicator /><SliderThumb aria-label="Volume" />
+    </SliderTrack></SliderControl>
+  </Slider>;
+}
+
+## Dependencies
+
+@ui-sdk/core@0.1.0-beta.17, @ui-sdk/react@0.1.0-beta.17, cn
+
+Name a single thumb through FieldLabel or aria-label. For ranges, name the group and each indexed thumb separately. Field-based examples use NavUI Field.
+
+Scalar values stay numbers and ranges stay arrays. Use value/onValueChange for controlled state or defaultValue for uncontrolled state. details.cancel() can veto a change; onValueCommit reports the end of an interaction.
+
+The native range input inside each thumb owns focus. Arrow keys, Shift/largeStep, Page Up/Down and Home/End are SDK-owned, including RTL and vertical behavior. The thumb uses a rounded 2px has-focus-visible ring.
+
+Disabled sliders are not focusable or submitted. Read-only sliders remain focusable and submitted. Named scalar values submit as numbers and ranges as start/end strings; uncontrolled defaults reset through SDK.
+
+The thin track and 16px thumb remain visually compact. The shared control is 32px high, or 44px on coarse pointers, with reserved endpoint space. SDK nearest-thumb handling stays intact without overlapping pseudo-element thumb targets. Thumb positions never transition during dragging; only the optional hint animates.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Toolbar
+
+A shared keyboard focus order for grouped actions, toggles, and fields.
+
+Documentation: https://navui.dev/components/toolbar
+
+Registry: https://navui.dev/r/toolbar.json
+
+Preview: https://navui.dev/preview/components/toolbar
+
+Implementation: ui-sdk; collection: primitive; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/toolbar
+
+```
+
+## Usage
+
+import { Toolbar, ToolbarButton } from "@/components/navui/toolbar";
+export function Example() {
+  return <Toolbar aria-label="Document"><ToolbarButton onClick={() => {}}>Save draft</ToolbarButton></Toolbar>;
+}
+
+## Dependencies
+
+cn, @ui-sdk/core@0.1.0-beta.17, @ui-sdk/react@0.1.0-beta.17, @navui/button
+
+UI SDK owns one tab stop, arrow navigation, orientation, disabled discovery, and cancellation. Render inputs and links through the appropriate toolbar parts.
+
+Compose Tooltip with icon-only controls and keep accessible names explicit.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Toggle
+
+Pressed-state actions with consistent geometry, grouped selection, and quiet tactile feedback.
+
+Documentation: https://navui.dev/components/toggle
+
+Registry: https://navui.dev/r/toggle.json
+
+Preview: https://navui.dev/preview/components/toggle
+
+Implementation: ui-sdk; collection: primitive; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/toggle
+
+```
+
+## Usage
+
+import { ToggleGroup, Toggle } from "@/components/navui/toggle";
+export function Example() {
+  return <ToggleGroup multiple aria-label="Text style"><Toggle value="bold">Bold</Toggle><Toggle value="italic">Italic</Toggle></ToggleGroup>;
+}
+
+## Dependencies
+
+cn, @ui-sdk/core@0.1.0-beta.17, @ui-sdk/react@0.1.0-beta.17
+
+## API
+
+- size ("xs" | "sm" | "default" | "lg" | "icon"; default "default"): Shared 24/28/32/40px visuals and a 32px icon control; coarse-pointer hit areas reserve surrounding space.
+
+Arrow keys move focus; Enter or Space changes the pressed state. SDK owns selection and cancelable changes.
+
+The default CSS press and state transitions respect reduced motion. Coarse-pointer targets reserve space for 44px hit areas while preserving the visible geometry.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Rich Text Editor
+
+A single editable surface with selection-aware formatting, safe links, and undo and redo.
+
+Documentation: https://navui.dev/components/rich-text-editor
+
+Registry: https://navui.dev/r/rich-text-editor.json
+
+Preview: https://navui.dev/preview/components/rich-text-editor
+
+Implementation: independent; collection: custom; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/rich-text-editor
+
+```
+
+## Usage
+
+"use client";
+
+import { useId } from "react";
+import { RichTextEditor } from "@/components/navui/rich-text-editor";
+
+export default function Example() {
+  const labelId = useId();
+  return (
+    <div className="w-full max-w-lg space-y-2">
+      <p className="text-sm font-medium" id={labelId}>Issue description</p>
+      <RichTextEditor
+        aria-labelledby={labelId}
+        defaultValue={[
+          { text: "Improve the onboarding experience.\n" },
+          { text: "Select any text", marks: ["bold"] },
+          { text: " to format it, or add a link to the design reference." },
+        ]}
+        placeholder="Write a description…"
+      />
+      <p className="text-xs text-muted-foreground">
+        Select text to format it. With the keyboard, select text and press Alt+F10.
+      </p>
+    </div>
+  );
+}
+
+## Dependencies
+
+lucide-react, react-dom, @navui/toolbar, @navui/toggle, @navui/tooltip, @navui/input, @navui/button
+
+## API
+
+- defaultValue (string | readonly TextRun[]; default ""): Initial plain text or runs with optional marks and links.
+
+- onValueChange ((value: RichTextValue) => void; default —): Receives plain text, normalized runs, and sanitized HTML.
+
+- readOnly / disabled (boolean; default false): Read-only keeps the text focusable. Disabled removes it from the tab order.
+
+- placeholder (string; default "Write something…"): Hint shown when the editor is empty.
+
+- id / className (string; default —): Identify the text field or style its wrapper.
+
+- aria-label / aria-labelledby (string; default "Rich text editor"): Provide an accessible name or reference a visible label.
+
+Select text with a pointer or press Alt+F10 after selecting with the keyboard. Escape returns to the editor.
+
+Use Cmd/Ctrl+B, I, U or Shift+X on selected text. Cmd/Ctrl+Z undoes and Cmd/Ctrl+Shift+Z redoes. Cmd/Ctrl+K stays available to the host app.
+
+Paste inserts plain text. The link control accepts absolute HTTP and HTTPS URLs and can edit or remove a selected link.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Command
+
+Searchable actions with SDK filtering, highlight navigation, disabled states, and asynchronous action feedback.
+
+Documentation: https://navui.dev/components/command
+
+Registry: https://navui.dev/r/command.json
+
+Preview: https://navui.dev/preview/components/command
+
+Implementation: ui-sdk; collection: primitive; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/command
+
+```
+
+## Usage
+
+import { Command, CommandInput, CommandList, CommandGroup, CommandItem, CommandEmpty } from "@/components/navui/command";
+export function Example() {
+  return <Command onAction={(value) => console.log(value)}>
+    <CommandInput aria-label="Find actions" />
+    <CommandEmpty>No matching actions.</CommandEmpty>
+    <CommandList><CommandGroup aria-label="Document actions"><CommandItem value="draft">Create draft</CommandItem></CommandGroup></CommandList>
+  </Command>;
+}
+
+## Dependencies
+
+@ui-sdk/core@0.1.0-beta.17, @ui-sdk/react@0.1.0-beta.17, cn
+
+The input keeps focus while arrows move the active command; Enter activates it. SDK owns search, disabled skipping, pending actions, cancellation, and accessible state.
+
+Compose with Dialog for a command palette. Give both dialog and input accessible names. Scope shortcuts to the consuming interface rather than registering page-wide shortcuts by default.
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# AI Context Window
+
+PDF, Markdown and knowledge sources assemble into a token-budgeted context window.
+
+Documentation: https://navui.dev/illustrations/ai-context-window
+
+Registry: https://navui.dev/r/ai-context-window.json
+
+Preview: https://navui.dev/preview/illustrations/ai-context-window
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/ai-context-window
+
+```
+
+## Usage
+
+Hover to explore, or press to hold and release the illustrated state. Use className to size the figure; set --illustration-surface to its surrounding surface.
+
+## Dependencies
+
+lucide-react, motion
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# AI Semantic Search
+
+A query and embedding vector retrieve ranked documents with illustrative relevance scores.
+
+Documentation: https://navui.dev/illustrations/ai-semantic-search
+
+Registry: https://navui.dev/r/ai-semantic-search.json
+
+Preview: https://navui.dev/preview/illustrations/ai-semantic-search
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/ai-semantic-search
+
+```
+
+## Usage
+
+Hover to explore, or press to hold and release the illustrated state. Use className to size the figure; set --illustration-surface to its surrounding surface.
+
+## Dependencies
+
+lucide-react, motion
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# AI Model Routing
+
+A task-aware router selects a model profile for a document summarization request.
+
+Documentation: https://navui.dev/illustrations/ai-model-routing
+
+Registry: https://navui.dev/r/ai-model-routing.json
+
+Preview: https://navui.dev/preview/illustrations/ai-model-routing
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/ai-model-routing
+
+```
+
+## Usage
+
+Hover to explore, or press to hold and release the illustrated state. Use className to size the figure; set --illustration-surface to its surrounding surface.
+
+## Dependencies
+
+lucide-react, motion, @navui/block-ui-svgs-openai
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# AI Document Processing
+
+An invoice scan resolves into validated, structured fields with processing states.
+
+Documentation: https://navui.dev/illustrations/ai-document-processing
+
+Registry: https://navui.dev/r/ai-document-processing.json
+
+Preview: https://navui.dev/preview/illustrations/ai-document-processing
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/ai-document-processing
+
+```
+
+## Usage
+
+Hover to explore, or press to hold and release the illustrated state. Use className to size the figure; set --illustration-surface to its surrounding surface.
+
+## Dependencies
+
+lucide-react, motion
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# AI Token Stream
+
+A grounded response reveals text, a source citation and illustrative token usage.
+
+Documentation: https://navui.dev/illustrations/ai-token-stream
+
+Registry: https://navui.dev/r/ai-token-stream.json
+
+Preview: https://navui.dev/preview/illustrations/ai-token-stream
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/ai-token-stream
+
+```
+
+## Usage
+
+Hover to explore, or press to hold and release the illustrated state. Use className to size the figure; set --illustration-surface to its surrounding surface.
+
+## Dependencies
+
+lucide-react, motion, @navui/block-ui-svgs-openai
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# AI Agent Handoff
+
+A planner hands work to a coding agent with file, patch and verification tool states.
+
+Documentation: https://navui.dev/illustrations/ai-agent-handoff
+
+Registry: https://navui.dev/r/ai-agent-handoff.json
+
+Preview: https://navui.dev/preview/illustrations/ai-agent-handoff
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/ai-agent-handoff
+
+```
+
+## Usage
+
+Hover to explore, or press to hold and release the illustrated state. Use className to size the figure; set --illustration-surface to its surrounding surface.
+
+## Dependencies
+
+lucide-react, motion
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Layer Stack
+
+Rounded isometric sheets separate to reveal their construction.
+
+Documentation: https://navui.dev/illustrations/layer-stack
+
+Registry: https://navui.dev/r/layer-stack.json
+
+Preview: https://navui.dev/preview/illustrations/layer-stack
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/layer-stack
+
+```
+
+## Usage
+
+Move across the figure to separate its layers. Press to hold or release the open pose; intensity controls the separation.
+
+## Dependencies
+
+motion
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Contour Stack
+
+An off-centre contour model opens into floating terraces.
+
+Documentation: https://navui.dev/illustrations/contour-stack
+
+Registry: https://navui.dev/r/contour-stack.json
+
+Preview: https://navui.dev/preview/illustrations/contour-stack
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/contour-stack
+
+```
+
+## Usage
+
+Move across the figure to open its terraces. Press to hold or release the open pose; intensity controls the separation.
+
+## Dependencies
+
+motion
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Connection Knot
+
+Three intertwined strands with theme-aware electrical light.
+
+Documentation: https://navui.dev/illustrations/connection-knot
+
+Registry: https://navui.dev/r/connection-knot.json
+
+Preview: https://navui.dev/preview/illustrations/connection-knot
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/connection-knot
+
+```
+
+## Usage
+
+Static by default. Customize SVG props, strokeWidth, className and an accessible title.
+
+## Dependencies
+
+cn
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Brand Connection
+
+A connection between a product and its customer.
+
+Documentation: https://navui.dev/illustrations/brand-connection
+
+Registry: https://navui.dev/r/brand-connection.json
+
+Preview: https://navui.dev/preview/illustrations/brand-connection
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/brand-connection
+
+```
+
+## Usage
+
+Pass productLogo, customerLogo, productName and customerName. Set width, height, logoClassName or className to fit your layout.
+
+## Dependencies
+
+cn, @navui/block-ui-svgs-linear, @navui/block-ui-svgs-openai, @navui/connection-knot
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Uptime Tracker
+
+Availability intervals with healthy, degraded, unavailable, and unknown states.
+
+Documentation: https://navui.dev/illustrations/uptime-tracker
+
+Registry: https://navui.dev/r/uptime-tracker.json
+
+Preview: https://navui.dev/preview/illustrations/uptime-tracker
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/uptime-tracker
+
+```
+
+## Usage
+
+Pass states for observed intervals. Defaults are illustrative.
+
+## Dependencies
+
+None
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Analytics Graph
+
+A smooth analytics curve with a spring-driven inspection line.
+
+Documentation: https://navui.dev/illustrations/growth-sparkline
+
+Registry: https://navui.dev/r/growth-sparkline.json
+
+Preview: https://navui.dev/preview/illustrations/growth-sparkline
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/growth-sparkline
+
+```
+
+## Usage
+
+Pass ordered values. Hover or focus the inspection control to explore the curve. Use area for its subtle fill.
+
+## Dependencies
+
+motion
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Radial Gauge
+
+A segmented gauge for percentages and completion.
+
+Documentation: https://navui.dev/illustrations/radial-gauge
+
+Registry: https://navui.dev/r/radial-gauge.json
+
+Preview: https://navui.dev/preview/illustrations/radial-gauge
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/radial-gauge
+
+```
+
+## Usage
+
+Pass a value between 0 and 100. Set showValue to false when the number appears nearby.
+
+## Dependencies
+
+None
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Activity Matrix
+
+A flexible field of cells with five intensity levels.
+
+Documentation: https://navui.dev/illustrations/activity-matrix
+
+Registry: https://navui.dev/r/activity-matrix.json
+
+Preview: https://navui.dev/preview/illustrations/activity-matrix
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/activity-matrix
+
+```
+
+## Usage
+
+Pass levels from 0 to 4 and set columns to control the shape.
+
+## Dependencies
+
+None
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Latency Visualization
+
+A precise latency trace with sample stems, endpoints and a reference limit.
+
+Documentation: https://navui.dev/illustrations/latency-visualization
+
+Registry: https://navui.dev/r/latency-visualization.json
+
+Preview: https://navui.dev/preview/illustrations/latency-visualization
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/latency-visualization
+
+```
+
+## Usage
+
+Pass values and an optional threshold in milliseconds.
+
+## Dependencies
+
+None
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Dotted World Map
+
+A dotted world projection with optional markers and connections.
+
+Documentation: https://navui.dev/illustrations/dotted-world-map
+
+Registry: https://navui.dev/r/dotted-world-map.json
+
+Preview: https://navui.dev/preview/illustrations/dotted-world-map
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/dotted-world-map
+
+```
+
+## Usage
+
+Pass latitude and longitude for each marker. Connections reference marker indexes.
+
+## Dependencies
+
+cn, @navui/block-shared-lib-utils
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Globe
+
+An orthographic view of the world with slow, optional rotation.
+
+Documentation: https://navui.dev/illustrations/globe
+
+Registry: https://navui.dev/r/globe.json
+
+Preview: https://navui.dev/preview/illustrations/globe
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/globe
+
+```
+
+## Usage
+
+Pass markers to highlight locations. Set animate to false for a static globe.
+
+## Dependencies
+
+cn, @navui/dotted-world-map
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Floating Logos
+
+Staggered icon tiles on a softly masked dot field.
+
+Documentation: https://navui.dev/illustrations/floating-logos
+
+Registry: https://navui.dev/r/floating-logos.json
+
+Preview: https://navui.dev/preview/illustrations/floating-logos
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/floating-logos
+
+```
+
+## Usage
+
+Pass tools with names and icons or wordmarks. Set animate to false to keep the tiles still.
+
+## Dependencies
+
+lucide-react
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Connected Nodes
+
+A set of nodes that converge on a central destination.
+
+Documentation: https://navui.dev/illustrations/connected-nodes
+
+Registry: https://navui.dev/r/connected-nodes.json
+
+Preview: https://navui.dev/preview/illustrations/connected-nodes
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/connected-nodes
+
+```
+
+## Usage
+
+Pass integrations with IDs and names. Logos, links, and the central product are optional.
+
+## Dependencies
+
+None
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Designed for Focus
+
+Overlapping shapes reveal their alignment on hover.
+
+Documentation: https://navui.dev/illustrations/designed-for-focus
+
+Registry: https://navui.dev/r/designed-for-focus.json
+
+Preview: https://navui.dev/preview/illustrations/designed-for-focus
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/designed-for-focus
+
+```
+
+## Usage
+
+Render inside a sized container and hover to explore the pattern.
+
+## Dependencies
+
+None
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Fast by Default
+
+A field of lines that responds to pointer movement.
+
+Documentation: https://navui.dev/illustrations/fast-by-default
+
+Registry: https://navui.dev/r/fast-by-default.json
+
+Preview: https://navui.dev/preview/illustrations/fast-by-default
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/fast-by-default
+
+```
+
+## Usage
+
+Render inside a sized container. Reduced-motion settings are respected.
+
+## Dependencies
+
+None
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Flexible at Scale
+
+Parallel lines respond to nearby pointer movement.
+
+Documentation: https://navui.dev/illustrations/flexible-at-scale
+
+Registry: https://navui.dev/r/flexible-at-scale.json
+
+Preview: https://navui.dev/preview/illustrations/flexible-at-scale
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/flexible-at-scale
+
+```
+
+## Usage
+
+Render inside a sized container. Reduced-motion settings are respected.
+
+## Dependencies
+
+motion
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Release Workflow
+
+An interactive sequence that reveals the details of a selected release.
+
+Documentation: https://navui.dev/illustrations/release-workflow
+
+Registry: https://navui.dev/r/release-workflow.json
+
+Preview: https://navui.dev/preview/illustrations/release-workflow
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/release-workflow
+
+```
+
+## Usage
+
+Supply a workflow with releases, or turn off autoPlay for manual selection.
+
+## Dependencies
+
+cn, lucide-react, motion
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Revision Cycles
+
+A comparison of revision cycles before and after a workflow change.
+
+Documentation: https://navui.dev/illustrations/revision-cycles
+
+Registry: https://navui.dev/r/revision-cycles.json
+
+Preview: https://navui.dev/preview/illustrations/revision-cycles
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/revision-cycles
+
+```
+
+## Usage
+
+Use as an illustrative comparison and provide separately sourced figures for measured claims.
+
+## Dependencies
+
+cn, motion
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Spend Workflow
+
+A card and connected panels that illustrate expense processing.
+
+Documentation: https://navui.dev/illustrations/spend-workflow
+
+Registry: https://navui.dev/r/spend-workflow.json
+
+Preview: https://navui.dev/preview/illustrations/spend-workflow
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/spend-workflow
+
+```
+
+## Usage
+
+Use className to place the composition, or import one of its five separately exported graphics.
+
+## Dependencies
+
+cn, lucide-react, motion
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Integration Workflow
+
+A connected workflow with progressively indented integration nodes.
+
+Documentation: https://navui.dev/illustrations/integration-workflow
+
+Registry: https://navui.dev/r/integration-workflow.json
+
+Preview: https://navui.dev/preview/illustrations/integration-workflow
+
+Implementation: independent; collection: illustration; design system: shared.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/integration-workflow
+
+```
+
+## Usage
+
+Customize integrations, logos, workflow labels, and execution states.
+
+## Dependencies
+
+cn, lucide-react, @navui/block-ui-svgs-index
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Customer Story One
+
+An editorial customer story with company context, adoption metrics and linked chapters.
+
+Documentation: https://navui.dev/pages/customer-stories/customer-story-one
+
+Registry: https://navui.dev/r/base-page-customer-story-one.json
+
+Preview: https://navui.dev/preview/pages/base/customer-story-one
+
+Implementation: independent; collection: page; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-page-customer-story-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, cn, @navui/block-ui-svgs-openai, @navui/brand-connection
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Customers One
+
+Featured customer stories and a compact, configurable customer directory.
+
+Documentation: https://navui.dev/pages/customers/customers-one
+
+Registry: https://navui.dev/r/base-page-customers-one.json
+
+Preview: https://navui.dev/preview/pages/base/customers-one
+
+Implementation: shadcn; collection: page; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-page-customers-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+@base-ui/react, class-variance-authority, cn, @navui/block-ui-badge, @navui/block-ui-svgs-index, @navui/block-ui-svgs-linear, @navui/block-ui-svgs-openai, @navui/block-ui-svgs-vercel, @navui/brand-connection
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Security One
+
+A complete security overview with evidence, access management and privacy sections.
+
+Documentation: https://navui.dev/pages/security/security-one
+
+Registry: https://navui.dev/r/base-page-security-one.json
+
+Preview: https://navui.dev/preview/pages/base/security-one
+
+Implementation: shadcn; collection: page; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-page-security-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+lucide-react, cn, @base-ui/react, class-variance-authority, @navui/block-ui-ascii-logo, @navui/block-ui-button
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.
+
+---
+
+# Legal One
+
+A reusable legal document with native anchor navigation and configurable editorial content.
+
+Documentation: https://navui.dev/pages/privacy-policy/legal-one
+
+Registry: https://navui.dev/r/base-page-legal-one.json
+
+Preview: https://navui.dev/preview/pages/base/legal-one
+
+Implementation: independent; collection: page; design system: base.
+
+## Installation
+
+```sh
+
+pnpm dlx shadcn@latest add @navui/base-page-legal-one
+
+```
+
+## Usage
+
+Install the registry item and customize its source for your application.
+
+## Dependencies
+
+None
+
+## Customization
+
+Preserve semantic theme tokens, responsive layout, accessible names, keyboard behavior and reduced-motion support. Retrieve the registry JSON for exact source and installation targets.
+
+## Access and licensing
+
+Publicly available. No repository-wide license is declared; confirm usage permissions with the author before redistribution.

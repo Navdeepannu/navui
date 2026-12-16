@@ -454,7 +454,6 @@ const shadcnOnlyMarketing = {
   "secondary-hero": "release-archive-intro",
   "logo-cloud": "toolchain-index",
   "interactive-features": "review-lens",
-  "product-showcase": "deployment-inspector",
   "how-it-works": "release-sequence",
   integrations: "integration-handoff",
   "code-demo": "code-demo-one",

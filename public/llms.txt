@@ -1,0 +1,161 @@
+# NavUI
+
+> Original React components, blocks, illustrations and pages by Navdeep Singh.
+
+React, TypeScript and Tailwind CSS v4. Configure @navui as https://navui.dev/r/{name}.json in components.json. Base is free; Pro is planned with no published source. Collections: Marketing and Product. Implementations: shadcn/ui, UI SDK and shared. No repository-wide license is declared; confirm redistribution permissions with the author.
+
+## Documentation
+
+- [Install NavUI](https://navui.dev/docs/installation.md)
+- [Theming and customization](https://navui.dev/docs/theming.md)
+- [Connect a coding agent](https://navui.dev/docs/agents.md)
+
+## Discovery
+
+- [Catalog API](https://navui.dev/api/catalog): filter by q, category, collection, designSystem, implementation, tag and access.
+- [Registry](https://navui.dev/r/registry.json): shadcn CLI and MCP discovery.
+- [Full documentation](https://navui.dev/llms-full.txt)
+
+## Library
+
+- [Blog One — independent](https://navui.dev/docs/base-blog-one.md): A semantic blog archive grouped by year, with aligned dates, useful metadata, and accessible row links.
+- [Contact One — independent](https://navui.dev/docs/base-contact-one.md): A contact directory that routes visitors to sales, support, community, documentation, and developer resources.
+- [Contact Two — independent](https://navui.dev/docs/base-contact-two.md): A split contact section with a consultation summary and detailed project inquiry form.
+- [Contact Three — independent](https://navui.dev/docs/base-contact-three.md): A compact project contact form paired with a concise service introduction.
+- [Contact Four — shadcn](https://navui.dev/docs/base-contact-four.md): A focused project-inquiry form with contact details and a large editorial heading.
+- [Feature Section Three — independent](https://navui.dev/docs/base-feature-section-three.md): A restrained principles section with a clear introduction and a responsive set of supporting ideas.
+- [Interactive Feature Three — independent](https://navui.dev/docs/base-interactive-feature-three.md): A structured feature grid with one dominant narrative and two focused supporting ideas.
+- [Bento Grid Three — independent](https://navui.dev/docs/base-bento-grid-three.md): A workflow bento with a revision comparison, latency bars, and an activity matrix.
+- [Call To Action One — shadcn](https://navui.dev/docs/base-call-to-action-one.md): A polished call to action with primary and secondary links for clear next steps.
+- [Call To Action Two — shadcn](https://navui.dev/docs/base-call-to-action-two.md): A split call to action with primary and secondary actions over a signal-line field.
+- [Call To Action Three — shadcn](https://navui.dev/docs/base-call-to-action-three.md): A centered product call to action over a restrained fading dot field.
+- [Faq One — shadcn](https://navui.dev/docs/base-faq-one.md): A two-column FAQ layout with accessible accordion answers and a support prompt.
+- [Faq Two — shadcn](https://navui.dev/docs/base-faq-two.md): A centered FAQ section with accessible accordions and a follow-up contact link.
+- [Faq Three — shadcn](https://navui.dev/docs/base-faq-three.md): An editorial FAQ section with a large introduction and accessible accordion rows.
+- [Feature Section One — shadcn](https://navui.dev/docs/base-feature-section-one.md): A keyboard-accessible workflow feature section with optional cycling and three interactive illustrations.
+- [Footer One — shadcn](https://navui.dev/docs/base-footer-one.md): A multi-column product footer with social links and an email newsletter form.
+- [Footer Two — independent](https://navui.dev/docs/base-footer-two.md): A compact navigation footer with product links, social actions, and legal copy.
+- [Forgot Password One — shadcn](https://navui.dev/docs/base-forgot-password-one.md): A compact password-recovery card with email input, submit action, and return link.
+- [Forgot Password Two — shadcn](https://navui.dev/docs/base-forgot-password-two.md): A centered password-recovery form with a prominent heading and return action.
+- [Forgot Password Three — shadcn](https://navui.dev/docs/base-forgot-password-three.md): A left-aligned password-recovery form with concise guidance and navigation back.
+- [Header One — shadcn](https://navui.dev/docs/base-header-one.md): A responsive marketing header with account actions and an accessible mobile navigation dialog.
+- [Header Two — shadcn](https://navui.dev/docs/base-header-two.md): A responsive marketing header with a bordered shell and animated mobile menu.
+- [Header Three — shadcn](https://navui.dev/docs/base-header-three.md): A payment-product header with grouped navigation menus and a responsive mobile drawer.
+- [Header Four — shadcn](https://navui.dev/docs/base-header-four.md): A responsive header with animated multi-level desktop and mobile navigation menus.
+- [Hero Section One — shadcn](https://navui.dev/docs/base-hero-section-one.md): A centered integration hero with responsive navigation, directional gradient borders, radial masking, and staggered blur-and-scale entrance animations.
+- [Hero Section Two — shadcn](https://navui.dev/docs/base-hero-section-two.md): A complete expense-workflow hero with responsive header, lead form, logo cloud, and supporting illustrations.
+- [Hero Section Three — shadcn](https://navui.dev/docs/base-hero-section-three.md): A motion-led hero with animated copy, grouped reveals, and its matching header.
+- [Logo Cloud One — independent](https://navui.dev/docs/base-logo-cloud-one.md): A compact monochrome logo strip for customer or partner proof.
+- [Logo Cloud Two — independent](https://navui.dev/docs/base-logo-cloud-two.md): A compact partner logo strip using a mixed icon and wordmark collection.
+- [Logo Cloud Three — independent](https://navui.dev/docs/base-logo-cloud-three.md): A horizontally framed customer logo strip with restrained typography.
+- [Logo Cloud Four — independent](https://navui.dev/docs/base-logo-cloud-four.md): A large animated company grid with a prominent trust statement.
+- [Logo Cloud Five — independent](https://navui.dev/docs/base-logo-cloud-five.md): A headline-led animated logo cloud with responsive brand cards.
+- [Pricing One — shadcn](https://navui.dev/docs/base-pricing-one.md): A responsive three-tier pricing section with a monthly and yearly billing switcher.
+- [Sign Up One — shadcn](https://navui.dev/docs/base-sign-up-one.md): A detailed account creation form with identity, password, consent, and sign-in actions.
+- [Sign Up Two — shadcn](https://navui.dev/docs/base-sign-up-two.md): A split-screen account creation flow with social sign-in, product benefits, and an animated visual.
+- [Stats One — independent](https://navui.dev/docs/base-stats-one.md): An editorial row of adaptable example metrics with large animated numbers.
+- [Team One — independent](https://navui.dev/docs/base-team-one.md): A grouped leadership and team directory with social links and empty-state handling.
+- [Team Two — independent](https://navui.dev/docs/base-team-two.md): A simple responsive team grid with names, roles, and portrait imagery.
+- [Team Three — independent](https://navui.dev/docs/base-team-three.md): A centered team directory with portrait cards, roles, and profile links.
+- [Team Four — shadcn](https://navui.dev/docs/base-team-four.md): A global-team recruiting section with portrait cards and role badges.
+- [Team Five — shadcn](https://navui.dev/docs/base-team-five.md): A dark editorial team grid with role badges and portrait-led member cards.
+- [Testimonial One — shadcn](https://navui.dev/docs/base-testimonial-one.md): A customer-story hero with proof badges, a featured quote, and success-story action.
+- [Announcement One — shadcn](https://navui.dev/docs/base-announcement-one.md): A compact release notice that pairs an editorial update with an optional destination.
+- [Secondary Hero One — shadcn](https://navui.dev/docs/base-secondary-hero-one.md): An editorial introduction for a release archive with a compact release index.
+- [Logo Cloud Six — shadcn](https://navui.dev/docs/base-logo-cloud-six.md): A wordmark index that groups compatible tools by their place in a release.
+- [Interactive Feature One — shadcn](https://navui.dev/docs/base-interactive-feature-one.md): An accessible walkthrough of the evidence, approval and rollout views of a release.
+- [Bento Grid One — independent](https://navui.dev/docs/base-bento-grid-one.md): An asymmetric grid featuring global reach, availability, connectivity, and growth.
+- [How It Works One — shadcn](https://navui.dev/docs/base-how-it-works-one.md): A plain-language sequence that shows how a revision moves from proposal to rollout.
+- [Integration Two — shadcn](https://navui.dev/docs/base-integration-two.md): An integration map that shows what moves between source, build and incident tools.
+- [Integration One — shadcn](https://navui.dev/docs/base-integration-one.md): An integration map that shows what moves between source, build and incident tools.
+- [Integration Three — shadcn](https://navui.dev/docs/base-integration-three.md): A centered workspace preview with animated orbiting integration logos and a three-column feature layout.
+- [Code Demo One — shadcn](https://navui.dev/docs/base-code-demo-one.md): A tabbed code example with syntax highlighting, line numbers and a copy control.
+- [Code Demo Two — shadcn](https://navui.dev/docs/base-code-demo-two.md): A tabbed code example in a window-style viewer with syntax highlighting and a copy control.
+- [Stats Two — independent](https://navui.dev/docs/base-stats-two.md): Three metrics paired with a segmented tracker, dotted map, and growth sparkline.
+- [Stats Three — independent](https://navui.dev/docs/base-stats-three.md): A globe-led layout with one prominent reach metric and supporting figures.
+- [Comparison One — shadcn](https://navui.dev/docs/base-comparison-one.md): A criteria table for comparing manual and managed releases.
+- [Security One — shadcn](https://navui.dev/docs/base-security-one.md): A security overview that explains what each release control records and why it matters.
+- [Newsletter One — shadcn](https://navui.dev/docs/base-newsletter-one.md): An editorial signup with native validation and explicit pending, success and error states.
+- [Content Section Six — shadcn](https://navui.dev/docs/base-content-section-six.md): A readable editorial section with a separate margin note for the practical takeaway.
+- [Blog Two — shadcn](https://navui.dev/docs/base-blog-two.md): An editorial article index with a featured story and a compact reading list.
+- [Investor One — shadcn](https://navui.dev/docs/base-investor-one.md): A roster for investor names, logo marks, relationships and optional links.
+- [Open Role One — shadcn](https://navui.dev/docs/base-open-role-one.md): A compact job board that keeps team, location and the application path easy to scan.
+- [Header One — ui-sdk](https://navui.dev/docs/base-header-one-ui-sdk.md): A responsive marketing header with account actions and an accessible mobile navigation dialog.
+- [Feature Section One — ui-sdk](https://navui.dev/docs/base-feature-section-one-ui-sdk.md): A keyboard-accessible workflow feature section with optional cycling and three interactive illustrations.
+- [Contact Four — ui-sdk](https://navui.dev/docs/base-contact-four-ui-sdk.md): A focused project-inquiry form with contact details and a large editorial heading.
+- [Call To Action One — ui-sdk](https://navui.dev/docs/base-call-to-action-one-ui-sdk.md): A polished call to action with primary and secondary links for clear next steps.
+- [Call To Action Two — ui-sdk](https://navui.dev/docs/base-call-to-action-two-ui-sdk.md): A split call to action with primary and secondary actions over a signal-line field.
+- [Call To Action Three — ui-sdk](https://navui.dev/docs/base-call-to-action-three-ui-sdk.md): A centered product call to action over a restrained fading dot field.
+- [Faq One — ui-sdk](https://navui.dev/docs/base-faq-one-ui-sdk.md): A two-column FAQ layout with accessible accordion answers and a support prompt.
+- [Faq Two — ui-sdk](https://navui.dev/docs/base-faq-two-ui-sdk.md): A centered FAQ section with accessible accordions and a follow-up contact link.
+- [Faq Three — ui-sdk](https://navui.dev/docs/base-faq-three-ui-sdk.md): An editorial FAQ section with a large introduction and accessible accordion rows.
+- [Footer One — ui-sdk](https://navui.dev/docs/base-footer-one-ui-sdk.md): A multi-column product footer with social links and an email newsletter form.
+- [Forgot Password One — ui-sdk](https://navui.dev/docs/base-forgot-password-one-ui-sdk.md): A compact password-recovery card with email input, submit action, and return link.
+- [Forgot Password Two — ui-sdk](https://navui.dev/docs/base-forgot-password-two-ui-sdk.md): A centered password-recovery form with a prominent heading and return action.
+- [Forgot Password Three — ui-sdk](https://navui.dev/docs/base-forgot-password-three-ui-sdk.md): A left-aligned password-recovery form with concise guidance and navigation back.
+- [Header Two — ui-sdk](https://navui.dev/docs/base-header-two-ui-sdk.md): A responsive marketing header with a bordered shell and animated mobile menu.
+- [Header Three — ui-sdk](https://navui.dev/docs/base-header-three-ui-sdk.md): A payment-product header with grouped navigation menus and a responsive mobile drawer.
+- [Header Four — ui-sdk](https://navui.dev/docs/base-header-four-ui-sdk.md): A responsive header with animated multi-level desktop and mobile navigation menus.
+- [Hero Section Two — ui-sdk](https://navui.dev/docs/base-hero-section-two-ui-sdk.md): A complete expense-workflow hero with responsive header, lead form, logo cloud, and supporting illustrations.
+- [Hero Section Three — ui-sdk](https://navui.dev/docs/base-hero-section-three-ui-sdk.md): A motion-led hero with animated copy, grouped reveals, and its matching header.
+- [Pricing One — ui-sdk](https://navui.dev/docs/base-pricing-one-ui-sdk.md): A responsive three-tier pricing section with a monthly and yearly billing switcher.
+- [Sign Up One — ui-sdk](https://navui.dev/docs/base-sign-up-one-ui-sdk.md): A detailed account creation form with identity, password, consent, and sign-in actions.
+- [Sign Up Two — ui-sdk](https://navui.dev/docs/base-sign-up-two-ui-sdk.md): A split-screen account creation flow with social sign-in, product benefits, and an animated visual.
+- [Team Four — ui-sdk](https://navui.dev/docs/base-team-four-ui-sdk.md): A global-team recruiting section with portrait cards and role badges.
+- [Team Five — ui-sdk](https://navui.dev/docs/base-team-five-ui-sdk.md): A dark editorial team grid with role badges and portrait-led member cards.
+- [Testimonial One — ui-sdk](https://navui.dev/docs/base-testimonial-one-ui-sdk.md): A customer-story hero with proof badges, a featured quote, and success-story action.
+- [Animated Numbers — independent](https://navui.dev/docs/animated-numbers.md): An accessible number counter that animates into view with locale-aware formatting, prefixes, suffixes, decimals, delays, and reduced-motion support.
+- [Button — ui-sdk](https://navui.dev/docs/button.md): A neutral UI SDK action with native form behavior, pending feedback, and composable rendering.
+- [Contribution Graph — independent](https://navui.dev/docs/contribution-graph.md): A clean, accessible contribution calendar with built-in data normalization, keyboard navigation, day tooltips, and responsive latest-day visibility.
+- [Dialog — ui-sdk](https://navui.dev/docs/dialog.md): A focused modal for reviewing details, editing information, and confirming actions.
+- [Magnetic Button — ui-sdk](https://navui.dev/docs/magnetic-button.md): A shadcn-compatible button that subtly follows the cursor using spring-based motion.
+- [Proximity Nav — independent](https://navui.dev/docs/proximity-nav.md): A route-aware sidebar navigation whose guide lines stretch toward the pointer, with controlled active state and a navigation-free preview mode.
+- [Rail Nav — independent](https://navui.dev/docs/rail-nav.md): A compact motion rail that preserves its line-to-link reveal while supporting anchors, application routes, custom observer targets, and controlled state.
+- [Tabs — ui-sdk](https://navui.dev/docs/tabs.md): Switch between related views with filled or underline tabs in either orientation.
+- [Field — ui-sdk](https://navui.dev/docs/field.md): Connect form controls to labels, supporting text, and validation feedback.
+- [Input — ui-sdk](https://navui.dev/docs/input.md): A native input that pairs with Field and matches Button’s four control sizes.
+- [Select — ui-sdk](https://navui.dev/docs/select.md): Composable typed single and multiple selection with SDK keyboard and form behavior.
+- [Checkbox — ui-sdk](https://navui.dev/docs/checkbox.md): A styled checkbox with checked, mixed, required and native form states.
+- [Switch — ui-sdk](https://navui.dev/docs/switch.md): A compact on/off setting with labelled, disabled and native form behavior.
+- [Textarea — ui-sdk](https://navui.dev/docs/textarea.md): A native multiline control for messages, notes, and descriptions.
+- [Radio Group — ui-sdk](https://navui.dev/docs/radio-group.md): Visible single-choice options with keyboard navigation and native form participation.
+- [Combobox — ui-sdk](https://navui.dev/docs/combobox.md): Search an option collection and select one or several values.
+- [Popover — ui-sdk](https://navui.dev/docs/popover.md): A compact floating surface for focused settings and contextual editing.
+- [Tooltip — ui-sdk](https://navui.dev/docs/tooltip.md): A concise hint for pointer and keyboard users, with subtle directional feedback.
+- [Menu — ui-sdk](https://navui.dev/docs/menu.md): Action menus with grouped commands, selectable settings and nested navigation.
+- [Accordion — ui-sdk](https://navui.dev/docs/accordion.md): Expandable sections for product questions, setup guides and grouped settings.
+- [Slider — ui-sdk](https://navui.dev/docs/slider.md): Adjust a number or range with accessible thumbs, keyboard controls and native form values.
+- [Toolbar — ui-sdk](https://navui.dev/docs/toolbar.md): A shared keyboard focus order for grouped actions, toggles, and fields.
+- [Toggle — ui-sdk](https://navui.dev/docs/toggle.md): Pressed-state actions with consistent geometry, grouped selection, and quiet tactile feedback.
+- [Rich Text Editor — independent](https://navui.dev/docs/rich-text-editor.md): A single editable surface with selection-aware formatting, safe links, and undo and redo.
+- [Command — ui-sdk](https://navui.dev/docs/command.md): Searchable actions with SDK filtering, highlight navigation, disabled states, and asynchronous action feedback.
+- [AI Context Window — independent](https://navui.dev/docs/ai-context-window.md): PDF, Markdown and knowledge sources assemble into a token-budgeted context window.
+- [AI Semantic Search — independent](https://navui.dev/docs/ai-semantic-search.md): A query and embedding vector retrieve ranked documents with illustrative relevance scores.
+- [AI Model Routing — independent](https://navui.dev/docs/ai-model-routing.md): A task-aware router selects a model profile for a document summarization request.
+- [AI Document Processing — independent](https://navui.dev/docs/ai-document-processing.md): An invoice scan resolves into validated, structured fields with processing states.
+- [AI Token Stream — independent](https://navui.dev/docs/ai-token-stream.md): A grounded response reveals text, a source citation and illustrative token usage.
+- [AI Agent Handoff — independent](https://navui.dev/docs/ai-agent-handoff.md): A planner hands work to a coding agent with file, patch and verification tool states.
+- [Layer Stack — independent](https://navui.dev/docs/layer-stack.md): Rounded isometric sheets separate to reveal their construction.
+- [Contour Stack — independent](https://navui.dev/docs/contour-stack.md): An off-centre contour model opens into floating terraces.
+- [Connection Knot — independent](https://navui.dev/docs/connection-knot.md): Three intertwined strands with theme-aware electrical light.
+- [Brand Connection — independent](https://navui.dev/docs/brand-connection.md): A connection between a product and its customer.
+- [Uptime Tracker — independent](https://navui.dev/docs/uptime-tracker.md): Availability intervals with healthy, degraded, unavailable, and unknown states.
+- [Analytics Graph — independent](https://navui.dev/docs/growth-sparkline.md): A smooth analytics curve with a spring-driven inspection line.
+- [Radial Gauge — independent](https://navui.dev/docs/radial-gauge.md): A segmented gauge for percentages and completion.
+- [Activity Matrix — independent](https://navui.dev/docs/activity-matrix.md): A flexible field of cells with five intensity levels.
+- [Latency Visualization — independent](https://navui.dev/docs/latency-visualization.md): A precise latency trace with sample stems, endpoints and a reference limit.
+- [Dotted World Map — independent](https://navui.dev/docs/dotted-world-map.md): A dotted world projection with optional markers and connections.
+- [Globe — independent](https://navui.dev/docs/globe.md): An orthographic view of the world with slow, optional rotation.
+- [Floating Logos — independent](https://navui.dev/docs/floating-logos.md): Staggered icon tiles on a softly masked dot field.
+- [Connected Nodes — independent](https://navui.dev/docs/connected-nodes.md): A set of nodes that converge on a central destination.
+- [Designed for Focus — independent](https://navui.dev/docs/designed-for-focus.md): Overlapping shapes reveal their alignment on hover.
+- [Fast by Default — independent](https://navui.dev/docs/fast-by-default.md): A field of lines that responds to pointer movement.
+- [Flexible at Scale — independent](https://navui.dev/docs/flexible-at-scale.md): Parallel lines respond to nearby pointer movement.
+- [Release Workflow — independent](https://navui.dev/docs/release-workflow.md): An interactive sequence that reveals the details of a selected release.
+- [Revision Cycles — independent](https://navui.dev/docs/revision-cycles.md): A comparison of revision cycles before and after a workflow change.
+- [Spend Workflow — independent](https://navui.dev/docs/spend-workflow.md): A card and connected panels that illustrate expense processing.
+- [Integration Workflow — independent](https://navui.dev/docs/integration-workflow.md): A connected workflow with progressively indented integration nodes.
+- [Customer Story One — independent](https://navui.dev/docs/base-page-customer-story-one.md): An editorial customer story with company context, adoption metrics and linked chapters.
+- [Customers One — shadcn](https://navui.dev/docs/base-page-customers-one.md): Featured customer stories and a compact, configurable customer directory.
+- [Security One — shadcn](https://navui.dev/docs/base-page-security-one.md): A complete security overview with evidence, access management and privacy sections.
+- [Legal One — independent](https://navui.dev/docs/base-page-legal-one.md): A reusable legal document with native anchor navigation and configurable editorial content.

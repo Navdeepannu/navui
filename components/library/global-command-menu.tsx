@@ -28,6 +28,7 @@ import {
 import { useTheme } from "next-themes";
 
 import { siteConfig } from "@/config/site";
+import { trackInteraction } from "@/lib/analytics";
 
 import { Button } from "@/registry/components/button";
 import {
@@ -225,7 +226,11 @@ function CommandPanel({
         if (details.reason === "escape-key") {
           details.cancel();
           close(details.event);
-        } else setQuery(next);
+        } else {
+          if (!query.trim() && next.trim())
+            trackInteraction("component_search");
+          setQuery(next);
+        }
       }}
       filter={false}
       autoHighlight

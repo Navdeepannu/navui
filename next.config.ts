@@ -38,6 +38,25 @@ const nextConfig: NextConfig = {
     "/blocks/*/*": blockSourceFiles,
     "/blocks/*/*/*": blockSourceFiles,
   },
+  async headers() {
+    return [
+      {
+        source: "/docs/:name.md",
+        headers: [
+          { key: "Content-Type", value: "text/markdown; charset=utf-8" },
+          { key: "X-Robots-Tag", value: "noindex" },
+          { key: "Cache-Control", value: "public, max-age=300, s-maxage=3600" },
+        ],
+      },
+      {
+        source: "/r/:name.json",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Cache-Control", value: "public, max-age=300, s-maxage=3600" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       {

@@ -1,0 +1,4490 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "base/blog-section-one",
+      "name": "base-blog-one",
+      "title": "Blog One",
+      "description": "A semantic blog archive grouped by year, with aligned dates, useful metadata, and accessible row links.",
+      "category": "blog",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/blog#blog-one",
+      "markdownUrl": "https://navui.dev/docs/base-blog-one.md",
+      "registryUrl": "https://navui.dev/r/base-blog-one.json",
+      "previewUrl": "https://navui.dev/preview/base/blog-section-one",
+      "install": "pnpm dlx shadcn@latest add @navui/base-blog-one"
+    },
+    {
+      "id": "base/contact-section-one",
+      "name": "base-contact-one",
+      "title": "Contact One",
+      "description": "A contact directory that routes visitors to sales, support, community, documentation, and developer resources.",
+      "category": "contact",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/contact#contact-one",
+      "markdownUrl": "https://navui.dev/docs/base-contact-one.md",
+      "registryUrl": "https://navui.dev/r/base-contact-one.json",
+      "previewUrl": "https://navui.dev/preview/base/contact-section-one",
+      "install": "pnpm dlx shadcn@latest add @navui/base-contact-one"
+    },
+    {
+      "id": "base/contact-section-two",
+      "name": "base-contact-two",
+      "title": "Contact Two",
+      "description": "A split contact section with a consultation summary and detailed project inquiry form.",
+      "category": "contact",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/contact#contact-two",
+      "markdownUrl": "https://navui.dev/docs/base-contact-two.md",
+      "registryUrl": "https://navui.dev/r/base-contact-two.json",
+      "previewUrl": "https://navui.dev/preview/base/contact-section-two",
+      "install": "pnpm dlx shadcn@latest add @navui/base-contact-two"
+    },
+    {
+      "id": "base/contact-section-three",
+      "name": "base-contact-three",
+      "title": "Contact Three",
+      "description": "A compact project contact form paired with a concise service introduction.",
+      "category": "contact",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/contact#contact-three",
+      "markdownUrl": "https://navui.dev/docs/base-contact-three.md",
+      "registryUrl": "https://navui.dev/r/base-contact-three.json",
+      "previewUrl": "https://navui.dev/preview/base/contact-section-three",
+      "install": "pnpm dlx shadcn@latest add @navui/base-contact-three"
+    },
+    {
+      "id": "base/contact-section-four",
+      "name": "base-contact-four",
+      "title": "Contact Four",
+      "description": "A focused project-inquiry form with contact details and a large editorial heading.",
+      "category": "contact",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-button",
+        "@navui/block-ui-input",
+        "@navui/block-ui-label",
+        "@navui/block-ui-textarea"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/contact?implementation=shadcn#contact-four",
+      "markdownUrl": "https://navui.dev/docs/base-contact-four.md",
+      "registryUrl": "https://navui.dev/r/base-contact-four.json",
+      "previewUrl": "https://navui.dev/preview/base/contact-section-four",
+      "install": "pnpm dlx shadcn@latest add @navui/base-contact-four"
+    },
+    {
+      "id": "base/content-section-one",
+      "name": "base-feature-section-three",
+      "title": "Feature Section Three",
+      "description": "A restrained principles section with a clear introduction and a responsive set of supporting ideas.",
+      "category": "features",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@navui/designed-for-focus",
+        "@navui/fast-by-default",
+        "@navui/flexible-at-scale"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/features#feature-section-three",
+      "markdownUrl": "https://navui.dev/docs/base-feature-section-three.md",
+      "registryUrl": "https://navui.dev/r/base-feature-section-three.json",
+      "previewUrl": "https://navui.dev/preview/base/content-section-one",
+      "install": "pnpm dlx shadcn@latest add @navui/base-feature-section-three"
+    },
+    {
+      "id": "base/content-section-three",
+      "name": "base-interactive-feature-three",
+      "title": "Interactive Feature Three",
+      "description": "A structured feature grid with one dominant narrative and two focused supporting ideas.",
+      "category": "interactive-features",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@navui/release-workflow"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/interactive-features#interactive-feature-three",
+      "markdownUrl": "https://navui.dev/docs/base-interactive-feature-three.md",
+      "registryUrl": "https://navui.dev/r/base-interactive-feature-three.json",
+      "previewUrl": "https://navui.dev/preview/base/content-section-three",
+      "install": "pnpm dlx shadcn@latest add @navui/base-interactive-feature-three"
+    },
+    {
+      "id": "base/content-section-four",
+      "name": "base-bento-grid-three",
+      "title": "Bento Grid Three",
+      "description": "A workflow bento with a revision comparison, latency bars, and an activity matrix.",
+      "category": "bento-grid",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@navui/activity-matrix",
+        "@navui/latency-visualization",
+        "@navui/revision-cycles"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/bento-grid#bento-grid-three",
+      "markdownUrl": "https://navui.dev/docs/base-bento-grid-three.md",
+      "registryUrl": "https://navui.dev/r/base-bento-grid-three.json",
+      "previewUrl": "https://navui.dev/preview/base/content-section-four",
+      "install": "pnpm dlx shadcn@latest add @navui/base-bento-grid-three"
+    },
+    {
+      "id": "base/cta-section-one",
+      "name": "base-call-to-action-one",
+      "title": "Call To Action One",
+      "description": "A polished call to action with primary and secondary links for clear next steps.",
+      "category": "cta",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-button"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/cta?implementation=shadcn#call-to-action-one",
+      "markdownUrl": "https://navui.dev/docs/base-call-to-action-one.md",
+      "registryUrl": "https://navui.dev/r/base-call-to-action-one.json",
+      "previewUrl": "https://navui.dev/preview/base/cta-section-one",
+      "install": "pnpm dlx shadcn@latest add @navui/base-call-to-action-one"
+    },
+    {
+      "id": "base/cta-section-two",
+      "name": "base-call-to-action-two",
+      "title": "Call To Action Two",
+      "description": "A split call to action with primary and secondary actions over a signal-line field.",
+      "category": "cta",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-button"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/cta?implementation=shadcn#call-to-action-two",
+      "markdownUrl": "https://navui.dev/docs/base-call-to-action-two.md",
+      "registryUrl": "https://navui.dev/r/base-call-to-action-two.json",
+      "previewUrl": "https://navui.dev/preview/base/cta-section-two",
+      "install": "pnpm dlx shadcn@latest add @navui/base-call-to-action-two"
+    },
+    {
+      "id": "base/cta-section-three",
+      "name": "base-call-to-action-three",
+      "title": "Call To Action Three",
+      "description": "A centered product call to action over a restrained fading dot field.",
+      "category": "cta",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-button"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/cta?implementation=shadcn#call-to-action-three",
+      "markdownUrl": "https://navui.dev/docs/base-call-to-action-three.md",
+      "registryUrl": "https://navui.dev/r/base-call-to-action-three.json",
+      "previewUrl": "https://navui.dev/preview/base/cta-section-three",
+      "install": "pnpm dlx shadcn@latest add @navui/base-call-to-action-three"
+    },
+    {
+      "id": "base/faq-section-one",
+      "name": "base-faq-one",
+      "title": "Faq One",
+      "description": "A two-column FAQ layout with accessible accordion answers and a support prompt.",
+      "category": "faqs",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-accordion"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/faqs?implementation=shadcn#faq-one",
+      "markdownUrl": "https://navui.dev/docs/base-faq-one.md",
+      "registryUrl": "https://navui.dev/r/base-faq-one.json",
+      "previewUrl": "https://navui.dev/preview/base/faq-section-one",
+      "install": "pnpm dlx shadcn@latest add @navui/base-faq-one"
+    },
+    {
+      "id": "base/faqs-section-two",
+      "name": "base-faq-two",
+      "title": "Faq Two",
+      "description": "A centered FAQ section with accessible accordions and a follow-up contact link.",
+      "category": "faqs",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-accordion"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/faqs?implementation=shadcn#faq-two",
+      "markdownUrl": "https://navui.dev/docs/base-faq-two.md",
+      "registryUrl": "https://navui.dev/r/base-faq-two.json",
+      "previewUrl": "https://navui.dev/preview/base/faqs-section-two",
+      "install": "pnpm dlx shadcn@latest add @navui/base-faq-two"
+    },
+    {
+      "id": "base/faq-section-three",
+      "name": "base-faq-three",
+      "title": "Faq Three",
+      "description": "An editorial FAQ section with a large introduction and accessible accordion rows.",
+      "category": "faqs",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-accordion"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/faqs?implementation=shadcn#faq-three",
+      "markdownUrl": "https://navui.dev/docs/base-faq-three.md",
+      "registryUrl": "https://navui.dev/r/base-faq-three.json",
+      "previewUrl": "https://navui.dev/preview/base/faq-section-three",
+      "install": "pnpm dlx shadcn@latest add @navui/base-faq-three"
+    },
+    {
+      "id": "base/feature-section-two",
+      "name": "base-feature-section-one",
+      "title": "Feature Section One",
+      "description": "A keyboard-accessible workflow feature section with optional cycling and three interactive illustrations.",
+      "category": "features",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/features?implementation=shadcn#feature-section-one",
+      "markdownUrl": "https://navui.dev/docs/base-feature-section-one.md",
+      "registryUrl": "https://navui.dev/r/base-feature-section-one.json",
+      "previewUrl": "https://navui.dev/preview/base/feature-section-two",
+      "install": "pnpm dlx shadcn@latest add @navui/base-feature-section-one"
+    },
+    {
+      "id": "base/footer-section-one",
+      "name": "base-footer-one",
+      "title": "Footer One",
+      "description": "A multi-column product footer with social links and an email newsletter form.",
+      "category": "footer",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-button"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/footer?implementation=shadcn#footer-one",
+      "markdownUrl": "https://navui.dev/docs/base-footer-one.md",
+      "registryUrl": "https://navui.dev/r/base-footer-one.json",
+      "previewUrl": "https://navui.dev/preview/base/footer-section-one",
+      "install": "pnpm dlx shadcn@latest add @navui/base-footer-one"
+    },
+    {
+      "id": "base/footer-section-two",
+      "name": "base-footer-two",
+      "title": "Footer Two",
+      "description": "A compact navigation footer with product links, social actions, and legal copy.",
+      "category": "footer",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/footer#footer-two",
+      "markdownUrl": "https://navui.dev/docs/base-footer-two.md",
+      "registryUrl": "https://navui.dev/r/base-footer-two.json",
+      "previewUrl": "https://navui.dev/preview/base/footer-section-two",
+      "install": "pnpm dlx shadcn@latest add @navui/base-footer-two"
+    },
+    {
+      "id": "base/forgot-password-one",
+      "name": "base-forgot-password-one",
+      "title": "Forgot Password One",
+      "description": "A compact password-recovery card with email input, submit action, and return link.",
+      "category": "forgot-password",
+      "collection": "product",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-button",
+        "@navui/block-ui-input",
+        "@navui/block-ui-label"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/forgot-password?implementation=shadcn#forgot-password-one",
+      "markdownUrl": "https://navui.dev/docs/base-forgot-password-one.md",
+      "registryUrl": "https://navui.dev/r/base-forgot-password-one.json",
+      "previewUrl": "https://navui.dev/preview/base/forgot-password-one",
+      "install": "pnpm dlx shadcn@latest add @navui/base-forgot-password-one"
+    },
+    {
+      "id": "base/forgot-password-two",
+      "name": "base-forgot-password-two",
+      "title": "Forgot Password Two",
+      "description": "A centered password-recovery form with a prominent heading and return action.",
+      "category": "forgot-password",
+      "collection": "product",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-button",
+        "@navui/block-ui-input",
+        "@navui/block-ui-label"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/forgot-password?implementation=shadcn#forgot-password-two",
+      "markdownUrl": "https://navui.dev/docs/base-forgot-password-two.md",
+      "registryUrl": "https://navui.dev/r/base-forgot-password-two.json",
+      "previewUrl": "https://navui.dev/preview/base/forgot-password-two",
+      "install": "pnpm dlx shadcn@latest add @navui/base-forgot-password-two"
+    },
+    {
+      "id": "base/forgot-password-three",
+      "name": "base-forgot-password-three",
+      "title": "Forgot Password Three",
+      "description": "A left-aligned password-recovery form with concise guidance and navigation back.",
+      "category": "forgot-password",
+      "collection": "product",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-button",
+        "@navui/block-ui-input",
+        "@navui/block-ui-label"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/forgot-password?implementation=shadcn#forgot-password-three",
+      "markdownUrl": "https://navui.dev/docs/base-forgot-password-three.md",
+      "registryUrl": "https://navui.dev/r/base-forgot-password-three.json",
+      "previewUrl": "https://navui.dev/preview/base/forgot-password-three",
+      "install": "pnpm dlx shadcn@latest add @navui/base-forgot-password-three"
+    },
+    {
+      "id": "base/header-one",
+      "name": "base-header-one",
+      "title": "Header One",
+      "description": "A responsive marketing header with account actions and an accessible mobile navigation dialog.",
+      "category": "header",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-button",
+        "@navui/block-ui-sheet"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/header?implementation=shadcn#header-one",
+      "markdownUrl": "https://navui.dev/docs/base-header-one.md",
+      "registryUrl": "https://navui.dev/r/base-header-one.json",
+      "previewUrl": "https://navui.dev/preview/base/header-one",
+      "install": "pnpm dlx shadcn@latest add @navui/base-header-one"
+    },
+    {
+      "id": "base/header-two",
+      "name": "base-header-two",
+      "title": "Header Two",
+      "description": "A responsive marketing header with a bordered shell and animated mobile menu.",
+      "category": "header",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-button"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/header?implementation=shadcn#header-two",
+      "markdownUrl": "https://navui.dev/docs/base-header-two.md",
+      "registryUrl": "https://navui.dev/r/base-header-two.json",
+      "previewUrl": "https://navui.dev/preview/base/header-two",
+      "install": "pnpm dlx shadcn@latest add @navui/base-header-two"
+    },
+    {
+      "id": "base/header-three",
+      "name": "base-header-three",
+      "title": "Header Three",
+      "description": "A payment-product header with grouped navigation menus and a responsive mobile drawer.",
+      "category": "header",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-button",
+        "@navui/block-ui-navigation-menu"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/header?implementation=shadcn#header-three",
+      "markdownUrl": "https://navui.dev/docs/base-header-three.md",
+      "registryUrl": "https://navui.dev/r/base-header-three.json",
+      "previewUrl": "https://navui.dev/preview/base/header-three",
+      "install": "pnpm dlx shadcn@latest add @navui/base-header-three"
+    },
+    {
+      "id": "base/header-four",
+      "name": "base-header-four",
+      "title": "Header Four",
+      "description": "A responsive header with animated multi-level desktop and mobile navigation menus.",
+      "category": "header",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-button",
+        "@navui/block-ui-navigation-menu"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/header?implementation=shadcn#header-four",
+      "markdownUrl": "https://navui.dev/docs/base-header-four.md",
+      "registryUrl": "https://navui.dev/r/base-header-four.json",
+      "previewUrl": "https://navui.dev/preview/base/header-four",
+      "install": "pnpm dlx shadcn@latest add @navui/base-header-four"
+    },
+    {
+      "id": "base/hero-section-one",
+      "name": "base-hero-section-one",
+      "title": "Hero Section One",
+      "description": "A centered integration hero with responsive navigation, directional gradient borders, radial masking, and staggered blur-and-scale entrance animations.",
+      "category": "hero",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "cn",
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@navui/block-shared-lib-utils",
+        "@navui/block-ui-button",
+        "@navui/block-ui-svgs-figma",
+        "@navui/block-ui-svgs-github",
+        "@navui/block-ui-svgs-linear",
+        "@navui/block-ui-svgs-navui",
+        "@navui/block-ui-svgs-slack",
+        "@navui/block-ui-svgs-vercel"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/hero?implementation=shadcn#hero-section-one",
+      "markdownUrl": "https://navui.dev/docs/base-hero-section-one.md",
+      "registryUrl": "https://navui.dev/r/base-hero-section-one.json",
+      "previewUrl": "https://navui.dev/preview/base/hero-section-one",
+      "install": "pnpm dlx shadcn@latest add @navui/base-hero-section-one"
+    },
+    {
+      "id": "base/hero-section-two",
+      "name": "base-hero-section-two",
+      "title": "Hero Section Two",
+      "description": "A complete expense-workflow hero with responsive header, lead form, logo cloud, and supporting illustrations.",
+      "category": "hero",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "motion",
+        "lucide-react",
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-button",
+        "@navui/block-ui-label",
+        "@navui/spend-workflow",
+        "@navui/block-ui-navigation-menu"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/hero?implementation=shadcn#hero-section-two",
+      "markdownUrl": "https://navui.dev/docs/base-hero-section-two.md",
+      "registryUrl": "https://navui.dev/r/base-hero-section-two.json",
+      "previewUrl": "https://navui.dev/preview/base/hero-section-two",
+      "install": "pnpm dlx shadcn@latest add @navui/base-hero-section-two"
+    },
+    {
+      "id": "base/hero-section-three",
+      "name": "base-hero-section-three",
+      "title": "Hero Section Three",
+      "description": "A motion-led hero with animated copy, grouped reveals, and its matching header.",
+      "category": "hero",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-button"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/hero?implementation=shadcn#hero-section-three",
+      "markdownUrl": "https://navui.dev/docs/base-hero-section-three.md",
+      "registryUrl": "https://navui.dev/r/base-hero-section-three.json",
+      "previewUrl": "https://navui.dev/preview/base/hero-section-three",
+      "install": "pnpm dlx shadcn@latest add @navui/base-hero-section-three"
+    },
+    {
+      "id": "base/logo-cloud-one",
+      "name": "base-logo-cloud-one",
+      "title": "Logo Cloud One",
+      "description": "A compact monochrome logo strip for customer or partner proof.",
+      "category": "logo-cloud",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/logo-cloud#logo-cloud-one",
+      "markdownUrl": "https://navui.dev/docs/base-logo-cloud-one.md",
+      "registryUrl": "https://navui.dev/r/base-logo-cloud-one.json",
+      "previewUrl": "https://navui.dev/preview/base/logo-cloud-one",
+      "install": "pnpm dlx shadcn@latest add @navui/base-logo-cloud-one"
+    },
+    {
+      "id": "base/logo-cloud-two",
+      "name": "base-logo-cloud-two",
+      "title": "Logo Cloud Two",
+      "description": "A compact partner logo strip using a mixed icon and wordmark collection.",
+      "category": "logo-cloud",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/logo-cloud#logo-cloud-two",
+      "markdownUrl": "https://navui.dev/docs/base-logo-cloud-two.md",
+      "registryUrl": "https://navui.dev/r/base-logo-cloud-two.json",
+      "previewUrl": "https://navui.dev/preview/base/logo-cloud-two",
+      "install": "pnpm dlx shadcn@latest add @navui/base-logo-cloud-two"
+    },
+    {
+      "id": "base/logo-cloud-three",
+      "name": "base-logo-cloud-three",
+      "title": "Logo Cloud Three",
+      "description": "A horizontally framed customer logo strip with restrained typography.",
+      "category": "logo-cloud",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/logo-cloud#logo-cloud-three",
+      "markdownUrl": "https://navui.dev/docs/base-logo-cloud-three.md",
+      "registryUrl": "https://navui.dev/r/base-logo-cloud-three.json",
+      "previewUrl": "https://navui.dev/preview/base/logo-cloud-three",
+      "install": "pnpm dlx shadcn@latest add @navui/base-logo-cloud-three"
+    },
+    {
+      "id": "base/logo-cloud-four",
+      "name": "base-logo-cloud-four",
+      "title": "Logo Cloud Four",
+      "description": "A large animated company grid with a prominent trust statement.",
+      "category": "logo-cloud",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/logo-cloud#logo-cloud-four",
+      "markdownUrl": "https://navui.dev/docs/base-logo-cloud-four.md",
+      "registryUrl": "https://navui.dev/r/base-logo-cloud-four.json",
+      "previewUrl": "https://navui.dev/preview/base/logo-cloud-four",
+      "install": "pnpm dlx shadcn@latest add @navui/base-logo-cloud-four"
+    },
+    {
+      "id": "base/logo-cloud-five",
+      "name": "base-logo-cloud-five",
+      "title": "Logo Cloud Five",
+      "description": "A headline-led animated logo cloud with responsive brand cards.",
+      "category": "logo-cloud",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/logo-cloud#logo-cloud-five",
+      "markdownUrl": "https://navui.dev/docs/base-logo-cloud-five.md",
+      "registryUrl": "https://navui.dev/r/base-logo-cloud-five.json",
+      "previewUrl": "https://navui.dev/preview/base/logo-cloud-five",
+      "install": "pnpm dlx shadcn@latest add @navui/base-logo-cloud-five"
+    },
+    {
+      "id": "base/pricing-section-one",
+      "name": "base-pricing-one",
+      "title": "Pricing One",
+      "description": "A responsive three-tier pricing section with a monthly and yearly billing switcher.",
+      "category": "pricing",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "motion",
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-badge",
+        "@navui/block-ui-button",
+        "@navui/block-ui-card"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/pricing?implementation=shadcn#pricing-one",
+      "markdownUrl": "https://navui.dev/docs/base-pricing-one.md",
+      "registryUrl": "https://navui.dev/r/base-pricing-one.json",
+      "previewUrl": "https://navui.dev/preview/base/pricing-section-one",
+      "install": "pnpm dlx shadcn@latest add @navui/base-pricing-one"
+    },
+    {
+      "id": "base/sign-up-one",
+      "name": "base-sign-up-one",
+      "title": "Sign Up One",
+      "description": "A detailed account creation form with identity, password, consent, and sign-in actions.",
+      "category": "sign-up",
+      "collection": "product",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-button",
+        "@navui/block-ui-input",
+        "@navui/block-ui-label"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/sign-up?implementation=shadcn#sign-up-one",
+      "markdownUrl": "https://navui.dev/docs/base-sign-up-one.md",
+      "registryUrl": "https://navui.dev/r/base-sign-up-one.json",
+      "previewUrl": "https://navui.dev/preview/base/sign-up-one",
+      "install": "pnpm dlx shadcn@latest add @navui/base-sign-up-one"
+    },
+    {
+      "id": "base/sign-up-two",
+      "name": "base-sign-up-two",
+      "title": "Sign Up Two",
+      "description": "A split-screen account creation flow with social sign-in, product benefits, and an animated visual.",
+      "category": "sign-up",
+      "collection": "product",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "shaders",
+        "cn",
+        "lucide-react",
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-button",
+        "@navui/block-ui-input",
+        "@navui/block-ui-label"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/sign-up?implementation=shadcn#sign-up-two",
+      "markdownUrl": "https://navui.dev/docs/base-sign-up-two.md",
+      "registryUrl": "https://navui.dev/r/base-sign-up-two.json",
+      "previewUrl": "https://navui.dev/preview/base/sign-up-two",
+      "install": "pnpm dlx shadcn@latest add @navui/base-sign-up-two"
+    },
+    {
+      "id": "base/stats-section-one",
+      "name": "base-stats-one",
+      "title": "Stats One",
+      "description": "An editorial row of adaptable example metrics with large animated numbers.",
+      "category": "stats",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/stats#stats-one",
+      "markdownUrl": "https://navui.dev/docs/base-stats-one.md",
+      "registryUrl": "https://navui.dev/r/base-stats-one.json",
+      "previewUrl": "https://navui.dev/preview/base/stats-section-one",
+      "install": "pnpm dlx shadcn@latest add @navui/base-stats-one"
+    },
+    {
+      "id": "base/teams-section-one",
+      "name": "base-team-one",
+      "title": "Team One",
+      "description": "A grouped leadership and team directory with social links and empty-state handling.",
+      "category": "teams",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/teams#team-one",
+      "markdownUrl": "https://navui.dev/docs/base-team-one.md",
+      "registryUrl": "https://navui.dev/r/base-team-one.json",
+      "previewUrl": "https://navui.dev/preview/base/teams-section-one",
+      "install": "pnpm dlx shadcn@latest add @navui/base-team-one"
+    },
+    {
+      "id": "base/teams-section-two",
+      "name": "base-team-two",
+      "title": "Team Two",
+      "description": "A simple responsive team grid with names, roles, and portrait imagery.",
+      "category": "teams",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/teams#team-two",
+      "markdownUrl": "https://navui.dev/docs/base-team-two.md",
+      "registryUrl": "https://navui.dev/r/base-team-two.json",
+      "previewUrl": "https://navui.dev/preview/base/teams-section-two",
+      "install": "pnpm dlx shadcn@latest add @navui/base-team-two"
+    },
+    {
+      "id": "base/teams-section-three",
+      "name": "base-team-three",
+      "title": "Team Three",
+      "description": "A centered team directory with portrait cards, roles, and profile links.",
+      "category": "teams",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/teams#team-three",
+      "markdownUrl": "https://navui.dev/docs/base-team-three.md",
+      "registryUrl": "https://navui.dev/r/base-team-three.json",
+      "previewUrl": "https://navui.dev/preview/base/teams-section-three",
+      "install": "pnpm dlx shadcn@latest add @navui/base-team-three"
+    },
+    {
+      "id": "base/teams-section-four",
+      "name": "base-team-four",
+      "title": "Team Four",
+      "description": "A global-team recruiting section with portrait cards and role badges.",
+      "category": "teams",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-badge"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/teams?implementation=shadcn#team-four",
+      "markdownUrl": "https://navui.dev/docs/base-team-four.md",
+      "registryUrl": "https://navui.dev/r/base-team-four.json",
+      "previewUrl": "https://navui.dev/preview/base/teams-section-four",
+      "install": "pnpm dlx shadcn@latest add @navui/base-team-four"
+    },
+    {
+      "id": "base/teams-section-five",
+      "name": "base-team-five",
+      "title": "Team Five",
+      "description": "A dark editorial team grid with role badges and portrait-led member cards.",
+      "category": "teams",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-badge"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/teams?implementation=shadcn#team-five",
+      "markdownUrl": "https://navui.dev/docs/base-team-five.md",
+      "registryUrl": "https://navui.dev/r/base-team-five.json",
+      "previewUrl": "https://navui.dev/preview/base/teams-section-five",
+      "install": "pnpm dlx shadcn@latest add @navui/base-team-five"
+    },
+    {
+      "id": "base/testimonial-section-one",
+      "name": "base-testimonial-one",
+      "title": "Testimonial One",
+      "description": "A customer-story hero with proof badges, a featured quote, and success-story action.",
+      "category": "testimonials",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-badge",
+        "@navui/block-ui-button"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/testimonials?implementation=shadcn#testimonial-one",
+      "markdownUrl": "https://navui.dev/docs/base-testimonial-one.md",
+      "registryUrl": "https://navui.dev/r/base-testimonial-one.json",
+      "previewUrl": "https://navui.dev/preview/base/testimonial-section-one",
+      "install": "pnpm dlx shadcn@latest add @navui/base-testimonial-one"
+    },
+    {
+      "id": "base/release-notice",
+      "name": "base-announcement-one",
+      "title": "Announcement One",
+      "description": "A compact release notice that pairs an editorial update with an optional destination.",
+      "category": "announcement",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-button"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/announcement?implementation=shadcn#announcement-one",
+      "markdownUrl": "https://navui.dev/docs/base-announcement-one.md",
+      "registryUrl": "https://navui.dev/r/base-announcement-one.json",
+      "previewUrl": "https://navui.dev/preview/base/release-notice",
+      "install": "pnpm dlx shadcn@latest add @navui/base-announcement-one"
+    },
+    {
+      "id": "base/release-archive-intro",
+      "name": "base-secondary-hero-one",
+      "title": "Secondary Hero One",
+      "description": "An editorial introduction for a release archive with a compact release index.",
+      "category": "secondary-hero",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-badge"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/secondary-hero?implementation=shadcn#secondary-hero-one",
+      "markdownUrl": "https://navui.dev/docs/base-secondary-hero-one.md",
+      "registryUrl": "https://navui.dev/r/base-secondary-hero-one.json",
+      "previewUrl": "https://navui.dev/preview/base/release-archive-intro",
+      "install": "pnpm dlx shadcn@latest add @navui/base-secondary-hero-one"
+    },
+    {
+      "id": "base/toolchain-index",
+      "name": "base-logo-cloud-six",
+      "title": "Logo Cloud Six",
+      "description": "A wordmark index that groups compatible tools by their place in a release.",
+      "category": "logo-cloud",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "simple-icons"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/logo-cloud?implementation=shadcn#logo-cloud-six",
+      "markdownUrl": "https://navui.dev/docs/base-logo-cloud-six.md",
+      "registryUrl": "https://navui.dev/r/base-logo-cloud-six.json",
+      "previewUrl": "https://navui.dev/preview/base/toolchain-index",
+      "install": "pnpm dlx shadcn@latest add @navui/base-logo-cloud-six"
+    },
+    {
+      "id": "base/review-lens",
+      "name": "base-interactive-feature-one",
+      "title": "Interactive Feature One",
+      "description": "An accessible walkthrough of the evidence, approval and rollout views of a release.",
+      "category": "interactive-features",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-tabs"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/interactive-features?implementation=shadcn#interactive-feature-one",
+      "markdownUrl": "https://navui.dev/docs/base-interactive-feature-one.md",
+      "registryUrl": "https://navui.dev/r/base-interactive-feature-one.json",
+      "previewUrl": "https://navui.dev/preview/base/review-lens",
+      "install": "pnpm dlx shadcn@latest add @navui/base-interactive-feature-one"
+    },
+    {
+      "id": "base/release-controls-grid",
+      "name": "base-bento-grid-one",
+      "title": "Bento Grid One",
+      "description": "An asymmetric grid featuring global reach, availability, connectivity, and growth.",
+      "category": "bento-grid",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@navui/connected-nodes",
+        "@navui/globe",
+        "@navui/growth-sparkline",
+        "@navui/uptime-tracker"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/bento-grid#bento-grid-one",
+      "markdownUrl": "https://navui.dev/docs/base-bento-grid-one.md",
+      "registryUrl": "https://navui.dev/r/base-bento-grid-one.json",
+      "previewUrl": "https://navui.dev/preview/base/release-controls-grid",
+      "install": "pnpm dlx shadcn@latest add @navui/base-bento-grid-one"
+    },
+    {
+      "id": "base/release-sequence",
+      "name": "base-how-it-works-one",
+      "title": "How It Works One",
+      "description": "A plain-language sequence that shows how a revision moves from proposal to rollout.",
+      "category": "how-it-works",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-badge"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/how-it-works?implementation=shadcn#how-it-works-one",
+      "markdownUrl": "https://navui.dev/docs/base-how-it-works-one.md",
+      "registryUrl": "https://navui.dev/r/base-how-it-works-one.json",
+      "previewUrl": "https://navui.dev/preview/base/release-sequence",
+      "install": "pnpm dlx shadcn@latest add @navui/base-how-it-works-one"
+    },
+    {
+      "id": "base/integration-two",
+      "name": "base-integration-two",
+      "title": "Integration Two",
+      "description": "An integration map that shows what moves between source, build and incident tools.",
+      "category": "integrations",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-svgs-index",
+        "@navui/block-ui-svgs-github",
+        "@navui/block-ui-svgs-notion"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/integrations?implementation=shadcn#integration-two",
+      "markdownUrl": "https://navui.dev/docs/base-integration-two.md",
+      "registryUrl": "https://navui.dev/r/base-integration-two.json",
+      "previewUrl": "https://navui.dev/preview/base/integration-two",
+      "install": "pnpm dlx shadcn@latest add @navui/base-integration-two"
+    },
+    {
+      "id": "base/integration-one",
+      "name": "base-integration-one",
+      "title": "Integration One",
+      "description": "An integration map that shows what moves between source, build and incident tools.",
+      "category": "integrations",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "simple-icons",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@navui/floating-logos"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/integrations?implementation=shadcn#integration-one",
+      "markdownUrl": "https://navui.dev/docs/base-integration-one.md",
+      "registryUrl": "https://navui.dev/r/base-integration-one.json",
+      "previewUrl": "https://navui.dev/preview/base/integration-one",
+      "install": "pnpm dlx shadcn@latest add @navui/base-integration-one"
+    },
+    {
+      "id": "base/integration-three",
+      "name": "base-integration-three",
+      "title": "Integration Three",
+      "description": "A centered workspace preview with animated orbiting integration logos and a three-column feature layout.",
+      "category": "integrations",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-svgs-index"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/integrations?implementation=shadcn#integration-three",
+      "markdownUrl": "https://navui.dev/docs/base-integration-three.md",
+      "registryUrl": "https://navui.dev/r/base-integration-three.json",
+      "previewUrl": "https://navui.dev/preview/base/integration-three",
+      "install": "pnpm dlx shadcn@latest add @navui/base-integration-three"
+    },
+    {
+      "id": "base/code-demo-one",
+      "name": "base-code-demo-one",
+      "title": "Code Demo One",
+      "description": "A tabbed code example with syntax highlighting, line numbers and a copy control.",
+      "category": "code-demo",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "cn",
+        "shiki",
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-button",
+        "@navui/block-ui-tabs"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/code-demo?implementation=shadcn#code-demo-one",
+      "markdownUrl": "https://navui.dev/docs/base-code-demo-one.md",
+      "registryUrl": "https://navui.dev/r/base-code-demo-one.json",
+      "previewUrl": "https://navui.dev/preview/base/code-demo-one",
+      "install": "pnpm dlx shadcn@latest add @navui/base-code-demo-one"
+    },
+    {
+      "id": "base/code-demo-two",
+      "name": "base-code-demo-two",
+      "title": "Code Demo Two",
+      "description": "A tabbed code example in a window-style viewer with syntax highlighting and a copy control.",
+      "category": "code-demo",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "cn",
+        "shiki",
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-button",
+        "@navui/block-ui-tabs"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/code-demo?implementation=shadcn#code-demo-two",
+      "markdownUrl": "https://navui.dev/docs/base-code-demo-two.md",
+      "registryUrl": "https://navui.dev/r/base-code-demo-two.json",
+      "previewUrl": "https://navui.dev/preview/base/code-demo-two",
+      "install": "pnpm dlx shadcn@latest add @navui/base-code-demo-two"
+    },
+    {
+      "id": "base/release-metrics-ledger",
+      "name": "base-stats-two",
+      "title": "Stats Two",
+      "description": "Three metrics paired with a segmented tracker, dotted map, and growth sparkline.",
+      "category": "stats",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@navui/dotted-world-map",
+        "@navui/growth-sparkline",
+        "@navui/uptime-tracker"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/stats#stats-two",
+      "markdownUrl": "https://navui.dev/docs/base-stats-two.md",
+      "registryUrl": "https://navui.dev/r/base-stats-two.json",
+      "previewUrl": "https://navui.dev/preview/base/release-metrics-ledger",
+      "install": "pnpm dlx shadcn@latest add @navui/base-stats-two"
+    },
+    {
+      "id": "base/stats-three",
+      "name": "base-stats-three",
+      "title": "Stats Three",
+      "description": "A globe-led layout with one prominent reach metric and supporting figures.",
+      "category": "stats",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/dotted-world-map",
+        "@navui/globe"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/stats#stats-three",
+      "markdownUrl": "https://navui.dev/docs/base-stats-three.md",
+      "registryUrl": "https://navui.dev/r/base-stats-three.json",
+      "previewUrl": "https://navui.dev/preview/base/stats-three",
+      "install": "pnpm dlx shadcn@latest add @navui/base-stats-three"
+    },
+    {
+      "id": "base/release-methods-table",
+      "name": "base-comparison-one",
+      "title": "Comparison One",
+      "description": "A criteria table for comparing manual and managed releases.",
+      "category": "comparison",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-badge",
+        "@navui/block-ui-table"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/comparison?implementation=shadcn#comparison-one",
+      "markdownUrl": "https://navui.dev/docs/base-comparison-one.md",
+      "registryUrl": "https://navui.dev/r/base-comparison-one.json",
+      "previewUrl": "https://navui.dev/preview/base/release-methods-table",
+      "install": "pnpm dlx shadcn@latest add @navui/base-comparison-one"
+    },
+    {
+      "id": "base/release-control-evidence",
+      "name": "base-security-one",
+      "title": "Security One",
+      "description": "A security overview that explains what each release control records and why it matters.",
+      "category": "security",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-button"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/security?implementation=shadcn#security-one",
+      "markdownUrl": "https://navui.dev/docs/base-security-one.md",
+      "registryUrl": "https://navui.dev/r/base-security-one.json",
+      "previewUrl": "https://navui.dev/preview/base/release-control-evidence",
+      "install": "pnpm dlx shadcn@latest add @navui/base-security-one"
+    },
+    {
+      "id": "base/release-dispatch",
+      "name": "base-newsletter-one",
+      "title": "Newsletter One",
+      "description": "An editorial signup with native validation and explicit pending, success and error states.",
+      "category": "newsletter",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-button",
+        "@navui/block-ui-input",
+        "@navui/block-ui-label"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/newsletter?implementation=shadcn#newsletter-one",
+      "markdownUrl": "https://navui.dev/docs/base-newsletter-one.md",
+      "registryUrl": "https://navui.dev/r/base-newsletter-one.json",
+      "previewUrl": "https://navui.dev/preview/base/release-dispatch",
+      "install": "pnpm dlx shadcn@latest add @navui/base-newsletter-one"
+    },
+    {
+      "id": "base/release-practice-essay",
+      "name": "base-content-section-six",
+      "title": "Content Section Six",
+      "description": "A readable editorial section with a separate margin note for the practical takeaway.",
+      "category": "content",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-button"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/content?implementation=shadcn#content-section-six",
+      "markdownUrl": "https://navui.dev/docs/base-content-section-six.md",
+      "registryUrl": "https://navui.dev/r/base-content-section-six.json",
+      "previewUrl": "https://navui.dev/preview/base/release-practice-essay",
+      "install": "pnpm dlx shadcn@latest add @navui/base-content-section-six"
+    },
+    {
+      "id": "base/engineering-field-notes",
+      "name": "base-blog-two",
+      "title": "Blog Two",
+      "description": "An editorial article index with a featured story and a compact reading list.",
+      "category": "blog",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-badge"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/blog?implementation=shadcn#blog-two",
+      "markdownUrl": "https://navui.dev/docs/base-blog-two.md",
+      "registryUrl": "https://navui.dev/r/base-blog-two.json",
+      "previewUrl": "https://navui.dev/preview/base/engineering-field-notes",
+      "install": "pnpm dlx shadcn@latest add @navui/base-blog-two"
+    },
+    {
+      "id": "base/investor-index",
+      "name": "base-investor-one",
+      "title": "Investor One",
+      "description": "A roster for investor names, logo marks, relationships and optional links.",
+      "category": "investors",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-button",
+        "@navui/block-ui-svgs-accel",
+        "@navui/block-ui-svgs-salesforce",
+        "@navui/block-ui-svgs-y-combinator-mark"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/investors?implementation=shadcn#investor-one",
+      "markdownUrl": "https://navui.dev/docs/base-investor-one.md",
+      "registryUrl": "https://navui.dev/r/base-investor-one.json",
+      "previewUrl": "https://navui.dev/preview/base/investor-index",
+      "install": "pnpm dlx shadcn@latest add @navui/base-investor-one"
+    },
+    {
+      "id": "base/open-role-index",
+      "name": "base-open-role-one",
+      "title": "Open Role One",
+      "description": "A compact job board that keeps team, location and the application path easy to scan.",
+      "category": "open-roles",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-badge",
+        "@navui/block-ui-empty",
+        "@navui/block-ui-item"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/open-roles?implementation=shadcn#open-role-one",
+      "markdownUrl": "https://navui.dev/docs/base-open-role-one.md",
+      "registryUrl": "https://navui.dev/r/base-open-role-one.json",
+      "previewUrl": "https://navui.dev/preview/base/open-role-index",
+      "install": "pnpm dlx shadcn@latest add @navui/base-open-role-one"
+    },
+    {
+      "id": "base/header-one-ui-sdk",
+      "name": "base-header-one-ui-sdk",
+      "title": "Header One",
+      "description": "A responsive marketing header with account actions and an accessible mobile navigation dialog.",
+      "category": "header",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.17",
+        "@ui-sdk/core@0.1.0-beta.17",
+        "lucide-react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-sdk-button"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/header?implementation=ui-sdk#header-one",
+      "markdownUrl": "https://navui.dev/docs/base-header-one-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-header-one-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/header-one-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-header-one-ui-sdk"
+    },
+    {
+      "id": "base/feature-section-two-ui-sdk",
+      "name": "base-feature-section-one-ui-sdk",
+      "title": "Feature Section One",
+      "description": "A keyboard-accessible workflow feature section with optional cycling and three interactive illustrations.",
+      "category": "features",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.17",
+        "@ui-sdk/core@0.1.0-beta.17",
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/features?implementation=ui-sdk#feature-section-one",
+      "markdownUrl": "https://navui.dev/docs/base-feature-section-one-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-feature-section-one-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/feature-section-two-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-feature-section-one-ui-sdk"
+    },
+    {
+      "id": "base/contact-section-four-ui-sdk",
+      "name": "base-contact-four-ui-sdk",
+      "title": "Contact Four",
+      "description": "A focused project-inquiry form with contact details and a large editorial heading.",
+      "category": "contact",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.17",
+        "@ui-sdk/core@0.1.0-beta.17",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-sdk-button",
+        "@navui/block-sdk-input",
+        "@navui/block-sdk-label",
+        "@navui/block-sdk-textarea"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/contact?implementation=ui-sdk#contact-four",
+      "markdownUrl": "https://navui.dev/docs/base-contact-four-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-contact-four-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/contact-section-four-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-contact-four-ui-sdk"
+    },
+    {
+      "id": "base/cta-section-one-ui-sdk",
+      "name": "base-call-to-action-one-ui-sdk",
+      "title": "Call To Action One",
+      "description": "A polished call to action with primary and secondary links for clear next steps.",
+      "category": "cta",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "@ui-sdk/core@0.1.0-beta.17",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@navui/block-sdk-button"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/cta?implementation=ui-sdk#call-to-action-one",
+      "markdownUrl": "https://navui.dev/docs/base-call-to-action-one-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-call-to-action-one-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/cta-section-one-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-call-to-action-one-ui-sdk"
+    },
+    {
+      "id": "base/cta-section-two-ui-sdk",
+      "name": "base-call-to-action-two-ui-sdk",
+      "title": "Call To Action Two",
+      "description": "A split call to action with primary and secondary actions over a signal-line field.",
+      "category": "cta",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "@ui-sdk/core@0.1.0-beta.17",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@navui/block-sdk-button"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/cta?implementation=ui-sdk#call-to-action-two",
+      "markdownUrl": "https://navui.dev/docs/base-call-to-action-two-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-call-to-action-two-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/cta-section-two-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-call-to-action-two-ui-sdk"
+    },
+    {
+      "id": "base/cta-section-three-ui-sdk",
+      "name": "base-call-to-action-three-ui-sdk",
+      "title": "Call To Action Three",
+      "description": "A centered product call to action over a restrained fading dot field.",
+      "category": "cta",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "@ui-sdk/core@0.1.0-beta.17",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@navui/block-sdk-button"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/cta?implementation=ui-sdk#call-to-action-three",
+      "markdownUrl": "https://navui.dev/docs/base-call-to-action-three-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-call-to-action-three-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/cta-section-three-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-call-to-action-three-ui-sdk"
+    },
+    {
+      "id": "base/faq-section-one-ui-sdk",
+      "name": "base-faq-one-ui-sdk",
+      "title": "Faq One",
+      "description": "A two-column FAQ layout with accessible accordion answers and a support prompt.",
+      "category": "faqs",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.17",
+        "@ui-sdk/core@0.1.0-beta.17",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@navui/block-sdk-accordion"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/faqs?implementation=ui-sdk#faq-one",
+      "markdownUrl": "https://navui.dev/docs/base-faq-one-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-faq-one-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/faq-section-one-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-faq-one-ui-sdk"
+    },
+    {
+      "id": "base/faqs-section-two-ui-sdk",
+      "name": "base-faq-two-ui-sdk",
+      "title": "Faq Two",
+      "description": "A centered FAQ section with accessible accordions and a follow-up contact link.",
+      "category": "faqs",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.17",
+        "@ui-sdk/core@0.1.0-beta.17",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@navui/block-sdk-accordion"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/faqs?implementation=ui-sdk#faq-two",
+      "markdownUrl": "https://navui.dev/docs/base-faq-two-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-faq-two-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/faqs-section-two-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-faq-two-ui-sdk"
+    },
+    {
+      "id": "base/faq-section-three-ui-sdk",
+      "name": "base-faq-three-ui-sdk",
+      "title": "Faq Three",
+      "description": "An editorial FAQ section with a large introduction and accessible accordion rows.",
+      "category": "faqs",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.17",
+        "@ui-sdk/core@0.1.0-beta.17",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@navui/block-sdk-accordion"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/faqs?implementation=ui-sdk#faq-three",
+      "markdownUrl": "https://navui.dev/docs/base-faq-three-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-faq-three-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/faq-section-three-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-faq-three-ui-sdk"
+    },
+    {
+      "id": "base/footer-section-one-ui-sdk",
+      "name": "base-footer-one-ui-sdk",
+      "title": "Footer One",
+      "description": "A multi-column product footer with social links and an email newsletter form.",
+      "category": "footer",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "@ui-sdk/core@0.1.0-beta.17",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-sdk-button"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/footer?implementation=ui-sdk#footer-one",
+      "markdownUrl": "https://navui.dev/docs/base-footer-one-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-footer-one-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/footer-section-one-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-footer-one-ui-sdk"
+    },
+    {
+      "id": "base/forgot-password-one-ui-sdk",
+      "name": "base-forgot-password-one-ui-sdk",
+      "title": "Forgot Password One",
+      "description": "A compact password-recovery card with email input, submit action, and return link.",
+      "category": "forgot-password",
+      "collection": "product",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "@ui-sdk/core@0.1.0-beta.17",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-sdk-button",
+        "@navui/block-sdk-input",
+        "@navui/block-sdk-label"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/forgot-password?implementation=ui-sdk#forgot-password-one",
+      "markdownUrl": "https://navui.dev/docs/base-forgot-password-one-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-forgot-password-one-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/forgot-password-one-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-forgot-password-one-ui-sdk"
+    },
+    {
+      "id": "base/forgot-password-two-ui-sdk",
+      "name": "base-forgot-password-two-ui-sdk",
+      "title": "Forgot Password Two",
+      "description": "A centered password-recovery form with a prominent heading and return action.",
+      "category": "forgot-password",
+      "collection": "product",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "@ui-sdk/core@0.1.0-beta.17",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-sdk-button",
+        "@navui/block-sdk-input",
+        "@navui/block-sdk-label"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/forgot-password?implementation=ui-sdk#forgot-password-two",
+      "markdownUrl": "https://navui.dev/docs/base-forgot-password-two-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-forgot-password-two-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/forgot-password-two-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-forgot-password-two-ui-sdk"
+    },
+    {
+      "id": "base/forgot-password-three-ui-sdk",
+      "name": "base-forgot-password-three-ui-sdk",
+      "title": "Forgot Password Three",
+      "description": "A left-aligned password-recovery form with concise guidance and navigation back.",
+      "category": "forgot-password",
+      "collection": "product",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "@ui-sdk/core@0.1.0-beta.17",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-sdk-button",
+        "@navui/block-sdk-input",
+        "@navui/block-sdk-label"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/forgot-password?implementation=ui-sdk#forgot-password-three",
+      "markdownUrl": "https://navui.dev/docs/base-forgot-password-three-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-forgot-password-three-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/forgot-password-three-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-forgot-password-three-ui-sdk"
+    },
+    {
+      "id": "base/header-two-ui-sdk",
+      "name": "base-header-two-ui-sdk",
+      "title": "Header Two",
+      "description": "A responsive marketing header with a bordered shell and animated mobile menu.",
+      "category": "header",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "@ui-sdk/core@0.1.0-beta.17",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-sdk-button"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/header?implementation=ui-sdk#header-two",
+      "markdownUrl": "https://navui.dev/docs/base-header-two-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-header-two-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/header-two-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-header-two-ui-sdk"
+    },
+    {
+      "id": "base/header-three-ui-sdk",
+      "name": "base-header-three-ui-sdk",
+      "title": "Header Three",
+      "description": "A payment-product header with grouped navigation menus and a responsive mobile drawer.",
+      "category": "header",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "@ui-sdk/core@0.1.0-beta.17",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@navui/block-sdk-button",
+        "@navui/block-sdk-navigation-menu"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/header?implementation=ui-sdk#header-three",
+      "markdownUrl": "https://navui.dev/docs/base-header-three-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-header-three-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/header-three-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-header-three-ui-sdk"
+    },
+    {
+      "id": "base/header-four-ui-sdk",
+      "name": "base-header-four-ui-sdk",
+      "title": "Header Four",
+      "description": "A responsive header with animated multi-level desktop and mobile navigation menus.",
+      "category": "header",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "@ui-sdk/core@0.1.0-beta.17",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-sdk-button",
+        "@navui/block-sdk-navigation-menu"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/header?implementation=ui-sdk#header-four",
+      "markdownUrl": "https://navui.dev/docs/base-header-four-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-header-four-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/header-four-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-header-four-ui-sdk"
+    },
+    {
+      "id": "base/hero-section-two-ui-sdk",
+      "name": "base-hero-section-two-ui-sdk",
+      "title": "Hero Section Two",
+      "description": "A complete expense-workflow hero with responsive header, lead form, logo cloud, and supporting illustrations.",
+      "category": "hero",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "motion",
+        "lucide-react",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "@ui-sdk/core@0.1.0-beta.17",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@navui/spend-workflow",
+        "@navui/block-sdk-button",
+        "@navui/block-sdk-label",
+        "@navui/block-sdk-navigation-menu"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/hero?implementation=ui-sdk#hero-section-two",
+      "markdownUrl": "https://navui.dev/docs/base-hero-section-two-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-hero-section-two-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/hero-section-two-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-hero-section-two-ui-sdk"
+    },
+    {
+      "id": "base/hero-section-three-ui-sdk",
+      "name": "base-hero-section-three-ui-sdk",
+      "title": "Hero Section Three",
+      "description": "A motion-led hero with animated copy, grouped reveals, and its matching header.",
+      "category": "hero",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "@ui-sdk/core@0.1.0-beta.17",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-sdk-button"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/hero?implementation=ui-sdk#hero-section-three",
+      "markdownUrl": "https://navui.dev/docs/base-hero-section-three-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-hero-section-three-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/hero-section-three-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-hero-section-three-ui-sdk"
+    },
+    {
+      "id": "base/pricing-section-one-ui-sdk",
+      "name": "base-pricing-one-ui-sdk",
+      "title": "Pricing One",
+      "description": "A responsive three-tier pricing section with a monthly and yearly billing switcher.",
+      "category": "pricing",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "motion",
+        "class-variance-authority",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "@ui-sdk/core@0.1.0-beta.17"
+      ],
+      "registryDependencies": [
+        "@navui/block-sdk-badge",
+        "@navui/block-sdk-button",
+        "@navui/block-sdk-pricing-card"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/pricing?implementation=ui-sdk#pricing-one",
+      "markdownUrl": "https://navui.dev/docs/base-pricing-one-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-pricing-one-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/pricing-section-one-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-pricing-one-ui-sdk"
+    },
+    {
+      "id": "base/sign-up-one-ui-sdk",
+      "name": "base-sign-up-one-ui-sdk",
+      "title": "Sign Up One",
+      "description": "A detailed account creation form with identity, password, consent, and sign-in actions.",
+      "category": "sign-up",
+      "collection": "product",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "@ui-sdk/core@0.1.0-beta.17",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@navui/block-sdk-button",
+        "@navui/block-sdk-input",
+        "@navui/block-sdk-label"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/sign-up?implementation=ui-sdk#sign-up-one",
+      "markdownUrl": "https://navui.dev/docs/base-sign-up-one-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-sign-up-one-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/sign-up-one-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-sign-up-one-ui-sdk"
+    },
+    {
+      "id": "base/sign-up-two-ui-sdk",
+      "name": "base-sign-up-two-ui-sdk",
+      "title": "Sign Up Two",
+      "description": "A split-screen account creation flow with social sign-in, product benefits, and an animated visual.",
+      "category": "sign-up",
+      "collection": "product",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "shaders",
+        "cn",
+        "lucide-react",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "@ui-sdk/core@0.1.0-beta.17",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@navui/block-sdk-button",
+        "@navui/block-sdk-input",
+        "@navui/block-sdk-label"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/sign-up?implementation=ui-sdk#sign-up-two",
+      "markdownUrl": "https://navui.dev/docs/base-sign-up-two-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-sign-up-two-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/sign-up-two-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-sign-up-two-ui-sdk"
+    },
+    {
+      "id": "base/teams-section-four-ui-sdk",
+      "name": "base-team-four-ui-sdk",
+      "title": "Team Four",
+      "description": "A global-team recruiting section with portrait cards and role badges.",
+      "category": "teams",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-sdk-badge"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/teams?implementation=ui-sdk#team-four",
+      "markdownUrl": "https://navui.dev/docs/base-team-four-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-team-four-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/teams-section-four-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-team-four-ui-sdk"
+    },
+    {
+      "id": "base/teams-section-five-ui-sdk",
+      "name": "base-team-five-ui-sdk",
+      "title": "Team Five",
+      "description": "A dark editorial team grid with role badges and portrait-led member cards.",
+      "category": "teams",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-sdk-badge"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/teams?implementation=ui-sdk#team-five",
+      "markdownUrl": "https://navui.dev/docs/base-team-five-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-team-five-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/teams-section-five-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-team-five-ui-sdk"
+    },
+    {
+      "id": "base/testimonial-section-one-ui-sdk",
+      "name": "base-testimonial-one-ui-sdk",
+      "title": "Testimonial One",
+      "description": "A customer-story hero with proof badges, a featured quote, and success-story action.",
+      "category": "testimonials",
+      "collection": "marketing",
+      "designSystem": "base",
+      "implementation": "ui-sdk",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "class-variance-authority",
+        "cn",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "@ui-sdk/core@0.1.0-beta.17"
+      ],
+      "registryDependencies": [
+        "@navui/block-sdk-badge",
+        "@navui/block-sdk-button"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/blocks/base/testimonials?implementation=ui-sdk#testimonial-one",
+      "markdownUrl": "https://navui.dev/docs/base-testimonial-one-ui-sdk.md",
+      "registryUrl": "https://navui.dev/r/base-testimonial-one-ui-sdk.json",
+      "previewUrl": "https://navui.dev/preview/base/testimonial-section-one-ui-sdk",
+      "install": "pnpm dlx shadcn@latest add @navui/base-testimonial-one-ui-sdk"
+    },
+    {
+      "id": "components/animated-numbers",
+      "name": "animated-numbers",
+      "title": "Animated Numbers",
+      "description": "An accessible number counter that animates into view with locale-aware formatting, prefixes, suffixes, decimals, delays, and reduced-motion support.",
+      "category": "interactive",
+      "collection": "custom",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [
+        "animation",
+        "motion",
+        "numbers",
+        "statistics",
+        "accessibility"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "props": [
+        {
+          "prop": "value",
+          "type": "number",
+          "default": "-",
+          "description": "The final numeric value displayed when the animation completes."
+        },
+        {
+          "prop": "from",
+          "type": "number",
+          "default": "0",
+          "description": "The starting value used before the component enters the viewport."
+        },
+        {
+          "prop": "prefix / suffix",
+          "type": "string / string",
+          "default": "\"\" / \"\"",
+          "description": "Text rendered immediately before or after the formatted number."
+        },
+        {
+          "prop": "decimalPlaces",
+          "type": "number",
+          "default": "0",
+          "description": "The fixed minimum and maximum number of fraction digits."
+        },
+        {
+          "prop": "duration / delay",
+          "type": "number / number",
+          "default": "1 / 0",
+          "description": "Animation duration and start delay in seconds."
+        },
+        {
+          "prop": "locale",
+          "type": "string",
+          "default": "\"en-US\"",
+          "description": "Locale passed to Intl.NumberFormat for separators and decimal formatting."
+        },
+        {
+          "prop": "...props",
+          "type": "React.ComponentPropsWithoutRef<\"span\">",
+          "default": "-",
+          "description": "Native span attributes and className. Children are omitted because the formatted value is managed by the component."
+        }
+      ],
+      "usage": "import { AnimatedNumber } from '@/components/navui/animated-numbers'\n\nexport function Example() {\n  return (\n    <div className=\"flex gap-8 text-4xl font-semibold\">\n      <AnimatedNumber value={38} suffix=\"%\" />\n      <AnimatedNumber value={3.2} suffix=\"×\" decimalPlaces={1} />\n      <AnimatedNumber value={125000} prefix=\"$\" duration={1.4} />\n    </div>\n  )\n}",
+      "notes": [
+        "The final formatted value is exposed to screen readers; intermediate animation frames are decorative. Respects reduced motion."
+      ],
+      "documentationUrl": "https://navui.dev/components/animated-numbers",
+      "markdownUrl": "https://navui.dev/docs/animated-numbers.md",
+      "registryUrl": "https://navui.dev/r/animated-numbers.json",
+      "previewUrl": "https://navui.dev/preview/components/animated-numbers",
+      "install": "pnpm dlx shadcn@latest add @navui/animated-numbers"
+    },
+    {
+      "id": "components/button",
+      "name": "button",
+      "title": "Button",
+      "description": "A neutral UI SDK action with native form behavior, pending feedback, and composable rendering.",
+      "category": "foundations",
+      "collection": "primitive",
+      "designSystem": null,
+      "implementation": "ui-sdk",
+      "tags": [
+        "ui-sdk",
+        "button",
+        "accessibility"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "props": [
+        {
+          "prop": "variant",
+          "type": "\"default\" | \"secondary\" | \"outline\" | \"ghost\" | \"destructive\" | \"link\"",
+          "description": "Semantic appearance.",
+          "default": "\"default\""
+        },
+        {
+          "prop": "size",
+          "type": "\"xs\" | \"sm\" | \"default\" | \"lg\" | \"icon\" | \"icon-xs\" | \"icon-sm\" | \"icon\" | \"icon-lg\"",
+          "description": "Text buttons and square icon buttons use 24, 28, 32, or 40 pixels. The minimum target is 44 pixels on touch-first devices.",
+          "default": "\"default\""
+        }
+      ],
+      "usage": "import { Button } from '@/components/navui/button'\n\nexport function Example() {\n  return <Button>Save changes</Button>\n}",
+      "notes": [
+        "UI SDK owns press, native form, pending, disabled, and render behavior. Icon-only controls require an accessible name."
+      ],
+      "documentationUrl": "https://navui.dev/components/button",
+      "markdownUrl": "https://navui.dev/docs/button.md",
+      "registryUrl": "https://navui.dev/r/button.json",
+      "previewUrl": "https://navui.dev/preview/components/button",
+      "install": "pnpm dlx shadcn@latest add @navui/button"
+    },
+    {
+      "id": "components/contribution-graph",
+      "name": "contribution-graph",
+      "title": "Contribution Graph",
+      "description": "A clean, accessible contribution calendar with built-in data normalization, keyboard navigation, day tooltips, and responsive latest-day visibility.",
+      "category": "data-display",
+      "collection": "custom",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [
+        "data display",
+        "analytics",
+        "github",
+        "accessibility",
+        "responsive"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [],
+      "props": [
+        {
+          "prop": "data",
+          "type": "ContributionGraphData",
+          "default": "-",
+          "description": "Daily { date, count } values. Intensity, total, and date range are calculated when omitted."
+        },
+        {
+          "prop": "emptyMessage",
+          "type": "string",
+          "default": "Contextual fallback message",
+          "description": "Message rendered when the daily data array is empty."
+        },
+        {
+          "prop": "title / description",
+          "type": "string / string",
+          "default": "Contribution activity / -",
+          "description": "Visible heading with optional supporting context."
+        },
+        {
+          "prop": "showHeader",
+          "type": "boolean",
+          "default": "true",
+          "description": "Hides the visible heading and total for compact embeds while preserving an accessible summary."
+        },
+        {
+          "prop": "className / figure props",
+          "type": "string / ComponentPropsWithoutRef<\"figure\">",
+          "default": "-",
+          "description": "Classes and native figure attributes, including aria-label, forwarded to the root."
+        }
+      ],
+      "usage": "import { ContributionGraph } from '@/components/navui/contribution-graph'\n\nexport function Example() {\n  return (\n    <ContributionGraph\n      aria-label=\"Project activity\"\n      data={{ days: [{ date: '2026-11-01', count: 3 }, { date: '2026-11-03', count: 7 }] }}\n    />\n  )\n}",
+      "notes": [
+        "Pass { date, count }; missing days and intensity are filled automatically.",
+        "Use arrow keys, Home, and End to review individual days. Counts are named in text as well as shown by intensity. Empty data renders a fallback."
+      ],
+      "documentationUrl": "https://navui.dev/components/contribution-graph",
+      "markdownUrl": "https://navui.dev/docs/contribution-graph.md",
+      "registryUrl": "https://navui.dev/r/contribution-graph.json",
+      "previewUrl": "https://navui.dev/preview/components/contribution-graph",
+      "install": "pnpm dlx shadcn@latest add @navui/contribution-graph"
+    },
+    {
+      "id": "components/dialog",
+      "name": "dialog",
+      "title": "Dialog",
+      "description": "A focused modal for reviewing details, editing information, and confirming actions.",
+      "category": "foundations",
+      "collection": "primitive",
+      "designSystem": null,
+      "implementation": "ui-sdk",
+      "tags": [
+        "ui-sdk",
+        "dialog",
+        "accessibility"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "props": [
+        {
+          "prop": "DialogHeader / DialogFooter",
+          "type": "Native div props",
+          "default": "—",
+          "description": "Lay out the title and description together, and group footer actions with consistent spacing."
+        }
+      ],
+      "usage": "import { Button } from \"@/components/navui/button\";\nimport {\n  Dialog, DialogBackdrop, DialogClose, DialogContent, DialogDescription,\n  DialogFooter, DialogHeader, DialogTitle, DialogTrigger,\n} from \"@/components/navui/dialog\";\n\nexport function ProjectDetails() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button />}>View project</DialogTrigger>\n      <DialogBackdrop />\n      <DialogContent className=\"grid gap-4\">\n        <DialogHeader>\n          <DialogTitle>Launch dashboard</DialogTitle>\n          <DialogDescription>The project is ready for release review.</DialogDescription>\n        </DialogHeader>\n        <DialogFooter>\n          <DialogClose render={<Button variant=\"outline\" />}>Done</DialogClose>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n}",
+      "notes": [
+        "Give the dialog a clear title and include a visible close action. Icon-only close buttons need an accessible name."
+      ],
+      "documentationUrl": "https://navui.dev/components/dialog",
+      "markdownUrl": "https://navui.dev/docs/dialog.md",
+      "registryUrl": "https://navui.dev/r/dialog.json",
+      "previewUrl": "https://navui.dev/preview/components/dialog",
+      "install": "pnpm dlx shadcn@latest add @navui/dialog"
+    },
+    {
+      "id": "components/magnetic-button",
+      "name": "magnetic-button",
+      "title": "Magnetic Button",
+      "description": "A shadcn-compatible button that subtly follows the cursor using spring-based motion.",
+      "category": "buttons",
+      "collection": "custom",
+      "designSystem": null,
+      "implementation": "ui-sdk",
+      "tags": [
+        "interactive",
+        "motion",
+        "cursor",
+        "animation"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "motion",
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17"
+      ],
+      "registryDependencies": [
+        "@navui/button"
+      ],
+      "props": [
+        {
+          "prop": "movement",
+          "type": "number",
+          "default": "6",
+          "description": "How far (in px) the button drifts toward the cursor on hover."
+        },
+        {
+          "prop": "wrapperClassName",
+          "type": "string",
+          "default": "-",
+          "description": "Classes applied to the animated wrapper without changing button styles."
+        },
+        {
+          "prop": "springOptions",
+          "type": "SpringOptions",
+          "default": "{ stiffness: 180, damping: 10, mass: 0.5 }",
+          "description": "Custom Motion spring configuration for cursor movement and settling."
+        },
+        {
+          "prop": "...props",
+          "type": "React.ComponentProps<typeof Button>",
+          "default": "-",
+          "description": "The complete shadcn Button API, including variant, size, render, refs, event handlers, disabled, and native button props."
+        }
+      ],
+      "usage": "import { MagneticButton } from '@/components/navui/magnetic-button'\n\nexport function Example() {\n  return <MagneticButton movement={8} variant=\"outline\" render={<a href=\"/docs\" />}>Documentation</MagneticButton>\n}",
+      "notes": [
+        "Pointer enhancement over canonical NavUI Button. Disabled and reduced-motion states return the wrapper to its origin.",
+        "Breaking change: use render instead of asChild. Button callbacks, refs, form props, pending, and disabled semantics use the installed SDK."
+      ],
+      "documentationUrl": "https://navui.dev/components/magnetic-button",
+      "markdownUrl": "https://navui.dev/docs/magnetic-button.md",
+      "registryUrl": "https://navui.dev/r/magnetic-button.json",
+      "previewUrl": "https://navui.dev/preview/components/magnetic-button",
+      "install": "pnpm dlx shadcn@latest add @navui/magnetic-button"
+    },
+    {
+      "id": "components/proximity-nav",
+      "name": "proximity-nav",
+      "title": "Proximity Nav",
+      "description": "A route-aware sidebar navigation whose guide lines stretch toward the pointer, with controlled active state and a navigation-free preview mode.",
+      "category": "interactive",
+      "collection": "custom",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [
+        "interactive",
+        "navigation",
+        "docs",
+        "motion",
+        "accessibility"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "props": [
+        {
+          "prop": "items",
+          "type": "readonly ProximityNavItem[]",
+          "default": "-",
+          "description": "Navigation entries containing a title and destination href."
+        },
+        {
+          "prop": "activeHref",
+          "type": "string",
+          "default": "defaultActiveHref / first item",
+          "description": "Controlled active destination. When omitted, selection starts at defaultActiveHref or the first item."
+        },
+        {
+          "prop": "defaultActiveHref",
+          "type": "string",
+          "default": "First item href",
+          "description": "Initial active destination for the navigation-free, uncontrolled preview mode."
+        },
+        {
+          "prop": "preventNavigation",
+          "type": "boolean",
+          "default": "false",
+          "description": "Prevents route changes and prefetching so clicks can demonstrate active state in an embedded preview."
+        },
+        {
+          "prop": "onActiveHrefChange",
+          "type": "(href: string) => void",
+          "default": "-",
+          "description": "Called when an item is selected, for controlled state, analytics, or custom navigation behavior."
+        },
+        {
+          "prop": "label",
+          "type": "string",
+          "default": "\"Navigation\"",
+          "description": "Accessible label for the nav landmark."
+        },
+        {
+          "prop": "className",
+          "type": "string",
+          "default": "-",
+          "description": "Classes merged onto the navigation container."
+        }
+      ],
+      "usage": "import { ProximityNav } from '@/components/navui/proximity-nav'\n\nconst items = [\n  { title: 'Introduction', href: '/docs/introduction' },\n  { title: 'Installation', href: '/docs/installation' },\n  { title: 'Components', href: '/docs/components' },\n]\n\nexport function DocsSidebar() {\n  return <ProximityNav items={items} label=\"Documentation\" />\n}",
+      "notes": [
+        "Framework-independent native links. Pass activeHref from your router for route tracking. preventNavigation demonstrates local selection. Pointer and focus effects respect reduced motion."
+      ],
+      "documentationUrl": "https://navui.dev/components/proximity-nav",
+      "markdownUrl": "https://navui.dev/docs/proximity-nav.md",
+      "registryUrl": "https://navui.dev/r/proximity-nav.json",
+      "previewUrl": "https://navui.dev/preview/components/proximity-nav",
+      "install": "pnpm dlx shadcn@latest add @navui/proximity-nav"
+    },
+    {
+      "id": "components/rail-nav",
+      "name": "rail-nav",
+      "title": "Rail Nav",
+      "description": "A compact motion rail that preserves its line-to-link reveal while supporting anchors, application routes, custom observer targets, and controlled state.",
+      "category": "interactive",
+      "collection": "custom",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [
+        "interactive",
+        "navigation",
+        "docs",
+        "motion",
+        "accessibility"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@radix-ui/react-use-controllable-state",
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "props": [
+        {
+          "prop": "RailNav",
+          "type": "React.ComponentProps<\"aside\"> & RailNavProps",
+          "default": "trackActive: true; defaultExpanded: false",
+          "description": "Responsive rail with native aside props, the original reveal motion, and controlled active/expanded state."
+        },
+        {
+          "prop": "items",
+          "type": "readonly RailNavItem[]",
+          "default": "-",
+          "description": "Navigation entries with React labels, any link href, optional heading depth, tracking targets, classes, and click handlers."
+        },
+        {
+          "prop": "value / defaultValue / onValueChange",
+          "type": "string / string / (value: string) => void",
+          "default": "First item href",
+          "description": "Controlled or uncontrolled active navigation value for anchors and application routes."
+        },
+        {
+          "prop": "expanded / defaultExpanded / onExpandedChange",
+          "type": "boolean / boolean / (expanded: boolean) => void",
+          "default": "false",
+          "description": "Controlled or uncontrolled expansion without changing the original hover and focus animation."
+        },
+        {
+          "prop": "trackActive / observerOptions",
+          "type": "boolean / IntersectionObserverInit",
+          "default": "true / tuned viewport margins",
+          "description": "Optional section tracking with configurable IntersectionObserver behavior and per-item selectors."
+        },
+        {
+          "prop": "preventNavigation",
+          "type": "boolean",
+          "default": "false",
+          "description": "Keeps selection local for embedded previews while preserving controlled active state."
+        },
+        {
+          "prop": "touchToggle",
+          "type": "boolean",
+          "default": "false",
+          "description": "Adds a compact explicit disclosure control for touch-first layouts."
+        }
+      ],
+      "usage": "import { RailNav } from '@/components/navui/rail-nav'\n\nconst items = [\n  { label: 'Introduction', href: '#introduction' },\n  { label: 'Installation', href: '#installation' },\n  { label: 'Usage', href: '#usage' },\n]\n\nexport function Example() {\n  return (\n    <RailNav\n      items={items}\n      label=\"On this page\"\n      className=\"fixed top-28 right-8\"\n    />\n  )\n}",
+      "notes": [
+        "Hover or keyboard focus expands the rail. Native anchors, controlled selection, optional scroll tracking, and reduced motion are preserved. Items without depth keep the original indicator lengths. Responsive visibility is left to the consumer."
+      ],
+      "documentationUrl": "https://navui.dev/components/rail-nav",
+      "markdownUrl": "https://navui.dev/docs/rail-nav.md",
+      "registryUrl": "https://navui.dev/r/rail-nav.json",
+      "previewUrl": "https://navui.dev/preview/components/rail-nav",
+      "install": "pnpm dlx shadcn@latest add @navui/rail-nav"
+    },
+    {
+      "id": "components/tabs",
+      "name": "tabs",
+      "title": "Tabs",
+      "description": "Switch between related views with filled or underline tabs in either orientation.",
+      "category": "foundations",
+      "collection": "primitive",
+      "designSystem": null,
+      "implementation": "ui-sdk",
+      "tags": [
+        "ui-sdk",
+        "tabs",
+        "accessibility"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "props": [
+        {
+          "prop": "TabsList variant",
+          "type": "\"filled\" | \"underline\"",
+          "default": "\"filled\"",
+          "description": "Sets the tab list’s visual treatment. An optional TabsIndicator follows the selected tab in either orientation."
+        }
+      ],
+      "usage": "import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from \"@/components/navui/tabs\";\n\nexport function ProjectTabs() {\n  return (\n    <Tabs defaultValue=\"overview\">\n      <TabsList variant=\"underline\" aria-label=\"Project\">\n        <TabsTab value=\"overview\">Overview</TabsTab>\n        <TabsTab value=\"activity\">Activity</TabsTab>\n        <TabsIndicator />\n      </TabsList>\n      <TabsPanel value=\"overview\">The dashboard is ready for review.</TabsPanel>\n      <TabsPanel value=\"activity\">The staging build passed its checks.</TabsPanel>\n    </Tabs>\n  );\n}",
+      "notes": [
+        "Give the list an accessible name and mark decorative tab icons aria-hidden."
+      ],
+      "documentationUrl": "https://navui.dev/components/tabs",
+      "markdownUrl": "https://navui.dev/docs/tabs.md",
+      "registryUrl": "https://navui.dev/r/tabs.json",
+      "previewUrl": "https://navui.dev/preview/components/tabs",
+      "install": "pnpm dlx shadcn@latest add @navui/tabs"
+    },
+    {
+      "id": "components/field",
+      "name": "field",
+      "title": "Field",
+      "description": "Connect form controls to labels, supporting text, and validation feedback.",
+      "category": "forms",
+      "collection": "primitive",
+      "designSystem": null,
+      "implementation": "ui-sdk",
+      "tags": [
+        "ui-sdk",
+        "forms",
+        "field",
+        "accessibility"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "import { Field, FieldDescription, FieldLabel } from \"@/components/navui/field\";\nimport { Input } from \"@/components/navui/input\";\n\nexport function ReportEmail() {\n  return (\n    <Field name=\"email\">\n      <FieldLabel>Report email</FieldLabel>\n      <Input type=\"email\" autoComplete=\"email\" />\n      <FieldDescription>Weekly activity reports go to this address.</FieldDescription>\n    </Field>\n  );\n}",
+      "notes": [
+        "Use one control per Field so the label, description, and errors describe the same input.",
+        "Group related controls with FieldSet and a FieldLegend that names the group."
+      ],
+      "documentationUrl": "https://navui.dev/components/field",
+      "markdownUrl": "https://navui.dev/docs/field.md",
+      "registryUrl": "https://navui.dev/r/field.json",
+      "previewUrl": "https://navui.dev/preview/components/field",
+      "install": "pnpm dlx shadcn@latest add @navui/field"
+    },
+    {
+      "id": "components/input",
+      "name": "input",
+      "title": "Input",
+      "description": "A native input that pairs with Field and matches Button’s four control sizes.",
+      "category": "forms",
+      "collection": "primitive",
+      "designSystem": null,
+      "implementation": "ui-sdk",
+      "tags": [
+        "ui-sdk",
+        "forms",
+        "input",
+        "accessibility"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "props": [
+        {
+          "prop": "controlSize",
+          "type": "\"xs\" | \"sm\" | \"default\" | \"lg\" | \"icon\"",
+          "default": "\"default\"",
+          "description": "Sets the input height to 24, 28, 32, or 40 pixels. Match Button and SelectTrigger’s size prop to align them. The native numeric size attribute remains available."
+        }
+      ],
+      "usage": "import { Input } from \"@/components/navui/input\";\n\nexport function WorkEmail() {\n  return (\n    <Input\n      name=\"email\"\n      aria-label=\"Work email\"\n      type=\"email\"\n      autoComplete=\"email\"\n      placeholder=\"you@example.com\"\n    />\n  );\n}",
+      "notes": [
+        "Give each input a visible label where possible. A placeholder is only a hint.",
+        "Use readOnly for values people may need to focus, copy, or submit. Use disabled to exclude a control from keyboard navigation and form submission."
+      ],
+      "documentationUrl": "https://navui.dev/components/input",
+      "markdownUrl": "https://navui.dev/docs/input.md",
+      "registryUrl": "https://navui.dev/r/input.json",
+      "previewUrl": "https://navui.dev/preview/components/input",
+      "install": "pnpm dlx shadcn@latest add @navui/input"
+    },
+    {
+      "id": "components/select",
+      "name": "select",
+      "title": "Select",
+      "description": "Composable typed single and multiple selection with SDK keyboard and form behavior.",
+      "category": "forms",
+      "collection": "primitive",
+      "designSystem": null,
+      "implementation": "ui-sdk",
+      "tags": [
+        "ui-sdk",
+        "forms",
+        "select",
+        "accessibility"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "props": [
+        {
+          "prop": "size",
+          "type": "\"xs\" | \"sm\" | \"default\" | \"lg\" | \"icon\"",
+          "default": "\"default\"",
+          "description": "Set on SelectTrigger to match Button and Input at 24, 28, 32, or 40 pixels."
+        }
+      ],
+      "usage": "\"use client\";\nimport {\n  Select,\n  SelectTrigger,\n  SelectValue,\n  SelectContent,\n  SelectGroup,\n  SelectItem,\n  SelectItemIndicator,\n} from \"@/components/navui/select\";\nimport {\n  Field,\n  FieldLabel,\n} from \"@/components/navui/field\";\nimport { CheckIcon, ChevronDownIcon } from \"lucide-react\";\nconst regions = [\"Canada\", \"Europe\", \"United States\"];\nexport default function Example() {\n  return (\n    <Field className=\"w-full max-w-sm p-6\">\n      <FieldLabel>Region</FieldLabel>\n      <Select items={regions} defaultValue=\"Canada\">\n        <SelectTrigger>\n          <SelectValue />\n          <ChevronDownIcon aria-hidden=\"true\" />\n        </SelectTrigger>\n        <SelectContent sideOffset={6}>\n          <SelectGroup>\n            {regions.map((value) => (\n              <SelectItem key={value} value={value}>\n                {value}\n                <SelectItemIndicator>\n                  <CheckIcon aria-hidden=\"true\" />\n                </SelectItemIndicator>\n              </SelectItem>\n            ))}\n          </SelectGroup>\n        </SelectContent>\n      </Select>\n    </Field>\n  );\n}\n",
+      "notes": [
+        "Use a visible associated label. Field wires labels, descriptions and visible errors without manual IDs.",
+        "Validation policy belongs to the consuming form. Reset is native; controlled controls reset their state in the consuming form.",
+        "Styles use neutral semantic tokens. Motion is CSS only and gated by prefers-reduced-motion."
+      ],
+      "documentationUrl": "https://navui.dev/components/select",
+      "markdownUrl": "https://navui.dev/docs/select.md",
+      "registryUrl": "https://navui.dev/r/select.json",
+      "previewUrl": "https://navui.dev/preview/components/select",
+      "install": "pnpm dlx shadcn@latest add @navui/select"
+    },
+    {
+      "id": "components/checkbox",
+      "name": "checkbox",
+      "title": "Checkbox",
+      "description": "A styled checkbox with checked, mixed, required and native form states.",
+      "category": "forms",
+      "collection": "primitive",
+      "designSystem": null,
+      "implementation": "ui-sdk",
+      "tags": [
+        "ui-sdk",
+        "forms",
+        "checkbox",
+        "accessibility"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "import { Checkbox } from \"@/components/navui/checkbox\";\nimport { Field, FieldLabel } from \"@/components/navui/field\";\n\nexport function DeploymentNotifications() {\n  return (\n    <Field name=\"deployments\" className=\"min-h-8 flex-row items-center gap-3 pointer-coarse:min-h-11\">\n      <Checkbox value=\"enabled\" />\n      <FieldLabel>Deployment notifications</FieldLabel>\n    </Field>\n  );\n}",
+      "notes": [
+        "Use a visible label and place supporting text in FieldDescription.",
+        "Use UI SDK’s parent checkbox to expose mixed state and select the group with one action."
+      ],
+      "documentationUrl": "https://navui.dev/components/checkbox",
+      "markdownUrl": "https://navui.dev/docs/checkbox.md",
+      "registryUrl": "https://navui.dev/r/checkbox.json",
+      "previewUrl": "https://navui.dev/preview/components/checkbox",
+      "install": "pnpm dlx shadcn@latest add @navui/checkbox"
+    },
+    {
+      "id": "components/switch",
+      "name": "switch",
+      "title": "Switch",
+      "description": "A compact on/off setting with labelled, disabled and native form behavior.",
+      "category": "forms",
+      "collection": "primitive",
+      "designSystem": null,
+      "implementation": "ui-sdk",
+      "tags": [
+        "ui-sdk",
+        "forms",
+        "switch",
+        "accessibility"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "import { Switch } from \"@/components/navui/switch\";\nimport { Field, FieldLabel } from \"@/components/navui/field\";\n\nexport function EmailNotifications() {\n  return (\n    <Field name=\"notifications\" className=\"min-h-8 flex-row items-center gap-3 pointer-coarse:min-h-11\">\n      <FieldLabel>Email notifications</FieldLabel>\n      <Switch value=\"enabled\" />\n    </Field>\n  );\n}",
+      "notes": [
+        "Use a visible label that describes the setting in both states."
+      ],
+      "documentationUrl": "https://navui.dev/components/switch",
+      "markdownUrl": "https://navui.dev/docs/switch.md",
+      "registryUrl": "https://navui.dev/r/switch.json",
+      "previewUrl": "https://navui.dev/preview/components/switch",
+      "install": "pnpm dlx shadcn@latest add @navui/switch"
+    },
+    {
+      "id": "components/textarea",
+      "name": "textarea",
+      "title": "Textarea",
+      "description": "A native multiline control for messages, notes, and descriptions.",
+      "category": "forms",
+      "collection": "primitive",
+      "designSystem": null,
+      "implementation": "ui-sdk",
+      "tags": [
+        "ui-sdk",
+        "forms",
+        "accessibility"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "import { Textarea } from \"@/components/navui/textarea\";\n\nexport default function Example() {\n  return (\n    <Textarea\n      aria-label=\"Message\"\n      placeholder=\"Write a message…\"\n      className=\"w-full max-w-sm\"\n    />\n  );\n}\n",
+      "notes": [
+        "Name the textarea with FieldLabel or aria-label. Install NavUI Field and Button for the composed examples.",
+        "Native rows, maxLength, required, autoResize, render, and change cancellation use the inherited SDK API."
+      ],
+      "documentationUrl": "https://navui.dev/components/textarea",
+      "markdownUrl": "https://navui.dev/docs/textarea.md",
+      "registryUrl": "https://navui.dev/r/textarea.json",
+      "previewUrl": "https://navui.dev/preview/components/textarea",
+      "install": "pnpm dlx shadcn@latest add @navui/textarea"
+    },
+    {
+      "id": "components/radio-group",
+      "name": "radio-group",
+      "title": "Radio Group",
+      "description": "Visible single-choice options with keyboard navigation and native form participation.",
+      "category": "forms",
+      "collection": "primitive",
+      "designSystem": null,
+      "implementation": "ui-sdk",
+      "tags": [
+        "ui-sdk",
+        "forms",
+        "accessibility"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "\"use client\";\nimport { Radio, RadioGroup } from \"@/components/navui/radio-group\";\nimport { FieldSet, FieldLegend } from \"@/components/navui/field\";\nimport { useId } from \"react\";\n\nexport default function Example() {\n  const id = useId();\n  return (\n    <FieldSet className=\"w-full max-w-sm\">\n      <FieldLegend id={id}>Notification frequency</FieldLegend>\n      <RadioGroup name=\"frequency\" aria-labelledby={id} defaultValue=\"Daily\">\n        {[\"Instant\", \"Daily\", \"Weekly\"].map((value) => (\n          <label\n            key={value}\n            className=\"flex min-h-11 w-fit items-center gap-3 text-[13px]\"\n          >\n            <Radio value={value} />\n            {value}\n          </label>\n        ))}\n      </RadioGroup>\n    </FieldSet>\n  );\n}\n",
+      "notes": [
+        "Use FieldSet and FieldLegend to name related choices. Each radio needs its own accessible label. Install NavUI Field for these examples.",
+        "Arrow keys select enabled options. Read-only groups keep their value submitted; disabled groups submit nothing."
+      ],
+      "documentationUrl": "https://navui.dev/components/radio-group",
+      "markdownUrl": "https://navui.dev/docs/radio-group.md",
+      "registryUrl": "https://navui.dev/r/radio-group.json",
+      "previewUrl": "https://navui.dev/preview/components/radio-group",
+      "install": "pnpm dlx shadcn@latest add @navui/radio-group"
+    },
+    {
+      "id": "components/combobox",
+      "name": "combobox",
+      "title": "Combobox",
+      "description": "Search an option collection and select one or several values.",
+      "category": "forms",
+      "collection": "primitive",
+      "designSystem": null,
+      "implementation": "ui-sdk",
+      "tags": [
+        "ui-sdk",
+        "forms",
+        "accessibility"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "\"use client\";\nimport {\n  Combobox,\n  ComboboxLabel,\n  ComboboxInput,\n  ComboboxTrigger,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxList,\n  ComboboxItem,\n  ComboboxItemIndicator,\n} from \"@/components/navui/combobox\";\nimport { CheckIcon, ChevronDownIcon } from \"lucide-react\";\n\nconst frameworks = [\n  \"Next.js\",\n  \"Astro\",\n  \"SvelteKit\",\n  \"Nuxt\",\n  \"React Router\",\n  \"SolidStart\",\n];\nexport default function Example() {\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-1.5\">\n      <Combobox items={frameworks} name=\"framework\">\n        <ComboboxLabel>Framework</ComboboxLabel>\n        <div className=\"flex gap-2\">\n          <ComboboxInput placeholder=\"Search frameworks…\" />\n          <ComboboxTrigger aria-label=\"Show frameworks\">\n            <ChevronDownIcon aria-hidden=\"true\" />\n          </ComboboxTrigger>\n        </div>\n        <ComboboxContent sideOffset={6}>\n          <ComboboxEmpty>No frameworks found.</ComboboxEmpty>\n          <ComboboxList>\n            {(state) =>\n              state.items\n                .filter((entry) => typeof entry === \"string\")\n                .map((value) => (\n                  <ComboboxItem key={value} value={value}>\n                    {value}\n                    <ComboboxItemIndicator keepMounted>\n                      <CheckIcon aria-hidden=\"true\" />\n                    </ComboboxItemIndicator>\n                  </ComboboxItem>\n                ))\n            }\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n    </div>\n  );\n}\n",
+      "notes": [
+        "Name the input with ComboboxLabel or FieldLabel. Install NavUI Field and Lucide icons for the composed examples.",
+        "Pass items to the root for server-rendered labels, then render styled ComboboxItem parts from the list’s filtered state.items. Items, filtering, focus, selection, and popup presence belong to UI SDK.",
+        "Arrow keys move through enabled options; Enter selects and Escape closes. Multiple selection supports chips and keyboard removal."
+      ],
+      "documentationUrl": "https://navui.dev/components/combobox",
+      "markdownUrl": "https://navui.dev/docs/combobox.md",
+      "registryUrl": "https://navui.dev/r/combobox.json",
+      "previewUrl": "https://navui.dev/preview/components/combobox",
+      "install": "pnpm dlx shadcn@latest add @navui/combobox"
+    },
+    {
+      "id": "components/popover",
+      "name": "popover",
+      "title": "Popover",
+      "description": "A compact floating surface for focused settings and contextual editing.",
+      "category": "overlays",
+      "collection": "primitive",
+      "designSystem": null,
+      "implementation": "ui-sdk",
+      "tags": [
+        "ui-sdk",
+        "overlay",
+        "accessibility",
+        "popover"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "import { Button } from \"@/components/navui/button\";\nimport { Popover, PopoverTrigger, PopoverContent, PopoverTitle, PopoverDescription } from \"@/components/navui/popover\";\n\nexport function Preferences() {\n  return <Popover>\n    <PopoverTrigger render={<Button variant=\"outline\" />}>Preferences</PopoverTrigger>\n    <PopoverContent><PopoverTitle>Preferences</PopoverTitle><PopoverDescription>Choose how your workspace looks.</PopoverDescription></PopoverContent>\n  </Popover>;\n}",
+      "notes": [
+        "Name interactive content with PopoverTitle and keep its description concise. SDK owns focus entry, Escape, positioning and focus return.",
+        "Compose triggers and close controls with Button using render. All examples use NavUI Button; preferences also use Field and Switch.",
+        "Content defaults to a 6px gap and start alignment. Its origin-aware transition follows SDK presence and is disabled under reduced motion."
+      ],
+      "documentationUrl": "https://navui.dev/components/popover",
+      "markdownUrl": "https://navui.dev/docs/popover.md",
+      "registryUrl": "https://navui.dev/r/popover.json",
+      "previewUrl": "https://navui.dev/preview/components/popover",
+      "install": "pnpm dlx shadcn@latest add @navui/popover"
+    },
+    {
+      "id": "components/tooltip",
+      "name": "tooltip",
+      "title": "Tooltip",
+      "description": "A concise hint for pointer and keyboard users, with subtle directional feedback.",
+      "category": "overlays",
+      "collection": "primitive",
+      "designSystem": null,
+      "implementation": "ui-sdk",
+      "tags": [
+        "ui-sdk",
+        "overlay",
+        "accessibility",
+        "tooltip"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "import { Button } from \"@/components/navui/button\";\nimport { Tooltip, TooltipTrigger, TooltipContent } from \"@/components/navui/tooltip\";\n\nexport function Hint() {\n  return <Tooltip>\n    <TooltipTrigger render={<Button variant=\"outline\" />}>Export</TooltipTrigger>\n    <TooltipContent>Download the current view</TooltipContent>\n  </Tooltip>;\n}",
+      "notes": [
+        "Keep tooltip text brief and non-interactive. Use a Popover for links, forms or longer content.",
+        "Name icon-only triggers explicitly. For disabled-action explanations, compose a focusableWhenDisabled Button; native disabled buttons cannot receive keyboard focus.",
+        "Tooltip shortcuts are hints; the consuming application binds the action. The shortcut example does both.",
+        "Content fades and moves four pixels toward its positioned side; reduced motion removes the transition."
+      ],
+      "documentationUrl": "https://navui.dev/components/tooltip",
+      "markdownUrl": "https://navui.dev/docs/tooltip.md",
+      "registryUrl": "https://navui.dev/r/tooltip.json",
+      "previewUrl": "https://navui.dev/preview/components/tooltip",
+      "install": "pnpm dlx shadcn@latest add @navui/tooltip"
+    },
+    {
+      "id": "components/menu",
+      "name": "menu",
+      "title": "Menu",
+      "description": "Action menus with grouped commands, selectable settings and nested navigation.",
+      "category": "overlays",
+      "collection": "primitive",
+      "designSystem": null,
+      "implementation": "ui-sdk",
+      "tags": [
+        "ui-sdk",
+        "overlay",
+        "accessibility",
+        "menu"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "\"use client\";\nimport { Button } from \"@/components/navui/button\";\nimport { Menu, MenuTrigger, MenuContent, MenuGroup, MenuItem } from \"@/components/navui/menu\";\n\nexport function Actions() {\n  return <Menu onAction={value => console.log(value)}>\n    <MenuTrigger render={<Button variant=\"outline\" />}>Actions</MenuTrigger>\n    <MenuContent><MenuGroup><MenuItem value=\"rename\">Rename</MenuItem><MenuItem value=\"duplicate\">Duplicate</MenuItem></MenuGroup></MenuContent>\n  </Menu>;\n}",
+      "notes": [
+        "Use MenuItem for actions, MenuCheckboxItem for independent settings, and MenuRadioGroup for one choice. Disabled items remain focusable for discovery but cannot run. SDK owns keyboard movement, typeahead, selection and focus return.",
+        "Compose triggers with NavUI Button through render. Icons in the examples use Lucide.",
+        "Return a Promise from onAction or onSelect for SDK pending/error behavior. Keep destructive confirmation in the consuming application.",
+        "Use the styled parts for NavUI appearance. A data-only SDK menu renders bare parts. Presence transitions and item highlighting respect reduced motion."
+      ],
+      "documentationUrl": "https://navui.dev/components/menu",
+      "markdownUrl": "https://navui.dev/docs/menu.md",
+      "registryUrl": "https://navui.dev/r/menu.json",
+      "previewUrl": "https://navui.dev/preview/components/menu",
+      "install": "pnpm dlx shadcn@latest add @navui/menu"
+    },
+    {
+      "id": "components/accordion",
+      "name": "accordion",
+      "title": "Accordion",
+      "description": "Expandable sections for product questions, setup guides and grouped settings.",
+      "category": "layout",
+      "collection": "primitive",
+      "designSystem": null,
+      "implementation": "ui-sdk",
+      "tags": [
+        "ui-sdk",
+        "accessibility",
+        "accordion"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "import { Accordion, AccordionItem, AccordionHeader, AccordionTrigger, AccordionPanel } from \"@/components/navui/accordion\";\n\nexport function Questions() {\n  return <Accordion defaultValue={[\"project\"]}>\n    <AccordionItem value=\"project\">\n      <AccordionHeader><AccordionTrigger>What belongs in a project?</AccordionTrigger></AccordionHeader>\n      <AccordionPanel>Keep related work and handoff notes together.</AccordionPanel>\n    </AccordionItem>\n  </Accordion>;\n}",
+      "notes": [
+        "The SDK value is always an array, including single expansion. Use multiple for independent panels, and collapsible=false when one panel must remain open.",
+        "AccordionHeader renders h3; use render to choose a heading level appropriate to your document. Triggers support Tab, Enter and Space. The installed SDK deliberately does not implement Arrow/Home/End navigation for Accordion.",
+        "Root, item and trigger disabled states remain focusable for discovery. onValueChange and item onOpenChange supply details.cancel(); controlled state stays in the consuming application.",
+        "Panel height uses --accordion-panel-height with SDK starting/ending presence attributes. keepMounted preserves fields while closed; reduced motion removes transitions. The chevron is decorative."
+      ],
+      "documentationUrl": "https://navui.dev/components/accordion",
+      "markdownUrl": "https://navui.dev/docs/accordion.md",
+      "registryUrl": "https://navui.dev/r/accordion.json",
+      "previewUrl": "https://navui.dev/preview/components/accordion",
+      "install": "pnpm dlx shadcn@latest add @navui/accordion"
+    },
+    {
+      "id": "components/slider",
+      "name": "slider",
+      "title": "Slider",
+      "description": "Adjust a number or range with accessible thumbs, keyboard controls and native form values.",
+      "category": "forms",
+      "collection": "primitive",
+      "designSystem": null,
+      "implementation": "ui-sdk",
+      "tags": [
+        "ui-sdk",
+        "accessibility",
+        "slider"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "import { Slider, SliderControl, SliderTrack, SliderIndicator, SliderThumb, SliderValue } from \"@/components/navui/slider\";\n\nexport function Volume() {\n  return <Slider defaultValue={60} aria-label=\"Volume\">\n    <SliderValue />\n    <SliderControl><SliderTrack>\n      <SliderIndicator /><SliderThumb aria-label=\"Volume\" />\n    </SliderTrack></SliderControl>\n  </Slider>;\n}",
+      "notes": [
+        "Name a single thumb through FieldLabel or aria-label. For ranges, name the group and each indexed thumb separately. Field-based examples use NavUI Field.",
+        "Scalar values stay numbers and ranges stay arrays. Use value/onValueChange for controlled state or defaultValue for uncontrolled state. details.cancel() can veto a change; onValueCommit reports the end of an interaction.",
+        "The native range input inside each thumb owns focus. Arrow keys, Shift/largeStep, Page Up/Down and Home/End are SDK-owned, including RTL and vertical behavior. The thumb uses a rounded 2px has-focus-visible ring.",
+        "Disabled sliders are not focusable or submitted. Read-only sliders remain focusable and submitted. Named scalar values submit as numbers and ranges as start/end strings; uncontrolled defaults reset through SDK.",
+        "The thin track and 16px thumb remain visually compact. The shared control is 32px high, or 44px on coarse pointers, with reserved endpoint space. SDK nearest-thumb handling stays intact without overlapping pseudo-element thumb targets. Thumb positions never transition during dragging; only the optional hint animates."
+      ],
+      "documentationUrl": "https://navui.dev/components/slider",
+      "markdownUrl": "https://navui.dev/docs/slider.md",
+      "registryUrl": "https://navui.dev/r/slider.json",
+      "previewUrl": "https://navui.dev/preview/components/slider",
+      "install": "pnpm dlx shadcn@latest add @navui/slider"
+    },
+    {
+      "id": "components/toolbar",
+      "name": "toolbar",
+      "title": "Toolbar",
+      "description": "A shared keyboard focus order for grouped actions, toggles, and fields.",
+      "category": "foundations",
+      "collection": "primitive",
+      "designSystem": null,
+      "implementation": "ui-sdk",
+      "tags": [
+        "ui-sdk",
+        "keyboard",
+        "css-motion"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17"
+      ],
+      "registryDependencies": [
+        "@navui/button"
+      ],
+      "props": [],
+      "usage": "import { Toolbar, ToolbarButton } from \"@/components/navui/toolbar\";\nexport function Example() {\n  return <Toolbar aria-label=\"Document\"><ToolbarButton onClick={() => {}}>Save draft</ToolbarButton></Toolbar>;\n}",
+      "notes": [
+        "UI SDK owns one tab stop, arrow navigation, orientation, disabled discovery, and cancellation. Render inputs and links through the appropriate toolbar parts.",
+        "Compose Tooltip with icon-only controls and keep accessible names explicit."
+      ],
+      "documentationUrl": "https://navui.dev/components/toolbar",
+      "markdownUrl": "https://navui.dev/docs/toolbar.md",
+      "registryUrl": "https://navui.dev/r/toolbar.json",
+      "previewUrl": "https://navui.dev/preview/components/toolbar",
+      "install": "pnpm dlx shadcn@latest add @navui/toolbar"
+    },
+    {
+      "id": "components/toggle",
+      "name": "toggle",
+      "title": "Toggle",
+      "description": "Pressed-state actions with consistent geometry, grouped selection, and quiet tactile feedback.",
+      "category": "foundations",
+      "collection": "primitive",
+      "designSystem": null,
+      "implementation": "ui-sdk",
+      "tags": [
+        "ui-sdk",
+        "keyboard",
+        "css-motion"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17"
+      ],
+      "registryDependencies": [],
+      "props": [
+        {
+          "prop": "size",
+          "type": "\"xs\" | \"sm\" | \"default\" | \"lg\" | \"icon\"",
+          "default": "\"default\"",
+          "description": "Shared 24/28/32/40px visuals and a 32px icon control; coarse-pointer hit areas reserve surrounding space."
+        }
+      ],
+      "usage": "import { ToggleGroup, Toggle } from \"@/components/navui/toggle\";\nexport function Example() {\n  return <ToggleGroup multiple aria-label=\"Text style\"><Toggle value=\"bold\">Bold</Toggle><Toggle value=\"italic\">Italic</Toggle></ToggleGroup>;\n}",
+      "notes": [
+        "Arrow keys move focus; Enter or Space changes the pressed state. SDK owns selection and cancelable changes.",
+        "The default CSS press and state transitions respect reduced motion. Coarse-pointer targets reserve space for 44px hit areas while preserving the visible geometry."
+      ],
+      "documentationUrl": "https://navui.dev/components/toggle",
+      "markdownUrl": "https://navui.dev/docs/toggle.md",
+      "registryUrl": "https://navui.dev/r/toggle.json",
+      "previewUrl": "https://navui.dev/preview/components/toggle",
+      "install": "pnpm dlx shadcn@latest add @navui/toggle"
+    },
+    {
+      "id": "components/rich-text-editor",
+      "name": "rich-text-editor",
+      "title": "Rich Text Editor",
+      "description": "A single editable surface with selection-aware formatting, safe links, and undo and redo.",
+      "category": "composition",
+      "collection": "custom",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [
+        "contenteditable",
+        "formatting",
+        "text",
+        "keyboard",
+        "links"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "react-dom"
+      ],
+      "registryDependencies": [
+        "@navui/toolbar",
+        "@navui/toggle",
+        "@navui/tooltip",
+        "@navui/input",
+        "@navui/button"
+      ],
+      "props": [
+        {
+          "prop": "defaultValue",
+          "type": "string | readonly TextRun[]",
+          "default": "\"\"",
+          "description": "Initial plain text or runs with optional marks and links."
+        },
+        {
+          "prop": "onValueChange",
+          "type": "(value: RichTextValue) => void",
+          "default": "—",
+          "description": "Receives plain text, normalized runs, and sanitized HTML."
+        },
+        {
+          "prop": "readOnly / disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Read-only keeps the text focusable. Disabled removes it from the tab order."
+        },
+        {
+          "prop": "placeholder",
+          "type": "string",
+          "default": "\"Write something…\"",
+          "description": "Hint shown when the editor is empty."
+        },
+        {
+          "prop": "id / className",
+          "type": "string",
+          "default": "—",
+          "description": "Identify the text field or style its wrapper."
+        },
+        {
+          "prop": "aria-label / aria-labelledby",
+          "type": "string",
+          "default": "\"Rich text editor\"",
+          "description": "Provide an accessible name or reference a visible label."
+        }
+      ],
+      "usage": "\"use client\";\n\nimport { useId } from \"react\";\nimport { RichTextEditor } from \"@/components/navui/rich-text-editor\";\n\nexport default function Example() {\n  const labelId = useId();\n  return (\n    <div className=\"w-full max-w-lg space-y-2\">\n      <p className=\"text-sm font-medium\" id={labelId}>Issue description</p>\n      <RichTextEditor\n        aria-labelledby={labelId}\n        defaultValue={[\n          { text: \"Improve the onboarding experience.\\n\" },\n          { text: \"Select any text\", marks: [\"bold\"] },\n          { text: \" to format it, or add a link to the design reference.\" },\n        ]}\n        placeholder=\"Write a description…\"\n      />\n      <p className=\"text-xs text-muted-foreground\">\n        Select text to format it. With the keyboard, select text and press Alt+F10.\n      </p>\n    </div>\n  );\n}",
+      "notes": [
+        "Select text with a pointer or press Alt+F10 after selecting with the keyboard. Escape returns to the editor.",
+        "Use Cmd/Ctrl+B, I, U or Shift+X on selected text. Cmd/Ctrl+Z undoes and Cmd/Ctrl+Shift+Z redoes. Cmd/Ctrl+K stays available to the host app.",
+        "Paste inserts plain text. The link control accepts absolute HTTP and HTTPS URLs and can edit or remove a selected link."
+      ],
+      "documentationUrl": "https://navui.dev/components/rich-text-editor",
+      "markdownUrl": "https://navui.dev/docs/rich-text-editor.md",
+      "registryUrl": "https://navui.dev/r/rich-text-editor.json",
+      "previewUrl": "https://navui.dev/preview/components/rich-text-editor",
+      "install": "pnpm dlx shadcn@latest add @navui/rich-text-editor"
+    },
+    {
+      "id": "components/command",
+      "name": "command",
+      "title": "Command",
+      "description": "Searchable actions with SDK filtering, highlight navigation, disabled states, and asynchronous action feedback.",
+      "category": "foundations",
+      "collection": "primitive",
+      "designSystem": null,
+      "implementation": "ui-sdk",
+      "tags": [
+        "review",
+        "ui-sdk",
+        "keyboard"
+      ],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.17",
+        "@ui-sdk/react@0.1.0-beta.17",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "import { Command, CommandInput, CommandList, CommandGroup, CommandItem, CommandEmpty } from \"@/components/navui/command\";\nexport function Example() {\n  return <Command onAction={(value) => console.log(value)}>\n    <CommandInput aria-label=\"Find actions\" />\n    <CommandEmpty>No matching actions.</CommandEmpty>\n    <CommandList><CommandGroup aria-label=\"Document actions\"><CommandItem value=\"draft\">Create draft</CommandItem></CommandGroup></CommandList>\n  </Command>;\n}",
+      "notes": [
+        "The input keeps focus while arrows move the active command; Enter activates it. SDK owns search, disabled skipping, pending actions, cancellation, and accessible state.",
+        "Compose with Dialog for a command palette. Give both dialog and input accessible names. Scope shortcuts to the consuming interface rather than registering page-wide shortcuts by default."
+      ],
+      "documentationUrl": "https://navui.dev/components/command",
+      "markdownUrl": "https://navui.dev/docs/command.md",
+      "registryUrl": "https://navui.dev/r/command.json",
+      "previewUrl": "https://navui.dev/preview/components/command",
+      "install": "pnpm dlx shadcn@latest add @navui/command"
+    },
+    {
+      "id": "components/ai-context-window",
+      "name": "ai-context-window",
+      "title": "AI Context Window",
+      "description": "PDF, Markdown and knowledge sources assemble into a token-budgeted context window.",
+      "category": "AI",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Hover to explore, or press to hold and release the illustrated state. Use className to size the figure; set --illustration-surface to its surrounding surface.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/ai-context-window",
+      "markdownUrl": "https://navui.dev/docs/ai-context-window.md",
+      "registryUrl": "https://navui.dev/r/ai-context-window.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/ai-context-window",
+      "install": "pnpm dlx shadcn@latest add @navui/ai-context-window"
+    },
+    {
+      "id": "components/ai-semantic-search",
+      "name": "ai-semantic-search",
+      "title": "AI Semantic Search",
+      "description": "A query and embedding vector retrieve ranked documents with illustrative relevance scores.",
+      "category": "AI",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Hover to explore, or press to hold and release the illustrated state. Use className to size the figure; set --illustration-surface to its surrounding surface.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/ai-semantic-search",
+      "markdownUrl": "https://navui.dev/docs/ai-semantic-search.md",
+      "registryUrl": "https://navui.dev/r/ai-semantic-search.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/ai-semantic-search",
+      "install": "pnpm dlx shadcn@latest add @navui/ai-semantic-search"
+    },
+    {
+      "id": "components/ai-model-routing",
+      "name": "ai-model-routing",
+      "title": "AI Model Routing",
+      "description": "A task-aware router selects a model profile for a document summarization request.",
+      "category": "AI",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-svgs-openai"
+      ],
+      "props": [],
+      "usage": "Hover to explore, or press to hold and release the illustrated state. Use className to size the figure; set --illustration-surface to its surrounding surface.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/ai-model-routing",
+      "markdownUrl": "https://navui.dev/docs/ai-model-routing.md",
+      "registryUrl": "https://navui.dev/r/ai-model-routing.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/ai-model-routing",
+      "install": "pnpm dlx shadcn@latest add @navui/ai-model-routing"
+    },
+    {
+      "id": "components/ai-document-processing",
+      "name": "ai-document-processing",
+      "title": "AI Document Processing",
+      "description": "An invoice scan resolves into validated, structured fields with processing states.",
+      "category": "AI",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Hover to explore, or press to hold and release the illustrated state. Use className to size the figure; set --illustration-surface to its surrounding surface.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/ai-document-processing",
+      "markdownUrl": "https://navui.dev/docs/ai-document-processing.md",
+      "registryUrl": "https://navui.dev/r/ai-document-processing.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/ai-document-processing",
+      "install": "pnpm dlx shadcn@latest add @navui/ai-document-processing"
+    },
+    {
+      "id": "components/ai-token-stream",
+      "name": "ai-token-stream",
+      "title": "AI Token Stream",
+      "description": "A grounded response reveals text, a source citation and illustrative token usage.",
+      "category": "AI",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-svgs-openai"
+      ],
+      "props": [],
+      "usage": "Hover to explore, or press to hold and release the illustrated state. Use className to size the figure; set --illustration-surface to its surrounding surface.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/ai-token-stream",
+      "markdownUrl": "https://navui.dev/docs/ai-token-stream.md",
+      "registryUrl": "https://navui.dev/r/ai-token-stream.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/ai-token-stream",
+      "install": "pnpm dlx shadcn@latest add @navui/ai-token-stream"
+    },
+    {
+      "id": "components/ai-agent-handoff",
+      "name": "ai-agent-handoff",
+      "title": "AI Agent Handoff",
+      "description": "A planner hands work to a coding agent with file, patch and verification tool states.",
+      "category": "AI",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Hover to explore, or press to hold and release the illustrated state. Use className to size the figure; set --illustration-surface to its surrounding surface.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/ai-agent-handoff",
+      "markdownUrl": "https://navui.dev/docs/ai-agent-handoff.md",
+      "registryUrl": "https://navui.dev/r/ai-agent-handoff.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/ai-agent-handoff",
+      "install": "pnpm dlx shadcn@latest add @navui/ai-agent-handoff"
+    },
+    {
+      "id": "components/layer-stack",
+      "name": "layer-stack",
+      "title": "Layer Stack",
+      "description": "Rounded isometric sheets separate to reveal their construction.",
+      "category": "Abstract",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Move across the figure to separate its layers. Press to hold or release the open pose; intensity controls the separation.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/layer-stack",
+      "markdownUrl": "https://navui.dev/docs/layer-stack.md",
+      "registryUrl": "https://navui.dev/r/layer-stack.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/layer-stack",
+      "install": "pnpm dlx shadcn@latest add @navui/layer-stack"
+    },
+    {
+      "id": "components/contour-stack",
+      "name": "contour-stack",
+      "title": "Contour Stack",
+      "description": "An off-centre contour model opens into floating terraces.",
+      "category": "Abstract",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Move across the figure to open its terraces. Press to hold or release the open pose; intensity controls the separation.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/contour-stack",
+      "markdownUrl": "https://navui.dev/docs/contour-stack.md",
+      "registryUrl": "https://navui.dev/r/contour-stack.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/contour-stack",
+      "install": "pnpm dlx shadcn@latest add @navui/contour-stack"
+    },
+    {
+      "id": "components/connection-knot",
+      "name": "connection-knot",
+      "title": "Connection Knot",
+      "description": "Three intertwined strands with theme-aware electrical light.",
+      "category": "Connectivity",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Static by default. Customize SVG props, strokeWidth, className and an accessible title.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/connection-knot",
+      "markdownUrl": "https://navui.dev/docs/connection-knot.md",
+      "registryUrl": "https://navui.dev/r/connection-knot.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/connection-knot",
+      "install": "pnpm dlx shadcn@latest add @navui/connection-knot"
+    },
+    {
+      "id": "components/brand-connection",
+      "name": "brand-connection",
+      "title": "Brand Connection",
+      "description": "A connection between a product and its customer.",
+      "category": "Connectivity",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-svgs-linear",
+        "@navui/block-ui-svgs-openai",
+        "@navui/connection-knot"
+      ],
+      "props": [],
+      "usage": "Pass productLogo, customerLogo, productName and customerName. Set width, height, logoClassName or className to fit your layout.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/brand-connection",
+      "markdownUrl": "https://navui.dev/docs/brand-connection.md",
+      "registryUrl": "https://navui.dev/r/brand-connection.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/brand-connection",
+      "install": "pnpm dlx shadcn@latest add @navui/brand-connection"
+    },
+    {
+      "id": "components/uptime-tracker",
+      "name": "uptime-tracker",
+      "title": "Uptime Tracker",
+      "description": "Availability intervals with healthy, degraded, unavailable, and unknown states.",
+      "category": "Data visualizations",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Pass states for observed intervals. Defaults are illustrative.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/uptime-tracker",
+      "markdownUrl": "https://navui.dev/docs/uptime-tracker.md",
+      "registryUrl": "https://navui.dev/r/uptime-tracker.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/uptime-tracker",
+      "install": "pnpm dlx shadcn@latest add @navui/uptime-tracker"
+    },
+    {
+      "id": "components/growth-sparkline",
+      "name": "growth-sparkline",
+      "title": "Analytics Graph",
+      "description": "A smooth analytics curve with a spring-driven inspection line.",
+      "category": "Data visualizations",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Pass ordered values. Hover or focus the inspection control to explore the curve. Use area for its subtle fill.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/growth-sparkline",
+      "markdownUrl": "https://navui.dev/docs/growth-sparkline.md",
+      "registryUrl": "https://navui.dev/r/growth-sparkline.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/growth-sparkline",
+      "install": "pnpm dlx shadcn@latest add @navui/growth-sparkline"
+    },
+    {
+      "id": "components/radial-gauge",
+      "name": "radial-gauge",
+      "title": "Radial Gauge",
+      "description": "A segmented gauge for percentages and completion.",
+      "category": "Data visualizations",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Pass a value between 0 and 100. Set showValue to false when the number appears nearby.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/radial-gauge",
+      "markdownUrl": "https://navui.dev/docs/radial-gauge.md",
+      "registryUrl": "https://navui.dev/r/radial-gauge.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/radial-gauge",
+      "install": "pnpm dlx shadcn@latest add @navui/radial-gauge"
+    },
+    {
+      "id": "components/activity-matrix",
+      "name": "activity-matrix",
+      "title": "Activity Matrix",
+      "description": "A flexible field of cells with five intensity levels.",
+      "category": "Data visualizations",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Pass levels from 0 to 4 and set columns to control the shape.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/activity-matrix",
+      "markdownUrl": "https://navui.dev/docs/activity-matrix.md",
+      "registryUrl": "https://navui.dev/r/activity-matrix.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/activity-matrix",
+      "install": "pnpm dlx shadcn@latest add @navui/activity-matrix"
+    },
+    {
+      "id": "components/latency-visualization",
+      "name": "latency-visualization",
+      "title": "Latency Visualization",
+      "description": "A precise latency trace with sample stems, endpoints and a reference limit.",
+      "category": "Data visualizations",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Pass values and an optional threshold in milliseconds.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/latency-visualization",
+      "markdownUrl": "https://navui.dev/docs/latency-visualization.md",
+      "registryUrl": "https://navui.dev/r/latency-visualization.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/latency-visualization",
+      "install": "pnpm dlx shadcn@latest add @navui/latency-visualization"
+    },
+    {
+      "id": "components/dotted-world-map",
+      "name": "dotted-world-map",
+      "title": "Dotted World Map",
+      "description": "A dotted world projection with optional markers and connections.",
+      "category": "Geography",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-shared-lib-utils"
+      ],
+      "props": [],
+      "usage": "Pass latitude and longitude for each marker. Connections reference marker indexes.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/dotted-world-map",
+      "markdownUrl": "https://navui.dev/docs/dotted-world-map.md",
+      "registryUrl": "https://navui.dev/r/dotted-world-map.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/dotted-world-map",
+      "install": "pnpm dlx shadcn@latest add @navui/dotted-world-map"
+    },
+    {
+      "id": "components/globe",
+      "name": "globe",
+      "title": "Globe",
+      "description": "An orthographic view of the world with slow, optional rotation.",
+      "category": "Geography",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/dotted-world-map"
+      ],
+      "props": [],
+      "usage": "Pass markers to highlight locations. Set animate to false for a static globe.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/globe",
+      "markdownUrl": "https://navui.dev/docs/globe.md",
+      "registryUrl": "https://navui.dev/r/globe.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/globe",
+      "install": "pnpm dlx shadcn@latest add @navui/globe"
+    },
+    {
+      "id": "components/floating-logos",
+      "name": "floating-logos",
+      "title": "Floating Logos",
+      "description": "Staggered icon tiles on a softly masked dot field.",
+      "category": "Connectivity",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Pass tools with names and icons or wordmarks. Set animate to false to keep the tiles still.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/floating-logos",
+      "markdownUrl": "https://navui.dev/docs/floating-logos.md",
+      "registryUrl": "https://navui.dev/r/floating-logos.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/floating-logos",
+      "install": "pnpm dlx shadcn@latest add @navui/floating-logos"
+    },
+    {
+      "id": "components/connected-nodes",
+      "name": "connected-nodes",
+      "title": "Connected Nodes",
+      "description": "A set of nodes that converge on a central destination.",
+      "category": "Connectivity",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Pass integrations with IDs and names. Logos, links, and the central product are optional.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/connected-nodes",
+      "markdownUrl": "https://navui.dev/docs/connected-nodes.md",
+      "registryUrl": "https://navui.dev/r/connected-nodes.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/connected-nodes",
+      "install": "pnpm dlx shadcn@latest add @navui/connected-nodes"
+    },
+    {
+      "id": "components/designed-for-focus",
+      "name": "designed-for-focus",
+      "title": "Designed for Focus",
+      "description": "Overlapping shapes reveal their alignment on hover.",
+      "category": "Abstract",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Render inside a sized container and hover to explore the pattern.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/designed-for-focus",
+      "markdownUrl": "https://navui.dev/docs/designed-for-focus.md",
+      "registryUrl": "https://navui.dev/r/designed-for-focus.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/designed-for-focus",
+      "install": "pnpm dlx shadcn@latest add @navui/designed-for-focus"
+    },
+    {
+      "id": "components/fast-by-default",
+      "name": "fast-by-default",
+      "title": "Fast by Default",
+      "description": "A field of lines that responds to pointer movement.",
+      "category": "Abstract",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Render inside a sized container. Reduced-motion settings are respected.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/fast-by-default",
+      "markdownUrl": "https://navui.dev/docs/fast-by-default.md",
+      "registryUrl": "https://navui.dev/r/fast-by-default.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/fast-by-default",
+      "install": "pnpm dlx shadcn@latest add @navui/fast-by-default"
+    },
+    {
+      "id": "components/flexible-at-scale",
+      "name": "flexible-at-scale",
+      "title": "Flexible at Scale",
+      "description": "Parallel lines respond to nearby pointer movement.",
+      "category": "Abstract",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Render inside a sized container. Reduced-motion settings are respected.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/flexible-at-scale",
+      "markdownUrl": "https://navui.dev/docs/flexible-at-scale.md",
+      "registryUrl": "https://navui.dev/r/flexible-at-scale.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/flexible-at-scale",
+      "install": "pnpm dlx shadcn@latest add @navui/flexible-at-scale"
+    },
+    {
+      "id": "components/release-workflow",
+      "name": "release-workflow",
+      "title": "Release Workflow",
+      "description": "An interactive sequence that reveals the details of a selected release.",
+      "category": "Interface illustrations",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Supply a workflow with releases, or turn off autoPlay for manual selection.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/release-workflow",
+      "markdownUrl": "https://navui.dev/docs/release-workflow.md",
+      "registryUrl": "https://navui.dev/r/release-workflow.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/release-workflow",
+      "install": "pnpm dlx shadcn@latest add @navui/release-workflow"
+    },
+    {
+      "id": "components/revision-cycles",
+      "name": "revision-cycles",
+      "title": "Revision Cycles",
+      "description": "A comparison of revision cycles before and after a workflow change.",
+      "category": "Data visualizations",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Use as an illustrative comparison and provide separately sourced figures for measured claims.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/revision-cycles",
+      "markdownUrl": "https://navui.dev/docs/revision-cycles.md",
+      "registryUrl": "https://navui.dev/r/revision-cycles.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/revision-cycles",
+      "install": "pnpm dlx shadcn@latest add @navui/revision-cycles"
+    },
+    {
+      "id": "components/spend-workflow",
+      "name": "spend-workflow",
+      "title": "Spend Workflow",
+      "description": "A card and connected panels that illustrate expense processing.",
+      "category": "Interface illustrations",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Use className to place the composition, or import one of its five separately exported graphics.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/spend-workflow",
+      "markdownUrl": "https://navui.dev/docs/spend-workflow.md",
+      "registryUrl": "https://navui.dev/r/spend-workflow.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/spend-workflow",
+      "install": "pnpm dlx shadcn@latest add @navui/spend-workflow"
+    },
+    {
+      "id": "components/integration-workflow",
+      "name": "integration-workflow",
+      "title": "Integration Workflow",
+      "description": "A connected workflow with progressively indented integration nodes.",
+      "category": "Interface illustrations",
+      "collection": "illustration",
+      "designSystem": null,
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-svgs-index"
+      ],
+      "props": [],
+      "usage": "Customize integrations, logos, workflow labels, and execution states.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/illustrations/integration-workflow",
+      "markdownUrl": "https://navui.dev/docs/integration-workflow.md",
+      "registryUrl": "https://navui.dev/r/integration-workflow.json",
+      "previewUrl": "https://navui.dev/preview/illustrations/integration-workflow",
+      "install": "pnpm dlx shadcn@latest add @navui/integration-workflow"
+    },
+    {
+      "id": "pages/base/customer-story-one",
+      "name": "base-page-customer-story-one",
+      "title": "Customer Story One",
+      "description": "An editorial customer story with company context, adoption metrics and linked chapters.",
+      "category": "customer-stories",
+      "collection": "page",
+      "designSystem": "base",
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-svgs-openai",
+        "@navui/brand-connection"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/pages/customer-stories/customer-story-one",
+      "markdownUrl": "https://navui.dev/docs/base-page-customer-story-one.md",
+      "registryUrl": "https://navui.dev/r/base-page-customer-story-one.json",
+      "previewUrl": "https://navui.dev/preview/pages/base/customer-story-one",
+      "install": "pnpm dlx shadcn@latest add @navui/base-page-customer-story-one"
+    },
+    {
+      "id": "pages/base/customers-one",
+      "name": "base-page-customers-one",
+      "title": "Customers One",
+      "description": "Featured customer stories and a compact, configurable customer directory.",
+      "category": "customers",
+      "collection": "page",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-badge",
+        "@navui/block-ui-svgs-index",
+        "@navui/block-ui-svgs-linear",
+        "@navui/block-ui-svgs-openai",
+        "@navui/block-ui-svgs-vercel",
+        "@navui/brand-connection"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/pages/customers/customers-one",
+      "markdownUrl": "https://navui.dev/docs/base-page-customers-one.md",
+      "registryUrl": "https://navui.dev/r/base-page-customers-one.json",
+      "previewUrl": "https://navui.dev/preview/pages/base/customers-one",
+      "install": "pnpm dlx shadcn@latest add @navui/base-page-customers-one"
+    },
+    {
+      "id": "pages/base/security-one",
+      "name": "base-page-security-one",
+      "title": "Security One",
+      "description": "A complete security overview with evidence, access management and privacy sections.",
+      "category": "security",
+      "collection": "page",
+      "designSystem": "base",
+      "implementation": "shadcn",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [
+        "lucide-react",
+        "cn",
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-ascii-logo",
+        "@navui/block-ui-button"
+      ],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/pages/security/security-one",
+      "markdownUrl": "https://navui.dev/docs/base-page-security-one.md",
+      "registryUrl": "https://navui.dev/r/base-page-security-one.json",
+      "previewUrl": "https://navui.dev/preview/pages/base/security-one",
+      "install": "pnpm dlx shadcn@latest add @navui/base-page-security-one"
+    },
+    {
+      "id": "pages/base/legal-one",
+      "name": "base-page-legal-one",
+      "title": "Legal One",
+      "description": "A reusable legal document with native anchor navigation and configurable editorial content.",
+      "category": "privacy-policy",
+      "collection": "page",
+      "designSystem": "base",
+      "implementation": "independent",
+      "tags": [],
+      "access": "free",
+      "license": null,
+      "dependencies": [],
+      "registryDependencies": [],
+      "props": [],
+      "usage": "Install the registry item and customize its source for your application.",
+      "notes": [],
+      "documentationUrl": "https://navui.dev/pages/privacy-policy/legal-one",
+      "markdownUrl": "https://navui.dev/docs/base-page-legal-one.md",
+      "registryUrl": "https://navui.dev/r/base-page-legal-one.json",
+      "previewUrl": "https://navui.dev/preview/pages/base/legal-one",
+      "install": "pnpm dlx shadcn@latest add @navui/base-page-legal-one"
+    }
+  ]
+}

@@ -53,6 +53,7 @@ const originalClipboard = Object.getOwnPropertyDescriptor(
 );
 const originalObserver = globalThis.IntersectionObserver;
 const originalScrollTo = window.scrollTo;
+const originalMatchMedia = window.matchMedia;
 let copied = [],
   fetches = 0;
 
@@ -93,6 +94,7 @@ afterEach(async () => {
   globalThis.fetch = originalFetch;
   globalThis.IntersectionObserver = originalObserver;
   window.scrollTo = originalScrollTo;
+  window.matchMedia = originalMatchMedia;
   if (originalClipboard)
     Object.defineProperty(navigator, "clipboard", originalClipboard);
   else delete navigator.clipboard;
@@ -189,6 +191,7 @@ test("source responses contain exact consumer files, transitive dependencies and
     assert.equal(await markdown.text(), source.prompt);
   }
   assert.equal((await getSource("missing")).status, 404);
+  assert.equal((await getSource("comparison-bars")).status, 404);
   assert.equal((await getSource("connectivity")).status, 404);
   const prompt = getIllustrationPrompt(item, {
     commands: galleryItem.commands,
@@ -219,7 +222,7 @@ test("CLI copy follows the shared package-manager preference without fetching so
   );
 });
 
-test("code opens a labeled half-height drawer with copyable source and restores focus on close", async () => {
+test("code opens one non-modal resizable pane with copyable source and restores focus on close", async () => {
   const source = await (await getSource(item.slug)).json();
   await mount(async () => Response.json(source));
   const trigger = button("View code: Connection Knot");
@@ -227,14 +230,16 @@ test("code opens a labeled half-height drawer with copyable source and restores 
     trigger.focus();
     trigger.click();
   });
-  const drawer = document.querySelector("[data-illustration-source-drawer]");
+  const drawer = document.querySelector("[data-illustration-source-panel]");
   assert.ok(drawer);
-  assert.equal(drawer.getAttribute("role"), "dialog");
-  assert.match(drawer.className, /h-\[50dvh\]/);
-  assert.equal(
-    document.getElementById(drawer.getAttribute("aria-labelledby")).textContent,
-    item.title,
+  assert.equal(document.querySelector('[role="dialog"]'), null);
+  assert.ok(
+    document.querySelector(
+      '[role="separator"][aria-label="Resize illustration source panel"]',
+    ),
   );
+  assert.equal(drawer.querySelector("h2").textContent, item.title);
+  assert.equal(trigger.getAttribute("aria-expanded"), "true");
   assert.ok(
     drawer.querySelector(
       '[role="tablist"][aria-label="Command package manager"]',
@@ -262,16 +267,13 @@ test("code opens a labeled half-height drawer with copyable source and restores 
     await settle(() =>
       button("Close illustration code").dispatchEvent(shortcut),
     );
-    assert.equal(shortcut.defaultPrevented, true);
-    assert.equal(reachedWindow, false);
+    assert.equal(shortcut.defaultPrevented, false);
+    assert.equal(reachedWindow, true);
   } finally {
     window.removeEventListener("keydown", watchShortcut);
   }
   await settle(() => button("Close illustration code").click());
-  assert.equal(
-    document.querySelector("[data-illustration-source-drawer]"),
-    null,
-  );
+  assert.equal(trigger.getAttribute("aria-expanded"), "false");
   assert.equal(document.activeElement, trigger);
   assert.equal(fetches, 1);
   await settle(() => button("Copy prompt: Connection Knot").click());
@@ -312,7 +314,7 @@ test("failed source and clipboard requests stay recoverable", async () => {
   );
 });
 
-test("the drawer exposes supporting files and copies the selected dependency without truncation", async () => {
+test("the source pane exposes supporting files and copies the selected dependency without truncation", async () => {
   const entry = illustrationCatalog.find((item) => item.slug === "globe");
   const source = await (await getSource(entry.slug)).json();
   assert.ok(source.files.length > 1);
@@ -338,4 +340,208 @@ test("the drawer exposes supporting files and copies the selected dependency wit
   );
   await settle(() => button("Copy selected file").click());
   assert.equal(copied.at(-1), selected.code);
+});
+
+test("switching illustrations preserves gallery nodes, scroll and the shared pane while using cached requests", async () => {
+  const globe = illustrationCatalog.find((entry) => entry.slug === "globe");
+  const sources = {
+    [item.slug]: await (await getSource(item.slug)).json(),
+    globe: await (await getSource("globe")).json(),
+  };
+  await mount(
+    async (url) =>
+      Response.json(sources[url.includes("/globe/") ? "globe" : item.slug]),
+    [galleryItem, { ...globe, commands: getBlockInstallCommands(globe) }],
+  );
+  const scroll = host.querySelector("[data-illustration-gallery-scroll]");
+  scroll.scrollTop = 210;
+  const card = host.querySelector(`[data-illustration-card="${item.slug}"]`);
+  const preview = card.querySelector("[data-illustration-preview]");
+  await settle(() => button("View code: Connection Knot").click());
+  const pane = document.querySelector("[data-illustration-source-panel]");
+  await settle(() => button("View code: Globe").click());
+  assert.equal(
+    document.querySelectorAll("[data-illustration-source-panel]").length,
+    1,
+  );
+  assert.equal(
+    document.querySelector("[data-illustration-source-panel]"),
+    pane,
+  );
+  assert.equal(pane.querySelector("h2").textContent, "Globe");
+  assert.equal(
+    host.querySelector(`[data-illustration-card="${item.slug}"]`),
+    card,
+  );
+  assert.equal(card.querySelector("[data-illustration-preview]"), preview);
+  assert.equal(scroll.scrollTop, 210);
+  assert.equal(
+    button("View code: Connection Knot").getAttribute("aria-expanded"),
+    "false",
+  );
+  assert.equal(
+    button("View code: Globe").getAttribute("aria-expanded"),
+    "true",
+  );
+  await settle(() => button("View code: Connection Knot").click());
+  assert.equal(fetches, 2);
+  await settle(() =>
+    document.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Escape",
+        bubbles: true,
+        cancelable: true,
+      }),
+    ),
+  );
+  assert.equal(
+    button("View code: Connection Knot").getAttribute("aria-expanded"),
+    "false",
+  );
+  assert.equal(scroll.scrollTop, 210);
+});
+
+test("late source responses do not replace the selected illustration", async () => {
+  const globe = illustrationCatalog.find((entry) => entry.slug === "globe");
+  const knotSource = await (await getSource(item.slug)).json();
+  const globeSource = await (await getSource("globe")).json();
+  let finish;
+  await mount(
+    async (url) =>
+      url.includes("/globe/")
+        ? Response.json(globeSource)
+        : new Promise((resolve) => {
+            finish = resolve;
+          }),
+    [galleryItem, { ...globe, commands: getBlockInstallCommands(globe) }],
+  );
+  await settle(() => button("View code: Connection Knot").click());
+  await settle(() => button("View code: Globe").click());
+  await settle(() => finish(Response.json(knotSource)));
+  const pane = document.querySelector("[data-illustration-source-panel]");
+  assert.equal(pane.querySelector("h2").textContent, "Globe");
+  assert.equal(
+    pane.querySelector("[data-code-content][aria-label^='Source code']")
+      .textContent,
+    globeSource.files[0].code,
+  );
+});
+
+test("the desktop splitter responds to keyboard resizing", async () => {
+  const source = await (await getSource(item.slug)).json();
+  await mount(async () => Response.json(source));
+  await settle(() => button("View code: Connection Knot").click());
+  const handle = document.querySelector(
+    '[role="separator"][aria-label="Resize illustration source panel"]',
+  );
+  const before = Number(handle.getAttribute("aria-valuenow"));
+  assert.equal(before, 62);
+  await settle(() => {
+    handle.focus();
+    handle.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "ArrowLeft",
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+  });
+  assert.ok(Number(handle.getAttribute("aria-valuenow")) < before);
+});
+
+test("mobile source viewing is a labeled full-screen modal and returns focus", async () => {
+  window.matchMedia = (query) => ({
+    matches: !query.includes("1024"),
+    media: query,
+    addEventListener() {},
+    removeEventListener() {},
+    addListener() {},
+    removeListener() {},
+  });
+  const source = await (await getSource(item.slug)).json();
+  await mount(async () => Response.json(source));
+  const trigger = button("View code: Connection Knot");
+  await settle(() => {
+    trigger.focus();
+    trigger.click();
+  });
+  const dialog = document.querySelector('[role="dialog"]');
+  assert.ok(dialog);
+  assert.equal(dialog.getAttribute("aria-modal"), "true");
+  assert.equal(
+    document.getElementById(dialog.getAttribute("aria-labelledby")).textContent,
+    item.title,
+  );
+  assert.match(dialog.className, /h-dvh/);
+  await settle(() => button("Close illustration code").click());
+  assert.equal(trigger.getAttribute("aria-expanded"), "false");
+  assert.equal(document.activeElement, trigger);
+});
+
+test("source requests are deduplicated and aborted when the workspace unmounts", async () => {
+  let signal;
+  await mount((_url, options) => {
+    signal = options.signal;
+    return new Promise(() => {});
+  });
+  await settle(() => button("View code: Connection Knot").click());
+  await settle(() => button("View code: Connection Knot").click());
+  assert.equal(fetches, 1);
+  assert.equal(signal.aborted, false);
+  await settle(() => root.unmount());
+  root = null;
+  assert.equal(signal.aborted, true);
+});
+
+test("responsive presentation changes preserve the selected file and gallery tree", async () => {
+  let wide = true;
+  const listeners = new Set();
+  window.matchMedia = (query) => ({
+    get matches() {
+      return query.includes("1024") ? wide : true;
+    },
+    media: query,
+    addEventListener(_type, callback) {
+      if (query.includes("1024")) listeners.add(callback);
+    },
+    removeEventListener(_type, callback) {
+      listeners.delete(callback);
+    },
+    addListener() {},
+    removeListener() {},
+  });
+  const globe = illustrationCatalog.find((entry) => entry.slug === "globe");
+  const source = await (await getSource("globe")).json();
+  await mount(
+    async () => Response.json(source),
+    [{ ...globe, commands: getBlockInstallCommands(globe) }],
+  );
+  const preview = host.querySelector("[data-illustration-preview]");
+  await settle(() => button("View code: Globe").click());
+  const target = source.files.at(-1).target;
+  await settle(() => {
+    const select = document.querySelector('select[aria-label="Source file"]');
+    select.value = target;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await settle(() => {
+    wide = false;
+    for (const listener of listeners) listener();
+  });
+  assert.ok(document.querySelector('[role="dialog"]'));
+  assert.equal(
+    document.querySelector('select[aria-label="Source file"]').value,
+    target,
+  );
+  await settle(() => {
+    wide = true;
+    for (const listener of listeners) listener();
+  });
+  assert.equal(document.querySelector('[role="dialog"]'), null);
+  assert.equal(
+    document.querySelector('select[aria-label="Source file"]').value,
+    target,
+  );
+  assert.equal(host.querySelector("[data-illustration-preview]"), preview);
+  assert.equal(fetches, 1);
 });

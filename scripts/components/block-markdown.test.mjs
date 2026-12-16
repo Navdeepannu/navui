@@ -65,10 +65,8 @@ test("renamed blocks serve the same exact installation bundle at the new and leg
 test("moved Content blocks serve the same bundle from their former and current category URLs", async () => {
   for (const [previous, category, slug] of [
     ["one", "features", "feature-section-three"],
-    ["two", "product-showcase", "product-showcase-three"],
     ["three", "interactive-features", "interactive-feature-three"],
     ["four", "bento-grid", "bento-grid-three"],
-    ["five", "how-it-works", "how-it-works-three"],
   ]) {
     const current = await request("base", category, `${slug}.md`);
     const old = await request(
@@ -104,6 +102,11 @@ test("first blocks serve Series One documentation at canonical and former slugs"
 test("Markdown endpoints reject unknown, non-Markdown, unpublished and mismatched category requests", async () => {
   for (const params of [
     ["base", "header", "missing.md"],
+    ["base", "product-showcase", "product-showcase-one.md"],
+    ["base", "product-showcase", "product-showcase-three.md"],
+    ["base", "content", "content-section-two.md"],
+    ["base", "how-it-works", "how-it-works-three.md"],
+    ["base", "content", "content-section-five.md"],
     ["base", "hero", "hero-section-four.md"],
     ["base", "hero", "hero-section-five.md"],
     ["base", "header", "header-two"],

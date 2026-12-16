@@ -10,4 +10,4 @@ export { AccelLogo } from "./accel";
 export { YCombinatorLogo } from "./y-combinator";
 export { SalesforceLogo } from "./salesforce";
 export { YCombinatorMark } from "./y-combinator-mark";
-export { SlackLogo } from "./slack.tsx";
+export { SlackLogo } from "./slack";

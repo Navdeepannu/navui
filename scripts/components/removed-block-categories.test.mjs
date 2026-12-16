@@ -26,6 +26,16 @@ const { GET: markdown } =
 
 const removed = [
   {
+    category: "product-showcase",
+    slugs: [
+      "product-showcase-one",
+      "product-showcase-two",
+      "product-showcase-three",
+      "deployment-inspector",
+      "content-section-two",
+    ],
+  },
+  {
     category: "use-cases",
     slugs: ["use-case-one", "use-case-two", "release-use-cases"],
   },

@@ -47,9 +47,9 @@ function FlexibleLine({
     return Math.exp(-Math.pow(distance / influenceRadius, 2));
   });
 
-  const left = useTransform(() => {
+  const transform = useTransform(() => {
     if (reduceMotion) {
-      return `${position * 100}%`;
+      return "translateX(0)";
     }
 
     const pointer = pointerX.get();
@@ -59,7 +59,7 @@ function FlexibleLine({
 
     const flexiblePosition = position + distance * strength * amount * 0.88;
 
-    return `${clamp(flexiblePosition, 0.02, 0.98) * 100}%`;
+    return `translateX(${(clamp(flexiblePosition, 0.02, 0.98) - position) * 100}%) scaleY(${1 + amount * strength * 0.16})`;
   });
 
   const opacity = useTransform(() => {
@@ -71,34 +71,22 @@ function FlexibleLine({
     return 0.2 + amount * (0.08 + strength * 0.72);
   });
 
-  const scaleY = useTransform(() => {
-    if (reduceMotion) return 1;
-
-    return 1 + interaction.get() * influence.get() * 0.16;
-  });
-
-  const scaleX = useTransform(() => {
-    if (reduceMotion) return 1;
-
-    return 1 + interaction.get() * influence.get() * 0.65;
-  });
-
   return (
     <motion.span
-      className="absolute inset-y-[16%] w-px origin-center bg-foreground"
+      className="pointer-events-none absolute inset-y-[16%] w-full origin-left"
       style={{
-        left,
-        x: "-50%",
+        left: `${position * 100}%`,
+        transform,
         opacity,
-        scaleX,
-        scaleY,
       }}
-    />
+    >
+      <span className="absolute inset-y-0 left-0 w-px bg-foreground" />
+    </motion.span>
   );
 }
 
 export function FlexibleAtScaleIllustration() {
-  const reduceMotion = useReducedMotion() ?? false;
+  const reduceMotion = useReducedMotion() ?? true;
 
   const rawPointerX = useMotionValue(0.5);
   const rawInteraction = useMotionValue(0);
@@ -116,17 +104,17 @@ export function FlexibleAtScaleIllustration() {
   });
 
   const updatePointerPosition = (event: PointerEvent<HTMLDivElement>) => {
-    if (reduceMotion) return;
+    if (reduceMotion || event.pointerType !== "mouse") return;
 
     const bounds = event.currentTarget.getBoundingClientRect();
     const localX = event.clientX - bounds.left;
-    const normalizedX = localX / bounds.width;
+    const normalizedX = bounds.width > 0 ? localX / bounds.width : 0.5;
 
     rawPointerX.set(clamp(normalizedX, 0.03, 0.97));
   };
 
   const handlePointerEnter = (event: PointerEvent<HTMLDivElement>) => {
-    if (reduceMotion) return;
+    if (reduceMotion || event.pointerType !== "mouse") return;
 
     updatePointerPosition(event);
     rawInteraction.set(1);

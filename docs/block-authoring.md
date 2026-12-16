@@ -216,10 +216,11 @@ original target paths. A name already used by the canonical item, such as
 Update older import paths manually when migrating those blocks. The CLI
 prompts on conflicts; it cannot move or remove an earlier installed copy.
 
-The five relocated Base Content blocks use Series Three because the destination
+The three remaining relocated Base Content blocks use Series Three because the destination
 Series Two names are reserved by compatibility payloads. Content Section Six
 keeps its published number. The previous Content install commands keep their
-flat entrypoints and supporting file paths.
+flat entrypoints and supporting file paths. How It Works Three and its former
+Content Section Five install and preview aliases have been removed.
 
 ### Share provider-independent marketing blocks
 
@@ -264,3 +265,6 @@ resolution. See the [land dataset](https://www.naturalearthdata.com/downloads/11
 and [terms of use](https://www.naturalearthdata.com/about/terms-of-use/).
 Dotted Map and COBE were evaluated as MIT-licensed references. No code or assets
 from them, Magic UI, Aceternity, Tremor, or GlobeStudio are bundled.
+
+The Product showcases category and its blocks, including Deployment Inspector
+and the former Content Section Two aliases, have been removed completely.

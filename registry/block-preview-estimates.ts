@@ -15,7 +15,6 @@ const byCategory = {
   testimonials: medium,
   pricing: { mobile: 1100, tablet: 740, desktop: 680 },
   hero: tall,
-  "product-showcase": tall,
   blog: medium,
   contact: tall,
   content: medium,

@@ -392,58 +392,6 @@
       ]
     },
     {
-      "name": "base-product-showcase-three",
-      "type": "registry:block",
-      "title": "Product Showcase Three",
-      "description": "An editorial product story with balanced copy, configurable local media, and optional caption metadata.",
-      "dependencies": [
-        "cn",
-        "lucide-react"
-      ],
-      "registryDependencies": [],
-      "meta": {
-        "category": "product-showcase",
-        "series": "three",
-        "seriesNumber": 3,
-        "designSystem": "base",
-        "implementation": "independent",
-        "logicalId": "product-showcase-three"
-      },
-      "files": [
-        {
-          "path": "registry/blocks/base/product-showcase/product-showcase-three/product-showcase-three.tsx",
-          "target": "@components/blocks/product-showcase-three.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "base-content-section-two",
-      "type": "registry:block",
-      "title": "Content Section Two",
-      "description": "An editorial product story with balanced copy, configurable local media, and optional caption metadata.",
-      "dependencies": [
-        "cn",
-        "lucide-react"
-      ],
-      "registryDependencies": [],
-      "meta": {
-        "category": "product-showcase",
-        "series": "three",
-        "seriesNumber": 3,
-        "designSystem": "base",
-        "implementation": "independent",
-        "logicalId": "product-showcase-three"
-      },
-      "files": [
-        {
-          "path": "registry/blocks/base/product-showcase/product-showcase-three/product-showcase-three.tsx",
-          "target": "@components/blocks/content-section-two.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "base-interactive-feature-three",
       "type": "registry:block",
       "title": "Interactive Feature Three",
@@ -562,58 +510,6 @@
         {
           "path": "registry/illustrations/revision-cycles.tsx",
           "target": "@components/blocks/content-section-four/content-section-four-revision-cycles-illustration.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "base-how-it-works-three",
-      "type": "registry:block",
-      "title": "How It Works Three",
-      "description": "A sticky editorial narrative with a normal mobile flow and a sequence of image-led content panels.",
-      "dependencies": [
-        "cn",
-        "lucide-react"
-      ],
-      "registryDependencies": [],
-      "meta": {
-        "category": "how-it-works",
-        "series": "three",
-        "seriesNumber": 3,
-        "designSystem": "base",
-        "implementation": "independent",
-        "logicalId": "how-it-works-three"
-      },
-      "files": [
-        {
-          "path": "registry/blocks/base/how-it-works/how-it-works-three/how-it-works-three.tsx",
-          "target": "@components/blocks/how-it-works-three.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "base-content-section-five",
-      "type": "registry:block",
-      "title": "Content Section Five",
-      "description": "A sticky editorial narrative with a normal mobile flow and a sequence of image-led content panels.",
-      "dependencies": [
-        "cn",
-        "lucide-react"
-      ],
-      "registryDependencies": [],
-      "meta": {
-        "category": "how-it-works",
-        "series": "three",
-        "seriesNumber": 3,
-        "designSystem": "base",
-        "implementation": "independent",
-        "logicalId": "how-it-works-three"
-      },
-      "files": [
-        {
-          "path": "registry/blocks/base/how-it-works/how-it-works-three/how-it-works-three.tsx",
-          "target": "@components/blocks/content-section-five.tsx",
           "type": "registry:component"
         }
       ]
@@ -2694,81 +2590,6 @@
         {
           "path": "registry/blocks/base/bento-grid/bento-grid-one/bento-grid-one.tsx",
           "target": "components/blocks/base/bento-grid/release-controls-grid.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "base-product-showcase-one",
-      "type": "registry:block",
-      "title": "Product Showcase One",
-      "description": "A deployment detail view that shows validation, review and rollout in one readable timeline.",
-      "dependencies": [],
-      "registryDependencies": [
-        "@navui/block-ui-badge"
-      ],
-      "meta": {
-        "category": "product-showcase",
-        "series": "one",
-        "seriesNumber": 1,
-        "designSystem": "base",
-        "implementation": "shadcn",
-        "logicalId": "product-showcase-one"
-      },
-      "files": [
-        {
-          "path": "registry/blocks/base/product-showcase/product-showcase-one/product-showcase-one.tsx",
-          "target": "@components/blocks/product-showcase-one.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "base-product-showcase-two",
-      "type": "registry:block",
-      "title": "Product Showcase Two",
-      "description": "A deployment detail view that shows validation, review and rollout in one readable timeline.",
-      "dependencies": [],
-      "registryDependencies": [
-        "@navui/block-ui-badge"
-      ],
-      "meta": {
-        "category": "product-showcase",
-        "series": "two",
-        "seriesNumber": 2,
-        "designSystem": "base",
-        "implementation": "shadcn",
-        "logicalId": "product-showcase-two"
-      },
-      "files": [
-        {
-          "path": "registry/blocks/base/product-showcase/product-showcase-one/product-showcase-one.tsx",
-          "target": "@components/blocks/product-showcase-two.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "base-deployment-inspector",
-      "type": "registry:block",
-      "title": "Product Showcase One",
-      "description": "A deployment detail view that shows validation, review and rollout in one readable timeline.",
-      "dependencies": [],
-      "registryDependencies": [
-        "@navui/block-ui-badge"
-      ],
-      "meta": {
-        "category": "product-showcase",
-        "series": "one",
-        "seriesNumber": 1,
-        "designSystem": "base",
-        "implementation": "shadcn",
-        "logicalId": "product-showcase-one"
-      },
-      "files": [
-        {
-          "path": "registry/blocks/base/product-showcase/product-showcase-one/product-showcase-one.tsx",
-          "target": "components/blocks/base/product-showcase/deployment-inspector.tsx",
           "type": "registry:component"
         }
       ]
@@ -6068,6 +5889,152 @@
       ]
     },
     {
+      "name": "ai-context-window",
+      "type": "registry:ui",
+      "title": "AI Context Window",
+      "description": "PDF, Markdown and knowledge sources assemble into a token-budgeted context window.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/illustrations/ai-context-window.tsx",
+          "target": "@components/illustrations/ai-context-window.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-semantic-search",
+      "type": "registry:ui",
+      "title": "AI Semantic Search",
+      "description": "A query and embedding vector retrieve ranked documents with illustrative relevance scores.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/illustrations/ai-semantic-search.tsx",
+          "target": "@components/illustrations/ai-semantic-search.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-model-routing",
+      "type": "registry:ui",
+      "title": "AI Model Routing",
+      "description": "A task-aware router selects a model profile for a document summarization request.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-svgs-openai"
+      ],
+      "files": [
+        {
+          "path": "registry/illustrations/ai-model-routing.tsx",
+          "target": "@components/illustrations/ai-model-routing.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-document-processing",
+      "type": "registry:ui",
+      "title": "AI Document Processing",
+      "description": "An invoice scan resolves into validated, structured fields with processing states.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/illustrations/ai-document-processing.tsx",
+          "target": "@components/illustrations/ai-document-processing.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-token-stream",
+      "type": "registry:ui",
+      "title": "AI Token Stream",
+      "description": "A grounded response reveals text, a source citation and illustrative token usage.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-svgs-openai"
+      ],
+      "files": [
+        {
+          "path": "registry/illustrations/ai-token-stream.tsx",
+          "target": "@components/illustrations/ai-token-stream.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-agent-handoff",
+      "type": "registry:ui",
+      "title": "AI Agent Handoff",
+      "description": "A planner hands work to a coding agent with file, patch and verification tool states.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/illustrations/ai-agent-handoff.tsx",
+          "target": "@components/illustrations/ai-agent-handoff.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "layer-stack",
+      "type": "registry:ui",
+      "title": "Layer Stack",
+      "description": "Rounded isometric sheets separate to reveal their construction.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/illustrations/layer-stack.tsx",
+          "target": "@components/illustrations/layer-stack.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "contour-stack",
+      "type": "registry:ui",
+      "title": "Contour Stack",
+      "description": "An off-centre contour model opens into floating terraces.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/illustrations/contour-stack.tsx",
+          "target": "@components/illustrations/contour-stack.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "connection-knot",
       "type": "registry:ui",
       "title": "Connection Knot",
@@ -6123,9 +6090,11 @@
     {
       "name": "growth-sparkline",
       "type": "registry:ui",
-      "title": "Growth Sparkline",
-      "description": "A compact trend line with an optional area fill.",
-      "dependencies": [],
+      "title": "Analytics Graph",
+      "description": "A smooth analytics curve with a spring-driven inspection line.",
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [],
       "files": [
         {
@@ -6166,25 +6135,10 @@
       ]
     },
     {
-      "name": "comparison-bars",
-      "type": "registry:ui",
-      "title": "Comparison Bars",
-      "description": "Proportional bars for comparing values in the same unit.",
-      "dependencies": [],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "registry/illustrations/comparison-bars.tsx",
-          "target": "@components/illustrations/comparison-bars.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "latency-visualization",
       "type": "registry:ui",
       "title": "Latency Visualization",
-      "description": "Ordered latency samples with an optional reference line.",
+      "description": "A precise latency trace with sample stems, endpoints and a reference limit.",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
@@ -6266,9 +6220,7 @@
       "type": "registry:ui",
       "title": "Designed for Focus",
       "description": "Overlapping shapes reveal their alignment on hover.",
-      "dependencies": [
-        "motion"
-      ],
+      "dependencies": [],
       "registryDependencies": [],
       "files": [
         {
@@ -6283,9 +6235,7 @@
       "type": "registry:ui",
       "title": "Fast by Default",
       "description": "A field of lines that responds to pointer movement.",
-      "dependencies": [
-        "motion"
-      ],
+      "dependencies": [],
       "registryDependencies": [],
       "files": [
         {
@@ -6503,7 +6453,7 @@
       "dependencies": [],
       "registryDependencies": [
         "@navui/block-ui-badge",
-        "@navui/block-ui-svgs-github",
+        "@navui/block-ui-svgs-index",
         "@navui/block-ui-svgs-linear",
         "@navui/block-ui-svgs-openai",
         "@navui/block-ui-svgs-vercel",

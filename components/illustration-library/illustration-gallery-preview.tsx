@@ -24,8 +24,9 @@ export function IllustrationGalleryPreview({
       data-illustration-preview={slug}
       data-offscreen={!nearby || undefined}
       className={cn(
-        "flex min-h-64 w-full items-center justify-center [&[data-offscreen]_*]:[animation-play-state:paused]",
+        "flex w-full items-center justify-center [&[data-offscreen]_*]:[animation-play-state:paused]",
         {
+          "min-h-64": !slug.startsWith("ai-"),
           "min-h-144": slug === "revision-cycles",
           "min-h-146 sm:min-h-156 lg:min-h-166": slug === "spend-workflow",
           "min-h-126": slug === "release-workflow",

@@ -6,6 +6,7 @@ import {
   getDesignSystem,
   isDesignSystemId,
 } from "@/config/design-systems";
+import { pageMetadata } from "@/lib/seo";
 
 import {
   Empty,
@@ -20,6 +21,7 @@ import { BlockCategoryCard } from "@/components/blocks/block-category-card";
 import { BlockCategoryGrid } from "@/components/blocks/block-category-grid";
 import { BlockListingHeading } from "@/components/blocks/block-listing-heading";
 import { DesignSystemRoot } from "@/components/design-system-root";
+import { PageData } from "@/components/seo/page-data";
 
 type DesignSystemPageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -32,7 +34,7 @@ export function generateStaticParams() {
   return designSystemIds.map((designSystem) => ({ designSystem }));
 }
 
-export async function generateMetadata({
+async function generatePageMetadata({
   params,
 }: DesignSystemPageProps): Promise<Metadata> {
   const { designSystem: designSystemParam } = await params;
@@ -68,68 +70,95 @@ export default async function DesignSystemPage({
     (category) => category.count > 0,
   );
 
+  const seoParams = await params;
   return (
-    <DesignSystemRoot
-      designSystem={system.id}
-      className="flex min-h-0 flex-1 flex-col"
-    >
-      <main className="w-full min-w-0 pb-6">
-        <BlockListingHeading systemName={system.name} selection={selection} />
-        <section
-          hidden={!availableCategories.length}
-          aria-labelledby="category-heading"
-        >
-          <h2 id="category-heading" className="sr-only">
-            Categories
-          </h2>
-          <BlockCategoryGrid>
-            {allCategories.map((category) => {
-              const previewBlock = category.previewBlock;
-              const count =
-                categories.find((item) => item.id === category.id)?.count ?? 0;
+    <>
+      <PageData
+        path={`/blocks/${seoParams.designSystem}`}
+        title="NavUI library"
+      />
+      <DesignSystemRoot
+        designSystem={system.id}
+        className="flex min-h-0 flex-1 flex-col"
+      >
+        <main className="w-full min-w-0 pb-6">
+          <BlockListingHeading systemName={system.name} selection={selection} />
+          <section
+            hidden={!availableCategories.length}
+            aria-labelledby="category-heading"
+          >
+            <h2 id="category-heading" className="sr-only">
+              Categories
+            </h2>
+            <BlockCategoryGrid>
+              {allCategories.map((category) => {
+                const previewBlock = category.previewBlock;
+                const count =
+                  categories.find((item) => item.id === category.id)?.count ??
+                  0;
 
-              return (
-                <BlockCategoryCard
-                  key={category.id}
-                  hidden={count === 0}
-                  categoryName={category.name}
-                  blockCount={count}
-                  href={blockHref(
-                    `/blocks/${system.id}/${category.id}`,
-                    selection,
-                  )}
-                  preview={
-                    previewBlock
-                      ? {
-                          path: `/preview/thumbnails/${previewBlock.designSystem}/${previewBlock.canonicalSlug}`,
-                          title: previewBlock.canonicalTitle,
-                          estimatedHeight:
-                            getBlockPreviewEstimate(previewBlock).desktop,
-                        }
-                      : undefined
-                  }
-                />
-              );
-            })}
-          </BlockCategoryGrid>
-        </section>
-        {!availableCategories.length && (
-          <Empty className="mt-6 min-h-80 border">
-            <EmptyHeader>
-              <EmptyTitle>
-                {system.id === "pro"
-                  ? "No published Pro blocks yet"
-                  : "No blocks match these filters"}
-              </EmptyTitle>
-              <EmptyDescription>
-                {system.id === "pro"
-                  ? system.description
-                  : "Choose another collection or implementation to browse available blocks."}
-              </EmptyDescription>
-            </EmptyHeader>
-          </Empty>
-        )}
-      </main>
-    </DesignSystemRoot>
+                return (
+                  <BlockCategoryCard
+                    key={category.id}
+                    hidden={count === 0}
+                    categoryName={category.name}
+                    blockCount={count}
+                    href={blockHref(
+                      `/blocks/${system.id}/${category.id}`,
+                      selection,
+                    )}
+                    preview={
+                      previewBlock
+                        ? {
+                            path: `/preview/thumbnails/${previewBlock.designSystem}/${previewBlock.canonicalSlug}`,
+                            title: previewBlock.canonicalTitle,
+                            estimatedHeight:
+                              getBlockPreviewEstimate(previewBlock).desktop,
+                          }
+                        : undefined
+                    }
+                  />
+                );
+              })}
+            </BlockCategoryGrid>
+          </section>
+          {!availableCategories.length && (
+            <Empty className="mt-6 min-h-80 border">
+              <EmptyHeader>
+                <EmptyTitle>
+                  {system.id === "pro"
+                    ? "No published Pro blocks yet"
+                    : "No blocks match these filters"}
+                </EmptyTitle>
+                <EmptyDescription>
+                  {system.id === "pro"
+                    ? system.description
+                    : "Choose another collection or implementation to browse available blocks."}
+                </EmptyDescription>
+              </EmptyHeader>
+            </Empty>
+          )}
+        </main>
+      </DesignSystemRoot>
+    </>
   );
+}
+
+export async function generateMetadata(
+  props: Parameters<typeof generatePageMetadata>[0],
+): Promise<Metadata> {
+  const params = await props.params;
+  const original = await generatePageMetadata(props);
+  const path = `/blocks/${params.designSystem}`;
+  return {
+    ...original,
+    ...pageMetadata(
+      path,
+      typeof original.title === "string" ? original.title : "NavUI",
+      original.description ?? undefined,
+    ),
+    ...(path.includes("/pro")
+      ? { robots: { index: false, follow: true } }
+      : {}),
+  };
 }

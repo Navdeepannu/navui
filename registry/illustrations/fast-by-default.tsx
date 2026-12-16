@@ -1,7 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useId } from "react";
 
 const SPEED_LINE_COUNT = 13;
 
@@ -16,7 +15,6 @@ const speedLines = Array.from({ length: SPEED_LINE_COUNT }, (_, index) => {
     thickness: 1.15 + (1 - distanceFromCenter) * 0.45,
     opacity: 0.4 + (1 - distanceFromCenter) * 0.55,
     direction: index <= center ? 1 : -1,
-    travel: 8 + (1 - distanceFromCenter) * 9,
   };
 });
 
@@ -47,19 +45,11 @@ function createSpeedLinePath({
 
 export function FastByDefaultIllustration() {
   const clipId = useId();
-  const reduceMotion = useReducedMotion() ?? false;
-  const [isHovered, setIsHovered] = useState(false);
 
   return (
     <div
       aria-hidden="true"
-      className="relative h-45 w-full overflow-hidden md:h-60"
-      onPointerEnter={() => {
-        if (!reduceMotion) setIsHovered(true);
-      }}
-      onPointerLeave={() => {
-        if (!reduceMotion) setIsHovered(false);
-      }}
+      className="navui-speed relative h-45 w-full overflow-hidden md:h-60"
     >
       <svg
         className="absolute inset-0 size-full overflow-visible text-foreground"
@@ -75,52 +65,31 @@ export function FastByDefaultIllustration() {
         <g clipPath={`url(#${clipId})`}>
           {speedLines.map((line, index) => {
             const path = createSpeedLinePath(line);
-            const travel = line.travel * line.direction;
 
             return (
-              <motion.path
+              <path
                 key={index}
                 d={path}
                 fill="currentColor"
-                initial={false}
-                animate={
-                  isHovered && !reduceMotion
-                    ? {
-                        x: [0, travel, travel * 0.25, travel * -0.65, 0],
-                        opacity: [
-                          line.opacity,
-                          Math.min(line.opacity + 0.25, 1),
-                          line.opacity,
-                          Math.max(line.opacity - 0.14, 0.25),
-                          line.opacity,
-                        ],
-                      }
-                    : {
-                        x: 0,
-                        opacity: line.opacity,
-                      }
-                }
-                transition={
-                  isHovered && !reduceMotion
-                    ? {
-                        duration: 0.9 + index * 0.025,
-                        delay: index * 0.025,
-                        ease: "easeInOut",
-                        repeat: Infinity,
-                      }
-                    : {
-                        duration: 0.35,
-                        ease: [0.22, 1, 0.36, 1],
-                      }
-                }
+                className="navui-speed-line"
+                opacity={line.opacity * 0.7}
+                data-direction={line.direction}
               />
             );
           })}
         </g>
       </svg>
 
-      <div className="pointer-events-none absolute inset-y-[18%] left-0 w-16 bg-linear-to-r to-transparent" />
-      <div className="pointer-events-none absolute inset-y-[18%] right-0 w-16 bg-linear-to-l to-transparent" />
+      <style>{`
+        .navui-speed-line { transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease; }
+        @media (prefers-reduced-motion: reduce) {
+          .navui-speed-line { transition: none; }
+        }
+        @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+          .navui-speed:hover .navui-speed-line { transform: translateX(8px); opacity: .85; }
+          .navui-speed:hover [data-direction="-1"] { transform: translateX(-8px); }
+        }
+      `}</style>
     </div>
   );
 }

@@ -209,16 +209,6 @@ export const blockCatalog = [
     ]),
   }),
   defineBaseBlock({
-    slug: "content-section-two",
-    title: "Content Section Two",
-    description:
-      "An editorial product story with balanced copy, configurable local media, and optional caption metadata.",
-    category: "product-showcase",
-    previousCategory: "content",
-    series: "three",
-    dependencies: ["cn", "lucide-react"],
-  }),
-  defineBaseBlock({
     slug: "content-section-three",
     title: "Content Section Three",
     description:
@@ -243,16 +233,6 @@ export const blockCatalog = [
     assets: legacyContentIllustrations("content-section-four", [
       "revision-cycles",
     ]),
-  }),
-  defineBaseBlock({
-    slug: "content-section-five",
-    title: "Content Section Five",
-    description:
-      "A sticky editorial narrative with a normal mobile flow and a sequence of image-led content panels.",
-    category: "how-it-works",
-    previousCategory: "content",
-    series: "three",
-    dependencies: ["cn", "lucide-react"],
   }),
   defineBaseBlock({
     slug: "cta-section-one",
@@ -626,16 +606,6 @@ export const blockCatalog = [
     category: "bento-grid",
     collection: "marketing",
     implementation: "independent",
-  }),
-  defineBaseBlock({
-    slug: "deployment-inspector",
-    title: "Deployment Inspector",
-    description:
-      "A deployment detail view that shows validation, review and rollout in one readable timeline.",
-    category: "product-showcase",
-    collection: "marketing",
-    implementation: "shadcn",
-    registryDependencies: ["badge"],
   }),
   defineBaseBlock({
     slug: "release-sequence",

@@ -63,6 +63,7 @@ export function LibraryToolbar({
 }) {
   const pathname = usePathname();
   const hasFilters = /^\/(blocks|pages)(\/|$)/.test(pathname);
+
   return (
     <div
       data-library-toolbar
@@ -71,10 +72,11 @@ export function LibraryToolbar({
       <div className="col-start-1 row-start-1 flex min-h-9 items-center px-1.5 py-1 min-[1024px]:group-not-data-collapsed/shell:hidden pointer-coarse:min-h-13">
         {children}
       </div>
+
       <header
         aria-label="Library controls"
-        className="col-start-2 row-start-1 flex min-h-9 min-w-0 scrollbar-none items-center overflow-x-auto px-1.5 py-1 [overscroll-behavior-inline:contain] pointer-coarse:min-h-13"
         data-has-filters={hasFilters || undefined}
+        className="col-start-2 row-start-1 flex min-w-0 scrollbar-none items-center overflow-x-auto [overscroll-behavior-inline:contain] data-has-filters:min-h-9 data-has-filters:px-1.5 data-has-filters:py-1 pointer-coarse:data-has-filters:min-h-13"
       >
         {hasFilters && (
           <Suspense>
@@ -82,6 +84,7 @@ export function LibraryToolbar({
           </Suspense>
         )}
       </header>
+
       <div
         id="application-content"
         tabIndex={-1}

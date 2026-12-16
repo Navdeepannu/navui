@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
 import { PagesGallery } from "@/components/pages/pages-gallery";
+import { PageData } from "@/components/seo/page-data";
 
-export const metadata: Metadata = {
-  title: "Pages · NavUI",
-  description:
-    "Complete, installable website experiences for the NavUI Base design system.",
-};
+export const metadata = pageMetadata("/pages", "Pages");
 
 export default async function PagesPage({
   searchParams,
@@ -15,6 +12,9 @@ export default async function PagesPage({
 }) {
   const { designSystem } = await searchParams;
   return (
-    <PagesGallery designSystem={designSystem === "pro" ? "pro" : "base"} />
+    <>
+      <PageData path="/pages" title="Pages" />
+      <PagesGallery designSystem={designSystem === "pro" ? "pro" : "base"} />
+    </>
   );
 }

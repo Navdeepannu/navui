@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 
+import { trackInteraction } from "@/lib/analytics";
+
 import { Button } from "@/components/ui/button";
 
 type CopyButtonProps = {
@@ -34,6 +36,13 @@ export function CopyButton({
     try {
       await navigator.clipboard.writeText(value);
       setStatus("copied");
+      trackInteraction(
+        /prompt/i.test(label)
+          ? "prompt_copied"
+          : /install|command/i.test(label)
+            ? "install_command_copied"
+            : "component_code_copied",
+      );
     } catch {
       setStatus("error");
     }

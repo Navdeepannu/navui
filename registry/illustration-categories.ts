@@ -5,6 +5,13 @@ import {
 
 export const illustrationCategories = [
   {
+    id: "ai",
+    name: "AI",
+    description:
+      "Context, retrieval, generation and agent workflows for product stories.",
+    preview: "ai-context-window",
+  },
+  {
     id: "connectivity",
     name: "Connectivity",
     description:
@@ -35,7 +42,7 @@ export const illustrationCategories = [
     id: "abstract",
     name: "Abstract",
     description: "Responsive geometry, texture and motion for product stories.",
-    preview: "designed-for-focus",
+    preview: "layer-stack",
   },
 ] as const satisfies readonly {
   id: string;

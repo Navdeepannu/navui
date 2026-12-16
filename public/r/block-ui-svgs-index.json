@@ -22,7 +22,7 @@
   "files": [
     {
       "path": "components/ui/svgs/index.ts",
-      "content": "export { CursorLogo } from \"./cursor\";\nexport { BetterAuthLogo } from \"./better-auth\";\nexport { FigmaLogo } from \"./figma\";\nexport { VercelLogo } from \"./vercel\";\nexport { OpenAILogo } from \"./openai\";\nexport { GithubLogo } from \"./github\";\nexport { ShopifyLogo } from \"./shopify\";\nexport { LinearLogo } from \"./linear\";\nexport { AccelLogo } from \"./accel\";\nexport { YCombinatorLogo } from \"./y-combinator\";\nexport { SalesforceLogo } from \"./salesforce\";\nexport { YCombinatorMark } from \"./y-combinator-mark\";\nexport { SlackLogo } from \"./slack.tsx\";\n",
+      "content": "export { CursorLogo } from \"./cursor\";\nexport { BetterAuthLogo } from \"./better-auth\";\nexport { FigmaLogo } from \"./figma\";\nexport { VercelLogo } from \"./vercel\";\nexport { OpenAILogo } from \"./openai\";\nexport { GithubLogo } from \"./github\";\nexport { ShopifyLogo } from \"./shopify\";\nexport { LinearLogo } from \"./linear\";\nexport { AccelLogo } from \"./accel\";\nexport { YCombinatorLogo } from \"./y-combinator\";\nexport { SalesforceLogo } from \"./salesforce\";\nexport { YCombinatorMark } from \"./y-combinator-mark\";\nexport { SlackLogo } from \"./slack\";\n",
       "type": "registry:ui",
       "target": "@ui/svgs/index.ts"
     }

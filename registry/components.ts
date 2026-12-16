@@ -52,7 +52,6 @@ import HeroSectionThreeSdk from "@/registry/blocks/base/hero/hero-section-three/
 import HeroSectionTwo from "@/registry/blocks/base/hero/hero-section-two/hero-section-two";
 import HeroSectionTwoSdk from "@/registry/blocks/base/hero/hero-section-two/hero-section-two-ui-sdk";
 import ReleaseSequence from "@/registry/blocks/base/how-it-works/how-it-works-one/how-it-works-one";
-import HowItWorksThree from "@/registry/blocks/base/how-it-works/how-it-works-three/how-it-works-three";
 import IntegrationOne from "@/registry/blocks/base/integrations/integration-one/integration-one";
 import IntegrationThree from "@/registry/blocks/base/integrations/integration-three/integration-three";
 import IntegrationTwo from "@/registry/blocks/base/integrations/integration-two/integration-two";
@@ -69,8 +68,6 @@ import ReleaseDispatch from "@/registry/blocks/base/newsletter/newsletter-one/ne
 import OpenRoleIndex from "@/registry/blocks/base/open-roles/open-role-one/open-role-one";
 import PricingSectionOne from "@/registry/blocks/base/pricing/pricing-one/pricing-one";
 import PricingSectionOneSdk from "@/registry/blocks/base/pricing/pricing-one/pricing-one-ui-sdk";
-import DeploymentInspector from "@/registry/blocks/base/product-showcase/product-showcase-one/product-showcase-one";
-import ProductShowcaseThree from "@/registry/blocks/base/product-showcase/product-showcase-three/product-showcase-three";
 import ReleaseArchiveIntro from "@/registry/blocks/base/secondary-hero/secondary-hero-one/secondary-hero-one";
 import ReleaseControlEvidence from "@/registry/blocks/base/security/security-one/security-one";
 import SignUpOne from "@/registry/blocks/base/sign-up/sign-up-one/sign-up-one";
@@ -97,7 +94,6 @@ export const blockComponents = {
   "base/toolchain-index": ToolchainIndex,
   "base/review-lens": ReviewLens,
   "base/release-controls-grid": ReleaseControlsGrid,
-  "base/deployment-inspector": DeploymentInspector,
   "base/release-sequence": ReleaseSequence,
   "base/integration-two": IntegrationTwo,
   "base/integration-one": IntegrationOne,
@@ -140,10 +136,8 @@ export const blockComponents = {
   "base/contact-section-three": ContactSectionThree,
   "base/contact-section-four": ContactSectionFour,
   "base/content-section-one": FeatureSectionThree,
-  "base/content-section-two": ProductShowcaseThree,
   "base/content-section-three": InteractiveFeatureThree,
   "base/content-section-four": BentoGridThree,
-  "base/content-section-five": HowItWorksThree,
   "base/cta-section-one": CtaSectionOne,
   "base/cta-section-two": CtaSectionTwo,
   "base/cta-section-three": CtaSectionThree,

@@ -100,6 +100,7 @@ const addSharedItem = (item) => {
 };
 
 for (const block of registryCatalog.filter(isRegistryItemAvailable)) {
+  if ("designSystem" in block && block.designSystem === "pro") continue;
   if (
     block.registry.type === "registry:block" &&
     "canonicalRegistryName" in block
@@ -241,4 +242,9 @@ if (!sourceOnly) {
       await unlink(path.join(payloadDir, filename));
     }
   }
+}
+
+if (!sourceOnly) {
+  const { generateDiscovery } = await import("./discovery.mjs");
+  await generateDiscovery(checkOnly);
 }

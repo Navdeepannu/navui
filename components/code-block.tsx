@@ -185,7 +185,7 @@ function ChangedText({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <span ref={ref} className="rounded-[2px]">
+    <span ref={ref} className="rounded-xs">
       {children}
     </span>
   );

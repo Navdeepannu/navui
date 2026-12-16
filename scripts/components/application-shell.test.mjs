@@ -6,6 +6,7 @@ import { pathToFileURL } from "node:url";
 
 import { act, createElement as h } from "react";
 import { createRoot } from "react-dom/client";
+import { createAgent } from "@ui-sdk/react/agent";
 import { ThemeProvider } from "next-themes";
 
 const reactUrl = pathToFileURL(
@@ -94,33 +95,24 @@ test("compact header, social links and section switcher accompany contextual nav
   assert.equal(host.querySelector('aside nav[aria-label="Resources"]'), null);
   assert.ok(host.querySelector("aside [data-library-scroll]"));
   const theme = host.querySelector(
-    'aside footer button[aria-label="Choose color theme"]',
+    'aside footer [role="radiogroup"][aria-label="Color theme"]',
   );
   assert.ok(theme);
-  assert.equal(theme.textContent, "");
-  assert.equal(host.querySelectorAll("aside footer button").length, 1);
+  assert.equal(theme.querySelectorAll('[role="radio"]').length, 3);
   assert.equal(
-    host.querySelectorAll(
-      'aside footer button[aria-label="Choose color theme"]',
-    ).length,
+    host.querySelectorAll('aside footer [role="radiogroup"]').length,
     1,
   );
   const footer = host.querySelector("aside footer");
   assert.ok(footer.contains(theme));
+  assert.ok(footer.classList.contains("flex-wrap-reverse"));
+  const socials = footer.querySelector('nav[aria-label="Social links"]');
+  assert.ok(socials.classList.contains("flex"));
+  assert.ok(!socials.classList.contains("flex-col"));
+  assert.equal(footer.querySelector('a[aria-label="Built by Navdeep"]'), null);
   assert.equal(host.querySelector("[data-toolbar-actions]"), null);
   const github = footer.querySelector('a[aria-label="NavUI on GitHub"]');
-  assert.equal(
-    github.getAttribute("href"),
-    "https://github.com/Navdeepannu/navui",
-  );
   assert.ok(github.querySelector('svg[aria-hidden="true"]'));
-  const byline = footer.querySelector('a[aria-label="Built by Navdeep"]');
-  assert.equal(byline.textContent, "Built by Navdeep");
-  assert.equal(byline.getAttribute("href"), "https://x.com/navdeepannu0");
-  for (const link of [github, byline]) {
-    assert.equal(link.getAttribute("target"), "_blank");
-    assert.match(link.getAttribute("rel"), /noopener/);
-  }
   for (const [name, href] of [
     ["X", "https://x.com/navdeepannu0"],
     ["GitHub", "https://github.com/Navdeepannu/navui"],
@@ -269,57 +261,59 @@ test("mobile navigation closes on destination selection and Escape, restoring fo
   assert.ok(!document.querySelector('[role="dialog"],dialog'));
 });
 
-test("one theme icon exposes System, Light and Dark through the accessible menu", async () => {
+test("one three-icon theme selector supports clicks, keyboard selection and agent changes", async () => {
   await mount();
-  for (const mode of ["Dark", "Light", "System"]) {
-    const trigger = host.querySelector(
-      'aside footer button[aria-label="Choose color theme"]',
+  const group = host.querySelector(
+    'aside footer [role="radiogroup"][aria-label="Color theme"]',
+  );
+  for (const mode of ["dark", "light", "system"]) {
+    const choice = group.querySelector(
+      `[role="radio"][aria-label="Switch to ${mode} theme"]`,
     );
-    await settle(() => trigger.click());
-    const choice = document.querySelector(
-      `[role="menuitemradio"][aria-label="${mode} theme"]`,
-    );
-    assert.ok(choice);
-    const rows = [
-      ...document.querySelectorAll(
-        '[data-toolbar-menu] [role="menuitemradio"]',
-      ),
-    ];
-    assert.equal(rows.length, 3);
-    for (const row of rows) {
-      assert.ok(row.firstElementChild.textContent.trim());
-      assert.ok(
-        row.lastElementChild.matches('[data-slot="menu-item-indicator"]'),
-      );
-      assert.ok(row.lastElementChild.querySelector('svg[aria-hidden="true"]'));
-    }
+    assert.ok(choice.querySelector('svg[aria-hidden="true"]'));
     await settle(() => choice.click());
-    assert.equal(window.localStorage.getItem("theme"), mode.toLowerCase());
-    assert.equal(document.querySelector('[role="menuitemradio"]'), null);
-    await settle(() => trigger.click());
+    assert.equal(window.localStorage.getItem("theme"), mode);
+    assert.equal(choice.getAttribute("aria-checked"), "true");
     assert.equal(
-      document
-        .querySelector(`[role="menuitemradio"][aria-label="${mode} theme"]`)
-        .getAttribute("aria-checked"),
-      "true",
-    );
-    assert.equal(
-      document.querySelectorAll(
-        '[data-toolbar-menu] [role="menuitemradio"][data-checked]',
-      ).length,
+      group.querySelectorAll('[role="radio"][aria-checked="true"]').length,
       1,
     );
-    await settle(() =>
-      document.activeElement.dispatchEvent(
-        new KeyboardEvent("keydown", {
-          key: "Escape",
-          bubbles: true,
-          cancelable: true,
-        }),
-      ),
+    assert.equal(
+      group.querySelectorAll('[role="radio"][tabindex="0"]').length,
+      1,
     );
-    assert.equal(document.activeElement, trigger);
   }
+  const system = group.querySelector('[aria-label="Switch to system theme"]');
+  await settle(() => {
+    system.focus();
+    system.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "ArrowRight",
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+  });
+  assert.equal(window.localStorage.getItem("theme"), "light");
+  assert.equal(
+    document.activeElement.getAttribute("aria-label"),
+    "Switch to light theme",
+  );
+  const agent = createAgent();
+  let result;
+  await settle(() => {
+    result = agent.act({
+      steps: [{ ref: "Color theme", action: "setValue", args: ["dark"] }],
+    });
+  });
+  assert.equal((await result).ok, true);
+  assert.equal(window.localStorage.getItem("theme"), "dark");
+  assert.equal(
+    group
+      .querySelector('[aria-label="Switch to dark theme"]')
+      .getAttribute("aria-checked"),
+    "true",
+  );
 });
 
 test("global search derives published destinations and archived items stay out", () => {
@@ -552,7 +546,7 @@ test("one persistent compact toolbar owns design-system, collection and implemen
   assert.equal(filters.parentElement, toolbar);
   assert.equal(main.parentElement, toolbar);
   assert.equal(
-    toolbar.querySelector('button[aria-label="Choose color theme"]'),
+    toolbar.querySelector('[role="radiogroup"][aria-label="Color theme"]'),
     null,
   );
   assert.equal(main.tabIndex, -1);
@@ -614,7 +608,9 @@ test("one persistent compact toolbar owns design-system, collection and implemen
   assert.equal(content.querySelector("input"), input);
   assert.equal(input.value, "Retained");
   assert.ok(
-    host.querySelector('aside footer button[aria-label="Choose color theme"]'),
+    host.querySelector(
+      'aside footer [role="radiogroup"][aria-label="Color theme"]',
+    ),
   );
   await navigate("/blocks/base?collection=product&implementation=shadcn");
   assert.ok(toolbar.querySelector('button[aria-label="Blocks: Product"]'));

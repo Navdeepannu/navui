@@ -3,8 +3,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Check, MenuIcon, SunMoon, X } from "lucide-react";
-import { useTheme } from "next-themes";
+import { MenuIcon, X } from "lucide-react";
 
 import { primaryNavigation, siteConfig } from "@/config/site";
 
@@ -17,17 +16,10 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/registry/components/dialog";
-import {
-  Menu,
-  MenuContent,
-  MenuItemIndicator,
-  MenuRadioGroup,
-  MenuRadioItem,
-  MenuTrigger,
-} from "@/registry/components/menu";
 import { GitHubIcon } from "@/components/icons/github-icon";
 import { XIcon } from "@/components/icons/x-icon";
-import { Logo, LogoMark } from "@/components/site/logo";
+import { LogoMark } from "@/components/site/logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 import type {
   ApplicationNavigation,
@@ -112,90 +104,35 @@ function SectionLinks({
   );
 }
 
-function ThemeSelection() {
-  const { theme, setTheme } = useTheme();
-  return (
-    <Menu>
-      <MenuTrigger
-        render={
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            className="text-muted-foreground hover:text-foreground"
-          />
-        }
-        aria-label="Choose color theme"
-        title="Color theme"
-      >
-        <SunMoon aria-hidden="true" />
-      </MenuTrigger>
-      <MenuContent
-        data-toolbar-menu
-        className="[&_[role=menuitemradio]]:justify-start [&_[role=menuitemradio]]:text-start [&_[role=menuitemradio]]:text-muted-foreground [&_[role=menuitemradio]:is([data-checked],[data-highlighted])]:bg-accent [&_[role=menuitemradio]:is([data-checked],[data-highlighted])]:text-foreground [@media(hover:hover)_and_(pointer:fine)]:[&_[role=menuitemradio]:hover]:bg-accent [@media(hover:hover)_and_(pointer:fine)]:[&_[role=menuitemradio]:hover]:text-foreground"
-        side="top"
-        align="start"
-        aria-label="Color theme"
-      >
-        <MenuRadioGroup value={theme ?? "system"} onValueChange={setTheme}>
-          {["system", "light", "dark"].map((value) => (
-            <MenuRadioItem
-              key={value}
-              value={value}
-              closeOnSelect
-              aria-label={`${value[0].toUpperCase()}${value.slice(1)} theme`}
-            >
-              <span className="flex-1 text-start capitalize">{value}</span>
-              <MenuItemIndicator keepMounted>
-                <Check aria-hidden="true" />
-              </MenuItemIndicator>
-            </MenuRadioItem>
-          ))}
-        </MenuRadioGroup>
-      </MenuContent>
-    </Menu>
-  );
-}
-
 function SidebarFooter() {
   return (
-    <footer className="flex shrink-0 flex-col items-start gap-3 p-3">
-      <div className="flex flex-col items-start gap-1">
-        <nav
-          aria-label="Social links"
-          className="flex flex-col items-start gap-1"
-        >
-          <Link
-            href={siteConfig.links.x}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="NavUI on X"
-            title="NavUI on X"
-            className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:size-11"
-          >
-            <XIcon aria-hidden="true" className="size-4" />
-          </Link>
-          <Link
-            href={siteConfig.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="NavUI on GitHub"
-            title="GitHub repository"
-            className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:size-11"
-          >
-            <GitHubIcon aria-hidden="true" className="size-4" />
-          </Link>
-        </nav>
-        <ThemeSelection />
-      </div>
-      <Link
-        href={siteConfig.links.x}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Built by Navdeep"
-        className="inline-flex min-h-6 items-center rounded-md px-2 text-xs leading-5 text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:min-h-11"
+    <footer className="flex shrink-0 flex-wrap-reverse items-center justify-between gap-2 p-3">
+      <ThemeToggle />
+      <nav
+        aria-label="Social links"
+        className="flex shrink-0 items-center gap-1"
       >
-        Built by Navdeep
-      </Link>
+        <Link
+          href={siteConfig.links.x}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="NavUI on X"
+          title="NavUI on X"
+          className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:size-11"
+        >
+          <XIcon aria-hidden="true" className="size-4" />
+        </Link>
+        <Link
+          href={siteConfig.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="NavUI on GitHub"
+          title="GitHub repository"
+          className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:size-11"
+        >
+          <GitHubIcon aria-hidden="true" className="size-4" />
+        </Link>
+      </nav>
     </footer>
   );
 }
@@ -319,7 +256,7 @@ export function ApplicationShell({
         data-application-shell
         data-collapsed={collapsed || undefined}
         data-sidebar-motion={sidebar.animate ? "pointer" : "instant"}
-        className="group/shell fixed inset-0 h-dvh overflow-hidden bg-sidebar min-[1024px]:grid min-[1024px]:grid-cols-[var(--app-sidebar-width)_minmax(0,1fr)] min-[1024px]:data-collapsed:[--app-sidebar-width:0rem] [&_[hidden]]:hidden!"
+        className="group/shell fixed inset-0 h-dvh overflow-hidden bg-sidebar min-[1024px]:grid min-[1024px]:grid-cols-[var(--app-sidebar-width)_minmax(0,1fr)] min-[1024px]:data-collapsed:[--app-sidebar-width:0rem] **:[[hidden]]:hidden!"
       >
         <a
           href="#application-content"
@@ -367,14 +304,14 @@ export function ApplicationShell({
           <div className="app-content flex min-h-0 min-w-0 flex-1 rounded-[1rem] [box-shadow:0_0_0_1px_var(--border),var(--design-shadow-sm)]">
             <div
               data-application-scroll
-              className="min-h-0 min-w-0 flex-1 [scroll-padding-block-start:1.5rem] [scrollbar-gutter:stable] overflow-y-auto overscroll-contain rounded-[inherit] bg-background outline-none"
+              className="min-h-0 min-w-0 flex-1 scroll-pbs-6 scrollbar-gutter-stable overflow-y-auto overscroll-contain rounded-[inherit] bg-background outline-none"
             >
               <div className="flow-root min-w-0">
                 <LibraryToolbar content={children}>
                   <div
                     hidden={!collapsed}
                     data-collapsed-controls
-                    className="hidden min-[1024px]:flex min-[1024px]:shrink-0 min-[1024px]:[transform:translateX(0)] min-[1024px]:items-center min-[1024px]:gap-1 min-[1024px]:opacity-100 min-[1024px]:transition-[opacity,transform] min-[1024px]:duration-160 min-[1024px]:ease-[cubic-bezier(0.23,1,0.32,1)] min-[1024px]:group-data-[sidebar-motion=instant]/shell:transition-none min-[1024px]:motion-reduce:transition-none min-[1024px]:starting:[transform:translateX(-25%)] min-[1024px]:starting:opacity-0 min-[1024px]:starting:rtl:[transform:translateX(25%)]"
+                    className="hidden min-[1024px]:flex min-[1024px]:shrink-0 min-[1024px]:transform-[translateX(0)] min-[1024px]:items-center min-[1024px]:gap-1 min-[1024px]:opacity-100 min-[1024px]:transition-[opacity,transform] min-[1024px]:duration-160 min-[1024px]:ease-[cubic-bezier(0.23,1,0.32,1)] min-[1024px]:group-data-[sidebar-motion=instant]/shell:transition-none min-[1024px]:motion-reduce:transition-none min-[1024px]:starting:transform-[translateX(-25%)] min-[1024px]:starting:opacity-0 min-[1024px]:starting:rtl:transform-[translateX(25%)]"
                   >
                     <Button
                       ref={expandToggle}

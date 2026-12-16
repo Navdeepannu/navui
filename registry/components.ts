@@ -46,8 +46,6 @@ import HeaderThree from "@/registry/blocks/base/header/header-three/header-three
 import HeaderThreeSdk from "@/registry/blocks/base/header/header-three/header-three-ui-sdk";
 import HeaderTwo from "@/registry/blocks/base/header/header-two/header-two";
 import HeaderTwoSdk from "@/registry/blocks/base/header/header-two/header-two-ui-sdk";
-import HeroSectionFour from "@/registry/blocks/base/hero/hero-section-four/hero-section-four";
-import HeroSectionFourSdk from "@/registry/blocks/base/hero/hero-section-four/hero-section-four-ui-sdk";
 import HeroSectionOne from "@/registry/blocks/base/hero/hero-section-one/hero-section-one";
 import HeroSectionThree from "@/registry/blocks/base/hero/hero-section-three/hero-section-three";
 import HeroSectionThreeSdk from "@/registry/blocks/base/hero/hero-section-three/hero-section-three-ui-sdk";
@@ -55,7 +53,9 @@ import HeroSectionTwo from "@/registry/blocks/base/hero/hero-section-two/hero-se
 import HeroSectionTwoSdk from "@/registry/blocks/base/hero/hero-section-two/hero-section-two-ui-sdk";
 import ReleaseSequence from "@/registry/blocks/base/how-it-works/how-it-works-one/how-it-works-one";
 import HowItWorksThree from "@/registry/blocks/base/how-it-works/how-it-works-three/how-it-works-three";
-import IntegrationHandoff from "@/registry/blocks/base/integrations/integration-two/integration-two";
+import IntegrationOne from "@/registry/blocks/base/integrations/integration-one/integration-one";
+import IntegrationThree from "@/registry/blocks/base/integrations/integration-three/integration-three";
+import IntegrationTwo from "@/registry/blocks/base/integrations/integration-two/integration-two";
 import ReviewLens from "@/registry/blocks/base/interactive-features/interactive-feature-one/interactive-feature-one";
 import InteractiveFeatureThree from "@/registry/blocks/base/interactive-features/interactive-feature-three/interactive-feature-three";
 import InvestorIndex from "@/registry/blocks/base/investors/investor-one/investor-one";
@@ -91,8 +91,6 @@ import TestimonialSectionOne from "@/registry/blocks/base/testimonials/testimoni
 import TestimonialSectionOneSdk from "@/registry/blocks/base/testimonials/testimonial-one/testimonial-one-ui-sdk";
 import type { BlockId } from "@/registry/catalog";
 
-import IntegrationOne from "./blocks/base/integrations/integration-one/integration-one";
-
 export const blockComponents = {
   "base/release-notice": ReleaseNotice,
   "base/release-archive-intro": ReleaseArchiveIntro,
@@ -101,8 +99,9 @@ export const blockComponents = {
   "base/release-controls-grid": ReleaseControlsGrid,
   "base/deployment-inspector": DeploymentInspector,
   "base/release-sequence": ReleaseSequence,
-  "base/integration-handoff": IntegrationHandoff,
+  "base/integration-two": IntegrationTwo,
   "base/integration-one": IntegrationOne,
+  "base/integration-three": IntegrationThree,
   "base/code-demo-one": CodeDemoOne,
   "base/code-demo-two": CodeDemoTwo,
   "base/release-metrics-ledger": ReleaseMetricsLedger,
@@ -129,7 +128,6 @@ export const blockComponents = {
   "base/header-four-ui-sdk": HeaderFourSdk,
   "base/hero-section-two-ui-sdk": HeroSectionTwoSdk,
   "base/hero-section-three-ui-sdk": HeroSectionThreeSdk,
-  "base/hero-section-four-ui-sdk": HeroSectionFourSdk,
   "base/pricing-section-one-ui-sdk": PricingSectionOneSdk,
   "base/sign-up-one-ui-sdk": SignUpOneSdk,
   "base/sign-up-two-ui-sdk": SignUpTwoSdk,
@@ -167,7 +165,6 @@ export const blockComponents = {
   "base/hero-section-one": HeroSectionOne,
   "base/hero-section-two": HeroSectionTwo,
   "base/hero-section-three": HeroSectionThree,
-  "base/hero-section-four": HeroSectionFour,
   "base/logo-cloud-one": LogoCloudOne,
   "base/logo-cloud-two": LogoCloudTwo,
   "base/logo-cloud-three": LogoCloudThree,

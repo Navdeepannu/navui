@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "block-ui-svgs-index",
+  "title": "block-ui-svgs-index",
+  "description": "Shared source used by NavUI blocks.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@navui/block-ui-svgs-cursor",
+    "@navui/block-ui-svgs-better-auth",
+    "@navui/block-ui-svgs-figma",
+    "@navui/block-ui-svgs-vercel",
+    "@navui/block-ui-svgs-openai",
+    "@navui/block-ui-svgs-github",
+    "@navui/block-ui-svgs-shopify",
+    "@navui/block-ui-svgs-linear",
+    "@navui/block-ui-svgs-accel",
+    "@navui/block-ui-svgs-y-combinator",
+    "@navui/block-ui-svgs-salesforce",
+    "@navui/block-ui-svgs-y-combinator-mark",
+    "@navui/block-ui-svgs-slack"
+  ],
+  "files": [
+    {
+      "path": "components/ui/svgs/index.ts",
+      "content": "export { CursorLogo } from \"./cursor\";\nexport { BetterAuthLogo } from \"./better-auth\";\nexport { FigmaLogo } from \"./figma\";\nexport { VercelLogo } from \"./vercel\";\nexport { OpenAILogo } from \"./openai\";\nexport { GithubLogo } from \"./github\";\nexport { ShopifyLogo } from \"./shopify\";\nexport { LinearLogo } from \"./linear\";\nexport { AccelLogo } from \"./accel\";\nexport { YCombinatorLogo } from \"./y-combinator\";\nexport { SalesforceLogo } from \"./salesforce\";\nexport { YCombinatorMark } from \"./y-combinator-mark\";\nexport { SlackLogo } from \"./slack.tsx\";\n",
+      "type": "registry:ui",
+      "target": "@ui/svgs/index.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

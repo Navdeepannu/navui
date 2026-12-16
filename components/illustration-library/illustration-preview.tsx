@@ -11,6 +11,7 @@ import { FlexibleAtScaleIllustration } from "@/registry/illustrations/flexible-a
 import { FloatingLogos } from "@/registry/illustrations/floating-logos";
 import { Globe } from "@/registry/illustrations/globe";
 import { GrowthSparkline } from "@/registry/illustrations/growth-sparkline";
+import { IntegrationWorkflowIllustration } from "@/registry/illustrations/integration-workflow";
 import { LatencyVisualization } from "@/registry/illustrations/latency-visualization";
 import { RadialGauge } from "@/registry/illustrations/radial-gauge";
 import { ReleaseWorkflowIllustration } from "@/registry/illustrations/release-workflow";
@@ -68,6 +69,7 @@ const previews = {
     </div>
   ),
   "spend-workflow": () => <SpendWorkflowIllustration />,
+  "integration-workflow": () => <IntegrationWorkflowIllustration />,
 } satisfies Record<IllustrationSlug, React.ComponentType<PreviewProps>>;
 
 type PreviewProps = { compact?: boolean };

@@ -127,6 +127,13 @@ const entries = [
     "A card and connected panels that illustrate expense processing.",
     "Use className to place the composition, or import one of its five separately exported graphics.",
   ],
+  [
+    "integration-workflow",
+    "Integration Workflow",
+    "Interface illustrations",
+    "A connected workflow with progressively indented integration nodes.",
+    "Customize integrations, logos, workflow labels, and execution states.",
+  ],
 ] as const;
 
 const packages: Partial<
@@ -141,6 +148,7 @@ const packages: Partial<
   "release-workflow": ["motion", "lucide-react", "cn"],
   "revision-cycles": ["motion", "cn"],
   "spend-workflow": ["lucide-react", "motion", "cn"],
+  "integration-workflow": ["luicde-react", "cn"],
 };
 
 export const illustrationCatalog = entries.map(

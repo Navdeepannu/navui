@@ -23,6 +23,7 @@ type BlockInput<Slug extends string> = {
   dependencies?: readonly string[];
   registryDependencies?: readonly string[];
   supportingFiles?: readonly string[];
+  fileLayout?: "flat";
   sharedFiles?: readonly string[];
   assets?: readonly RegistryFile[];
   implementation?: BlockCatalogEntry["implementation"];
@@ -107,6 +108,7 @@ function defineBlock<
     status: input.status ?? "published",
     registry: {
       type: "registry:block" as const,
+      ...(input.fileLayout && { fileLayout: input.fileLayout }),
       ...(input.unlisted ? { unlisted: true } : {}),
       dependencies: input.dependencies ?? [],
       registryDependencies: input.registryDependencies ?? [],
@@ -406,55 +408,48 @@ export const blockCatalog = [
   }),
   defineBaseBlock({
     slug: "hero-section-one",
+    series: "one",
+    previewEstimate: {
+      mobile: 740,
+      tablet: 800,
+      desktop: 920,
+    },
     title: "Hero Section One",
     description:
-      "A centered workspace hero with configurable copy, native action links, and a replaceable product preview.",
+      "A centered integration hero with responsive navigation, directional gradient borders, radial masking, and staggered blur-and-scale entrance animations.",
     category: "hero",
-    implementation: "independent",
-    status: "archived",
-    unlisted: true,
+    collection: "marketing",
+    implementation: "shadcn",
+    dependencies: ["lucide-react", "motion"],
+    registryDependencies: ["button"],
+    fileLayout: "flat",
+    supportingFiles: ["hero-section-one-header.tsx"],
   }),
   defineBaseBlock({
     slug: "hero-section-two",
-    previewEstimate: { mobile: 990, tablet: 1420, desktop: 1440 },
-    title: "Hero Section Two",
-    description:
-      "A motion-led hero with animated copy, grouped reveals, and its matching header.",
-    category: "hero",
-    dependencies: ["cn", "lucide-react", "motion"],
-    registryDependencies: ["button"],
-    supportingFiles: ["hero-section-two-header.tsx"],
-    sharedFiles: [
-      "hero-section-two-layout.tsx",
-      "hero-section-two-animated-group.tsx",
-      "hero-section-two-logo.tsx",
-      "hero-section-two-text-effect.tsx",
-    ],
-  }),
-  defineBaseBlock({
-    slug: "hero-section-three",
-    previewEstimate: { mobile: 702, tablet: 722, desktop: 762 },
-    title: "Hero Section Three",
-    description:
-      "An art-directed hero with shader-backed visuals and a focused primary action.",
-    category: "hero",
-    dependencies: ["lucide-react", "shaders"],
-    registryDependencies: ["button"],
-  }),
-  defineBaseBlock({
-    slug: "hero-section-four",
     previewEstimate: { mobile: 1660, tablet: 1540, desktop: 1300 },
-    title: "Hero Section Four",
+    title: "Hero Section Two",
     description:
       "A complete expense-workflow hero with responsive header, lead form, logo cloud, and supporting illustrations.",
     category: "hero",
     dependencies: ["cn", "lucide-react", "motion"],
     registryDependencies: ["button", "label", "navigation-menu"],
-    supportingFiles: ["hero-section-four-header.tsx"],
-    sharedFiles: [
-      "hero-section-four-header-content.tsx",
-      "hero-section-four-logo-cloud.tsx",
-    ],
+    supportingFiles: ["hero-section-two-header.tsx"],
+    fileLayout: "flat",
+    sharedFiles: ["hero-section-two-logo-cloud.tsx"],
+  }),
+  defineBaseBlock({
+    slug: "hero-section-three",
+    previewEstimate: { mobile: 990, tablet: 1420, desktop: 1440 },
+    title: "Hero Section Three",
+    description:
+      "A motion-led hero with animated copy, grouped reveals, and its matching header.",
+    category: "hero",
+    dependencies: ["cn", "lucide-react", "motion"],
+    registryDependencies: ["button"],
+    supportingFiles: ["hero-section-three-header.tsx"],
+    fileLayout: "flat",
+    sharedFiles: ["hero-section-three-logo.tsx"],
   }),
   defineBaseBlock({
     slug: "logo-cloud-one",
@@ -653,8 +648,8 @@ export const blockCatalog = [
     registryDependencies: ["badge"],
   }),
   defineBaseBlock({
-    slug: "integration-handoff",
-    title: "Integration Handoff",
+    slug: "integration-two",
+    title: "Integration Two",
     description:
       "An integration map that shows what moves between source, build and incident tools.",
     category: "integrations",
@@ -671,6 +666,16 @@ export const blockCatalog = [
     collection: "marketing",
     implementation: "shadcn",
     registryDependencies: ["button"],
+  }),
+  defineBaseBlock({
+    slug: "integration-three",
+    title: "Integration Three",
+    description:
+      "A centered workspace preview with animated orbiting integration logos and a three-column feature layout.",
+    category: "integrations",
+    collection: "marketing",
+    implementation: "shadcn",
+    registryDependencies: [],
   }),
   defineBaseBlock({
     slug: "code-demo-one",
@@ -838,6 +843,8 @@ function defineSdkBlock<
     dependencies,
     implementation: "ui-sdk",
     supportingFiles: companion.files,
+    fileLayout:
+      "fileLayout" in block.registry ? block.registry.fileLayout : undefined,
   });
 
   variant.registry.files.push(
@@ -888,13 +895,12 @@ const sdkBlockVariants = [
   defineSdkBlock("header-three", { parts: ["button", "navigation-menu"] }),
   defineSdkBlock("header-four", { parts: ["button", "navigation-menu"] }),
   defineSdkBlock("hero-section-two", {
-    parts: ["button"],
+    parts: ["button", "label", "navigation-menu"],
     files: ["hero-section-two-header-ui-sdk.tsx"],
   }),
-  defineSdkBlock("hero-section-three", { parts: ["button"] }),
-  defineSdkBlock("hero-section-four", {
-    parts: ["button", "label", "navigation-menu"],
-    files: ["hero-section-four-header-ui-sdk.tsx"],
+  defineSdkBlock("hero-section-three", {
+    parts: ["button"],
+    files: ["hero-section-three-header-ui-sdk.tsx"],
   }),
   defineSdkBlock("pricing-section-one", {
     parts: ["badge", "button", "pricing-card"],

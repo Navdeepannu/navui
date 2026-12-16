@@ -43,7 +43,7 @@ export function BlockPreviewShell({
       {children}
 
       {isStandalone ? (
-        <div className="fixed inset-x-4 bottom-6 z-30 mx-auto grid h-12 w-[calc(100%-2rem)] max-w-lg grid-cols-[1fr_auto_1fr] items-center rounded-full border bg-background/90 px-2 shadow-lg backdrop-blur-md">
+        <div className="fixed inset-x-4 bottom-6 z-30 mx-auto grid h-12 w-[calc(100%-2rem)] max-w-lg grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 rounded-full border bg-background/90 px-2 shadow-lg backdrop-blur-md">
           <Button
             render={<Link href={backPath} />}
             variant="ghost"
@@ -54,7 +54,10 @@ export function BlockPreviewShell({
             <ArrowLeft aria-hidden="true" data-icon="inline-start" />
             Back
           </Button>
-          <span className="max-w-[45vw] truncate px-2 text-sm font-medium">
+          <span
+            title={title}
+            className="min-w-0 truncate text-center text-sm font-medium"
+          >
             {title}
           </span>
           <div className="justify-self-end">

@@ -104,7 +104,8 @@ test("first blocks serve Series One documentation at canonical and former slugs"
 test("Markdown endpoints reject unknown, non-Markdown, unpublished and mismatched category requests", async () => {
   for (const params of [
     ["base", "header", "missing.md"],
-    ["base", "hero", "hero-section-one.md"],
+    ["base", "hero", "hero-section-four.md"],
+    ["base", "hero", "hero-section-five.md"],
     ["base", "header", "header-two"],
     ["base", "hero", "header-two.md"],
     ["pro", "header", "header-two.md"],

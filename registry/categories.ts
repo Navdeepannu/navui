@@ -7,7 +7,7 @@ export const blockCategories = [
   },
   {
     id: "hero",
-    thumbnail: "hero-section-two",
+    thumbnail: "hero-section-one",
     name: "Hero section",
     description: "Clear opening sections for products, services, and launches.",
   },

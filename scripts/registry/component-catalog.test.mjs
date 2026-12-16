@@ -403,45 +403,53 @@ test("published header variants preserve their installs and share the canonical 
   }
 });
 
-test("archived Hero One is absent from both families and retains its unlisted payload", async () => {
+test("hero collection contains only the three renumbered designs, newest first", async () => {
   const { blockImplementations } = await import("../../registry/catalog.ts");
-  const { selectBlocks, readBlockSelection } =
-    await import("../../registry/block-selection.ts");
+  const { selectBlocks } = await import("../../registry/block-selection.ts");
   const heroes = blockImplementations.filter(
     (item) => item.category === "hero",
   );
   const shadcn = selectBlocks(heroes, { implementation: "shadcn" });
   const sdk = selectBlocks(heroes, { implementation: "ui-sdk" });
-  assert.equal(shadcn.length, 3);
-  assert.equal(sdk.length, 3);
-  assert.ok(
-    [...shadcn, ...sdk].every((item) => item.slug !== "hero-section-one"),
+  assert.deepEqual(
+    shadcn.map((item) => item.slug),
+    ["hero-section-one", "hero-section-two", "hero-section-three"],
   );
-  const archived = heroes.find((item) => item.slug === "hero-section-one");
-  assert.equal(archived.status, "archived");
-  assert.equal(archived.registry.unlisted, true);
+  assert.deepEqual(
+    sdk.map((item) => item.slug),
+    ["hero-section-two-ui-sdk", "hero-section-three-ui-sdk"],
+  );
+  assert.ok(heroes.every((item) => item.status === "published"));
   const publicIndex = JSON.parse(
     readFileSync("public/r/registry.json", "utf8"),
   );
-  assert.ok(
-    publicIndex.items.every((item) => item.name !== archived.registryName),
-  );
-  assert.equal(
-    readBlockSelection({ implementation: "independent" }).implementation,
-    undefined,
-  );
-  const payload = JSON.parse(
-    readFileSync("public/r/base-hero-section-one.json", "utf8"),
-  );
-  assert.deepEqual(payload.dependencies, []);
-  assert.deepEqual(payload.registryDependencies, []);
   assert.deepEqual(
-    payload.files.map((file) => file.target),
-    ["@components/blocks/hero-section-one.tsx"],
+    publicIndex.items
+      .filter((item) => item.meta?.category === "hero")
+      .map((item) => item.name)
+      .sort(),
+    heroes.map((item) => item.registryName).sort(),
   );
+  for (const [index, heading] of [
+    "Everything connected",
+    "Spend smarter.",
+    "Take control of your health",
+  ].entries()) {
+    const distribution = resolveBlockDistribution(shadcn[index]);
+    assert.equal(shadcn[index].seriesNumber, index + 1);
+    assert.ok(distribution.item.files[0].content.includes(heading));
+  }
+  for (const name of [
+    "base-hero-section-four",
+    "base-hero-section-four-ui-sdk",
+    "base-hero-section-five",
+  ]) {
+    assert.equal(existsSync(`public/r/${name}.json`), false);
+  }
 });
 
 const shadcnOnlyMarketing = {
+  hero: "hero-section-one",
   announcement: "release-notice",
   "secondary-hero": "release-archive-intro",
   "logo-cloud": "toolchain-index",

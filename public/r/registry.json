@@ -757,17 +757,60 @@
       ]
     },
     {
+      "name": "base-hero-section-one",
+      "type": "registry:block",
+      "title": "Hero Section One",
+      "description": "A centered integration hero with responsive navigation, directional gradient borders, radial masking, and staggered blur-and-scale entrance animations.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@navui/block-shared-lib-utils",
+        "@navui/block-ui-button",
+        "@navui/block-ui-svgs-figma",
+        "@navui/block-ui-svgs-github",
+        "@navui/block-ui-svgs-linear",
+        "@navui/block-ui-svgs-navui",
+        "@navui/block-ui-svgs-slack",
+        "@navui/block-ui-svgs-vercel"
+      ],
+      "meta": {
+        "category": "hero",
+        "series": "one",
+        "seriesNumber": 1,
+        "designSystem": "base",
+        "implementation": "shadcn",
+        "logicalId": "hero-section-one"
+      },
+      "files": [
+        {
+          "path": "registry/blocks/base/hero/hero-section-one/hero-section-one.tsx",
+          "target": "@components/blocks/hero-section-one.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/base/hero/hero-section-one/hero-section-one-header.tsx",
+          "target": "@components/blocks/hero-section-one-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "base-hero-section-two",
       "type": "registry:block",
       "title": "Hero Section Two",
-      "description": "A motion-led hero with animated copy, grouped reveals, and its matching header.",
+      "description": "A complete expense-workflow hero with responsive header, lead form, logo cloud, and supporting illustrations.",
       "dependencies": [
-        "lucide-react",
+        "cn",
         "motion",
-        "cn"
+        "lucide-react"
       ],
       "registryDependencies": [
-        "@navui/block-ui-button"
+        "@navui/block-ui-button",
+        "@navui/block-ui-label",
+        "@navui/spend-workflow",
+        "@navui/block-ui-navigation-menu"
       ],
       "meta": {
         "category": "hero",
@@ -785,27 +828,12 @@
         },
         {
           "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-header.tsx",
-          "target": "@components/blocks/hero-section-two/hero-section-two-header.tsx",
+          "target": "@components/blocks/hero-section-two-header.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-logo.tsx",
-          "target": "@components/blocks/hero-section-two/hero-section-two-logo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-layout.tsx",
-          "target": "@components/blocks/hero-section-two/hero-section-two-layout.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-animated-group.tsx",
-          "target": "@components/blocks/hero-section-two/hero-section-two-animated-group.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-text-effect.tsx",
-          "target": "@components/blocks/hero-section-two/hero-section-two-text-effect.tsx",
+          "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-logo-cloud.tsx",
+          "target": "@components/blocks/hero-section-two-logo-cloud.tsx",
           "type": "registry:component"
         }
       ]
@@ -814,10 +842,10 @@
       "name": "base-hero-section-three",
       "type": "registry:block",
       "title": "Hero Section Three",
-      "description": "An art-directed hero with shader-backed visuals and a focused primary action.",
+      "description": "A motion-led hero with animated copy, grouped reveals, and its matching header.",
       "dependencies": [
-        "lucide-react",
-        "shaders"
+        "motion",
+        "lucide-react"
       ],
       "registryDependencies": [
         "@navui/block-ui-button"
@@ -835,52 +863,15 @@
           "path": "registry/blocks/base/hero/hero-section-three/hero-section-three.tsx",
           "target": "@components/blocks/hero-section-three.tsx",
           "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "base-hero-section-four",
-      "type": "registry:block",
-      "title": "Hero Section Four",
-      "description": "A complete expense-workflow hero with responsive header, lead form, logo cloud, and supporting illustrations.",
-      "dependencies": [
-        "cn",
-        "motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "@navui/block-ui-button",
-        "@navui/block-ui-label",
-        "@navui/spend-workflow",
-        "@navui/block-ui-navigation-menu"
-      ],
-      "meta": {
-        "category": "hero",
-        "series": "four",
-        "seriesNumber": 4,
-        "designSystem": "base",
-        "implementation": "shadcn",
-        "logicalId": "hero-section-four"
-      },
-      "files": [
+        },
         {
-          "path": "registry/blocks/base/hero/hero-section-four/hero-section-four.tsx",
-          "target": "@components/blocks/hero-section-four.tsx",
+          "path": "registry/blocks/base/hero/hero-section-three/hero-section-three-header.tsx",
+          "target": "@components/blocks/hero-section-three-header.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/blocks/base/hero/hero-section-four/hero-section-four-header.tsx",
-          "target": "@components/blocks/hero-section-four/hero-section-four-header.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/blocks/base/hero/hero-section-four/hero-section-four-header-content.tsx",
-          "target": "@components/blocks/hero-section-four/hero-section-four-header-content.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/blocks/base/hero/hero-section-four/hero-section-four-logo-cloud.tsx",
-          "target": "@components/blocks/hero-section-four/hero-section-four-logo-cloud.tsx",
+          "path": "registry/blocks/base/hero/hero-section-three/hero-section-three-logo.tsx",
+          "target": "@components/blocks/hero-section-three-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -1476,10 +1467,12 @@
       "title": "Integration Two",
       "description": "An integration map that shows what moves between source, build and incident tools.",
       "dependencies": [
-        "simple-icons"
+        "cn"
       ],
       "registryDependencies": [
-        "@navui/connected-nodes"
+        "@navui/block-ui-svgs-index",
+        "@navui/block-ui-svgs-github",
+        "@navui/block-ui-svgs-notion"
       ],
       "meta": {
         "category": "integrations",
@@ -1520,6 +1513,35 @@
         {
           "path": "registry/blocks/base/integrations/integration-one/integration-one.tsx",
           "target": "@components/blocks/integration-one.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "base-integration-three",
+      "type": "registry:block",
+      "title": "Integration Three",
+      "description": "A centered workspace preview with animated orbiting integration logos and a three-column feature layout.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-svgs-index"
+      ],
+      "meta": {
+        "category": "integrations",
+        "series": "three",
+        "seriesNumber": 3,
+        "designSystem": "base",
+        "implementation": "shadcn",
+        "logicalId": "integration-three"
+      },
+      "files": [
+        {
+          "path": "registry/blocks/base/integrations/integration-three/integration-three.tsx",
+          "target": "@components/blocks/integration-three.tsx",
           "type": "registry:component"
         }
       ]
@@ -2334,14 +2356,17 @@
       "name": "base-hero-section-two-ui-sdk",
       "type": "registry:block",
       "title": "Hero Section Two",
-      "description": "A motion-led hero with animated copy, grouped reveals, and its matching header.",
+      "description": "A complete expense-workflow hero with responsive header, lead form, logo cloud, and supporting illustrations.",
       "dependencies": [
-        "lucide-react",
+        "cn",
         "motion",
-        "cn"
+        "lucide-react"
       ],
       "registryDependencies": [
-        "@navui/block-sdk-button"
+        "@navui/spend-workflow",
+        "@navui/block-sdk-button",
+        "@navui/block-sdk-label",
+        "@navui/block-sdk-navigation-menu"
       ],
       "meta": {
         "category": "hero",
@@ -2359,27 +2384,12 @@
         },
         {
           "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-header-ui-sdk.tsx",
-          "target": "@components/blocks/hero-section-two/hero-section-two-header-ui-sdk.tsx",
+          "target": "@components/blocks/hero-section-two-header-ui-sdk.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-logo.tsx",
-          "target": "@components/blocks/hero-section-two/hero-section-two-logo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-layout.tsx",
-          "target": "@components/blocks/hero-section-two/hero-section-two-layout.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-animated-group.tsx",
-          "target": "@components/blocks/hero-section-two/hero-section-two-animated-group.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-text-effect.tsx",
-          "target": "@components/blocks/hero-section-two/hero-section-two-text-effect.tsx",
+          "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-logo-cloud.tsx",
+          "target": "@components/blocks/hero-section-two-logo-cloud.tsx",
           "type": "registry:component"
         }
       ]
@@ -2388,10 +2398,10 @@
       "name": "base-hero-section-three-ui-sdk",
       "type": "registry:block",
       "title": "Hero Section Three",
-      "description": "An art-directed hero with shader-backed visuals and a focused primary action.",
+      "description": "A motion-led hero with animated copy, grouped reveals, and its matching header.",
       "dependencies": [
-        "lucide-react",
-        "shaders"
+        "motion",
+        "lucide-react"
       ],
       "registryDependencies": [
         "@navui/block-sdk-button"
@@ -2409,52 +2419,15 @@
           "path": "registry/blocks/base/hero/hero-section-three/hero-section-three-ui-sdk.tsx",
           "target": "@components/blocks/hero-section-three-ui-sdk.tsx",
           "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "base-hero-section-four-ui-sdk",
-      "type": "registry:block",
-      "title": "Hero Section Four",
-      "description": "A complete expense-workflow hero with responsive header, lead form, logo cloud, and supporting illustrations.",
-      "dependencies": [
-        "cn",
-        "motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "@navui/spend-workflow",
-        "@navui/block-sdk-button",
-        "@navui/block-sdk-label",
-        "@navui/block-sdk-navigation-menu"
-      ],
-      "meta": {
-        "category": "hero",
-        "series": "four",
-        "seriesNumber": 4,
-        "designSystem": "base",
-        "implementation": "ui-sdk",
-        "logicalId": "hero-section-four"
-      },
-      "files": [
+        },
         {
-          "path": "registry/blocks/base/hero/hero-section-four/hero-section-four-ui-sdk.tsx",
-          "target": "@components/blocks/hero-section-four-ui-sdk.tsx",
+          "path": "registry/blocks/base/hero/hero-section-three/hero-section-three-header-ui-sdk.tsx",
+          "target": "@components/blocks/hero-section-three-header-ui-sdk.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/blocks/base/hero/hero-section-four/hero-section-four-header-ui-sdk.tsx",
-          "target": "@components/blocks/hero-section-four/hero-section-four-header-ui-sdk.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/blocks/base/hero/hero-section-four/hero-section-four-header-content.tsx",
-          "target": "@components/blocks/hero-section-four/hero-section-four-header-content.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/blocks/base/hero/hero-section-four/hero-section-four-logo-cloud.tsx",
-          "target": "@components/blocks/hero-section-four/hero-section-four-logo-cloud.tsx",
+          "path": "registry/blocks/base/hero/hero-section-three/hero-section-three-logo.tsx",
+          "target": "@components/blocks/hero-section-three-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -3656,6 +3629,26 @@
         {
           "path": "registry/illustrations/spend-workflow.tsx",
           "target": "@components/illustrations/spend-workflow.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "integration-workflow",
+      "type": "registry:ui",
+      "title": "Integration Workflow",
+      "description": "A connected workflow with progressively indented integration nodes.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-svgs-index"
+      ],
+      "files": [
+        {
+          "path": "registry/illustrations/integration-workflow.tsx",
+          "target": "@components/illustrations/integration-workflow.tsx",
           "type": "registry:ui"
         }
       ]

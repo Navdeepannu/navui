@@ -197,7 +197,7 @@ export function BlockShowcaseTabs({
           type="button"
           variant="ghost"
           size="sm"
-          className="h-9.5 w-24 shrink-0 justify-center gap-1.5 rounded-full bg-muted px-3 pl-1.5 text-[13px] whitespace-nowrap"
+          className="h-9.5 w-24 shrink-0 justify-center gap-1.5 rounded-full bg-muted px-3 pl-1.5 text-[13px] whitespace-nowrap dark:bg-neutral-800"
           aria-label={activeTab === "preview" ? "Show code" : "Show preview"}
           onClick={() =>
             setActiveTab((current) =>
@@ -227,7 +227,7 @@ export function BlockShowcaseTabs({
         </Button>
 
         <ToggleGroup
-          className="inline-flex h-auto w-fit max-w-full flex-none flex-wrap items-center gap-0.5 rounded-full! bg-muted p-0.75"
+          className="inline-flex h-auto w-fit max-w-full flex-none flex-wrap items-center gap-0.5 rounded-full bg-muted p-0.75 dark:bg-neutral-800"
           aria-label="Preview width"
           deselectable={false}
           value={[String(previewWidth)]}
@@ -246,7 +246,7 @@ export function BlockShowcaseTabs({
               <TooltipTrigger
                 render={
                   <Toggle
-                    className="relative m-0 inline-flex h-8 min-h-8 items-center justify-center gap-1.5 rounded-full! border-0 bg-transparent text-[13px] leading-5 font-medium whitespace-nowrap text-muted-foreground shadow-none not-data-disabled:hover:bg-transparent not-data-disabled:hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid motion-safe:transition-[color,background-color,box-shadow]! motion-safe:duration-150 motion-safe:ease-[ease] pointer-coarse:m-0 pointer-coarse:h-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:before:hidden [&:is([data-active],[data-pressed],[aria-current=true])]:bg-card [&:is([data-active],[data-pressed],[aria-current=true])]:text-foreground [&:is([data-active],[data-pressed],[aria-current=true])]:[box-shadow:var(--shadow-xs),inset_0_1px_0_color-mix(in_oklch,var(--background)_80%,transparent)] dark:[&:is([data-active],[data-pressed],[aria-current=true])]:bg-accent dark:[&:is([data-active],[data-pressed],[aria-current=true])]:[box-shadow:var(--shadow-xs),inset_0_1px_0_color-mix(in_oklch,var(--foreground)_10%,transparent)] [&:is([data-active],[data-pressed],[aria-current=true]):hover]:bg-card dark:[&:is([data-active],[data-pressed],[aria-current=true]):hover]:bg-accent [&:not([data-disabled],:disabled):hover]:text-foreground"
+                    className="focus-visible:-outline-offset- relative m-0 inline-flex h-8 min-h-8 items-center justify-center gap-1.5 rounded-full! border-0 bg-transparent text-[13px] leading-5 font-medium whitespace-nowrap text-muted-foreground not-data-disabled:hover:bg-transparent not-data-disabled:hover:text-foreground focus-visible:outline-1 focus-visible:outline-ring focus-visible:outline-solid motion-safe:transition-[color,background-color,box-shadow]! motion-safe:duration-150 motion-safe:ease-[ease] pointer-coarse:m-0 pointer-coarse:h-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:before:hidden [[data-active],[data-pressed],[aria-current=true]]:bg-card [[data-active],[data-pressed],[aria-current=true]]:text-foreground [[data-active],[data-pressed],[aria-current=true]]:[box-shadow:var(--shadow-xs),inset_0_1px_0_color-mix(in_oklch,var(--background)_80%,transparent)][dark:[[data-active],[data-pressed],[aria-current=true]]:bg-accent[dark:[[data-active],[data-pressed],[aria-current=true]]:shadow-none([data-active],[data-pressed],[aria-current=true]):hover]:bg-card dark:[&:is([data-active],[data-pressed],[aria-current=true]):hover]:bg-accent [&:not([data-disabled],:disabled):hover]:text-foreground"
                     size="icon"
                     value={String(value)}
                     aria-label={`${label} preview`}
@@ -263,7 +263,7 @@ export function BlockShowcaseTabs({
 
         {presentations && availableFamilies.length > 0 && (
           <ToggleGroup
-            className="inline-flex h-auto w-fit max-w-full flex-none flex-wrap items-center gap-0.5 rounded-full! bg-muted p-0.75"
+            className="inline-flex h-auto w-fit max-w-full flex-none flex-wrap items-center gap-0.5 rounded-full! bg-muted p-0.75 dark:bg-neutral-800"
             aria-label={`${title} implementation`}
             deselectable={false}
             value={[family]}
@@ -282,7 +282,7 @@ export function BlockShowcaseTabs({
           >
             {implementationFamilies.map((value) => (
               <Toggle
-                className="relative m-0 inline-flex h-8 min-h-8 items-center justify-center gap-1.5 rounded-full! border-0 bg-transparent text-[13px] leading-5 font-medium whitespace-nowrap text-muted-foreground shadow-none not-data-disabled:hover:bg-transparent not-data-disabled:hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid motion-safe:transition-[color,background-color,box-shadow]! motion-safe:duration-150 motion-safe:ease-[ease] pointer-coarse:m-0 pointer-coarse:h-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:before:hidden [&:is([data-active],[data-pressed],[aria-current=true])]:bg-card [&:is([data-active],[data-pressed],[aria-current=true])]:text-foreground [&:is([data-active],[data-pressed],[aria-current=true])]:[box-shadow:var(--shadow-xs),inset_0_1px_0_color-mix(in_oklch,var(--background)_80%,transparent)] dark:[&:is([data-active],[data-pressed],[aria-current=true])]:bg-accent dark:[&:is([data-active],[data-pressed],[aria-current=true])]:[box-shadow:var(--shadow-xs),inset_0_1px_0_color-mix(in_oklch,var(--foreground)_10%,transparent)] [&:is([data-active],[data-pressed],[aria-current=true]):hover]:bg-card dark:[&:is([data-active],[data-pressed],[aria-current=true]):hover]:bg-accent [&:not([data-disabled],:disabled):hover]:text-foreground"
+                className="relative m-0 inline-flex h-8 min-h-8 items-center justify-center gap-1.5 rounded-full! border-0 bg-transparent text-[13px] leading-5 font-medium whitespace-nowrap text-muted-foreground shadow-none not-data-disabled:hover:bg-transparent not-data-disabled:hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid motion-safe:transition-[color,background-color,box-shadow]! motion-safe:duration-150 motion-safe:ease-[ease] pointer-coarse:m-0 pointer-coarse:h-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:before:hidden [[data-active],[data-pressed],[aria-current=true]]:bg-card [[data-active],[data-pressed],[aria-current=true]]:text-foreground([[data-active],[data-pressed],[aria-current=true]]:[box-shadow:var(--shadow-xs),inset_0_1px_0_color-mix(in_oklch,var(--background)_80%,transparent)][dark:[[data-active],[data-pressed],[aria-current=true]]:bg-accent[&:is([data-active],[data-pressed],[aria-current=true])]:shadow-none [&:is([data-active],[data-pressed],[aria-current=true]):hover]:bg-card dark:[&:is([data-active],[data-pressed],[aria-current=true]):hover]:bg-accent [&:not([data-disabled],:disabled):hover]:text-foreground"
                 key={value}
                 value={value}
                 disabled={!findPresentation(value)}
@@ -335,11 +335,14 @@ export function BlockShowcaseTabs({
                       <SdkButton
                         variant="ghost"
                         size="icon"
-                        className="rouned-l-none rounded-r-full"
+                        className="rouned-l-none group rounded-r-full transition-all duration-200 ease-in-out"
                       />
                     }
                   >
-                    <ChevronDown aria-hidden="true" />
+                    <ChevronDown
+                      aria-hidden="true"
+                      className="transition-transform duration-150 group-data-open:rotate-180 motion-reduce:transition-none"
+                    />
                   </MenuTrigger>
                   <MenuContent
                     align="end"
@@ -348,7 +351,7 @@ export function BlockShowcaseTabs({
                     <MenuItem
                       value="markdown"
                       render={
-                        <a
+                        <Link
                           href={documentation.markdownPath}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -360,7 +363,7 @@ export function BlockShowcaseTabs({
                     <MenuItem
                       value="github"
                       render={
-                        <a
+                        <Link
                           href={documentation.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -376,7 +379,7 @@ export function BlockShowcaseTabs({
                           key={id}
                           value={id}
                           render={
-                            <a
+                            <Link
                               href={href}
                               target="_blank"
                               rel="noopener noreferrer"

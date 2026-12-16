@@ -1,4 +1,6 @@
 export const BLOCK_PREVIEW_HEIGHT_MESSAGE = "navui-block-preview-height";
+export const BLOCK_PREVIEW_PREPARED_MESSAGE = "navui-block-preview-prepared";
+export const BLOCK_PREVIEW_ACTIVATE_MESSAGE = "navui-block-preview-activate";
 export const BLOCK_PREVIEW_CHROME_PX = 12;
 export const BLOCK_PREVIEW_MIN_HEIGHT_PX = 680;
 
@@ -9,6 +11,7 @@ export type BlockPreviewHeightPayload = {
   width?: number;
   instance?: string;
   failed?: boolean;
+  initial?: boolean;
 };
 
 export function clampBlockPreviewHeight(
@@ -35,7 +38,8 @@ export function isBlockPreviewHeightPayload(
     (payload.width === undefined ||
       (Number.isSafeInteger(payload.width) && payload.width > 0)) &&
     (payload.instance === undefined || typeof payload.instance === "string") &&
-    (payload.failed === undefined || typeof payload.failed === "boolean")
+    (payload.failed === undefined || typeof payload.failed === "boolean") &&
+    (payload.initial === undefined || typeof payload.initial === "boolean")
   );
 }
 

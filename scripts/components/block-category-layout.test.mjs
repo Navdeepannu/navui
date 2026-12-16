@@ -346,3 +346,62 @@ test("category heading shares the split layout and retains category context and 
   );
   assert.equal(header.children.length, 2);
 });
+
+test("responsive Overview thumbnails reserve scaled mobile height and wait for fonts before revealing", async () => {
+  mockResize();
+  let intersect;
+  globalThis.IntersectionObserver = class {
+    constructor(callback) {
+      intersect = callback;
+    }
+    observe() {}
+    disconnect() {}
+  };
+  await mount(
+    h(BlockThumbnail, {
+      path: "/preview/thumbnails/base/hero-section-one",
+      title: "Hero One",
+      responsive: true,
+      estimatedHeight: { mobile: 740, tablet: 800, desktop: 920 },
+    }),
+  );
+  const canvas = host.querySelector("[data-natural-thumbnail]");
+  const resize = observers.find((item) => item.targets.has(canvas));
+  await settle(() => intersect([{ isIntersecting: true }]));
+  const frame = host.querySelector("iframe");
+  const source = frame.getAttribute("src");
+  await settle(() => resize.callback([{ contentRect: { width: 326 } }]));
+  assert.equal(frame.style.width, "360px");
+  assert.ok(
+    Math.abs(parseFloat(canvas.style.height) - (740 * 326) / 360) < 0.01,
+  );
+  const doc = thumbnailDocument(frame);
+  const content = doc.querySelector("[data-block-thumbnail]");
+  let measuredHeight = 715;
+  content.getBoundingClientRect = () => ({ height: measuredHeight });
+  let finishFonts;
+  const fonts = new window.EventTarget();
+  fonts.ready = new Promise((resolve) => {
+    finishFonts = resolve;
+  });
+  Object.defineProperty(doc, "fonts", { configurable: true, value: fonts });
+  await settle(() => frame.dispatchEvent(new Event("load")));
+  await settle(undefined);
+  assert.equal(frame.style.visibility, "hidden");
+  await settle(() => finishFonts());
+  assert.equal(frame.style.visibility, "");
+  assert.ok(
+    Math.abs(parseFloat(canvas.style.height) - (715 * 326) / 360) < 0.01,
+  );
+  assert.equal(frame.style.height, "715px");
+  assert.equal(host.querySelector('[data-slot="skeleton"]'), null);
+  measuredHeight = 800;
+  await settle(() => {
+    resize.callback([{ contentRect: { width: 768 } }]);
+    observers.find((item) => item.targets.has(content)).callback([]);
+  });
+  assert.equal(frame.style.width, "768px");
+  assert.equal(canvas.style.height, "800px");
+  assert.equal(host.querySelector("iframe"), frame);
+  assert.equal(frame.getAttribute("src"), source);
+});

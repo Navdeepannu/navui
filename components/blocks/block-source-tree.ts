@@ -14,9 +14,19 @@ export type BlockSourceTreeDirectory = {
 export type BlockSourceTreeNode =
   BlockSourceTreeDirectory | BlockSourceTreeFile;
 
-function sortTree(nodes: BlockSourceTreeNode[]): BlockSourceTreeNode[] {
+function sortTree(
+  nodes: BlockSourceTreeNode[],
+  primaryPath?: string,
+): BlockSourceTreeNode[] {
   return [...nodes]
     .sort((first, second) => {
+      const containsPrimary = (node: BlockSourceTreeNode) =>
+        node.path === primaryPath || primaryPath?.startsWith(`${node.path}/`);
+      const priority =
+        Number(Boolean(containsPrimary(second))) -
+        Number(Boolean(containsPrimary(first)));
+      if (priority) return priority;
+
       if (first.type !== second.type) {
         return first.type === "directory" ? -1 : 1;
       }
@@ -25,13 +35,14 @@ function sortTree(nodes: BlockSourceTreeNode[]): BlockSourceTreeNode[] {
     })
     .map((node) =>
       node.type === "directory"
-        ? { ...node, children: sortTree(node.children) }
+        ? { ...node, children: sortTree(node.children, primaryPath) }
         : node,
     );
 }
 
 export function buildBlockSourceTree(
   paths: readonly string[],
+  primaryPath = paths[0],
 ): BlockSourceTreeNode[] {
   const root: BlockSourceTreeNode[] = [];
 
@@ -72,7 +83,7 @@ export function buildBlockSourceTree(
     }
   }
 
-  return sortTree(root);
+  return sortTree(root, primaryPath);
 }
 
 export function getBlockSourceDirectoryPaths(

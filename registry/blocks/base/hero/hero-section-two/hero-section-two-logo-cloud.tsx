@@ -258,7 +258,7 @@ const companies: Company[] = [
 
 const FLIP_INTERVAL = 3000;
 
-export default function LogoCloudFive() {
+export default function HeroSectionTwoLogoCloud() {
   const [showSecondSet, setShowSecondSet] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 

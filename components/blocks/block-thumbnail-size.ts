@@ -9,7 +9,7 @@ export function observeNaturalThumbnail(
     disposeDocument();
     const document = frame.contentDocument;
     const content = document?.querySelector<HTMLElement>(
-      "[data-block-thumbnail][data-natural-size]",
+      "[data-block-thumbnail]",
     );
     // iframe load waits for linked stylesheets and initial images. Never measure
     // about:blank or an HTML document that is still arriving without its CSS.

@@ -1,10 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 
 import { usePreviewLifecycle } from "@/components/library/use-preview-lifecycle";
 
+import { PreviewLoadingSurface } from "./block-preview-frame";
+import {
+  getBlockPreviewEstimateAtWidth,
+  type BlockPreviewEstimate,
+} from "./block-preview-height";
 import { observeNaturalThumbnail } from "./block-thumbnail-size";
 
 function syncDocument(
@@ -45,6 +50,7 @@ function ThumbnailFrame({
   path,
   title,
   scale,
+  viewportWidth,
   theme,
   nearby,
   height,
@@ -53,6 +59,7 @@ function ThumbnailFrame({
   path: string;
   title: string;
   scale: number;
+  viewportWidth: number;
   theme: string;
   nearby: boolean;
   height?: number;
@@ -61,10 +68,11 @@ function ThumbnailFrame({
   const frame = useRef<HTMLIFrameElement>(null);
   const [source] = useState(() => `${path}/${theme}`);
   const [measured, setMeasured] = useState(false);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
-    if (!frame.current || !onHeight) return;
+    if (!frame.current) return;
     return observeNaturalThumbnail(frame.current, (next) => {
-      onHeight(next);
+      onHeight?.(next);
       setMeasured(true);
     });
   }, [onHeight]);
@@ -72,23 +80,44 @@ function ThumbnailFrame({
     syncDocument(frame.current, theme, nearby);
   }, [theme, nearby]);
   return (
-    <iframe
-      ref={frame}
-      src={source}
-      onLoad={() => syncDocument(frame.current, theme, nearby)}
-      title={`${title} thumbnail`}
-      aria-hidden="true"
-      tabIndex={-1}
-      sandbox="allow-same-origin"
-      loading="eager"
-      className="absolute top-0 left-0 origin-top-left border-0 bg-background"
-      style={{
-        width: 1200,
-        height: height ?? `${100 / scale}%`,
-        visibility: onHeight && !measured ? "hidden" : undefined,
-        transform: `scale(${scale})`,
-      }}
-    />
+    <>
+      <iframe
+        ref={frame}
+        src={source}
+        onLoad={() => {
+          syncDocument(frame.current, theme, nearby);
+          const doc = frame.current?.contentDocument;
+          if (
+            doc &&
+            doc.URL !== "about:blank" &&
+            !doc.querySelector("[data-block-thumbnail]")
+          )
+            setFailed(true);
+        }}
+        onError={() => setFailed(true)}
+        title={`${title} thumbnail`}
+        aria-hidden="true"
+        tabIndex={-1}
+        sandbox="allow-same-origin"
+        loading="eager"
+        className="absolute top-0 left-0 origin-top-left border-0 bg-background"
+        style={{
+          width: viewportWidth,
+          height: height ?? `${100 / scale}%`,
+          visibility: !measured ? "hidden" : undefined,
+          transform: `scale(${scale})`,
+        }}
+      />
+      <PreviewLoadingSurface
+        key={!measured && nearby && !failed ? "loading" : "idle"}
+        loading={!measured && nearby && !failed}
+      />
+      {failed && (
+        <div className="absolute inset-0 grid place-items-center bg-background p-4 text-xs text-muted-foreground">
+          Preview unavailable
+        </div>
+      )}
+    </>
   );
 }
 
@@ -96,25 +125,48 @@ export function BlockThumbnail({
   path,
   title,
   estimatedHeight,
+  responsive = false,
 }: {
   path: string;
   title: string;
-  estimatedHeight?: number;
+  estimatedHeight?: number | BlockPreviewEstimate;
+  responsive?: boolean;
 }) {
   const { ref: host, mounted, nearby } = usePreviewLifecycle();
-  const [scale, setScale] = useState(0.3);
-  const [height, setHeight] = useState(estimatedHeight);
+  const [viewport, setViewport] = useState({
+    scale: responsive ? 1 : 0.3,
+    width: responsive ? 360 : 1200,
+  });
+  const [height, setHeight] = useState<number>();
+  const estimate =
+    typeof estimatedHeight === "number"
+      ? estimatedHeight
+      : estimatedHeight &&
+        getBlockPreviewEstimateAtWidth(estimatedHeight, viewport.width);
   const { resolvedTheme, forcedTheme } = useTheme();
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = host.current;
     if (!element) return;
+    function update(width: number) {
+      if (width <= 0) return;
+      const viewportWidth = responsive
+        ? Math.max(360, Math.round(width))
+        : 1200;
+      setViewport((previous) =>
+        previous.width === viewportWidth &&
+        previous.scale === width / viewportWidth
+          ? previous
+          : { width: viewportWidth, scale: width / viewportWidth },
+      );
+    }
+    update(element.getBoundingClientRect().width);
     if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(([entry]) => {
-      if (entry.contentRect.width > 0) setScale(entry.contentRect.width / 1200);
+      if (entry) update(entry.contentRect.width);
     });
     observer.observe(element);
     return () => observer.disconnect();
-  }, [host]);
+  }, [host, responsive]);
   return (
     <div
       ref={host}
@@ -126,7 +178,9 @@ export function BlockThumbnail({
       }
       style={
         estimatedHeight !== undefined
-          ? { aspectRatio: `1200 / ${height ?? estimatedHeight}` }
+          ? responsive
+            ? { height: (height ?? estimate ?? 0) * viewport.scale }
+            : { aspectRatio: `${viewport.width} / ${height ?? estimate}` }
           : undefined
       }
     >
@@ -135,10 +189,11 @@ export function BlockThumbnail({
           key={path}
           path={path}
           title={title}
-          scale={scale}
+          scale={viewport.scale}
+          viewportWidth={viewport.width}
           theme={(forcedTheme ?? resolvedTheme) === "dark" ? "dark" : "light"}
           nearby={nearby}
-          height={height}
+          height={height ?? estimate}
           onHeight={estimatedHeight !== undefined ? setHeight : undefined}
         />
       )}

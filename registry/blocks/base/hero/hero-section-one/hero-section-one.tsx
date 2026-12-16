@@ -1,144 +1,440 @@
-import { useId, type ReactNode } from "react";
+"use client";
 
-export type HeroAction = {
-  label: string;
-  href: string;
+import type { ComponentType, SVGProps } from "react";
+import { Command, Database, Globe, Layers, Mail, Zap } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+
+import { cn } from "@/lib/utils";
+
+import { buttonVariants } from "@/components/ui/button";
+import { FigmaLogo } from "@/components/ui/svgs/figma";
+import { GithubLogo } from "@/components/ui/svgs/github";
+import { LinearLogo } from "@/components/ui/svgs/linear";
+import { NavuiLogoMark } from "@/components/ui/svgs/navui";
+import { SlackLogo } from "@/components/ui/svgs/slack";
+import { VercelLogo } from "@/components/ui/svgs/vercel";
+
+import HeroSectionOneHeader from "./hero-section-one-header";
+
+type IntegrationIcon = ComponentType<SVGProps<SVGSVGElement>>;
+
+type Integration = {
+  icon: IntegrationIcon;
+  x: number;
+  y: number;
 };
 
-export type HeroSectionOneProps = {
-  eyebrow?: string | null;
-  heading?: string;
-  description?: string;
-  primaryAction?: HeroAction | null;
-  secondaryAction?: HeroAction;
-  /** Pass a product image or illustration, or null for a text-only hero. */
-  preview?: ReactNode;
-  className?: string;
-};
+/* Animation configuration */
+const EASE: [number, number, number, number] = [0.25, 0.7, 0.3, 1];
+const TIMING = {
+  heading: 0.1,
+  description: 0.4,
+  cta: 0.75,
+  header: 0.75,
 
-const actionClass =
-  "inline-flex min-h-11 max-w-full items-center justify-center rounded-md px-5 py-2.5 text-center text-sm font-medium outline-none [overflow-wrap:anywhere] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:transition-colors";
+  centralLogo: 1.25,
+  integrationStart: 1.65,
+  integrationStagger: 0.08,
 
-export default function HeroSectionOne({
-  eyebrow = "Team workspace",
-  heading = "Find the context. Move the work forward.",
-  description = "Keep project notes, decisions, and handoffs together so your team can pick up where work left off.",
-  primaryAction,
-  secondaryAction,
-  preview = <WorkspacePreview />,
-  className,
-}: HeroSectionOneProps = {}) {
-  const headingId = useId();
-  const previewId = useId();
-  const action =
-    primaryAction === undefined && preview
-      ? { label: "See the workspace", href: `#${previewId}` }
-      : primaryAction;
+  headingDuration: 0.85,
+  descriptionDuration: 0.85,
+  ctaDuration: 0.75,
+  headerDuration: 0.65,
+
+  centralLogoDuration: 1.2,
+  integrationDuration: 1.0,
+} as const;
+/* Integration positions */
+
+const integrations = [
+  { icon: Globe, x: -600, y: 0 },
+  { icon: GithubLogo, x: -420, y: -180 },
+  { icon: FigmaLogo, x: -420, y: 0 },
+  { icon: Database, x: -420, y: 180 },
+
+  { icon: SlackLogo, x: -260, y: -90 },
+  { icon: LinearLogo, x: -260, y: 90 },
+
+  { icon: VercelLogo, x: -90, y: -180 },
+  { icon: Mail, x: -90, y: 180 },
+
+  { icon: Database, x: 90, y: -180 },
+  { icon: Zap, x: 90, y: 180 },
+
+  { icon: Mail, x: 260, y: -90 },
+  { icon: GithubLogo, x: 260, y: 90 },
+
+  { icon: FigmaLogo, x: 420, y: -180 },
+  { icon: Globe, x: 420, y: 0 },
+  { icon: SlackLogo, x: 420, y: 180 },
+  { icon: Command, x: 600, y: 0 },
+] satisfies Integration[];
+
+/* Sort by distance from the central logo */
+
+const orderedIntegrations = [...integrations].sort(
+  (a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y),
+);
+
+/* Illustration mask */
+
+const illustrationMask = `
+  radial-gradient(
+    ellipse 50% 66% at center,
+    black 0%,
+    black 30%,
+    rgb(0 0 0 / 0.92) 46%,
+    rgb(0 0 0 / 0.60) 64%,
+    rgb(0 0 0 / 0.24) 81%,
+    rgb(0 0 0 / 0.06) 94%,
+    transparent 100%
+  )
+`;
+
+/* Shared responsive scaling */
+
+const illustrationScale = cn(
+  "absolute inset-0",
+  "scale-[0.45]",
+  "@min-[640px]:scale-[0.65]",
+  "@min-[768px]:scale-[0.8]",
+  "@min-[1200px]:scale-100",
+);
+
+/* Reduced-motion fallback, including before hydration */
+
+const reducedMotionClasses = cn(
+  "motion-reduce:opacity-100!",
+  "motion-reduce:filter-none!",
+  "motion-reduce:transform-none!",
+);
+
+/* Shared text animation */
+
+function getTextReveal(
+  delay: number,
+  duration: number,
+  reducedMotion: boolean,
+) {
+  return {
+    initial: reducedMotion
+      ? false
+      : {
+          opacity: 0,
+          filter: "blur(10px)",
+          y: 5,
+        },
+
+    animate: {
+      opacity: 1,
+      filter: "blur(0px)",
+      y: 0,
+    },
+
+    transition: {
+      duration: reducedMotion ? 0 : duration,
+      delay: reducedMotion ? 0 : delay,
+      ease: EASE,
+    },
+  };
+}
+
+/* Integration tile */
+
+function IntegrationTile({
+  icon: Icon,
+  x,
+  y,
+  delay,
+  reducedMotion,
+}: Integration & {
+  delay: number;
+  reducedMotion: boolean;
+}) {
+  const angle = (Math.atan2(-x, y) * 180) / Math.PI;
 
   return (
-    <section
-      aria-labelledby={headingId}
-      className={`bg-background text-foreground ${className ?? ""}`}
+    <div
+      className="absolute top-1/2 left-1/2"
+      style={{
+        marginLeft: x,
+        marginTop: y,
+      }}
     >
-      <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-9 px-5 py-14 sm:gap-12 sm:px-8 md:py-20">
-        <div className="flex w-full max-w-2xl min-w-0 flex-col items-center text-center">
-          {eyebrow && (
-            <p className="mb-3 text-sm font-medium text-muted-foreground">
-              {eyebrow}
-            </p>
-          )}
-          <h1
-            id={headingId}
-            className="max-w-[17ch] text-4xl leading-[1.08] font-semibold tracking-tight text-balance break-words sm:text-5xl lg:text-6xl"
-          >
-            {heading}
-          </h1>
-          <p className="mt-4 max-w-[48ch] text-base leading-relaxed text-pretty break-words text-muted-foreground sm:text-lg">
-            {description}
-          </p>
-          {(action || secondaryAction) && (
-            <div className="mt-6 flex w-full flex-wrap justify-center gap-2.5">
-              {action && (
-                <a
-                  href={action.href}
-                  className={`${actionClass} bg-primary text-primary-foreground hover:bg-primary/90`}
-                >
-                  {action.label}
-                </a>
-              )}
-              {secondaryAction && (
-                <a
-                  href={secondaryAction.href}
-                  className={`${actionClass} border border-border hover:bg-muted`}
-                >
-                  {secondaryAction.label}
-                </a>
-              )}
-            </div>
-          )}
-        </div>
+      {/* Positioning is independent of animation */}
+      <div className="size-24 -translate-x-1/2 -translate-y-1/2">
+        <motion.div
+          initial={
+            reducedMotion
+              ? false
+              : {
+                  opacity: 0,
+                  scale: 1.2,
+                  filter: "blur(10px)",
+                }
+          }
+          animate={{
+            opacity: 1,
+            scale: 1,
+            filter: "blur(0px)",
+          }}
+          transition={{
+            duration: reducedMotion ? 0 : TIMING.integrationDuration,
 
-        {preview && (
-          <div
-            id={previewId}
-            tabIndex={-1}
-            className="w-full max-w-4xl min-w-0 scroll-mt-20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-          >
-            {preview}
-          </div>
-        )}
+            delay: reducedMotion ? 0 : delay,
+            ease: EASE,
+          }}
+          className={cn(
+            "relative grid size-full",
+            "place-items-center rounded-[26px]",
+            "border border-transparent bg-background",
+            reducedMotionClasses,
+          )}
+          style={{
+            backgroundImage: `
+              linear-gradient(
+                var(--background),
+                var(--background)
+              ),
+              linear-gradient(
+                ${angle}deg,
+                color-mix(
+                  in oklab,
+                  var(--foreground) 3%,
+                  transparent
+                ) 0%,
+                color-mix(
+                  in oklab,
+                  var(--foreground) 8%,
+                  transparent
+                ) 45%,
+                color-mix(
+                  in oklab,
+                  var(--foreground) 28%,
+                  transparent
+                ) 100%
+              )
+            `,
+            backgroundOrigin: "border-box",
+            backgroundClip: "padding-box, border-box",
+          }}
+        >
+          <Icon
+            className={cn("size-7 text-foreground", "opacity-30 grayscale")}
+          />
+        </motion.div>
       </div>
-    </section>
+    </div>
   );
 }
 
-function WorkspacePreview() {
+/* Central product logo */
+
+function CentralLogo({ reducedMotion }: { reducedMotion: boolean }) {
   return (
-    <figure className="overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-sm">
-      <figcaption className="flex items-center gap-2.5 border-b border-border px-4 py-3 text-sm font-medium sm:px-5">
-        <span
+    <div
+      className={cn(
+        "absolute top-1/2 left-1/2 z-10",
+        "size-30",
+        "-translate-x-1/2 -translate-y-1/2",
+      )}
+    >
+      <motion.div
+        initial={
+          reducedMotion
+            ? false
+            : {
+                opacity: 0,
+                scale: 1.4,
+                filter: "blur(18px)",
+              }
+        }
+        animate={{
+          opacity: 1,
+          scale: 1,
+          filter: "blur(0px)",
+        }}
+        transition={{
+          duration: reducedMotion ? 0 : TIMING.centralLogoDuration,
+
+          delay: reducedMotion ? 0 : TIMING.centralLogo,
+
+          ease: EASE,
+        }}
+        className={cn(
+          "relative grid size-full",
+          "place-items-center overflow-hidden",
+          "rounded-4xl border border-foreground/10",
+          "bg-background",
+          reducedMotionClasses,
+        )}
+      >
+        {/* Subtle surface gradient */}
+        <div
+          className={cn(
+            "pointer-events-none absolute inset-0",
+            "bg-linear-to-b from-foreground/6",
+            "to-foreground/2",
+          )}
+        />
+
+        {/* Product logo */}
+        <NavuiLogoMark
           aria-hidden="true"
-          className="grid size-7 shrink-0 place-items-center rounded-md bg-muted text-xs"
+          className="relative size-16 text-foreground"
+        />
+      </motion.div>
+    </div>
+  );
+}
+
+/* Hero illustration */
+
+export function HeroIllustration({ className }: { className?: string }) {
+  const reducedMotion = useReducedMotion() ?? false;
+
+  return (
+    <div
+      aria-hidden="true"
+      className={cn("@container relative w-full", className)}
+    >
+      <div
+        className={cn(
+          "relative isolate w-full overflow-hidden",
+          "h-[280px]",
+          "@min-[640px]:h-[380px]",
+          "@min-[1200px]:h-[480px]",
+        )}
+      >
+        {/* Masked integration tiles */}
+        <div
+          className="absolute inset-0"
+          style={{
+            maskImage: illustrationMask,
+            WebkitMaskImage: illustrationMask,
+          }}
         >
-          W
-        </span>
-        Studio workspace
-      </figcaption>
-      <div className="grid sm:grid-cols-[11rem_minmax(0,1fr)]">
-        <div className="hidden border-e border-border bg-muted/35 px-4 py-5 sm:block">
-          <p className="px-2 text-xs font-medium text-muted-foreground">
-            Projects
-          </p>
-          <ul className="mt-3 flex flex-col gap-1.5 text-sm">
-            <li className="rounded-md bg-muted px-2 py-1.5 font-medium">
-              Website launch
-            </li>
-            <li className="px-2 py-1.5 text-muted-foreground">Design system</li>
-            <li className="px-2 py-1.5 text-muted-foreground">Team handbook</li>
-          </ul>
+          <div className={illustrationScale}>
+            {orderedIntegrations.map((integration, index) => (
+              <IntegrationTile
+                key={`${integration.x}-${integration.y}`}
+                {...integration}
+                delay={
+                  TIMING.integrationStart + index * TIMING.integrationStagger
+                }
+                reducedMotion={reducedMotion}
+              />
+            ))}
+          </div>
         </div>
-        <div className="min-w-0 px-4 py-5 sm:px-6 sm:py-6">
-          <p className="text-xs font-medium text-muted-foreground">
-            Website launch / Notes
-          </p>
-          <h2 className="mt-1 text-xl font-semibold tracking-tight">
-            Launch brief
-          </h2>
-          <p className="mt-2 max-w-[48ch] text-sm leading-6 text-muted-foreground">
-            The next review covers the homepage and the sign-up flow.
-          </p>
-          <dl className="mt-4 grid gap-3 border-t border-border pt-4 text-sm sm:grid-cols-2">
-            <div>
-              <dt className="text-xs text-muted-foreground">Decision</dt>
-              <dd className="mt-1 font-medium">Keep one primary action</dd>
-            </div>
-            <div>
-              <dt className="text-xs text-muted-foreground">Next step</dt>
-              <dd className="mt-1 font-medium">Review the mobile layout</dd>
-            </div>
-          </dl>
+
+        {/* Unmasked central logo */}
+        <div className={cn(illustrationScale, "pointer-events-none")}>
+          <CentralLogo reducedMotion={reducedMotion} />
         </div>
       </div>
-    </figure>
+    </div>
+  );
+}
+
+/* Main hero section */
+
+export default function HeroSectionOne() {
+  const reducedMotion = useReducedMotion() ?? false;
+
+  return (
+    <section
+      className={cn(
+        "dark relative isolate overflow-hidden",
+        "bg-background text-foreground",
+        "[color-scheme:dark]",
+      )}
+      data-theme="dark"
+    >
+      {/* Header entrance */}
+      <motion.div
+        initial={reducedMotion ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{
+          duration: reducedMotion ? 0 : TIMING.headerDuration,
+
+          delay: reducedMotion ? 0 : TIMING.header,
+
+          ease: EASE,
+        }}
+        className={cn(
+          "relative z-20",
+          "focus-within:opacity-100!",
+          reducedMotionClasses,
+        )}
+      >
+        <HeroSectionOneHeader />
+      </motion.div>
+
+      {/* Illustration entrance */}
+      <HeroIllustration />
+
+      {/* Hero content */}
+      <div
+        className={cn(
+          "relative mx-auto flex max-w-4xl",
+          "flex-col items-center",
+          "px-6 pt-2 pb-20 text-center",
+          "sm:pb-28",
+        )}
+      >
+        {/* Heading */}
+        <motion.h1
+          {...getTextReveal(
+            TIMING.heading,
+            TIMING.headingDuration,
+            reducedMotion,
+          )}
+          className={cn(
+            "max-w-3xl text-balance",
+            "text-4xl font-medium",
+            "leading-[1.08] tracking-[-0.045em]",
+            "sm:text-5xl lg:text-[64px]",
+            reducedMotionClasses,
+          )}
+        >
+          Everything connected
+          <br className="hidden sm:block" /> Everything in sync
+        </motion.h1>
+
+        {/* Description */}
+        <motion.p
+          {...getTextReveal(
+            TIMING.description,
+            TIMING.descriptionDuration,
+            reducedMotion,
+          )}
+          className={cn(
+            "mt-6 max-w-lg text-pretty",
+            "text-base leading-relaxed",
+            "text-muted-foreground",
+            reducedMotionClasses,
+          )}
+        >
+          Bring your favorite tools, workflows, and data together in one
+          seamless experience. Less switching, more building.
+        </motion.p>
+
+        {/* Call to action */}
+        <motion.a
+          {...getTextReveal(TIMING.cta, TIMING.ctaDuration, reducedMotion)}
+          href="#get-started"
+          className={cn(
+            buttonVariants({ size: "lg" }),
+            "mt-8 rounded-full px-6",
+            "focus-visible:opacity-100!",
+            "focus-visible:filter-none!",
+            reducedMotionClasses,
+          )}
+        >
+          Get started
+        </motion.a>
+      </div>
+    </section>
   );
 }

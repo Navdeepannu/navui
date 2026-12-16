@@ -143,6 +143,8 @@ test("iframe width drives its floor, content can grow and shrink, and the frame 
           data: {
             type: BLOCK_PREVIEW_HEIGHT_MESSAGE,
             blockId: props.blockId,
+            instance: frame.name,
+            width: frame.clientWidth || 768,
             height,
           },
           ...overrides,
@@ -151,7 +153,13 @@ test("iframe width drives its floor, content can grow and shrink, and the frame 
     );
   }
   await report(640 - BLOCK_PREVIEW_CHROME_PX);
-  await act(() => observer([{ contentRect: { width: 390 } }]));
+  await act(() => {
+    Object.defineProperty(frame, "clientWidth", {
+      configurable: true,
+      value: 390,
+    });
+    observer([{ contentRect: { width: 390 } }]);
+  });
   await report(480 - BLOCK_PREVIEW_CHROME_PX);
   assert.equal(frame.parentElement.style.height, "480px");
   assert.equal(frame.style.height, `${480 - BLOCK_PREVIEW_CHROME_PX}px`);
@@ -175,7 +183,13 @@ test("iframe width drives its floor, content can grow and shrink, and the frame 
   );
   await report(480 - BLOCK_PREVIEW_CHROME_PX);
   assert.equal(frame.parentElement.style.height, "480px");
-  await act(() => observer([{ contentRect: { width: 768 } }]));
+  await act(() => {
+    Object.defineProperty(frame, "clientWidth", {
+      configurable: true,
+      value: 768,
+    });
+    observer([{ contentRect: { width: 768 } }]);
+  });
   assert.equal(frame.parentElement.style.height, "640px");
   assert.equal(host.querySelector("iframe"), frame);
   assert.equal(frame.getAttribute("src"), props.previewPath);
@@ -189,8 +203,8 @@ test("block frames reserve estimates, lazy-mount once and reveal only matching m
   let intersect;
   let resize;
   globalThis.IntersectionObserver = class {
-    constructor(callback) {
-      intersect = callback;
+    constructor(callback, options) {
+      if (options?.rootMargin === "320px") intersect = callback;
     }
     observe() {}
     disconnect() {}

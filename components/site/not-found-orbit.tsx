@@ -24,25 +24,30 @@ const palettes = {
 
 type NotFoundOrbitProps = {
   className?: string;
+  startDelay?: number;
 };
 
-export function NotFoundOrbit({ className }: NotFoundOrbitProps) {
+export function NotFoundOrbit({
+  className,
+  startDelay = 1000,
+}: NotFoundOrbitProps) {
   const reduceMotion = useReducedMotion();
   const { resolvedTheme } = useTheme();
   const palette = palettes[resolvedTheme === "dark" ? "dark" : "light"];
 
-  const [started, setStarted] = useState(false);
+  const [started, setStarted] = useState(startDelay === 0);
   const [status, setStatus] = useState<ParticleImageStatus>({
     state: "idle",
   });
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setStarted(true), 1000);
+    if (started) return;
+    const timer = window.setTimeout(() => setStarted(true), startDelay);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [startDelay, started]);
 
   const hasError = status.state === "error";
-  const showOrb = started && !reduceMotion && !hasError;
+  const showOrb = started && reduceMotion === false && !hasError;
   const isReady = showOrb && status.state === "ready";
 
   return (
@@ -53,7 +58,9 @@ export function NotFoundOrbit({ className }: NotFoundOrbitProps) {
       )}
     >
       {/* Keep the layout stable; only show the static mark as a fallback. */}
-      {(reduceMotion || hasError) && (
+      {(reduceMotion !== false ||
+        hasError ||
+        (startDelay === 0 && !isReady)) && (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 flex items-center justify-center"

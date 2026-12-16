@@ -18,9 +18,9 @@ including the retained authentication screens.
 
 A concept has a stable identifier and one collection/category. Each implementation
 has a design system, family, status, preview, source manifest, and registry item.
-The existing 45 concepts and Base identifiers remain the starting inventory;
-44 are published and Hero Section One is archived. The
-registry and Blocks site read the same catalog. Availability is limited to published,
+The registry and Blocks site read the same canonical catalog. The hero category
+contains three designs numbered One–Three in newest-first order; the former
+workspace and shader heroes have been removed. Availability is limited to published,
 implemented entries.
 
 Base blocks support both families. A provider-independent concept uses one install
@@ -29,8 +29,8 @@ and publish a separate `-ui-sdk` item. Use the same visual design, content,
 semantic tokens and user-facing behavior. Verify each family in a clean consumer
 and record interaction and responsive verification in the roadmap.
 
-Header One remains the reference for provider-specific behavior. Hero One's source
-and direct install payload remain archived for existing consumers; it is omitted
-from public discovery and its preview returns 404. Pro and expansion of the Product inventory
+Header One remains the reference for provider-specific behavior. Hero One is the
+integration hero; Hero Two is the expense-workflow hero and Hero Three is the
+wellness hero. Hero Two and Three retain both implementation families. Pro and expansion of the Product inventory
 belong to later milestones.
 See [roadmap.md](roadmap.md) and [block-authoring.md](block-authoring.md).

@@ -1440,15 +1440,27 @@
       "name": "base-hero-section-one",
       "type": "registry:block",
       "title": "Hero Section One",
-      "description": "A centered workspace hero with configurable copy, native action links, and a replaceable product preview.",
-      "dependencies": [],
-      "registryDependencies": [],
+      "description": "A centered integration hero with responsive navigation, directional gradient borders, radial masking, and staggered blur-and-scale entrance animations.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@navui/block-shared-lib-utils",
+        "@navui/block-ui-button",
+        "@navui/block-ui-svgs-figma",
+        "@navui/block-ui-svgs-github",
+        "@navui/block-ui-svgs-linear",
+        "@navui/block-ui-svgs-navui",
+        "@navui/block-ui-svgs-slack",
+        "@navui/block-ui-svgs-vercel"
+      ],
       "meta": {
         "category": "hero",
         "series": "one",
         "seriesNumber": 1,
         "designSystem": "base",
-        "implementation": "independent",
+        "implementation": "shadcn",
         "logicalId": "hero-section-one"
       },
       "files": [
@@ -1456,6 +1468,118 @@
           "path": "registry/blocks/base/hero/hero-section-one/hero-section-one.tsx",
           "target": "@components/blocks/hero-section-one.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/base/hero/hero-section-one/hero-section-one-header.tsx",
+          "target": "@components/blocks/hero-section-one-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "block-shared-lib-utils",
+      "type": "registry:ui",
+      "title": "block-shared-lib-utils",
+      "description": "Shared source used by NavUI blocks.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "lib/utils.ts",
+          "target": "@lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "block-ui-svgs-figma",
+      "type": "registry:ui",
+      "title": "block-ui-svgs-figma",
+      "description": "Shared source used by NavUI blocks.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/svgs/figma.tsx",
+          "target": "@ui/svgs/figma.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "block-ui-svgs-github",
+      "type": "registry:ui",
+      "title": "block-ui-svgs-github",
+      "description": "Shared source used by NavUI blocks.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/svgs/github.tsx",
+          "target": "@ui/svgs/github.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "block-ui-svgs-linear",
+      "type": "registry:ui",
+      "title": "block-ui-svgs-linear",
+      "description": "Shared source used by NavUI blocks.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/svgs/linear.tsx",
+          "target": "@ui/svgs/linear.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "block-ui-svgs-navui",
+      "type": "registry:ui",
+      "title": "block-ui-svgs-navui",
+      "description": "Shared source used by NavUI blocks.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/svgs/navui.tsx",
+          "target": "@ui/svgs/navui.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "block-ui-svgs-slack",
+      "type": "registry:ui",
+      "title": "block-ui-svgs-slack",
+      "description": "Shared source used by NavUI blocks.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/svgs/slack.tsx",
+          "target": "@ui/svgs/slack.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "block-ui-svgs-vercel",
+      "type": "registry:ui",
+      "title": "block-ui-svgs-vercel",
+      "description": "Shared source used by NavUI blocks.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/svgs/vercel.tsx",
+          "target": "@ui/svgs/vercel.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1463,14 +1587,17 @@
       "name": "base-hero-section-two",
       "type": "registry:block",
       "title": "Hero Section Two",
-      "description": "A motion-led hero with animated copy, grouped reveals, and its matching header.",
+      "description": "A complete expense-workflow hero with responsive header, lead form, logo cloud, and supporting illustrations.",
       "dependencies": [
-        "lucide-react",
+        "cn",
         "motion",
-        "cn"
+        "lucide-react"
       ],
       "registryDependencies": [
-        "@navui/block-ui-button"
+        "@navui/block-ui-button",
+        "@navui/block-ui-label",
+        "@navui/spend-workflow",
+        "@navui/block-ui-navigation-menu"
       ],
       "meta": {
         "category": "hero",
@@ -1488,27 +1615,12 @@
         },
         {
           "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-header.tsx",
-          "target": "@components/blocks/hero-section-two/hero-section-two-header.tsx",
+          "target": "@components/blocks/hero-section-two-header.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-logo.tsx",
-          "target": "@components/blocks/hero-section-two/hero-section-two-logo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-layout.tsx",
-          "target": "@components/blocks/hero-section-two/hero-section-two-layout.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-animated-group.tsx",
-          "target": "@components/blocks/hero-section-two/hero-section-two-animated-group.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-text-effect.tsx",
-          "target": "@components/blocks/hero-section-two/hero-section-two-text-effect.tsx",
+          "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-logo-cloud.tsx",
+          "target": "@components/blocks/hero-section-two-logo-cloud.tsx",
           "type": "registry:component"
         }
       ]
@@ -1517,10 +1629,10 @@
       "name": "base-hero-section-three",
       "type": "registry:block",
       "title": "Hero Section Three",
-      "description": "An art-directed hero with shader-backed visuals and a focused primary action.",
+      "description": "A motion-led hero with animated copy, grouped reveals, and its matching header.",
       "dependencies": [
-        "lucide-react",
-        "shaders"
+        "motion",
+        "lucide-react"
       ],
       "registryDependencies": [
         "@navui/block-ui-button"
@@ -1538,52 +1650,15 @@
           "path": "registry/blocks/base/hero/hero-section-three/hero-section-three.tsx",
           "target": "@components/blocks/hero-section-three.tsx",
           "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "base-hero-section-four",
-      "type": "registry:block",
-      "title": "Hero Section Four",
-      "description": "A complete expense-workflow hero with responsive header, lead form, logo cloud, and supporting illustrations.",
-      "dependencies": [
-        "cn",
-        "motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "@navui/block-ui-button",
-        "@navui/block-ui-label",
-        "@navui/spend-workflow",
-        "@navui/block-ui-navigation-menu"
-      ],
-      "meta": {
-        "category": "hero",
-        "series": "four",
-        "seriesNumber": 4,
-        "designSystem": "base",
-        "implementation": "shadcn",
-        "logicalId": "hero-section-four"
-      },
-      "files": [
+        },
         {
-          "path": "registry/blocks/base/hero/hero-section-four/hero-section-four.tsx",
-          "target": "@components/blocks/hero-section-four.tsx",
+          "path": "registry/blocks/base/hero/hero-section-three/hero-section-three-header.tsx",
+          "target": "@components/blocks/hero-section-three-header.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/blocks/base/hero/hero-section-four/hero-section-four-header.tsx",
-          "target": "@components/blocks/hero-section-four/hero-section-four-header.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/blocks/base/hero/hero-section-four/hero-section-four-header-content.tsx",
-          "target": "@components/blocks/hero-section-four/hero-section-four-header-content.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/blocks/base/hero/hero-section-four/hero-section-four-logo-cloud.tsx",
-          "target": "@components/blocks/hero-section-four/hero-section-four-logo-cloud.tsx",
+          "path": "registry/blocks/base/hero/hero-section-three/hero-section-three-logo.tsx",
+          "target": "@components/blocks/hero-section-three-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -2568,23 +2643,6 @@
       ]
     },
     {
-      "name": "block-shared-lib-utils",
-      "type": "registry:ui",
-      "title": "block-shared-lib-utils",
-      "description": "Shared source used by NavUI blocks.",
-      "dependencies": [
-        "cn"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "lib/utils.ts",
-          "target": "@lib/utils.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
       "name": "base-bento-grid-two",
       "type": "registry:block",
       "title": "Bento Grid Two",
@@ -2796,10 +2854,12 @@
       "title": "Integration Two",
       "description": "An integration map that shows what moves between source, build and incident tools.",
       "dependencies": [
-        "simple-icons"
+        "cn"
       ],
       "registryDependencies": [
-        "@navui/connected-nodes"
+        "@navui/block-ui-svgs-index",
+        "@navui/block-ui-svgs-github",
+        "@navui/block-ui-svgs-notion"
       ],
       "meta": {
         "category": "integrations",
@@ -2818,29 +2878,166 @@
       ]
     },
     {
-      "name": "base-integration-handoff",
-      "type": "registry:block",
-      "title": "Integration Two",
-      "description": "An integration map that shows what moves between source, build and incident tools.",
-      "dependencies": [
-        "simple-icons"
-      ],
+      "name": "block-ui-svgs-index",
+      "type": "registry:ui",
+      "title": "block-ui-svgs-index",
+      "description": "Shared source used by NavUI blocks.",
+      "dependencies": [],
       "registryDependencies": [
-        "@navui/connected-nodes"
+        "@navui/block-ui-svgs-cursor",
+        "@navui/block-ui-svgs-better-auth",
+        "@navui/block-ui-svgs-figma",
+        "@navui/block-ui-svgs-vercel",
+        "@navui/block-ui-svgs-openai",
+        "@navui/block-ui-svgs-github",
+        "@navui/block-ui-svgs-shopify",
+        "@navui/block-ui-svgs-linear",
+        "@navui/block-ui-svgs-accel",
+        "@navui/block-ui-svgs-y-combinator",
+        "@navui/block-ui-svgs-salesforce",
+        "@navui/block-ui-svgs-y-combinator-mark",
+        "@navui/block-ui-svgs-slack"
       ],
-      "meta": {
-        "category": "integrations",
-        "series": "two",
-        "seriesNumber": 2,
-        "designSystem": "base",
-        "implementation": "shadcn",
-        "logicalId": "integration-two"
-      },
       "files": [
         {
-          "path": "registry/blocks/base/integrations/integration-two/integration-two.tsx",
-          "target": "components/blocks/base/integrations/integration-handoff.tsx",
-          "type": "registry:component"
+          "path": "components/ui/svgs/index.ts",
+          "target": "@ui/svgs/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "block-ui-svgs-cursor",
+      "type": "registry:ui",
+      "title": "block-ui-svgs-cursor",
+      "description": "Shared source used by NavUI blocks.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/svgs/cursor.tsx",
+          "target": "@ui/svgs/cursor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "block-ui-svgs-better-auth",
+      "type": "registry:ui",
+      "title": "block-ui-svgs-better-auth",
+      "description": "Shared source used by NavUI blocks.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/svgs/better-auth.tsx",
+          "target": "@ui/svgs/better-auth.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "block-ui-svgs-openai",
+      "type": "registry:ui",
+      "title": "block-ui-svgs-openai",
+      "description": "Shared source used by NavUI blocks.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/svgs/openai.tsx",
+          "target": "@ui/svgs/openai.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "block-ui-svgs-shopify",
+      "type": "registry:ui",
+      "title": "block-ui-svgs-shopify",
+      "description": "Shared source used by NavUI blocks.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/svgs/shopify.tsx",
+          "target": "@ui/svgs/shopify.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "block-ui-svgs-accel",
+      "type": "registry:ui",
+      "title": "block-ui-svgs-accel",
+      "description": "Shared source used by NavUI blocks.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/svgs/accel.tsx",
+          "target": "@ui/svgs/accel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "block-ui-svgs-y-combinator",
+      "type": "registry:ui",
+      "title": "block-ui-svgs-y-combinator",
+      "description": "Shared source used by NavUI blocks.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/svgs/y-combinator.tsx",
+          "target": "@ui/svgs/y-combinator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "block-ui-svgs-salesforce",
+      "type": "registry:ui",
+      "title": "block-ui-svgs-salesforce",
+      "description": "Shared source used by NavUI blocks.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/svgs/salesforce.tsx",
+          "target": "@ui/svgs/salesforce.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "block-ui-svgs-y-combinator-mark",
+      "type": "registry:ui",
+      "title": "block-ui-svgs-y-combinator-mark",
+      "description": "Shared source used by NavUI blocks.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/svgs/y-combinator-mark.tsx",
+          "target": "@ui/svgs/y-combinator-mark.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "block-ui-svgs-notion",
+      "type": "registry:ui",
+      "title": "block-ui-svgs-notion",
+      "description": "Shared source used by NavUI blocks.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/svgs/notion.tsx",
+          "target": "@ui/svgs/notion.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -2867,6 +3064,35 @@
         {
           "path": "registry/blocks/base/integrations/integration-one/integration-one.tsx",
           "target": "@components/blocks/integration-one.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "base-integration-three",
+      "type": "registry:block",
+      "title": "Integration Three",
+      "description": "A centered workspace preview with animated orbiting integration logos and a three-column feature layout.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-svgs-index"
+      ],
+      "meta": {
+        "category": "integrations",
+        "series": "three",
+        "seriesNumber": 3,
+        "designSystem": "base",
+        "implementation": "shadcn",
+        "logicalId": "integration-three"
+      },
+      "files": [
+        {
+          "path": "registry/blocks/base/integrations/integration-three/integration-three.tsx",
+          "target": "@components/blocks/integration-three.tsx",
           "type": "registry:component"
         }
       ]
@@ -3411,51 +3637,6 @@
           "path": "registry/blocks/base/investors/investor-one/investor-one.tsx",
           "target": "@components/blocks/investor-one.tsx",
           "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "block-ui-svgs-accel",
-      "type": "registry:ui",
-      "title": "block-ui-svgs-accel",
-      "description": "Shared source used by NavUI blocks.",
-      "dependencies": [],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/ui/svgs/accel.tsx",
-          "target": "@ui/svgs/accel.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "block-ui-svgs-salesforce",
-      "type": "registry:ui",
-      "title": "block-ui-svgs-salesforce",
-      "description": "Shared source used by NavUI blocks.",
-      "dependencies": [],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/ui/svgs/salesforce.tsx",
-          "target": "@ui/svgs/salesforce.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "block-ui-svgs-y-combinator-mark",
-      "type": "registry:ui",
-      "title": "block-ui-svgs-y-combinator-mark",
-      "description": "Shared source used by NavUI blocks.",
-      "dependencies": [],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/ui/svgs/y-combinator-mark.tsx",
-          "target": "@ui/svgs/y-combinator-mark.tsx",
-          "type": "registry:ui"
         }
       ]
     },
@@ -4547,14 +4728,17 @@
       "name": "base-hero-section-two-ui-sdk",
       "type": "registry:block",
       "title": "Hero Section Two",
-      "description": "A motion-led hero with animated copy, grouped reveals, and its matching header.",
+      "description": "A complete expense-workflow hero with responsive header, lead form, logo cloud, and supporting illustrations.",
       "dependencies": [
-        "lucide-react",
+        "cn",
         "motion",
-        "cn"
+        "lucide-react"
       ],
       "registryDependencies": [
-        "@navui/block-sdk-button"
+        "@navui/spend-workflow",
+        "@navui/block-sdk-button",
+        "@navui/block-sdk-label",
+        "@navui/block-sdk-navigation-menu"
       ],
       "meta": {
         "category": "hero",
@@ -4572,27 +4756,12 @@
         },
         {
           "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-header-ui-sdk.tsx",
-          "target": "@components/blocks/hero-section-two/hero-section-two-header-ui-sdk.tsx",
+          "target": "@components/blocks/hero-section-two-header-ui-sdk.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-logo.tsx",
-          "target": "@components/blocks/hero-section-two/hero-section-two-logo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-layout.tsx",
-          "target": "@components/blocks/hero-section-two/hero-section-two-layout.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-animated-group.tsx",
-          "target": "@components/blocks/hero-section-two/hero-section-two-animated-group.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-text-effect.tsx",
-          "target": "@components/blocks/hero-section-two/hero-section-two-text-effect.tsx",
+          "path": "registry/blocks/base/hero/hero-section-two/hero-section-two-logo-cloud.tsx",
+          "target": "@components/blocks/hero-section-two-logo-cloud.tsx",
           "type": "registry:component"
         }
       ]
@@ -4601,10 +4770,10 @@
       "name": "base-hero-section-three-ui-sdk",
       "type": "registry:block",
       "title": "Hero Section Three",
-      "description": "An art-directed hero with shader-backed visuals and a focused primary action.",
+      "description": "A motion-led hero with animated copy, grouped reveals, and its matching header.",
       "dependencies": [
-        "lucide-react",
-        "shaders"
+        "motion",
+        "lucide-react"
       ],
       "registryDependencies": [
         "@navui/block-sdk-button"
@@ -4622,52 +4791,15 @@
           "path": "registry/blocks/base/hero/hero-section-three/hero-section-three-ui-sdk.tsx",
           "target": "@components/blocks/hero-section-three-ui-sdk.tsx",
           "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "base-hero-section-four-ui-sdk",
-      "type": "registry:block",
-      "title": "Hero Section Four",
-      "description": "A complete expense-workflow hero with responsive header, lead form, logo cloud, and supporting illustrations.",
-      "dependencies": [
-        "cn",
-        "motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "@navui/spend-workflow",
-        "@navui/block-sdk-button",
-        "@navui/block-sdk-label",
-        "@navui/block-sdk-navigation-menu"
-      ],
-      "meta": {
-        "category": "hero",
-        "series": "four",
-        "seriesNumber": 4,
-        "designSystem": "base",
-        "implementation": "ui-sdk",
-        "logicalId": "hero-section-four"
-      },
-      "files": [
+        },
         {
-          "path": "registry/blocks/base/hero/hero-section-four/hero-section-four-ui-sdk.tsx",
-          "target": "@components/blocks/hero-section-four-ui-sdk.tsx",
+          "path": "registry/blocks/base/hero/hero-section-three/hero-section-three-header-ui-sdk.tsx",
+          "target": "@components/blocks/hero-section-three-header-ui-sdk.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/blocks/base/hero/hero-section-four/hero-section-four-header-ui-sdk.tsx",
-          "target": "@components/blocks/hero-section-four/hero-section-four-header-ui-sdk.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/blocks/base/hero/hero-section-four/hero-section-four-header-content.tsx",
-          "target": "@components/blocks/hero-section-four/hero-section-four-header-content.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/blocks/base/hero/hero-section-four/hero-section-four-logo-cloud.tsx",
-          "target": "@components/blocks/hero-section-four/hero-section-four-logo-cloud.tsx",
+          "path": "registry/blocks/base/hero/hero-section-three/hero-section-three-logo.tsx",
+          "target": "@components/blocks/hero-section-three-logo.tsx",
           "type": "registry:component"
         }
       ]
@@ -5974,36 +6106,6 @@
       ]
     },
     {
-      "name": "block-ui-svgs-linear",
-      "type": "registry:ui",
-      "title": "block-ui-svgs-linear",
-      "description": "Shared source used by NavUI blocks.",
-      "dependencies": [],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/ui/svgs/linear.tsx",
-          "target": "@ui/svgs/linear.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "block-ui-svgs-openai",
-      "type": "registry:ui",
-      "title": "block-ui-svgs-openai",
-      "description": "Shared source used by NavUI blocks.",
-      "dependencies": [],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/ui/svgs/openai.tsx",
-          "target": "@ui/svgs/openai.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "uptime-tracker",
       "type": "registry:ui",
       "title": "Uptime Tracker",
@@ -6267,6 +6369,26 @@
       ]
     },
     {
+      "name": "integration-workflow",
+      "type": "registry:ui",
+      "title": "Integration Workflow",
+      "description": "A connected workflow with progressively indented integration nodes.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-svgs-index"
+      ],
+      "files": [
+        {
+          "path": "registry/illustrations/integration-workflow.tsx",
+          "target": "@components/illustrations/integration-workflow.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "base-page-customer-story-one",
       "type": "registry:block",
       "title": "Customer Story One",
@@ -6401,36 +6523,6 @@
           "path": "registry/pages/base/customers/customers-one.tsx",
           "target": "@components/pages/customers-one.tsx",
           "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "block-ui-svgs-github",
-      "type": "registry:ui",
-      "title": "block-ui-svgs-github",
-      "description": "Shared source used by NavUI blocks.",
-      "dependencies": [],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/ui/svgs/github.tsx",
-          "target": "@ui/svgs/github.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "block-ui-svgs-vercel",
-      "type": "registry:ui",
-      "title": "block-ui-svgs-vercel",
-      "description": "Shared source used by NavUI blocks.",
-      "dependencies": [],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "components/ui/svgs/vercel.tsx",
-          "target": "@ui/svgs/vercel.tsx",
-          "type": "registry:ui"
         }
       ]
     },

@@ -77,7 +77,7 @@ export function CodeBlock({
             inert
             data-compact={compact || undefined}
             className={cn(
-              "code-content code-teaser pointer-events-none h-20 max-h-112 min-h-32 min-w-0 overflow-hidden [mask-image:linear-gradient(#000,transparent)] blur-[0.3px] outline-none select-none",
+              "code-content code-teaser pointer-events-none h-20 max-h-112 min-h-32 min-w-0 overflow-hidden mask-[linear-gradient(#000,transparent)] blur-[0.3px] outline-none select-none",
               "group-data-open/code:hidden",
               lineNumbers && "code-line-numbers",
             )}

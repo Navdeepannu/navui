@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Badge } from "@/components/ui/badge";
-import { GitHubLogo } from "@/components/ui/svgs/github";
+import { GithubLogo } from "@/components/ui/svgs";
 import { LinearLogo } from "@/components/ui/svgs/linear";
 import { OpenAILogo } from "@/components/ui/svgs/openai";
 import { VercelLogo } from "@/components/ui/svgs/vercel";
@@ -45,7 +45,7 @@ const defaultCustomers: readonly CustomerDirectoryEntry[] = [
     description: "Artificial intelligence",
     logo: <OpenAILogo />,
   },
-  { name: "GitHub", description: "Developer platform", logo: <GitHubLogo /> },
+  { name: "GitHub", description: "Developer platform", logo: <GithubLogo /> },
   { name: "Vercel", description: "Web infrastructure", logo: <VercelLogo /> },
 ];
 

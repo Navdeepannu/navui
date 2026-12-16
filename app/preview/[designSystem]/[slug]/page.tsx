@@ -89,27 +89,28 @@ export default async function BlockPreviewPage({
         data-block-preview-root
         className="min-h-0 bg-showcase-surface text-foreground"
       >
-        <BlockPreviewResizeReporter blockId={previewId} />
-        <PreviewAgentBridge previewId={previewId} />
-        <BlockPreviewShell
-          backPath={`/components/${item.slug}`}
-          title={item.title}
-        >
-          <BlockPreviewBoundary blockId={previewId}>
-            <div
-              data-navui-agent-demo
-              style={
-                {
-                  "--preview-min-desktop": `${previewMinimumHeights[getComponentPreviewSize(item.slug)] - BLOCK_PREVIEW_CHROME_PX}px`,
-                  "--preview-min-mobile": `${mobilePreviewMinimumHeights[getComponentPreviewSize(item.slug)] - BLOCK_PREVIEW_CHROME_PX}px`,
-                } as CSSProperties
-              }
-              className="flex min-h-(--preview-min-mobile) w-full items-center justify-center px-3 py-6 sm:min-h-(--preview-min-desktop) sm:px-6 sm:py-8"
-            >
-              <Preview />
-            </div>
-          </BlockPreviewBoundary>
-        </BlockPreviewShell>
+        <BlockPreviewResizeReporter blockId={previewId}>
+          <PreviewAgentBridge previewId={previewId} />
+          <BlockPreviewShell
+            backPath={`/components/${item.slug}`}
+            title={item.title}
+          >
+            <BlockPreviewBoundary blockId={previewId}>
+              <div
+                data-navui-agent-demo
+                style={
+                  {
+                    "--preview-min-desktop": `${previewMinimumHeights[getComponentPreviewSize(item.slug)] - BLOCK_PREVIEW_CHROME_PX}px`,
+                    "--preview-min-mobile": `${mobilePreviewMinimumHeights[getComponentPreviewSize(item.slug)] - BLOCK_PREVIEW_CHROME_PX}px`,
+                  } as CSSProperties
+                }
+                className="flex min-h-(--preview-min-mobile) w-full items-center justify-center px-3 py-6 sm:min-h-(--preview-min-desktop) sm:px-6 sm:py-8"
+              >
+                <Preview />
+              </div>
+            </BlockPreviewBoundary>
+          </BlockPreviewShell>
+        </BlockPreviewResizeReporter>
       </div>
     );
   }
@@ -130,20 +131,21 @@ export default async function BlockPreviewPage({
       data-block-category={block.category}
       className="min-h-0"
     >
-      <BlockPreviewResizeReporter blockId={block.id} />
-      <BlockPreviewShell backPath={backPath} title={block.canonicalTitle}>
-        <div
-          data-block-preview-content=""
-          data-preview-menu-space={
-            ["header-three", "header-four"].includes(block.logicalId) ||
-            undefined
-          }
-        >
-          <BlockPreviewBoundary blockId={block.id}>
-            <Block />
-          </BlockPreviewBoundary>
-        </div>
-      </BlockPreviewShell>
+      <BlockPreviewResizeReporter blockId={block.id}>
+        <BlockPreviewShell backPath={backPath} title={block.canonicalTitle}>
+          <div
+            data-block-preview-content=""
+            data-preview-menu-space={
+              ["header-three", "header-four"].includes(block.logicalId) ||
+              undefined
+            }
+          >
+            <BlockPreviewBoundary blockId={block.id}>
+              <Block />
+            </BlockPreviewBoundary>
+          </div>
+        </BlockPreviewShell>
+      </BlockPreviewResizeReporter>
     </DesignSystemRoot>
   );
 }

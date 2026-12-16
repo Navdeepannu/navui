@@ -57,6 +57,7 @@ export type BlockCatalogEntry = {
   status: BlockStatus;
   registry: {
     type: "registry:block";
+    fileLayout?: "flat";
     unlisted?: boolean;
     dependencies: readonly string[];
     registryDependencies: readonly string[];

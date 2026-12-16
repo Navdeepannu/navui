@@ -197,9 +197,9 @@ export function PackageManagerCommand({
       <SelectValue
         render={<div />}
         className={cn(
-          "inline-flex max-w-full min-w-0 items-stretch text-foreground",
+          "inline-flex max-w-full min-w-0 items-stretch text-foreground dark:bg-neutral-800",
           compact
-            ? "items-center gap-1 rounded-full bg-muted p-[3px]"
+            ? "items-center gap-1 rounded-full bg-muted p-0.75"
             : "rounded-md border border-input bg-background",
           className,
         )}
@@ -250,7 +250,8 @@ export function PackageManagerCommand({
                 aria-hidden="true"
                 className={cn(
                   "size-3.5 shrink-0",
-                  compact && "text-muted-foreground",
+                  compact &&
+                    "text-muted-foreground transition-transform duration-200 ease-in-out group-data-open:rotate-180",
                 )}
               />
             </SelectTrigger>

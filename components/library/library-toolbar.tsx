@@ -73,7 +73,7 @@ export function LibraryToolbar({
       </div>
       <header
         aria-label="Library controls"
-        className="col-start-2 row-start-1 flex min-h-9 min-w-0 [scrollbar-width:none] items-center overflow-x-auto px-1.5 py-1 [overscroll-behavior-inline:contain] pointer-coarse:min-h-13"
+        className="col-start-2 row-start-1 flex min-h-9 min-w-0 scrollbar-none items-center overflow-x-auto px-1.5 py-1 [overscroll-behavior-inline:contain] pointer-coarse:min-h-13"
         data-has-filters={hasFilters || undefined}
       >
         {hasFilters && (

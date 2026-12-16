@@ -389,6 +389,8 @@ test("Block code uses a single frame with keyboard navigation and independent fi
     [...nav.querySelectorAll("button")].find(
       (button) => button.textContent.trim() === name,
     );
+  assert.equal(row("ui").getAttribute("aria-expanded"), "false");
+  await settle(() => row("ui").click());
   row("ui").focus();
   await settle(() =>
     document.activeElement.dispatchEvent(

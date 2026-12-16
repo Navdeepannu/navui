@@ -48,8 +48,23 @@ the radius scale. The current logo and glow custom properties are local to their
 components. Existing remote artwork is example media. Replace it with assets
 you control in production. For Next.js `Image` with remote artwork, configure
 the corresponding `images.remotePatterns` or provide a local replacement.
-Use the viewer's **Copy selected file** for a single file and **Copy block
-bundle** for the Markdown package with install commands and all required files.
+Use the viewer's **Copy selected file** for a single file and **Copy for AI** for
+the Markdown package with install commands and all required files.
+
+The hero collection contains three designs in newest-first order: Hero One
+(formerly Five), Hero Two (formerly Four), and Hero Three (formerly Two).
+The former workspace Hero One and shader Hero Three have been removed completely;
+old Four and Five URLs and install IDs are no longer available. The remaining
+One–Three names now identify these reassigned designs, so existing consumers must
+update their imports when adopting the new names.
+
+All three use flat, block-prefixed supporting filenames. Hero One keeps its
+navigation header as a separate client boundary and has a shadcn implementation.
+Hero Two keeps its header and logo cloud, and imports the reusable Spend Workflow
+illustration. Hero Three keeps its header and reusable product logo. Two and
+Three retain both implementation families. The explorer opens the primary file
+first, with shared UI and SDK directories collapsed; required dependencies remain
+available in the tree and Markdown bundle.
 
 ## Verify
 
@@ -90,10 +105,15 @@ for a block whose initial height differs materially from its category. Supply
 the expected outer height in pixels for the relevant mobile, tablet or desktop
 width. Provider variants inherit the shared block's override.
 
-One IntersectionObserver mounts each iframe near the viewport. Keep mounted
-previews when scrolling or viewing Code. A valid report reveals the iframe
-with a short opacity transition, and the reported content height takes over
-from the estimate. Measurements are tracked by preview instance and actual
+An IntersectionObserver preloads each block iframe near the viewport. A separate
+visibility observer allows its content to mount once it is in view. Keep mounted
+previews when scrolling or viewing Code. The preview route synchronizes its theme
+with the parent and prepares fonts before mounting animation-bearing content.
+Its first measured height and iframe visibility are committed together before
+the first animation frame; later reports use the normal resize message channel.
+Loading feedback appears only after 180ms, with an optional spinner after 500ms;
+readiness has no minimum delay. The same lifecycle applies to component frames
+while retaining their responsive minimum heights. Measurements are tracked by preview instance and actual
 width. A bounded in-memory cache preserves a useful reservation during reset
 and return visits. The loading shell offers a retry if measurement fails.
 
@@ -137,14 +157,23 @@ source inventory, known limitations, and later UI SDK migration candidates.
    in `blockCatalog`. Use one entry when the implementation is provider-independent.
    When providers differ, register a `-ui-sdk` companion under the same concept,
    preserving the original install name. Keep unpublished work out of discovery.
-3. Put the entrypoints and any shared layout, content, or types under the concept's
-   source folder. Name the UI SDK entrypoint `<logical-id>-ui-sdk.tsx` and use
-   `<logical-id>-<purpose>` for block-specific helpers. Preserve relative imports and use `shared: true` for supporting
-   files used across families. The resolver places related files in
-   `@components/blocks/<logical-id>/` when a block has multiple files. Give the
-   primary component a named default export. The distribution also exports it
-   by its canonical name, such as `InvestorOne`. Keep provider interaction code
-   in each entrypoint.
+3. Put the complete block implementation in one primary file under the concept's
+   source folder. Keep small internal components, constants, types, animation
+   variants, decorative SVGs, mock data, and helpers in that file. Extract another
+   file only for a meaningful reusable component (such as navigation, a logo cloud,
+   a product logo, or a substantial illustration) or a necessary server/client
+   boundary. Do not add a layout file behind a thin entrypoint. Header-specific
+   data and helpers belong in the header file.
+   Name the UI SDK entrypoint `<logical-id>-ui-sdk.tsx` and keep its complete
+   implementation there as well. Small amounts of duplication are preferable to
+   a wrapper or coupling the two providers' primitives. Name supporting files
+   `<logical-id>-<purpose>.tsx` to avoid collisions between installed blocks.
+   Set `fileLayout: "flat"` in a new block's catalog declaration to install those
+   files beside the entrypoint in `@components/blocks/`; SDK companions inherit
+   this setting. Existing blocks retain their nested targets until explicitly
+   migrated. Preserve relative imports and mark supporting files used by both
+   families as shared. Give the primary component a named default export. The
+   distribution also exports it by its canonical name, such as `InvestorOne`.
 4. Use the consumer's `background`, `foreground`, `muted`, `border`, `primary`,
    and `ring` tokens and inherit typography. Use responsive utilities and respect
    reduced motion. Keep preview-only fixtures in the website.
@@ -172,12 +201,12 @@ direction with another series. Keep assigned serials stable when adding blocks.
 Choose later slots by visual fit and document the rationale. The
 current series remain incomplete:
 
-| Series     | Current direction and gaps                                                                                                                                                                                                 |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| One        | A broad editorial baseline. Includes the first feature, announcement, bento, integration, pricing, testimonial, and investor sections. Header One is available in both implementations. Hero Section One remains archived. |
-| Two        | Later design variants in categories with multiple blocks. Matching pricing and testimonial sections are pending.                                                                                                           |
-| Three–five | Existing variants keep their original serials. The category coverage and visual language vary and require a composition review before use as complete pages.                                                               |
-| Six        | Additional content and toolchain layouts. Header, hero, and conversion sections are pending.                                                                                                                               |
+| Series     | Current direction and gaps                                                                                                                                                                                                               |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| One        | A broad editorial baseline. Includes the first feature, announcement, bento, integration, pricing, testimonial, and investor sections. Header One is available in both implementations. Hero Section One is the newest integration hero. |
+| Two        | Later design variants in categories with multiple blocks. Matching pricing and testimonial sections are pending.                                                                                                                         |
+| Three–five | Existing variants keep their original serials. The category coverage and visual language vary and require a composition review before use as complete pages.                                                                             |
+| Six        | Additional content and toolchain layouts. Header, hero, and conversion sections are pending.                                                                                                                                             |
 
 Old preview and Markdown URLs remain valid for published blocks. The former
 `-two` ID of a first block is unlisted and retains its previous install filename. Where the
@@ -194,8 +223,6 @@ flat entrypoints and supporting file paths.
 
 ### Share provider-independent marketing blocks
 
-Hero One's retained source is a historical example of a themed composition built
-from native markup and links; the block is archived and has no public preview.
 Mark a published provider-independent block `independent` so both family filters resolve the
 same item. Keep that metadata internal. Expose copy, action destinations, and
 replaceable product proof as props. A default in-page action must have a real
@@ -204,8 +231,8 @@ destination. Use a separate Header block when the page needs navigation.
 Verify new layouts at narrow and wide widths before introducing effects. Set a
 readable text measure, align copy and preview to the existing content grid, and
 reserve space for real content. Keep optional visuals and claims configurable.
-Use the existing consumer harness with `hero-section-one` to check the portable
-installation.
+Use the Base block consumer harness above to check portable installations in
+each available implementation family.
 
 ### Illustrations
 

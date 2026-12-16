@@ -3,13 +3,14 @@
 The December 31, 2026 release target prioritizes a verified Base Marketing
 collection. See [project-scope.md](project-scope.md) for the three catalog dimensions.
 
-## Inventory audit
+## Original inventory audit (historical)
 
 The repository retains 45 concepts, with 44 published across 16 populated categories.
 The public catalog has 69 Base payloads. Nineteen published concepts share one provider-independent
 payload across both families, and 25 have separate shadcn/Base UI and UI SDK
-payloads. Hero Section One is archived with its source and unlisted install payload
-retained; its public listing and preview are removed. Login is reserved and empty.
+payloads. The hero identities in this original audit have since changed: the
+workspace and shader designs were removed; former Five, Four, and Two are now
+One, Two, and Three, respectively. The current catalog is authoritative. Login is reserved and empty.
 Pro has no published entries. The inventory below counts published concepts.
 
 | Category        | Collection | Concepts | Provider-independent | Separate implementations |
@@ -78,10 +79,9 @@ to primitive dependencies, so it does not imply framework independence.
 | `base-header-two`              | Separate           | lucide-react, motion                                   | button                         | Refine mobile navigation and focus                                   |
 | `base-header-three`            | Separate           | cn, lucide-react                                       | button, navigation-menu        | Refine mobile navigation and focus                                   |
 | `base-header-four`             | Separate           | cn, lucide-react, motion                               | button, navigation-menu        | Refine mobile navigation and focus                                   |
-| `base-hero-section-one`        | Archived           | —                                                      | —                              | Unlisted compatibility payload; no public preview                    |
-| `base-hero-section-two`        | Separate           | cn, lucide-react, motion                               | button                         | Review motion, responsive header, and actions                        |
-| `base-hero-section-three`      | Separate           | lucide-react, shaders                                  | button                         | Review motion, responsive header, and actions                        |
-| `base-hero-section-four`       | Separate           | cn, lucide-react, motion                               | button, label, navigation-menu | Review motion, responsive header, and actions                        |
+| `base-hero-section-one`        | shadcn only        | cn, lucide-react, motion                               | button                         | Integration hero; formerly Five                                      |
+| `base-hero-section-two`        | Separate           | cn, lucide-react, motion                               | button, label, navigation-menu | Expense-workflow hero; formerly Four                                 |
+| `base-hero-section-three`      | Separate           | cn, lucide-react, motion                               | button                         | Wellness hero; formerly Two                                          |
 | `base-logo-cloud-one`          | Shared             | —                                                      | —                              | Usable starting point from source audit                              |
 | `base-logo-cloud-two`          | Shared             | lucide-react                                           | —                              | Usable starting point from source audit                              |
 | `base-logo-cloud-three`        | Shared             | —                                                      | —                              | Usable starting point from source audit                              |
@@ -197,7 +197,7 @@ individual release signoffs for all four blocks.
 | Hero Three | The split of headline, short description, and two actions is direct. The viewport-height layout pushes the headline down, and the shader dominates the palette.                              | Semantic section colors sit under fixed-color shaders. Reduced motion hides the canvas via CSS, which alone does not establish that shader work stops. Review WebGL fallback and action wrapping. The registry needs the shader package, shadcn Button, and Next Link. |
 | Hero Four  | Specific expense-workflow copy and a useful process illustration. Navigation, lead capture, logos, and animated statistics increase density and push the heading down.                       | The email control has a visible label but needs production submission behavior. Review navigation focus and parity, theme-specific decoration, and motion costs. Consumer dependencies include Next Link, Motion, and three shadcn primitives.                         |
 
-### Hero One design decisions
+### Former workspace hero design decisions (historical)
 
 The reference uses a short, balanced headline, restrained type scale, and
 consistent centered alignment. The copy explains what the workspace contains.
@@ -206,7 +206,8 @@ notes rather than a remote screenshot. It keeps the launch brief visible at
 mobile widths. The default action leads to that preview with a native anchor.
 Consumers can replace copy, supply one or two action destinations, replace or
 hide the preview, and compose their own header above it. The same source and
-`@navui/base-hero-section-one` install serve both families. The payload has
+the former `@navui/base-hero-section-one` install served both families (that
+workspace implementation has now been deleted, and the ID reassigned). The payload has
 no added package or primitive dependencies.
 
 Use this review order on later blocks: check headline and action first, then

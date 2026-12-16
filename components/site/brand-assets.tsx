@@ -118,7 +118,7 @@ export function BrandAsset({
 
           {/* Asset actions */}
           {source && (
-            <div className="absolute end-1.5 top-1.5 flex items-center gap-0.5">
+            <div className="absolute inset-e-1.5 top-1.5 flex items-center gap-0.5">
               <a
                 href={downloadUrl}
                 download={`${brandAssets[variant].filename}.svg`}

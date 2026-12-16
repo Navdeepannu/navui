@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type KeyboardEvent } from "react";
 import { cn } from "cn";
-import { Atom, ChevronRight, Folder, FolderOpen } from "lucide-react";
+import { ChevronRight, Folder, FolderOpen } from "lucide-react";
 
 import type { BlockSourceFile } from "@/registry/types";
 import {
@@ -28,10 +28,22 @@ type FileTreeProps = {
 
 function SourceFileIcon({ className }: { className?: string }) {
   return (
-    <Atom
+    <svg
+      className={cn("size-3.5 shrink-0 text-[#57c3db]", className)}
+      width="100%"
+      height="100%"
+      viewBox="-10.5 -9.45 21 18.9"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
-      className={cn("size-3.5 shrink-0 text-primary/75", className)}
-    />
+    >
+      <circle cx="0" cy="0" r="2" fill="currentColor"></circle>
+      <g stroke="currentColor" strokeWidth="1" fill="none">
+        <ellipse rx="10" ry="4.5"></ellipse>
+        <ellipse rx="10" ry="4.5" transform="rotate(60)"></ellipse>
+        <ellipse rx="10" ry="4.5" transform="rotate(120)"></ellipse>
+      </g>
+    </svg>
   );
 }
 
@@ -44,7 +56,7 @@ function FileTree({
   depth = 0,
 }: FileTreeProps) {
   return (
-    <ul className="flex flex-col">
+    <ul className="flex w-max min-w-full flex-col">
       {nodes.map((node) => {
         const paddingInlineStart = 6 + depth * 9;
 
@@ -58,6 +70,7 @@ function FileTree({
                 className="flex min-h-8 w-full items-center gap-1.5 rounded-sm py-1.5 pe-2 text-left text-xs text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset motion-reduce:transition-none"
                 style={{ paddingInlineStart }}
                 aria-expanded={isExpanded}
+                title={node.path}
                 onClick={() => onToggleDirectory(node.path)}
               >
                 <ChevronRight
@@ -75,7 +88,7 @@ function FileTree({
                 ) : (
                   <Folder aria-hidden="true" className="size-3.5 shrink-0" />
                 )}
-                <span className="min-w-0 wrap-anywhere">{node.name}</span>
+                <span className="whitespace-nowrap">{node.name}</span>
               </button>
 
               {isExpanded ? (
@@ -110,7 +123,7 @@ function FileTree({
               onClick={() => onSelect(node.path)}
             >
               <SourceFileIcon />
-              <span className="min-w-0 wrap-anywhere">{node.name}</span>
+              <span className="whitespace-nowrap">{node.name}</span>
             </button>
           </li>
         );
@@ -119,14 +132,26 @@ function FileTree({
   );
 }
 
-export function BlockSourceExplorer({ files }: BlockSourceExplorerProps) {
+export function BlockSourceExplorer({
+  files: sourceFiles,
+}: BlockSourceExplorerProps) {
+  const files = useMemo(
+    () => [...new Map(sourceFiles.map((file) => [file.target, file])).values()],
+    [sourceFiles],
+  );
   const tree = useMemo(
     () => buildBlockSourceTree(files.map((file) => file.target)),
     [files],
   );
   const [selectedTarget, setSelectedTarget] = useState(files[0]?.target ?? "");
   const [expandedDirectories, setExpandedDirectories] = useState(
-    () => new Set(getBlockSourceDirectoryPaths(tree)),
+    () =>
+      new Set(
+        getBlockSourceDirectoryPaths(tree).filter(
+          (path) =>
+            !/^(?:components\/(?:ui|blocks\/sdk)|lib|hooks)(?:\/|$)/.test(path),
+        ),
+      ),
   );
   const selectedFile =
     files.find((file) => file.target === selectedTarget) ?? files[0];
@@ -187,15 +212,15 @@ export function BlockSourceExplorer({ files }: BlockSourceExplorerProps) {
       className="grid h-[clamp(23rem,72svh,49rem)] min-w-0 grid-cols-[minmax(0,1fr)] overflow-hidden rounded-lg border border-border bg-background md:grid-cols-[14rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)]"
     >
       <aside className="hidden min-h-0 min-w-0 flex-col border-e border-border bg-muted/25 md:flex">
-        <div className="flex min-h-10 shrink-0 items-center justify-between border-b border-border px-3 text-xs font-medium">
-          Files{" "}
+        <div className="flex min-h-11 shrink-0 items-center justify-between border-b border-border px-3 text-xs font-medium">
+          Files
           <span className="font-mono text-muted-foreground">
             {files.length}
           </span>
         </div>
         <nav
           aria-label="Source files"
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-1.5"
+          className="min-h-0 flex-1 overflow-auto overscroll-contain p-1.5"
           onKeyDown={navigateFiles}
         >
           <FileTree
@@ -231,9 +256,12 @@ export function BlockSourceExplorer({ files }: BlockSourceExplorerProps) {
           </label>
         </div>
 
-        <div className="flex min-h-10 shrink-0 items-center gap-2 border-b border-border px-3 py-1">
+        <div className="flex min-h-11 shrink-0 items-center gap-2 border-b border-border px-3 py-1">
           <SourceFileIcon />
-          <code className="min-w-0 flex-1 font-mono text-xs wrap-anywhere text-muted-foreground">
+          <code
+            title={selectedFile.target}
+            className="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground"
+          >
             {selectedFile.target}
           </code>
           <CopyButton

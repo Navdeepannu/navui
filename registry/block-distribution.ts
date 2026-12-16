@@ -84,6 +84,7 @@ function sharedFile(
   const base = source.startsWith("components/ui/");
   const sdk = source.startsWith("registry/blocks/base/sdk/");
   const utility = /^(lib|hooks)\//.test(source);
+
   if (!base && !sdk && !utility)
     throw new Error(`Unsupported shared block dependency: ${source}`);
   if ((family === "ui-sdk" && base) || (family !== "ui-sdk" && sdk)) {
@@ -224,7 +225,9 @@ export function resolveBlockDistribution(
                 ? isPage
                   ? `@components/pages/${block.slug}.tsx`
                   : `@components/blocks/${stem}.tsx`
-                : `@components/blocks/${root}/${supportingName(file)}`,
+                : block.registry.fileLayout === "flat"
+                  ? `@components/blocks/${block.designSystem === "base" ? "" : `${block.designSystem}-`}${supportingName(file)}`
+                  : `@components/blocks/${root}/${supportingName(file)}`,
         },
       ]),
   );

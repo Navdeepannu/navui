@@ -100,17 +100,11 @@ async function verify(slug) {
   const block = blockImplementations.find((item) => item.slug === slug);
   const { item } = resolveBlockDistribution(block);
   const importPath = `@/${displayInstallTarget(item.files[0].target).replace(/\.tsx$/, "")}`;
-  const hero = slug === "hero-section-one";
   const feature = slug.startsWith("feature-section-two");
   if (feature) {
     await write(
       "app/page.tsx",
       `import Feature from "${importPath}"; export default function Page() {return <Feature heading="Independent consumer" />;}`,
-    );
-  } else if (hero) {
-    await write(
-      "app/page.tsx",
-      `import Hero from "${importPath}"; export default function Page() {return <Hero heading="Independent consumer" primaryAction={{label:"Read the brief",href:"/brief"}} preview={null} />;}`,
     );
   } else
     await write(
@@ -150,13 +144,7 @@ async function verify(slug) {
   );
   if (
     !html.includes("Independent consumer") ||
-    !html.includes(
-      feature
-        ? "Product capabilities"
-        : hero
-          ? "Read the brief"
-          : "Primary navigation",
-    )
+    !html.includes(feature ? "Product capabilities" : "Primary navigation")
   ) {
     throw new Error(`${slug} did not render in the independent consumer`);
   }
@@ -174,7 +162,6 @@ for (const slug of requested.length ? requested : headerVariants) {
   if (
     ![
       ...headerVariants,
-      "hero-section-one",
       "feature-section-two",
       "feature-section-two-ui-sdk",
     ].includes(slug)

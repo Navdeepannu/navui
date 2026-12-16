@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "integration-workflow",
+  "title": "Integration Workflow",
+  "description": "A connected workflow with progressively indented integration nodes.",
+  "dependencies": [
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@navui/block-ui-svgs-index"
+  ],
+  "files": [
+    {
+      "path": "registry/illustrations/integration-workflow.tsx",
+      "content": "import { cn } from \"cn\";\nimport { Check, LoaderCircle } from \"lucide-react\";\n\nimport { GithubLogo, LinearLogo, VercelLogo, SlackLogo } from \"@/components/ui/svgs/index\";\n\nconst integrations = [\n  {\n    name: \"GitHub\",\n    icon: GithubLogo,\n    description: \"Pull request opened\",\n    completed: true,\n  },\n  {\n    name: \"Linear\",\n    icon: LinearLogo,\n    description: \"Updating issue\",\n    completed: false,\n  },\n  {\n    name: \"Slack\",\n    icon: SlackLogo,\n    description: \"Notify team\",\n    completed: false,\n  },\n];\n\nexport function IntegrationWorkflowIllustration({\n  className,\n}: {\n  className?: string;\n}) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      className={cn(\n        \"relative h-64 w-full min-w-0 overflow-hidden rounded-sm border border-border bg-background sm:h-80\",\n        className,\n      )}\n    >\n      <div className=\"absolute inset-x-0 top-0 mx-auto h-full max-w-md overflow-hidden mask-[linear-gradient(to_bottom,black_0%,black_48%,transparent_96%)] px-4 pt-8 sm:px-8 sm:pt-12\">\n        {/* Workspace */}\n        <div className=\"relative z-10 inline-flex h-9 max-w-full items-center gap-2.5 rounded-full border border-border bg-card px-3.5 text-sm shadow-xs dark:shadow-none\">\n          <VercelLogo className=\"size-4 shrink-0\" />\n\n          <span className=\"truncate font-mono text-xs text-muted-foreground\">\n            workspace/project\n          </span>\n\n          <span className=\"h-4 w-px shrink-0 bg-border\" />\n\n          <span className=\"shrink-0 font-medium\">workflows</span>\n        </div>\n\n        {/* Workflow */}\n        <div className=\"flex flex-col gap-5 pt-5\">\n          {integrations.map((item, index) => (\n            <div\n              key={item.name}\n              className=\"relative min-w-0 [--step:24px] sm:[--step:32px]\"\n              style={{\n                marginLeft: `calc(var(--step) * ${index + 1})`,\n              }}\n            >\n              {/* Connector */}\n              <div className=\"pointer-events-none absolute -top-5 left-[calc(12px-var(--step))] h-9.5 w-[calc(var(--step)-12px)] rounded-bl-[14px] border-b border-l border-border\" />\n\n              {/* Integration */}\n              <div className=\"relative z-10 inline-flex h-9 max-w-full items-center gap-2.5 rounded-full border border-border bg-card px-3.5 shadow-xs dark:shadow-none\">\n                <item.icon className=\"size-4 shrink-0\" />\n\n                <span className=\"min-w-0 truncate text-sm font-medium tracking-tight\">\n                  {item.name}\n                </span>\n\n                <span className=\"min-w-0 truncate text-sm text-muted-foreground\">\n                  {item.description}\n                </span>\n\n                {item.completed ? (\n                  <span className=\"ml-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white\">\n                    <Check className=\"size-3\" strokeWidth={2.5} />\n                  </span>\n                ) : (\n                  <LoaderCircle className=\"ml-0.5 size-4 shrink-0 text-muted-foreground/60\" />\n                )}\n              </div>\n            </div>\n          ))}\n        </div>\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/illustrations/integration-workflow.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}
